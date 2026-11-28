@@ -1386,7 +1386,365 @@ export const academyCourses: AcademyCourse[] = [
       }
     ]
   }
-
+,
+  {
+    "id": "python-for-security-automation",
+    "title": "Python for Security Automation",
+    "level": "PRACTICAL PROGRAMMING",
+    "description": "Build beginner-friendly Python skills for parsing logs, handling files and automating repeatable defensive tasks. All examples use local or synthetic data.",
+    "outcomes": [
+      "Read and write simple Python scripts.",
+      "Process text, files and structured data.",
+      "Parse synthetic logs and summarize security events."
+    ],
+    "lessons": [
+      {
+        "id": "python-values-and-control-flow",
+        "title": "Values, variables and decisions",
+        "duration": "10 min",
+        "summary": "Learn how Python stores information and chooses which instructions to run.",
+        "objectives": [
+          "Recognize strings, numbers, lists and dictionaries.",
+          "Use conditions and loops to process data."
+        ],
+        "blocks": [
+          {
+            "heading": "A script works with values",
+            "paragraphs": [
+              "A variable gives a name to a value. Python values include text (strings), whole numbers, decimal numbers, lists and dictionaries. Lists keep an ordered collection; dictionaries associate keys with values.",
+              "Use clear names and keep data types in mind. A timestamp is text until you parse it; a count is a number that can be added and compared."
+            ]
+          },
+          {
+            "heading": "Make decisions and repeat work",
+            "bullets": [
+              "if / elif / else choose a path based on a condition.",
+              "for loops process each item in a collection.",
+              "while loops repeat while a condition remains true; make sure the condition can eventually change.",
+              "Functions group reusable logic under a meaningful name."
+            ],
+            "callout": "Start with a small input and print intermediate results. This makes beginner scripts easier to debug."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Variable",
+            "definition": "A name that refers to a value."
+          },
+          {
+            "term": "List",
+            "definition": "An ordered collection of values."
+          },
+          {
+            "term": "Dictionary",
+            "definition": "A collection of key-value pairs."
+          },
+          {
+            "term": "Loop",
+            "definition": "A programming structure that repeats instructions."
+          }
+        ],
+        "workedExample": {
+          "title": "Count failed events",
+          "steps": [
+            "Create a list containing three synthetic event labels.",
+            "Set failed_count to zero.",
+            "Loop over the labels.",
+            "Increase the count when the current label equals failed.",
+            "Print the final count."
+          ],
+          "takeaway": "Variables, conditions and loops are the building blocks of small log-analysis scripts."
+        },
+        "question": "Which Python structure is most suitable for associating a username with a role?",
+        "options": [
+          {
+            "id": "dict",
+            "label": "Dictionary"
+          },
+          {
+            "id": "loop",
+            "label": "Loop"
+          },
+          {
+            "id": "comment",
+            "label": "Comment"
+          }
+        ],
+        "correctOption": "dict",
+        "feedback": "A dictionary stores key-value pairs, such as a username mapped to a role.",
+        "sources": [
+          {
+            "label": "Python Official Tutorial",
+            "url": "https://docs.python.org/3/tutorial/"
+          },
+          {
+            "label": "Python pathlib documentation",
+            "url": "https://docs.python.org/3/library/pathlib.html"
+          },
+          {
+            "label": "Python re documentation",
+            "url": "https://docs.python.org/3/library/re.html"
+          }
+        ]
+      },
+      {
+        "id": "python-files-and-safe-input",
+        "title": "Read files and validate input",
+        "duration": "10 min",
+        "summary": "Learn to read a local text file safely and validate data before using it.",
+        "objectives": [
+          "Use a context manager to read a file.",
+          "Check input shape and handle expected errors."
+        ],
+        "blocks": [
+          {
+            "heading": "Work with files deliberately",
+            "paragraphs": [
+              "Python's open function reads or writes files. A with block manages the file lifecycle and closes it when the block ends, including when an error occurs.",
+              "For paths, pathlib provides a readable way to join and inspect file locations. Use an explicit training-data directory rather than accepting arbitrary paths from untrusted input."
+            ]
+          },
+          {
+            "heading": "Validate before processing",
+            "bullets": [
+              "Check that a required field exists.",
+              "Check that values have the expected type and format.",
+              "Handle missing files and decoding errors without exposing secrets.",
+              "Keep read-only analysis separate from actions that modify or delete files."
+            ],
+            "callout": "This lesson uses local sample files only. Never run a training script against confidential or production data without authorization."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Context manager",
+            "definition": "A Python construct, commonly with, that manages setup and cleanup of a resource."
+          },
+          {
+            "term": "Path",
+            "definition": "A representation of a file or directory location."
+          },
+          {
+            "term": "Validation",
+            "definition": "Checking that input meets expected rules before using it."
+          }
+        ],
+        "workedExample": {
+          "title": "Read a synthetic event file",
+          "steps": [
+            "Choose the supplied sample_events.txt inside the exercise directory.",
+            "Open it in read-text mode using with open(..., encoding='utf-8').",
+            "Read one line at a time and strip the newline.",
+            "Skip blank lines and count the remaining records.",
+            "Handle FileNotFoundError with a clear message."
+          ],
+          "takeaway": "Explicit paths, context managers and input checks make file processing safer and more reliable."
+        },
+        "question": "Which construct ensures a file is closed after the block finishes?",
+        "options": [
+          {
+            "id": "with",
+            "label": "with context manager"
+          },
+          {
+            "id": "print",
+            "label": "print()"
+          },
+          {
+            "id": "while",
+            "label": "while loop"
+          }
+        ],
+        "correctOption": "with",
+        "feedback": "A with context manager handles resource cleanup when the block exits.",
+        "sources": [
+          {
+            "label": "Python Official Tutorial",
+            "url": "https://docs.python.org/3/tutorial/"
+          },
+          {
+            "label": "Python pathlib documentation",
+            "url": "https://docs.python.org/3/library/pathlib.html"
+          },
+          {
+            "label": "Python re documentation",
+            "url": "https://docs.python.org/3/library/re.html"
+          }
+        ]
+      },
+      {
+        "id": "python-parse-security-logs",
+        "title": "Parse logs and summarize events",
+        "duration": "10 min",
+        "summary": "Turn synthetic log lines into structured records and calculate simple security metrics.",
+        "objectives": [
+          "Split a structured log line into fields.",
+          "Count and group events by type or source."
+        ],
+        "blocks": [
+          {
+            "heading": "Logs are data, not just text",
+            "paragraphs": [
+              "A log line often contains a timestamp, source, event type and result. Parsing means turning that text into fields that a program can filter and summarize.",
+              "Real logs vary by product and format. A robust parser checks the expected structure and records malformed lines instead of silently misclassifying them."
+            ]
+          },
+          {
+            "heading": "Summarize without jumping to conclusions",
+            "bullets": [
+              "Count failed and successful events separately.",
+              "Group by source identifier to identify patterns for further review.",
+              "Preserve timestamps and time zones when building a timeline.",
+              "Treat an IP address or username as an observed value, not proof of a person's identity."
+            ],
+            "callout": "A high number of failures may justify investigation, but it does not by itself prove malicious activity."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Parsing",
+            "definition": "Converting structured text into fields a program can use."
+          },
+          {
+            "term": "Aggregation",
+            "definition": "Combining records into counts, totals or grouped summaries."
+          },
+          {
+            "term": "False positive",
+            "definition": "An alert or result that appears suspicious but is not a confirmed security issue."
+          }
+        ],
+        "workedExample": {
+          "title": "Summarize a login sample",
+          "steps": [
+            "Read the supplied synthetic CSV or line-based event sample.",
+            "Parse each row and validate that the result field is present.",
+            "Count events marked FAILED and SUCCESS separately.",
+            "Group failed events by source address.",
+            "Report counts and note that the data is synthetic and attribution is unknown."
+          ],
+          "takeaway": "Automation helps organize evidence; analysts still need context and validation."
+        },
+        "question": "A source has many failed logins in a synthetic dataset. What can you conclude from the count alone?",
+        "options": [
+          {
+            "id": "person",
+            "label": "The source identifies the attacker"
+          },
+          {
+            "id": "signal",
+            "label": "It is a signal that needs context and investigation"
+          },
+          {
+            "id": "breach",
+            "label": "The account was definitely compromised"
+          }
+        ],
+        "correctOption": "signal",
+        "feedback": "A count is an observation. Correlate it with other evidence before drawing conclusions.",
+        "sources": [
+          {
+            "label": "Python Official Tutorial",
+            "url": "https://docs.python.org/3/tutorial/"
+          },
+          {
+            "label": "Python pathlib documentation",
+            "url": "https://docs.python.org/3/library/pathlib.html"
+          },
+          {
+            "label": "Python re documentation",
+            "url": "https://docs.python.org/3/library/re.html"
+          }
+        ]
+      },
+      {
+        "id": "python-regular-expressions-and-reporting",
+        "title": "Patterns, summaries and clear output",
+        "duration": "10 min",
+        "summary": "Use simple text patterns and produce a concise, reproducible analysis summary.",
+        "objectives": [
+          "Explain what a regular expression matches.",
+          "Generate a report that includes method and limitations."
+        ],
+        "blocks": [
+          {
+            "heading": "Use patterns carefully",
+            "paragraphs": [
+              "A regular expression describes a pattern in text. It can help identify a timestamp, email-like string or event code in a known format. It is not a complete parser for every possible input and can match text that looks similar but has a different meaning.",
+              "Prefer a simple pattern with tests for expected and unexpected inputs. Avoid treating a match as proof that the data is valid or trustworthy."
+            ]
+          },
+          {
+            "heading": "Make the result understandable",
+            "bullets": [
+              "State which sample file and time range were analyzed.",
+              "Report totals and the rule used to classify records.",
+              "Include malformed or excluded record counts.",
+              "Avoid printing passwords, tokens or unnecessary personal data.",
+              "Keep a copy of the script version so the result can be reproduced."
+            ],
+            "callout": "A useful security script explains what it did, what it did not do and where its conclusions may be incomplete."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Regular expression",
+            "definition": "A pattern language for matching text."
+          },
+          {
+            "term": "Reproducibility",
+            "definition": "The ability to repeat an analysis with the same inputs and method and obtain the same result."
+          },
+          {
+            "term": "Data minimization",
+            "definition": "Limiting collection and output to information needed for the task."
+          }
+        ],
+        "workedExample": {
+          "title": "Produce a short triage summary",
+          "steps": [
+            "Load the synthetic event file.",
+            "Use a documented pattern to identify event IDs.",
+            "Count matching and non-matching records.",
+            "Print a summary with input filename, counts and limitations.",
+            "Check that no credentials or full personal records appear in the output."
+          ],
+          "takeaway": "Good automation produces evidence that another analyst can understand and reproduce."
+        },
+        "question": "Why should a log-analysis script report malformed rows?",
+        "options": [
+          {
+            "id": "hide",
+            "label": "To hide errors from the analyst"
+          },
+          {
+            "id": "quality",
+            "label": "So the analyst can understand data quality and possible omissions"
+          },
+          {
+            "id": "speed",
+            "label": "To make the output look more impressive"
+          }
+        ],
+        "correctOption": "quality",
+        "feedback": "Malformed rows may contain missing or unexpected information. Reporting them makes the analysis more transparent.",
+        "sources": [
+          {
+            "label": "Python Official Tutorial",
+            "url": "https://docs.python.org/3/tutorial/"
+          },
+          {
+            "label": "Python pathlib documentation",
+            "url": "https://docs.python.org/3/library/pathlib.html"
+          },
+          {
+            "label": "Python re documentation",
+            "url": "https://docs.python.org/3/library/re.html"
+          }
+        ]
+      }
+    ]
+  }
 ];
 
 export type CyroLessonContext = {
