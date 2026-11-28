@@ -65,3 +65,17 @@
 .guided-exercise-feedback.correct{background:rgba(74,190,137,.08);color:var(--success)}
 .guided-exercise-feedback p{margin:5px 0 10px}.guided-exercise-hints{margin-top:9px}.guided-exercise-hints p{color:var(--text-2);font-size:10px;line-height:1.6}
 .guided-exercise button:focus-visible,.guided-exercise input:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+
+/* Phase 35: interactive, fixed-data web security training tools. */
+.web-security-tool-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.web-security-tool-tabs button{padding:9px 11px;border:1px solid var(--border);border-radius:5px;background:var(--bg-1);color:var(--text-2);font:9px var(--font-mono);cursor:pointer}
+.web-security-tool-tabs button.selected{border-color:var(--accent-dim);background:rgba(54,185,237,.1);color:var(--accent-bright)}
+.web-status-ok,.web-status-error{display:block;margin:10px 0;color:var(--success);font:11px var(--font-mono)}
+.web-status-error{color:#e7a05d}
+.web-security-code{overflow:auto;margin:12px 0;padding:14px;border:1px solid var(--border);border-radius:6px;background:#080e16;color:#a9d7ed;font:11px/1.7 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.web-security-toggle{display:grid!important;grid-template-columns:18px 1fr;align-items:center;gap:7px!important}
+.web-security-toggle input{grid-row:span 2;width:15px;height:15px}
+.web-security-toggle small{grid-column:2;color:var(--text-2);font-size:10px;font-weight:400}
+.web-xss-preview{min-height:90px;margin:12px 0;padding:14px;border:1px dashed var(--accent-dim);border-radius:6px;background:#080e16;color:#d7e4ee;font:12px/1.7 var(--font-ui);white-space:pre-wrap;overflow-wrap:anywhere}
+.workbench-control-card textarea{width:100%;resize:vertical;padding:10px;border:1px solid var(--border);border-radius:6px;background:#080e16;color:var(--text-0);font:11px/1.6 var(--font-mono)}
+.web-security-tool-tabs button:focus-visible,.workbench-control-card input:focus-visible,.workbench-control-card textarea:focus-visible,.workbench-control-card select:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
