@@ -6,6 +6,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { usePlayerProgress } from "../progression/progressionService";
 import { completeLabTask, syncGuestLabTasks } from "../../lib/labTaskProgress";
 import type { LabTaskResult } from "../../lib/labTaskProgress";
+import { findSimulatedMatches, getSimulatedDnsAnswer } from "./terminalSimulatorLogic";
 
 type LineKind = "command" | "output" | "error";
 type TerminalLine = { id: number; kind: LineKind; text: string };
@@ -222,17 +223,12 @@ export default function TerminalSimulatorPage() {
         kind = "error";
         output = ["grep: " + requested + ": No such file in this simulation"];
       } else {
-        const matches = source.filter((line) => line.includes(pattern));
+        const matches = findSimulatedMatches(source, pattern);
         output = matches.length ? matches : [];
         if (!matches.length) output = ["(no matching lines)"];
       }
     } else if (name === "dig" && args.length === 1) {
-      const records: Record<string, string[]> = {
-        "portal.training.test": [";; ANSWER SECTION:", "portal.training.test. 300 IN A 192.0.2.80"],
-        "api.training.test": [";; ANSWER SECTION:", "api.training.test. 300 IN CNAME edge.training.test.", "edge.training.test. 300 IN A 192.0.2.81"],
-        "edge.training.test": [";; ANSWER SECTION:", "edge.training.test. 300 IN A 192.0.2.81"],
-      };
-      output = records[args[0]] ?? [";; status: NXDOMAIN", ";; no answer for " + args[0]];
+      output = getSimulatedDnsAnswer(args[0]);
     } else if (name === "history") {
       output = history.length ? history.map((item, index) => " " + (index + 1) + "  " + item) : ["No previous commands."];
     } else {
