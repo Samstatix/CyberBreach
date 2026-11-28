@@ -843,7 +843,7 @@ export const academyCourses: AcademyCourse[] = [
       },
     ],
   },
-  ...additionalCourses,,
+  ...additionalCourses,
   {
     "id": "security-assessment-methodology",
     "title": "Security Assessment & Penetration Testing Methodology",
