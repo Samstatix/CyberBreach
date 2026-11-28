@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Binary, Bug, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, Bug, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import {
@@ -9,8 +9,9 @@ import {
 import { checkLabAnswer, getLabHint, guidedLabExercises, type LabExerciseId } from "./guidedLabExercises";
 import { assessSessionCookie, escapeHtmlForDisplay, simulateSqlLogin, simulateWebRequest, type WebRequestMode } from "./webSecurityLabLogic";
 import { buildInfrastructureReport, evaluateFirewall, inspectTrainingHost, linuxPermissionSamples, summarizeWindowsBaseline, windowsBaseline } from "./infrastructureLabLogic";
+import { assessPasswordPolicy, detectIdentityAnomalies, directoryBaseline, directoryResources, directoryUsers, evaluateDirectoryAccess, identityEvents, summarizeDirectoryBaseline } from "./identityLabLogic";
 
-type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure";
+type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity";
 const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; description: string }> = [
   { id: "web", label: "Web security", icon: Bug, description: "Object-level authorization" },
   { id: "crypto", label: "Cryptography", icon: KeyRound, description: "Encoding and classical ciphers" },
@@ -19,6 +20,7 @@ const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; descripti
   { id: "forensics", label: "Forensics", icon: Fingerprint, description: "Log investigation" },
   { id: "osint", label: "OSINT", icon: Globe2, description: "Source verification" },
   { id: "infrastructure", label: "Infrastructure", icon: Network, description: "Network and host hardening" },
+  { id: "identity", label: "Identity & AD", icon: Users, description: "Directory and identity security" },
 ];
 
 function WebSecurityLab() {
@@ -123,6 +125,40 @@ function InfrastructureSecurityLab() {
       </div>}
       {tool === "report" && <div className="workbench-control-card"><span className="eyebrow">SAMPLE ASSESSMENT / FICTIONAL EVIDENCE</span><h3>Infrastructure remediation plan</h3><div className="infra-report-metrics"><div><strong>{report.critical}</strong><small>HIGH-RISK PERMISSION ISSUES</small></div><div><strong>{windowsSummary.high}</strong><small>HIGH-PRIORITY WINDOWS GAPS</small></div><div><strong>{windowsSummary.passed}/{windowsState.length}</strong><small>WINDOWS CONTROLS VERIFIED</small></div></div><h3>Recommended actions</h3><ol>{[...report.recommendations,...windowsSummary.findings.map(item => item.remediation)].map((item,index) => <li key={index}>{item}</li>)}</ol><p className="workbench-hint">This is a training summary, not a real security certification or scan report. Validate findings on systems you own or are authorized to assess.</p></div>}
       <div className="workbench-learning"><strong>Professional habit</strong><p>Record the asset, evidence, exposure, business impact, confidence and remediation owner. Prioritize reachable high-impact weaknesses and verify the fix rather than treating a scan result as proof of compromise.</p></div>
+    </div>
+  );
+}
+
+function IdentitySecurityLab() {
+  const [tool, setTool] = useState<"directory" | "access" | "password" | "events" | "baseline" | "kerberos">("directory");
+  const [userId, setUserId] = useState("u-001");
+  const [resourceId, setResourceId] = useState("r-soc");
+  const [password, setPassword] = useState("");
+  const [policy, setPolicy] = useState({ minLength: 14, requireUpper: true, requireLower: true, requireNumber: true, requireSymbol: true, blockCommon: true });
+  const access = evaluateDirectoryAccess(userId, resourceId);
+  const passwordResult = assessPasswordPolicy(password, policy);
+  const anomalies = detectIdentityAnomalies(identityEvents);
+  const baseline = summarizeDirectoryBaseline(directoryBaseline);
+  const tools = [
+    { id: "directory", label: "DIRECTORY MAP" },
+    { id: "access", label: "ACCESS CONTROL" },
+    { id: "password", label: "PASSWORD POLICY" },
+    { id: "events", label: "IDENTITY DETECTION" },
+    { id: "baseline", label: "HARDENING BASELINE" },
+    { id: "kerberos", label: "KERBEROS CONCEPTS" },
+  ] as const;
+  return (
+    <div className="workbench-module">
+      <div className="workbench-module-heading"><span className="eyebrow">IDENTITY SECURITY / ACTIVE DIRECTORY FUNDAMENTALS</span><h2>Understand identities. Control privileges. Detect abuse.</h2><p>Explore a fictional company directory, test group-based access, review password controls and investigate identity events. Learn the defensive concepts behind enterprise identity systems.</p></div>
+      <div className="workbench-safety-note"><ShieldCheck size={17}/><span>Training simulation only. These identities, events and policies are fictional. No domain controller, directory, Kerberos service or authentication endpoint is contacted. Password checks run locally in memory and are not saved.</span></div>
+      <div className="web-security-tool-tabs" role="tablist" aria-label="Identity security exercises">{tools.map(item => <button type="button" key={item.id} role="tab" aria-selected={tool === item.id} className={tool === item.id ? "selected" : ""} onClick={() => setTool(item.id)}>{item.label}</button>)}</div>
+      {tool === "directory" && <div className="workbench-control-card"><span className="eyebrow">TRAINING DIRECTORY / EXAMPLE CORP</span><p className="workbench-hint">A directory service centralizes identities, groups and access. Organizational units (OUs) help organize objects and delegate administration; groups are commonly used to assign permissions.</p><div className="identity-tree"><div className="identity-tree-root">EXAMPLE.CORP <small>DOMAIN</small></div><div className="identity-tree-branch"><div><strong>OU: Security</strong><small>Maya Chen · SOC Analysts</small></div><div><strong>OU: IT</strong><small>Ravi Patel · IT Support · Server Operators</small></div><div><strong>OU: Finance</strong><small>Elena Garcia · Finance</small></div><div><strong>OU: HR</strong><small>Alex Morgan · HR · Disabled account</small></div><div><strong>OU: Service Accounts</strong><small>svc-backup · Backup Operators</small></div></div></div><div className="infra-permission-list">{directoryUsers.map(user => <article key={user.id}><div><strong>{user.name}</strong><span className={user.enabled ? "infra-risk-tag success" : "infra-risk-tag warning"}>{user.enabled ? "ENABLED" : "DISABLED"}</span>{user.privileged && <span className="infra-risk-tag high">PRIVILEGED</span>}</div><small>{user.title} · {user.department}</small><p>Groups: {user.groups.join(" · ")}</p></article>)}</div></div>}
+      {tool === "access" && <div className="workbench-grid"><div className="workbench-control-card"><span className="eyebrow">ROLE & GROUP ACCESS CHECK</span><label>Training identity<select value={userId} onChange={event => setUserId(event.target.value)}>{directoryUsers.map(user => <option key={user.id} value={user.id}>{user.name}{user.enabled ? "" : " (disabled)"}</option>)}</select></label><label>Protected resource<select value={resourceId} onChange={event => setResourceId(event.target.value)}>{directoryResources.map(resource => <option key={resource.id} value={resource.id}>{resource.label} · {resource.classification}</option>)}</select></label><p className="workbench-hint">Access is granted only when the account is enabled and one of its groups is explicitly authorized for the resource.</p></div><div className="workbench-result-card"><span className="eyebrow">AUTHORIZATION DECISION</span><strong className={access.allowed ? "web-status-ok" : "web-status-error"}>{access.allowed ? "ACCESS GRANTED" : "ACCESS DENIED"}</strong><p>{access.reason}</p><p className="workbench-hint">Apply least privilege, review group membership regularly and remove access when a role changes.</p></div></div>}
+      {tool === "password" && <div className="workbench-grid"><div className="workbench-control-card"><span className="eyebrow">PASSWORD POLICY REVIEW</span><label>Test phrase (local only)<input type="password" autoComplete="off" value={password} onChange={event => setPassword(event.target.value)} placeholder="Enter a test phrase"/></label><label>Minimum length<select value={policy.minLength} onChange={event => setPolicy(previous => ({ ...previous, minLength: Number(event.target.value) }))}><option value={12}>12 characters</option><option value={14}>14 characters</option><option value={16}>16 characters</option><option value={20}>20 characters</option></select></label><p className="workbench-hint">This checks a fictional policy in your browser. Never enter a real password. This exercise does not submit or store the input.</p></div><div className="workbench-result-card"><span className="eyebrow">POLICY CHECKLIST</span><strong>{passwordResult.passed} / {passwordResult.total} checks passed</strong>{passwordResult.checks.map(item => <p key={item.id} className={item.passed ? "web-status-ok" : "web-status-error"}>{item.passed ? "✓" : "○"} {item.label}</p>)}<p className="workbench-hint">Long, unique passwords or passphrases and MFA are stronger foundations than relying on complexity rules alone. Block known-compromised passwords and use a password manager.</p></div></div>}
+      {tool === "events" && <div className="workbench-grid"><div className="workbench-control-card"><span className="eyebrow">SYNTHETIC IDENTITY EVENT LOG</span><div className="infra-permission-list">{identityEvents.map(event => <article key={event.id}><div><code>{event.time}</code><strong>{event.actor}</strong><span className={`infra-risk-tag ${event.severity === "high" ? "high" : event.severity}`}>{event.severity.toUpperCase()}</span></div><small>{event.event} · {event.source}</small><p>{event.detail}</p></article>)}</div></div><div className="workbench-result-card"><span className="eyebrow">DETECTION FINDINGS</span><strong>{anomalies.length} high-priority signals</strong>{anomalies.map(item => <article key={item.id} className="identity-finding"><strong>{item.title}</strong><p>{item.evidence}</p><small>RECOMMENDED INVESTIGATION</small><p>{item.action}</p></article>)}</div></div>}
+      {tool === "baseline" && <div className="workbench-grid"><div className="workbench-control-card"><span className="eyebrow">DIRECTORY HARDENING CHECKLIST</span>{directoryBaseline.map(item => <label className="web-security-toggle" key={item.id}><input type="checkbox" checked={item.enabled} readOnly/>{item.label}<small>{item.recommendation}</small></label>)}</div><div className="workbench-result-card"><span className="eyebrow">BASELINE STATUS</span><div className="workbench-output"><small>CONTROLS IN PLACE</small><strong>{baseline.passed} / {directoryBaseline.length}</strong></div><strong className="web-status-error">{baseline.gaps} HARDENING GAPS</strong>{baseline.recommendations.map(item => <p key={item}>{item}</p>)}</div></div>}
+      {tool === "kerberos" && <div className="workbench-control-card"><span className="eyebrow">KERBEROS / AUTHENTICATION CONCEPTS</span><h3>How the ticket-based authentication flow works</h3><div className="identity-kerberos-flow"><div><strong>01 · Client</strong><p>The user requests authentication using their domain identity.</p></div><div><strong>02 · Authentication Service (AS)</strong><p>The Key Distribution Center (KDC) verifies the initial identity exchange and issues a Ticket-Granting Ticket (TGT).</p></div><div><strong>03 · Ticket-Granting Service (TGS)</strong><p>The client requests a service ticket for a specific service using the TGT.</p></div><div><strong>04 · Target Service</strong><p>The service validates the ticket and applies its own authorization rules.</p></div></div><h3>Defensive monitoring priorities</h3><ul><li>Investigate unusual authentication patterns and unexpected service-account activity.</li><li>Protect privileged identities and service credentials; prefer managed service accounts where supported.</li><li>Monitor directory changes, ticket-related anomalies and unusual access to sensitive services.</li><li>Keep domain controllers patched, time synchronized and audit policies appropriately configured.</li></ul><p className="workbench-hint">A ticket proves an authentication exchange occurred; it does not automatically grant permission to every resource. Authentication and authorization are separate controls.</p></div>}
+      <div className="workbench-learning"><strong>Professional identity-security habit</strong><p>Establish who owns an identity, why it exists, what it can access, how it authenticates, when its privileges changed and how you would detect misuse. Document evidence before recommending containment.</p></div>
     </div>
   );
 }
@@ -303,9 +339,9 @@ export default function LabWorkbenchPage() {
         {active === "reverse" && <ReverseEngineeringLab/>}
         {active === "memory" && <BinaryMemoryLab/>}
         {active === "forensics" && <ForensicsLab/>}
-        {active === "osint" && <OsintLab/>}\n        {active === "infrastructure" && <InfrastructureSecurityLab/>}
+        {active === "osint" && <OsintLab/>}\n        {active === "infrastructure" && <InfrastructureSecurityLab/>}\n        {active === "identity" && <IdentitySecurityLab/>}
       </div>
-      {active !== "infrastructure" && <GuidedExercisePanel key={active} exerciseId={active}/>}
+      {active !== "infrastructure" && active !== "identity" && <GuidedExercisePanel key={active} exerciseId={active}/>}
       <div className="workbench-next-step"><div><span className="eyebrow">READY FOR A CHALLENGE?</span><strong>Practice the concept, then solve an original CTF task.</strong></div><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
     </section>
   );
