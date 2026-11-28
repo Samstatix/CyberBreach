@@ -74,6 +74,12 @@ These are programme targets, not claims about what is already available.
 
 Content should be released in reviewed batches. A smaller number of excellent, tested exercises is preferable to a large catalogue of broken or repetitive challenges.
 
+## Phase 35 — Interactive web security training environment
+
+The web-security workbench now includes four fixed-data browser exercises: HTTP request/response inspection against an allow-listed toy API; a SQL-injection concept demonstration contrasted with parameterized handling; session-cookie flag review (HttpOnly, Secure and SameSite); and an XSS output-safety preview. Vulnerable and secure modes use local deterministic TypeScript functions only. There is no live HTTP server, SQL engine, network target or DOM injection. The XSS preview intentionally renders user input as a React text child and never uses `dangerouslySetInnerHTML`.
+
+The API exercise demonstrates object-level authorization with fictional invoice records and shows the difference between an authenticated session and permission to access a particular object. New helpers and tests cover route allow-listing, authorization outcomes, toy SQL input handling, cookie configuration findings and HTML-context escaping.
+
 ## Phase 34 — Practical Linux and network investigation labs
 
 The Linux browser simulator expands from four to seven scored investigations. New allow-listed commands are `grep TEXT FILE` (literal substring matching against bundled evidence only) and `dig HOSTNAME` (a fixed training DNS zone only). New exercises cover repeated DNS failures, CNAME resolution and correlation of repeated HTTP 401 responses. The simulator must never invoke a real shell, process, filesystem, DNS resolver or network request. Task answers remain server-side and are provisioned with the existing private-content loader.
