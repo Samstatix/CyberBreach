@@ -1,0 +1,139 @@
+# CyberBreach Comprehensive Cybersecurity Curriculum
+
+## Purpose
+
+CyberBreach should take a motivated learner from zero technical background to demonstrable, responsible cybersecurity competence. "Learn hacking" is not a single skill: professional security work requires computing, networking, programming, operating systems, security engineering, investigation, communication, law and ethics.
+
+The curriculum therefore teaches offensive security and defensive security together. Every offensive topic must explain the underlying system, safe validation, impact, detection and remediation. All CyberBreach-hosted exercises use fictional data or explicitly isolated, disposable targets. Learners must never be directed to test third-party systems without explicit authorization.
+
+## Current baseline
+
+At the start of this programme, the repository contains 10 Academy courses, 18 authored lessons, 18 CTF challenges across six categories, six guided browser exercises, and a simulated Linux terminal/workbench. These are a useful starting point, not yet a complete professional curriculum.
+
+Phase 32 adds a five-lesson Security Assessment & Penetration Testing Methodology course. This teaches permission, scope, planning, evidence and reporting before learners move into more advanced technical assessment.
+
+## Learning architecture
+
+Each subject should follow the same progression:
+
+1. **Understand** — plain-language explanation, diagrams, vocabulary and prerequisite concepts.
+2. **Observe** — worked examples, annotated requests, logs, code, packet traces or system artifacts.
+3. **Practise** — short guided exercises with immediate explanations and progressive hints.
+4. **Apply** — a scoped practical lab or scenario that combines multiple concepts.
+5. **Prove** — a knowledge check, practical assessment or CTF challenge.
+6. **Defend** — explain how to prevent, detect, investigate and recover from the weakness.
+7. **Communicate** — document evidence, limitations, impact and recommended action.
+
+A learner should not be forced to guess a command, memorize a flag format or rely on CYRO to reveal an answer. Technical detail should increase gradually without sacrificing accuracy.
+
+## Core learning tracks
+
+| Track | Required subject areas | Practical evidence of competence |
+|---|---|---|
+| 1. Digital and computer foundations | Hardware, operating systems, files, processes, memory, virtualization, command line, safe computing | Navigate a system, explain processes and permissions, inspect files safely |
+| 2. Networking | TCP/IP, OSI, Ethernet, IPv4/IPv6, subnetting, DNS, DHCP, routing, NAT, TLS, HTTP, packet analysis | Explain a connection and interpret a supplied PCAP |
+| 3. Linux and Windows | Linux administration, shell, users/groups, permissions, services, logs, Windows internals, PowerShell, registry, event logs | Complete system-administration and log-triage tasks in isolated environments |
+| 4. Programming and automation | Python, JavaScript, shell scripting, Git, JSON, regular expressions, APIs, debugging, secure coding | Write small tools to parse evidence, automate checks and validate input |
+| 5. Security foundations | CIA triad, identity, authentication, authorization, cryptography, secrets, threat modelling, risk, secure design | Explain and test core security controls in synthetic scenarios |
+| 6. Web and API security | HTTP, sessions, access control, injection, XSS, CSRF, SSRF, file handling, API authorization, OAuth/OIDC, business logic | Complete progressively harder web/API labs and write defensive fixes |
+| 7. Ethical hacking methodology | Authorization, scope, rules of engagement, asset discovery, attack-surface mapping, test planning, validation, evidence, reporting, retesting | Produce a complete assessment report for a fictional organization |
+| 8. Infrastructure and identity security | Active Directory concepts, LDAP, Kerberos, Windows domains, privilege management, endpoint hardening, network segmentation | Investigate a synthetic identity environment and recommend least-privilege controls |
+| 9. Cloud, containers and DevSecOps | Shared responsibility, IAM, cloud networking, storage permissions, logging, containers, Kubernetes concepts, CI/CD, secrets, supply chain | Review a deliberately misconfigured training deployment and harden it |
+| 10. Wireless, mobile and IoT security | Wi-Fi security concepts, Bluetooth, mobile app architecture, permissions, local storage, APIs, firmware and device lifecycle | Analyse supplied captures, manifests and firmware metadata; use lab-only devices |
+| 11. Reverse engineering and vulnerability research | Executables, assembly concepts, debugging, static/dynamic analysis, file formats, memory safety, fuzzing, responsible disclosure | Analyse purpose-built toy binaries and explain the root cause and safe fix |
+| 12. Digital forensics and incident response | Evidence handling, chain of custody, disk and memory concepts, Windows/Linux artifacts, PCAP, timelines, triage, containment, recovery | Reconstruct a fictional incident from a coherent evidence bundle |
+| 13. Malware and threat analysis | Malware behavior, persistence concepts, indicators, sandbox safety, YARA concepts, ATT&CK mapping, threat intelligence | Analyse non-executable synthetic reports and benign behavior traces; write detection logic |
+| 14. Security operations and engineering | SIEM concepts, detection engineering, alert triage, vulnerability management, patching, backup, resilience, security architecture | Build and validate detections from synthetic telemetry |
+| 15. Governance and professional practice | Privacy, law, ethics, policy, risk, audit, communication, report writing, career specialisms | Deliver an executive summary, technical report and remediation plan |
+
+## Role-based pathways
+
+The shared foundation should lead into distinct pathways rather than implying every learner must become an expert in every domain.
+
+- **Penetration Tester / Red Team:** assessment methodology, web/API, infrastructure and identity, cloud, wireless/mobile, reverse engineering, reporting and retesting.
+- **SOC Analyst / Blue Team:** networking, Windows/Linux telemetry, SIEM, detection engineering, incident response, threat intelligence and communication.
+- **Application Security Engineer:** programming, secure design, code review, web/API testing, CI/CD, supply-chain security and remediation.
+- **Cloud Security Engineer:** cloud IAM, network controls, storage, containers, Kubernetes, logging, secrets and architecture.
+- **DFIR / Threat Analyst:** evidence handling, host/network forensics, malware triage, timelines, threat intelligence and incident reporting.
+- **Security Researcher:** systems programming, operating systems, reverse engineering, vulnerability analysis, fuzzing, cryptography and responsible disclosure.
+
+## Content production targets
+
+These are programme targets, not claims about what is already available.
+
+| Content type | Initial programme target | Quality requirement |
+|---|---:|---|
+| Academy courses | 15+ tracks | Prerequisites, outcomes and clear sequence |
+| Original lessons | 150+ | Explanation, example, glossary, knowledge check and sources |
+| Guided practice exercises | 60+ | Immediate feedback and progressive hints |
+| CTF challenges | 180+ | Balanced difficulty, reproducible solution and private answer |
+| Practical labs | 40+ | Isolated environment, reset path and learning objective |
+| Incident-response scenarios | 20+ | Coherent evidence, decisions and debrief |
+| Capstone projects | 6+ | End-to-end assessment with rubric |
+| Reference materials | 30+ | Command guides, checklists, diagrams and glossaries |
+
+Content should be released in reviewed batches. A smaller number of excellent, tested exercises is preferable to a large catalogue of broken or repetitive challenges.
+
+## CTF expansion policy
+
+The current six CTF categories are a starting point. Add challenges in balanced batches across web/API, cryptography, reverse engineering, binary exploitation, forensics and OSINT/misc. Later, consider dedicated cloud, identity, wireless/mobile and secure-code-review categories after reviewing the category model, database constraints, UI, tests and migration strategy.
+
+Every challenge must have:
+- A unique ID and slug, objective, category, difficulty, points and time estimate.
+- Prerequisites and a self-contained fictional scenario.
+- A supplied evidence artifact or documented isolated environment.
+- Three progressive hints, a reproducible solve path and a meaningful debrief.
+- A defensive lesson explaining prevention, detection or mitigation.
+- Explicit safety boundaries and a test/reset procedure.
+
+**Private-answer release is a separate security operation.** The public challenge catalogue must not contain flags, answer hashes or full walkthroughs. New published challenges require a fresh high-entropy flag, private walkthrough and defensive notes in the administrator-only private-content workflow. Do not publish a challenge until its private answer is provisioned and the complete solve/reveal flow is tested. Never reuse historical flags.
+
+## Material formats
+
+Academy content must be supported by more than paragraphs. Build reusable:
+- Network diagrams and annotated packet/request flows.
+- Safe command demonstrations with expected output.
+- Small code snippets with line-by-line explanations.
+- Synthetic logs, event timelines, PCAP summaries and file metadata.
+- Threat models and architecture diagrams.
+- Checklists for authorization, assessment, evidence and reporting.
+- Glossaries, revision sheets and knowledge checks.
+- Practical projects with scoring rubrics and model report structures.
+
+All material should be original or appropriately licensed, with citations to authoritative public references. Do not copy proprietary rooms, flags, walkthroughs or paid course content from other platforms.
+
+## CYRO teaching requirements
+
+CYRO should teach from the current lesson and approved CyberBreach material, not invent platform facts or silently supply challenge answers.
+
+- Explain at the learner's level and define unfamiliar terms.
+- Offer a simpler explanation, analogy, worked example or short quiz.
+- Give progressive conceptual hints for learning exercises.
+- For active CTFs, do not reveal flags, private walkthroughs or direct answers before the platform's authorized reveal state.
+- Distinguish sourced facts, inference and uncertainty.
+- Recommend the next prerequisite lesson when a learner is stuck.
+- Encourage safe, authorized practice only.
+
+## Quality gates before release
+
+1. A subject-matter review checks technical accuracy and prerequisites.
+2. A beginner review checks clarity and whether the exercise can be completed from the material.
+3. A challenge author independently solves the exercise using only the published prompt and hints.
+4. Automated tests check unique IDs, lesson references, difficulty distribution, private-answer separation and expected UI behavior.
+5. A safety review checks scope, target ownership, data handling and misuse risk.
+6. A defensive review checks that each offensive topic includes mitigation or detection.
+7. A release review checks that the learner journey, scoring and answer reveal work end to end.
+
+Track learner outcomes, not just page views or XP: lesson comprehension, practical completion, hint dependence, repeat attempts, remediation quality and capstone rubric performance.
+
+## First delivery sequence
+
+1. Expand the foundation: computer systems, networking, Linux/Windows and programming.
+2. Teach assessment methodology and web/API security in depth.
+3. Add authorized infrastructure and identity assessment labs.
+4. Build cloud, mobile, wireless and IoT learning materials.
+5. Add defensive operations, incident response and forensics.
+6. Expand reverse engineering and vulnerability research with safe toy targets.
+7. Connect the tracks through capstones and role-based learning paths.
+
+The goal is not to promise that a person can "hack everything." The goal is to give learners a rigorous foundation, safe practical experience, the ability to assess systems with permission, and the judgment to protect and improve them.
