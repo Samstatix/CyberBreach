@@ -36,6 +36,7 @@ on:
       - phase-28/cyro-edge-hardening
       - phase-29/ollama-runtime-reliability
       - phase-30/release-readiness
+      - phase-33-ctf-expansion
   pull_request:
     branches:
       - main
