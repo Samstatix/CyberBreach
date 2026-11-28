@@ -4,9 +4,9 @@ This checklist defines the evidence required before declaring CyberBreach produc
 
 ## 1. Repository and integration
 
-- [ ] Review and merge the Phase 20–30 pull requests in dependency order.
-- [ ] Confirm the release candidate is on the protected production branch.
-- [ ] Confirm the root Vite build succeeds and `apps/web/dist/cyberbreach.integration.css` is generated.
+- [x] Consolidated Phases 13–30 into `main` via PR #20.
+- [ ] Confirm branch protection and required review/status checks are enabled on `main`.
+- [x] Root Vite production build and integration CSS generation verified in the local release-candidate checks.
 - [ ] Test the reusable `apps/web/src/integration/CyberBreachModule.tsx` in a clean host application.
 - [ ] Verify Vercel build output, SPA route rewrites, asset paths and refresh/deep-link navigation.
 - [ ] Verify mobile, tablet, desktop, keyboard navigation and reduced-motion behaviour.
@@ -71,7 +71,7 @@ A successful GitHub Actions run validates the checks in that workflow only. It d
 
 ## Current release-candidate CI evidence
 
-The final code candidate has passed the repository workflow, including Deno checks for both Edge Functions, frontend type-checking, application tests, a dependency audit reporting zero vulnerabilities, and the production build. The lockfile generated and committed by the release workflow was installed with `npm ci`.
+The final code candidate has passed the repository workflow, including Deno checks for both Edge Functions, frontend type-checking, application tests, a dependency audit reporting zero vulnerabilities, and the production build. The committed `package-lock.json` was installed with `npm ci`. CI is read-only and does not mutate or push commits.
 
 Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/46071999878
 
