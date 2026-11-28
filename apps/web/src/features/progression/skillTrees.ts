@@ -196,4 +196,30 @@ export const skillTrees: SkillTree[] = [
       ["priv-change", "Unexpected privileged change"],
     ]),
   },
+  {
+    id: "security-assessment",
+    title: "Security Assessment Methodology",
+    description: "Plan authorized assessments, validate evidence and communicate remediation responsibly.",
+    accent: "PROFESSIONAL PRACTICE",
+    nodes: lessons([
+      ["assessment-authorization-scope", "Permission, scope and rules of engagement"],
+      ["assessment-planning-threat-model", "Understand the system before testing"],
+      ["assessment-reconnaissance", "Reconnaissance and attack-surface mapping"],
+      ["assessment-validation-evidence", "Validate findings and preserve evidence"],
+      ["assessment-reporting-remediation", "Report risk and verify remediation"],
+      ["assessment-ethics-responsible-disclosure", "Ethics, disclosure and professional judgment"],
+    ]),
+  },
+  {
+    id: "security-automation",
+    title: "Python Security Automation",
+    description: "Use beginner-friendly Python to process synthetic security data and create reproducible analysis.",
+    accent: "PROGRAMMING",
+    nodes: lessons([
+      ["python-values-and-control-flow", "Values, variables and decisions"],
+      ["python-files-and-safe-input", "Read files and validate input"],
+      ["python-parse-security-logs", "Parse logs and summarize events"],
+      ["python-regular-expressions-and-reporting", "Patterns, summaries and clear output"],
+    ]),
+  },
 ];
