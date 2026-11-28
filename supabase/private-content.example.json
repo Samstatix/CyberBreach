@@ -271,6 +271,18 @@
     {
       "taskId": "linux-current-user",
       "answer": "REPLACE_ME_WITH_THE_ROTATED_TASK_ANSWER"
+    },
+    {
+      "taskId": "linux-dns-failures",
+      "answer": "3"
+    },
+    {
+      "taskId": "linux-dns-alias",
+      "answer": "edge.training.test."
+    },
+    {
+      "taskId": "linux-web-failed-logins",
+      "answer": "198.51.100.23"
     }
   ]
 }
