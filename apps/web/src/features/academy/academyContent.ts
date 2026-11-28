@@ -1301,6 +1301,88 @@ export const academyCourses: AcademyCourse[] = [
             "url": "http://www.pentest-standard.org/"
           }
         ]
+      },
+      {
+        "id": "assessment-ethics-responsible-disclosure",
+        "title": "Ethics, disclosure and professional judgment",
+        "duration": "10 min",
+        "summary": "Learn how to handle unexpected sensitive data, report a discovered weakness and communicate responsibly.",
+        "objectives": [
+          "Explain responsible disclosure and coordinated communication.",
+          "Choose safe actions when a test reaches unexpected data or an out-of-scope system."
+        ],
+        "blocks": [
+          {
+            "heading": "Technical access does not settle the ethical question",
+            "paragraphs": [
+              "A security professional is responsible for the consequences of their actions. Even inside an authorized test, the agreed scope, privacy requirements and rules of engagement remain in force.",
+              "If you encounter real personal data, credentials, payment information or a system outside the agreed boundary, do not explore further. Preserve only the minimum evidence permitted by the agreement, stop the relevant test and contact the designated owner."
+            ]
+          },
+          {
+            "heading": "Report through the right channel",
+            "bullets": [
+              "Use the organization's published security contact or the contact named in the rules of engagement.",
+              "Provide a concise description, affected asset, minimal reproduction and potential impact.",
+              "Avoid public disclosure while the owner is investigating and coordinating a fix.",
+              "Agree on a disclosure timeline and protect any confidential evidence.",
+              "Follow applicable law, contracts and platform policies."
+            ],
+            "callout": "Responsible disclosure is not a threat or a demand for payment. It is a careful process for helping an owner reduce risk."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Responsible disclosure",
+            "definition": "A process for privately reporting a security weakness to the affected owner and allowing coordinated remediation."
+          },
+          {
+            "term": "Coordinated vulnerability disclosure",
+            "definition": "A collaborative process for reporting, fixing and communicating a vulnerability with relevant stakeholders."
+          },
+          {
+            "term": "Data minimization",
+            "definition": "Collecting and retaining only the information necessary for a legitimate purpose."
+          }
+        ],
+        "workedExample": {
+          "title": "Unexpected customer data",
+          "steps": [
+            "During an approved staging test, a response unexpectedly contains what appears to be real customer information.",
+            "Stop the test path; do not open additional records or copy the data.",
+            "Record the minimum permitted evidence, redact sensitive values and follow the agreed incident contact process.",
+            "Ask the owner how to securely transfer evidence and whether testing should remain paused.",
+            "Resume only after the owner gives clear direction within the written scope."
+          ],
+          "takeaway": "Stop, minimize exposure, notify the owner and wait for clear direction when unexpected sensitive data appears."
+        },
+        "question": "During an authorized test, an endpoint unexpectedly returns real customer data. What is the best next step?",
+        "options": [
+          {
+            "id": "explore",
+            "label": "Open more records to measure the full exposure"
+          },
+          {
+            "id": "stop",
+            "label": "Stop the test path, minimize evidence and notify the agreed contact"
+          },
+          {
+            "id": "publish",
+            "label": "Publish the response publicly"
+          }
+        ],
+        "correctOption": "stop",
+        "feedback": "Stop further access, minimize evidence handling and use the agreed reporting channel. Do not expand the exposure to prove a point.",
+        "sources": [
+          {
+            "label": "NIST SP 800-216 — Recommendations for Federal Vulnerability Disclosure Guidelines",
+            "url": "https://csrc.nist.gov/pubs/sp/800/216/final"
+          },
+          {
+            "label": "CISA Vulnerability Disclosure Policy Template",
+            "url": "https://www.cisa.gov/vulnerability-disclosure-policy-template"
+          }
+        ]
       }
     ]
   }
