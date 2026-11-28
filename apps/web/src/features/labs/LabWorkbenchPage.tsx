@@ -7,6 +7,7 @@ import {
   simulateInvoiceRequest, summarizeFailedLogins,
 } from "./labWorkbenchLogic";
 import { checkLabAnswer, getLabHint, guidedLabExercises, type LabExerciseId } from "./guidedLabExercises";
+import { assessSessionCookie, escapeHtmlForDisplay, simulateSqlLogin, simulateWebRequest, type WebRequestMode } from "./webSecurityLabLogic";
 
 type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint";
 const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; description: string }> = [
@@ -19,32 +20,58 @@ const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; descripti
 ];
 
 function WebSecurityLab() {
-  const [mode, setMode] = useState<"vulnerable" | "secure">("vulnerable");
-  const [invoiceId, setInvoiceId] = useState("INV-204");
-  const [response, setResponse] = useState<ReturnType<typeof simulateInvoiceRequest> | null>(null);
-  const result = response?.invoice;
+  const [tool, setTool] = useState<"request" | "sql" | "session" | "xss">("request");
+  const [mode, setMode] = useState<WebRequestMode>("vulnerable");
+  const [method, setMethod] = useState("GET");
+  const [path, setPath] = useState("/api/invoices/INV-204");
+  const [sessionUser, setSessionUser] = useState("maya");
+  const [requestSent, setRequestSent] = useState(false);
+  const [sqlUser, setSqlUser] = useState("' OR '1'='1");
+  const [sqlPassword, setSqlPassword] = useState("anything");
+  const [sqlChecked, setSqlChecked] = useState(false);
+  const [httpOnly, setHttpOnly] = useState(false);
+  const [secure, setSecure] = useState(false);
+  const [sameSite, setSameSite] = useState<"Strict" | "Lax" | "None">("None");
+  const [xssInput, setXssInput] = useState("<img src=x onerror=alert(1)>");
+  const response = requestSent ? simulateWebRequest(method, path, sessionUser, mode) : null;
+  const sqlResult = sqlChecked ? simulateSqlLogin(sqlUser, sqlPassword, mode) : null;
+  const cookieFindings = assessSessionCookie({ httpOnly, secure, sameSite });
+  const tools = [
+    { id: "request", label: "HTTP REQUESTS" },
+    { id: "sql", label: "SQL INJECTION" },
+    { id: "session", label: "SESSIONS & COOKIES" },
+    { id: "xss", label: "XSS & OUTPUT" },
+  ] as const;
   return (
     <div className="workbench-module">
-      <div className="workbench-module-heading"><span className="eyebrow">WEB EXPLOITATION / OBJECT AUTHORIZATION</span><h2>Can Maya read Ravi's invoice?</h2><p>A broken API checks whether a user is signed in, but forgets to check whether that user owns the requested record. This is a safe, fictional example of IDOR/BOLA.</p></div>
-      <div className="workbench-grid">
-        <div className="workbench-control-card">
-          <label>Signed-in account<input value="maya" readOnly/></label>
-          <label>Requested invoice<select value={invoiceId} onChange={(event) => { setInvoiceId(event.target.value); setResponse(null); }}><option value="INV-101">INV-101 · Maya's invoice</option><option value="INV-204">INV-204 · Ravi's invoice</option><option value="INV-999">INV-999 · Missing invoice</option></select></label>
-          <div className="workbench-label">API authorization mode</div>
-          <div className="workbench-choice-row"><button type="button" className={mode === "vulnerable" ? "selected" : ""} onClick={() => { setMode("vulnerable"); setResponse(null); }}>BROKEN CHECK</button><button type="button" className={mode === "secure" ? "selected" : ""} onClick={() => { setMode("secure"); setResponse(null); }}>SECURE CHECK</button></div>
-          <button className="primary-button" type="button" onClick={() => setResponse(simulateInvoiceRequest(invoiceId, "maya", mode))}>SEND SIMULATED REQUEST <ArrowRight size={14}/></button>
-        </div>
-        <div className="workbench-result-card">
-          <span className="eyebrow">SIMULATED HTTP RESPONSE</span>
-          {!response ? <div className="workbench-empty"><Code2 size={24}/><p>Choose an invoice and send the request to inspect the API response.</p></div> : (
-            <div className={`workbench-http-result ${response.status === 200 && result?.owner !== "maya" ? "warning" : response.status === 403 ? "success" : ""}`}>
-              <strong>HTTP {response.status} {response.status === 200 ? "OK" : response.status === 403 ? "FORBIDDEN" : "NOT FOUND"}</strong><p>{response.message}</p>
-              {result && <dl><div><dt>Invoice</dt><dd>{result.id}</dd></div><div><dt>Owner</dt><dd>{result.owner}</dd></div><div><dt>Amount</dt><dd>${result.amount}</dd></div><div><dt>Description</dt><dd>{result.description}</dd></div></dl>}
-            </div>
-          )}
-        </div>
+      <div className="workbench-module-heading"><span className="eyebrow">WEB SECURITY / CONTROLLED PRACTICE</span><h2>Inspect the request. Understand the weakness. Apply the fix.</h2><p>Explore four fixed-data web security exercises. Every request is handled by local training logic; no live server, database or external target is contacted.</p></div>
+      <div className="web-security-tool-tabs" role="tablist" aria-label="Web security exercises">
+        {tools.map((item) => <button type="button" key={item.id} role="tab" aria-selected={tool === item.id} className={tool === item.id ? "selected" : ""} onClick={() => setTool(item.id)}>{item.label}</button>)}
       </div>
-      <div className="workbench-learning"><strong>What should you notice?</strong><p>In broken mode, Maya can read Ravi's invoice by changing the object ID. In secure mode, the server checks ownership and returns 403. The important fix belongs on the server; hiding an invoice button in the browser is not authorization.</p></div>
+      <div className="workbench-learning compact"><strong>Training mode</strong><div className="workbench-choice-row"><button type="button" className={mode === "vulnerable" ? "selected" : ""} onClick={() => { setMode("vulnerable"); setRequestSent(false); setSqlChecked(false); }}>VULNERABLE EXAMPLE</button><button type="button" className={mode === "secure" ? "selected" : ""} onClick={() => { setMode("secure"); setRequestSent(false); setSqlChecked(false); }}>SECURE IMPLEMENTATION</button></div><p>{mode === "vulnerable" ? "Observe the deliberately weak control in a toy scenario." : "Compare the same input with server-side validation or parameterized handling."}</p></div>
+      {tool === "request" && <div className="workbench-grid">
+        <div className="workbench-control-card">
+          <span className="eyebrow">REQUEST EDITOR / LOCAL API</span>
+          <label>HTTP method<select value={method} onChange={event => { setMethod(event.target.value); setRequestSent(false); }}><option>GET</option><option>POST</option></select></label>
+          <label>Request path<select value={path} onChange={event => { setPath(event.target.value); setRequestSent(false); }}><option value="/api/profile">/api/profile</option><option value="/api/invoices/INV-101">/api/invoices/INV-101</option><option value="/api/invoices/INV-204">/api/invoices/INV-204</option><option value="/api/invoices/INV-999">/api/invoices/INV-999</option><option value="/admin">/admin (unknown route)</option></select></label>
+          <label>Signed-in session<select value={sessionUser} onChange={event => { setSessionUser(event.target.value); setRequestSent(false); }}><option value="maya">maya</option><option value="ravi">ravi</option><option value="">signed out</option></select></label>
+          <button className="primary-button" type="button" onClick={() => setRequestSent(true)}>SEND SIMULATED REQUEST <ArrowRight size={14}/></button>
+        </div>
+        <div className="workbench-result-card"><span className="eyebrow">HTTP RESPONSE</span>{response ? <><strong className={response.status === 200 ? "web-status-ok" : "web-status-error"}>HTTP {response.status} {response.statusText}</strong><pre className="web-security-code">{JSON.stringify(response.body, null, 2)}</pre></> : <div className="workbench-empty"><Code2 size={24}/><p>Choose a route and session, then send the request.</p></div>}</div>
+      </div>}
+      {tool === "sql" && <div className="workbench-grid">
+        <div className="workbench-control-card"><span className="eyebrow">LOGIN FORM / TOY QUERY</span><label>Username or test input<input value={sqlUser} onChange={event => { setSqlUser(event.target.value); setSqlChecked(false); }}/></label><label>Password<input value={sqlPassword} onChange={event => { setSqlPassword(event.target.value); setSqlChecked(false); }}/></label><div className="terminal-suggestions"><strong>Try:</strong><button type="button" onClick={() => { setSqlUser("' OR '1'='1"); setSqlChecked(false); }}>Boolean-style test input</button><button type="button" onClick={() => { setSqlUser("maya"); setSqlPassword("training-only-password"); setSqlChecked(false); }}>Valid training account</button></div><button className="primary-button" type="button" onClick={() => setSqlChecked(true)}>TEST LOGIN <ArrowRight size={14}/></button></div>
+        <div className="workbench-result-card"><span className="eyebrow">AUTHENTICATION RESULT</span>{sqlResult ? <><strong className={sqlResult.authenticated ? "web-status-error" : "web-status-ok"}>{sqlResult.authenticated ? "AUTHENTICATED" : "LOGIN REJECTED"} · {sqlResult.principal}</strong><p>{sqlResult.explanation}</p><div className="workbench-code-block"><small>SECURE DEVELOPMENT NOTE</small><code>Use parameterized queries; never concatenate untrusted input into SQL.</code></div></> : <div className="workbench-empty"><KeyRound size={24}/><p>Test the same input in vulnerable and secure modes.</p></div>}</div>
+      </div>}
+      {tool === "session" && <div className="workbench-grid">
+        <div className="workbench-control-card"><span className="eyebrow">SESSION COOKIE SETTINGS</span><label className="web-security-toggle"><input type="checkbox" checked={httpOnly} onChange={event => setHttpOnly(event.target.checked)}/> HttpOnly <small>Prevent JavaScript access to the cookie</small></label><label className="web-security-toggle"><input type="checkbox" checked={secure} onChange={event => setSecure(event.target.checked)}/> Secure <small>Send the cookie only over HTTPS</small></label><label>SameSite policy<select value={sameSite} onChange={event => setSameSite(event.target.value as "Strict" | "Lax" | "None")}><option>Strict</option><option>Lax</option><option>None</option></select></label></div>
+        <div className="workbench-result-card"><span className="eyebrow">CONFIGURATION REVIEW</span>{cookieFindings.map((finding, index) => <p className={finding.startsWith("The selected") ? "web-status-ok" : "web-status-error"} key={index}>{finding}</p>)}<p className="workbench-hint">Cookie flags are only one layer. Also use short-lived sessions, rotate identifiers after authentication and invalidate sessions on logout.</p></div>
+      </div>}
+      {tool === "xss" && <div className="workbench-grid">
+        <div className="workbench-control-card"><span className="eyebrow">UNTRUSTED INPUT</span><label>Example user-controlled text<textarea rows={4} value={xssInput} onChange={event => setXssInput(event.target.value)}/></label><p className="workbench-hint">Try HTML-looking text. The preview below deliberately renders it as text, never as executable markup.</p><div className="workbench-code-block"><small>ENCODED FOR HTML TEXT CONTEXT</small><code>{escapeHtmlForDisplay(xssInput)}</code></div></div>
+        <div className="workbench-result-card"><span className="eyebrow">SAFE TEXT PREVIEW</span><div className="web-xss-preview">{xssInput || "Your text preview appears here."}</div><p className="workbench-hint">React escapes text children by default. Do not pass untrusted strings to dangerouslySetInnerHTML. Context-appropriate output encoding and a restrictive Content Security Policy provide additional protection.</p></div>
+      </div>}
+      <div className="workbench-learning"><strong>Key defensive takeaway</strong><p>Enforce object-level authorization on every request, use parameterized database queries, protect session cookies, and render untrusted content as text or encode it for the correct output context.</p></div>
     </div>
   );
 }
