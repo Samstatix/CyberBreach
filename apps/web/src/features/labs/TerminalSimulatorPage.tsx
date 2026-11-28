@@ -31,6 +31,8 @@ const helpText = [
   "  ip addr                  Show simulated network interfaces",
   "  ip route                 Show the simulated route table",
   "  ss -tuln                 Show simulated listening sockets",
+  "  grep TEXT FILE           Find a literal string in a simulated evidence file",
+  "  dig HOSTNAME             Query the simulated training DNS zone",
   "  id                       Show simulated user and group IDs",
   "  history                  Show commands entered in this session",
   "",
@@ -40,7 +42,7 @@ const helpText = [
 const filesByDirectory: Record<string, string[]> = {
   "/home/analyst": ["README.md", "notes.txt", "evidence/"],
   "/home/analyst/evidence": ["auth.log", "network-summary.txt"],
-  "/var/log": ["auth.log", "syslog", "kern.log"],
+  "/var/log": ["auth.log", "syslog", "kern.log", "dns.log", "web-access.log"],
   "/etc": ["hostname", "os-release", "hosts"],
   "/": ["etc/", "home/", "tmp/", "usr/", "var/"],
 };
@@ -70,6 +72,23 @@ const fileContents: Record<string, string[]> = {
     "Default gateway: 192.0.2.1",
     "Note: 192.0.2.0/24 is reserved for documentation examples.",
   ],
+  "/var/log/dns.log": [
+    "Nov 28 09:01:12 dnsmasq query[A] portal.training.test from 192.0.2.25",
+    "Nov 28 09:01:13 dnsmasq forwarded portal.training.test to 192.0.2.1",
+    "Nov 28 09:04:21 dnsmasq query[A] telemetry.training.invalid from 192.0.2.25",
+    "Nov 28 09:04:22 dnsmasq reply telemetry.training.invalid is NXDOMAIN",
+    "Nov 28 09:04:26 dnsmasq query[A] telemetry.training.invalid from 192.0.2.25",
+    "Nov 28 09:04:27 dnsmasq reply telemetry.training.invalid is NXDOMAIN",
+    "Nov 28 09:05:02 dnsmasq query[A] telemetry.training.invalid from 192.0.2.25",
+    "Nov 28 09:05:03 dnsmasq reply telemetry.training.invalid is NXDOMAIN",
+  ],
+  "/var/log/web-access.log": [
+    "192.0.2.25 - - [28/Nov/2026:09:11:02 +0000] \\\"GET / HTTP/1.1\\\" 200 812",
+    "198.51.100.23 - - [28/Nov/2026:09:12:11 +0000] \\\"POST /login HTTP/1.1\\\" 401 128",
+    "198.51.100.23 - - [28/Nov/2026:09:12:19 +0000] \\\"POST /login HTTP/1.1\\\" 401 128",
+    "198.51.100.23 - - [28/Nov/2026:09:12:28 +0000] \\\"POST /login HTTP/1.1\\\" 401 128",
+    "192.0.2.25 - - [28/Nov/2026:09:13:03 +0000] \\\"GET /health HTTP/1.1\\\" 200 22",
+  ],
   "/etc/os-release": [
     "NAME=\"CyberBreach Training Linux\"",
     "ID=cyberbreach-lab",
@@ -83,6 +102,9 @@ const labTasks = [
   { id: "linux-listening-ports", title: "Identify listening services", command: "ss -tuln", prompt: "Which TCP ports are listening? Submit the port numbers in ascending order, separated by commas.", placeholder: "Example: 22,80,443" },
   { id: "linux-default-gateway", title: "Find the default gateway", command: "ip route", prompt: "Which IP address is used by the default route as the gateway?", placeholder: "Enter the gateway IP" },
   { id: "linux-current-user", title: "Identify the current user", command: "whoami", prompt: "Which username is returned by the simulated whoami command?", placeholder: "Enter the username" },
+  { id: "linux-dns-failures", title: "Investigate repeated DNS failures", command: "grep NXDOMAIN /var/log/dns.log", prompt: "How many NXDOMAIN reply events appear in the DNS log?", placeholder: "Enter the event count" },
+  { id: "linux-dns-alias", title: "Resolve a training DNS alias", command: "dig api.training.test", prompt: "Which canonical hostname is returned for api.training.test?", placeholder: "Enter the canonical hostname" },
+  { id: "linux-web-failed-logins", title: "Correlate failed web logins", command: "grep 401 /var/log/web-access.log", prompt: "Which source IP appears in all three HTTP 401 login responses?", placeholder: "Enter the source IP" },
 ];
 
 function normalizePath(currentDirectory: string, requestedPath: string): string {
@@ -191,6 +213,26 @@ export default function TerminalSimulatorPage() {
         "tcp   LISTEN 0.0.0.0:80",
         "tcp   LISTEN 0.0.0.0:443",
       ];
+    } else if (name === "grep" && args.length >= 2) {
+      const pattern = args[0];
+      const requested = args.slice(1).join(" ");
+      const target = requested.startsWith("/") ? requested : normalizePath(workingDirectory, requested);
+      const source = fileContents[target];
+      if (!source) {
+        kind = "error";
+        output = ["grep: " + requested + ": No such file in this simulation"];
+      } else {
+        const matches = source.filter((line) => line.includes(pattern));
+        output = matches.length ? matches : [];
+        if (!matches.length) output = ["(no matching lines)"];
+      }
+    } else if (name === "dig" && args.length === 1) {
+      const records: Record<string, string[]> = {
+        "portal.training.test": [";; ANSWER SECTION:", "portal.training.test. 300 IN A 192.0.2.80"],
+        "api.training.test": [";; ANSWER SECTION:", "api.training.test. 300 IN CNAME edge.training.test.", "edge.training.test. 300 IN A 192.0.2.81"],
+        "edge.training.test": [";; ANSWER SECTION:", "edge.training.test. 300 IN A 192.0.2.81"],
+      };
+      output = records[args[0]] ?? [";; status: NXDOMAIN", ";; no answer for " + args[0]];
     } else if (name === "history") {
       output = history.length ? history.map((item, index) => " " + (index + 1) + "  " + item) : ["No previous commands."];
     } else {
@@ -277,10 +319,10 @@ export default function TerminalSimulatorPage() {
         </form>
       </div>
 
-      <div className="terminal-suggestions"><strong>Try a command</strong>{["help", "pwd", "ls", "cat README.md", "cat /var/log/auth.log", "ip addr", "ss -tuln"].map((item) => <button key={item} type="button" onClick={() => useSuggestion(item)}>{item}</button>)}</div>
+      <div className="terminal-suggestions"><strong>Try a command</strong>{["help", "pwd", "ls", "cat README.md", "cat /var/log/auth.log", "grep NXDOMAIN /var/log/dns.log", "dig api.training.test", "grep 401 /var/log/web-access.log", "ip addr", "ss -tuln"].map((item) => <button key={item} type="button" onClick={() => useSuggestion(item)}>{item}</button>)}</div>
 
       <div className="terminal-task-list">
-        <div className="terminal-task-list-heading"><div><CircleHelp size={18}/><strong>Linux mini investigations</strong></div><span>4 TASKS · 50 XP EACH</span></div>
+        <div className="terminal-task-list-heading"><div><CircleHelp size={18}/><strong>Linux mini investigations</strong></div><span>{labTasks.length} TASKS · 50 XP EACH</span></div>
         {!user && <p className="account-public-note"><Link to="/account">Sign in or create a free account</Link> to submit findings and earn synchronized XP. The terminal remains available for practice.</p>}
         {labTasks.map((task, index) => {
           const completed = progress.completedLabTaskIds.includes(task.id);
