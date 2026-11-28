@@ -74,6 +74,12 @@ These are programme targets, not claims about what is already available.
 
 Content should be released in reviewed batches. A smaller number of excellent, tested exercises is preferable to a large catalogue of broken or repetitive challenges.
 
+## Phase 37 — Identity and Active Directory security
+
+The workbench adds a fictional enterprise directory module with six learning views: an identity and organizational-unit explorer; group-based resource authorization with disabled-account enforcement; a local-only password-policy checker; synthetic identity event review with deterministic service-account and privileged-group-change signals; a directory hardening baseline; and a conceptual Kerberos authentication flow explainer. Fixtures contain fictional users, groups, resources and events only. Password input is evaluated in memory by pure local code and is not transmitted or persisted. No Active Directory, domain controller, KDC or authentication service is contacted. Tests cover account state, group authorization, password policy, anomaly detection and baseline summaries.
+
+Curriculum note: this module teaches identity architecture and defensive assessment foundations. Later authorized lab tracks should introduce real directory administration, Windows event collection and scoped identity-security testing in disposable environments, with explicit permission and rollback procedures.
+
 ## Phase 36 — Practical infrastructure security labs
 
 The multi-discipline workbench adds a defensive infrastructure module with five views: a fixed fictional host/service inventory, ordered firewall-policy evaluation, Linux file-permission audit, Windows workstation security baseline checklist, and remediation-first assessment summary. The inventory uses only three hard-coded training hosts and their synthetic service metadata. No network packets are sent, no ports are scanned, and no host OS is queried. Firewall evaluation is a deterministic first-match exercise with an implicit deny. Linux permission examples explain least privilege and secret exposure. Windows controls cover endpoint protection, host firewall, patching, privileged MFA, RDP exposure and recovery backups. Unit tests validate inventory allow-listing, rule ordering, default-deny behavior, permission findings and baseline scoring.
