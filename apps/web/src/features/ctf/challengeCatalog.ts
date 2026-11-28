@@ -551,7 +551,7 @@ export const challengeCatalog: Challenge[] = [
       "privacy"
     ]
   },
-  ...[
+  ...([
     {
       "id": "f2a9d4b1-0e61-4d8b-9c72-1a4f83d0b601",
       "slug": "web-tenant-ledger",
@@ -912,7 +912,7 @@ export const challengeCatalog: Challenge[] = [
         "artifact-identity"
       ],
     }
-  ]
+  ] satisfies Challenge[]),
 ];
 
 export function findChallenge(slug: string | undefined): Challenge | undefined {
