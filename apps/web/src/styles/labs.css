@@ -98,3 +98,8 @@
 .infra-report-metrics small{color:var(--text-2);font:8px/1.5 var(--font-mono)}
 .workbench-control-card ol{padding-left:20px;color:var(--text-1);font-size:11px;line-height:1.8}
 @media(max-width:560px){.infra-report-metrics{grid-template-columns:1fr}.infra-service-list>div{grid-template-columns:68px 1fr}}
+
+.infra-risk-tag{display:inline-flex;justify-self:start;padding:3px 6px;border:1px solid var(--border);border-radius:4px;color:var(--text-2);font:8px var(--font-mono);letter-spacing:.4px}
+.infra-risk-tag.warning,.infra-risk-tag.high{border-color:rgba(231,160,93,.35);color:#e7a05d}
+.infra-risk-tag.success,.infra-risk-tag.low{border-color:rgba(57,201,138,.3);color:var(--success)}
+.infra-risk-tag.medium{border-color:rgba(231,160,93,.25);color:#d9b36e}
