@@ -23,3 +23,13 @@
 .cyro-diagnostic-cancel{margin-top:7px;border:0;background:transparent;color:var(--text-2);font-size:9px}
 
 .cyro-launcher-logo{display:block;width:23px;height:23px;object-fit:contain;border-radius:5px;flex:0 0 auto}
+
+
+/* Official CYRO mark: use the same bundled artwork in the floating launcher and panel. */
+.cyro-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid rgba(36,210,255,.7);background:#02070c;box-shadow:0 0 14px rgba(0,205,255,.2)}
+.cyro-avatar img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.cyro-launcher{min-height:54px;padding:7px 16px 7px 8px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease,filter .18s ease}
+.cyro-launcher-logo{width:40px;height:40px;object-fit:contain;display:block;flex:0 0 40px;border-radius:50%;background:#02070c;box-shadow:0 0 12px rgba(0,205,255,.28);transition:transform .18s ease,filter .18s ease}
+.cyro-launcher:hover,.cyro-launcher:focus-visible{transform:translateY(-2px);border-color:rgba(40,220,255,.95);box-shadow:0 10px 34px rgba(0,0,0,.4),0 0 24px rgba(0,205,255,.34)}
+.cyro-launcher:hover .cyro-launcher-logo,.cyro-launcher:focus-visible .cyro-launcher-logo{transform:scale(1.06);filter:drop-shadow(0 0 7px rgba(0,220,255,.65))}
+@media(prefers-reduced-motion:reduce){.cyro-launcher,.cyro-launcher-logo{transition:none}.cyro-launcher:hover,.cyro-launcher:focus-visible{transform:none}}
