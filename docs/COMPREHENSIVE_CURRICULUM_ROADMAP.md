@@ -8,7 +8,7 @@ The curriculum therefore teaches offensive security and defensive security toget
 
 ## Current baseline
 
-At the start of this programme, the repository contains 10 Academy courses, 18 authored lessons, 18 CTF challenges across six categories, six guided browser exercises, and a simulated Linux terminal/workbench. These are a useful starting point, not yet a complete professional curriculum.
+At the current programme baseline, the repository contains the Academy course and lesson catalogue, 30 authored CTF challenges across six categories, six guided browser exercises, a simulated Linux terminal/workbench, and seven scored Linux investigations. These are a useful starting point, not yet a complete professional curriculum.
 
 Phase 32 adds a five-lesson Security Assessment & Penetration Testing Methodology course. This teaches permission, scope, planning, evidence and reporting before learners move into more advanced technical assessment.
 
