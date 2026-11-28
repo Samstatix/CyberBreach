@@ -39,6 +39,7 @@ on:
       - phase-33-ctf-expansion
       - phase-34-practical-linux-network-labs
       - phase-35-web-security-training-environment
+      - phase-36-infrastructure-security-labs
   pull_request:
     branches:
       - main
