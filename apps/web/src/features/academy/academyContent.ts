@@ -937,7 +937,7 @@ export const academyCourses: AcademyCourse[] = [
           },
           {
             "label": "Penetration Testing Execution Standard",
-            "url": "http://www.pentest-standard.org/"
+            "url": "https://www.pentest-standard.org/"
           }
         ]
       },
@@ -1023,7 +1023,7 @@ export const academyCourses: AcademyCourse[] = [
           },
           {
             "label": "Penetration Testing Execution Standard",
-            "url": "http://www.pentest-standard.org/"
+            "url": "https://www.pentest-standard.org/"
           }
         ]
       },
@@ -1113,7 +1113,7 @@ export const academyCourses: AcademyCourse[] = [
           },
           {
             "label": "Penetration Testing Execution Standard",
-            "url": "http://www.pentest-standard.org/"
+            "url": "https://www.pentest-standard.org/"
           }
         ]
       },
@@ -1203,7 +1203,7 @@ export const academyCourses: AcademyCourse[] = [
           },
           {
             "label": "Penetration Testing Execution Standard",
-            "url": "http://www.pentest-standard.org/"
+            "url": "https://www.pentest-standard.org/"
           }
         ]
       },
@@ -1298,7 +1298,7 @@ export const academyCourses: AcademyCourse[] = [
           },
           {
             "label": "Penetration Testing Execution Standard",
-            "url": "http://www.pentest-standard.org/"
+            "url": "https://www.pentest-standard.org/"
           }
         ]
       },
