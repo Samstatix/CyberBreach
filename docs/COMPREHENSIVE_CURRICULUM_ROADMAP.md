@@ -74,6 +74,10 @@ These are programme targets, not claims about what is already available.
 
 Content should be released in reviewed batches. A smaller number of excellent, tested exercises is preferable to a large catalogue of broken or repetitive challenges.
 
+## Phase 36 — Practical infrastructure security labs
+
+The multi-discipline workbench adds a defensive infrastructure module with five views: a fixed fictional host/service inventory, ordered firewall-policy evaluation, Linux file-permission audit, Windows workstation security baseline checklist, and remediation-first assessment summary. The inventory uses only three hard-coded training hosts and their synthetic service metadata. No network packets are sent, no ports are scanned, and no host OS is queried. Firewall evaluation is a deterministic first-match exercise with an implicit deny. Linux permission examples explain least privilege and secret exposure. Windows controls cover endpoint protection, host firewall, patching, privileged MFA, RDP exposure and recovery backups. Unit tests validate inventory allow-listing, rule ordering, default-deny behavior, permission findings and baseline scoring.
+
 ## Phase 35 — Interactive web security training environment
 
 The web-security workbench now includes four fixed-data browser exercises: HTTP request/response inspection against an allow-listed toy API; a SQL-injection concept demonstration contrasted with parameterized handling; session-cookie flag review (HttpOnly, Secure and SameSite); and an XSS output-safety preview. Vulnerable and secure modes use local deterministic TypeScript functions only. There is no live HTTP server, SQL engine, network target or DOM injection. The XSS preview intentionally renders user input as a React text child and never uses `dangerouslySetInnerHTML`.
