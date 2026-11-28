@@ -9,6 +9,12 @@
 - Connect the weakness, its impact and its mitigation.
 - Keep explanations readable without removing technical accuracy.
 
+## Phase 33 batch 1
+- Expands the six original disciplines from three to five challenges each (30 total).
+- Adds two new medium/hard static-evidence challenges per discipline.
+- Every new prompt uses fictional evidence and includes a reproducible answer derivation, private walkthrough, defensive notes and reflection prompt.
+- Challenge metadata is published through the migration; private answer material is never committed. Administrators must create an ignored private-content file with fresh unique flags and complete walkthroughs before loading the new challenge answers.
+
 ## Challenge difficulty
 - **Medium:** applies one core concept with a clear evidence trail.
 - **Hard:** combines multiple concepts or requires the learner to adapt a technique.
