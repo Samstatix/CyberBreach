@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Bot, MessageCircle, Minimize2, Send, ShieldCheck, X } from "lucide-react";
 import { useLocation } from "react-router-dom";
-import cyroLogo from "../../assets/cyro-logo.webp";
 import { supabase } from "../../lib/supabase";
 import { getCyroLessonContext } from "../../features/academy/academyContent";
 import { diagnosticQuestions, scoreDiagnostic } from "../../features/cyro/diagnosticAssessment";
@@ -121,7 +120,7 @@ export default function CyroAssistant() {
     <div className="cyro-widget">
       {open && <section className="cyro-panel" aria-label="CYRO learning assistant">
         <header className="cyro-header">
-          <div className="cyro-avatar">{!logoFailed ? <img src={cyroLogo} alt="CYRO" onError={() => setLogoFailed(true)} /> : <Bot size={20}/>}</div>
+          <div className="cyro-avatar">{!logoFailed ? <img src="/cyro-logo.png" alt="CYRO" onError={() => setLogoFailed(true)} /> : <Bot size={20}/>}</div>
           <div><strong>CYRO</strong><small>CYBERBREACH LEARNING COMPANION</small></div>
           <button type="button" className="cyro-icon-button" onClick={() => setOpen(false)} aria-label="Minimize CYRO"><Minimize2 size={17}/></button>
           <button type="button" className="cyro-icon-button" onClick={() => setOpen(false)} aria-label="Close CYRO"><X size={17}/></button>
@@ -148,7 +147,7 @@ export default function CyroAssistant() {
         <footer className="cyro-footer">CYRO can make mistakes. Never run commands or test systems unless you understand the risks and have permission.</footer>
       </section>}
       <button type="button" className="cyro-launcher" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Close CYRO assistant" : "Open CYRO assistant"}>
-        {open ? <X size={21}/> : !logoFailed ? <img className="cyro-launcher-logo" src={cyroLogo} alt="" onError={() => setLogoFailed(true)} /> : <MessageCircle size={21}/>}<span>{open ? "CLOSE CYRO" : "ASK CYRO"}</span>
+        {open ? <X size={21}/> : !logoFailed ? <img className="cyro-launcher-logo" src="/cyro-logo.png" alt="" onError={() => setLogoFailed(true)} /> : <MessageCircle size={21}/>}<span>{open ? "CLOSE CYRO" : "ASK CYRO"}</span>
       </button>
     </div>
   );
