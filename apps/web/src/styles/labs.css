@@ -120,3 +120,10 @@
 .identity-kerberos-flow strong{font:10px var(--font-mono);color:var(--accent-bright)}
 .identity-kerberos-flow p{margin:6px 0 0;color:var(--text-1);font-size:10px;line-height:1.6}
 @media(max-width:560px){.identity-tree-branch{grid-template-columns:1fr}}
+
+/* Phase 38: web and API security assessment workbench. */
+.webapi-method-flow{display:grid;gap:9px;margin:14px 0}
+.webapi-method-flow>div{padding:12px;border:1px solid var(--border);border-left:2px solid var(--accent-dim);border-radius:5px;background:var(--bg-1)}
+.webapi-method-flow strong{font:10px var(--font-mono);color:var(--accent-bright)}
+.webapi-method-flow p{margin:6px 0 0;color:var(--text-1);font-size:10px;line-height:1.65}
+.webapi-finding-note{padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1);font-size:10px;line-height:1.65;color:var(--text-1)}
