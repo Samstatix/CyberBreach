@@ -843,7 +843,468 @@ export const academyCourses: AcademyCourse[] = [
       },
     ],
   },
-  ...additionalCourses,
+  ...additionalCourses,,
+  {
+    "id": "security-assessment-methodology",
+    "title": "Security Assessment & Penetration Testing Methodology",
+    "level": "FOUNDATION TO PRACTICE",
+    "description": "Learn how professional security assessments are authorized, scoped, planned, tested, evidenced and reported. Build a responsible methodology before using technical attack tools.",
+    "outcomes": [
+      "Explain authorization, scope and rules of engagement.",
+      "Plan a repeatable assessment without exceeding permission.",
+      "Separate evidence, validated findings and assumptions.",
+      "Write actionable findings and verify remediation."
+    ],
+    "lessons": [
+      {
+        "id": "assessment-authorization-scope",
+        "title": "Permission, scope and rules of engagement",
+        "duration": "10 min",
+        "summary": "Understand the legal and operational boundaries that make a security test legitimate.",
+        "objectives": [
+          "Explain why explicit authorization is required.",
+          "Identify in-scope assets, exclusions and test windows."
+        ],
+        "blocks": [
+          {
+            "heading": "A security test starts with permission",
+            "paragraphs": [
+              "A penetration test is an agreed assessment of systems for which the tester has explicit authority. Technical ability does not create permission. A public IP address, exposed login page or bug bounty logo is not permission to test every related system.",
+              "Before any technical activity, identify who owns the systems, who can authorize testing, and what written approval covers. If ownership or permission is unclear, stop and ask."
+            ]
+          },
+          {
+            "heading": "Define the scope precisely",
+            "bullets": [
+              "Assets: exact domains, IP ranges, applications, APIs, cloud accounts or test devices.",
+              "Allowed methods: the techniques and intensity explicitly approved.",
+              "Exclusions: production data, denial-of-service, social engineering or third-party services when not approved.",
+              "Time window: start/end times, time zone, maintenance windows and emergency contacts.",
+              "Data handling: what may be collected, how it is protected and when it is deleted."
+            ],
+            "callout": "When scope is ambiguous, treat the activity as out of scope until the owner clarifies it."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Authorization",
+            "definition": "Documented permission from an accountable owner to perform defined security testing."
+          },
+          {
+            "term": "Scope",
+            "definition": "The exact assets, methods, time periods and boundaries covered by an assessment."
+          },
+          {
+            "term": "Rules of engagement",
+            "definition": "The operational agreement describing permitted activity, constraints, communication and stop conditions."
+          }
+        ],
+        "workedExample": {
+          "title": "A fictional training portal assessment",
+          "steps": [
+            "The owner authorizes testing of staging.training.example only.",
+            "The agreement excludes production, third-party identity providers and denial-of-service testing.",
+            "The test window is 09:00–17:00 UTC on an agreed date.",
+            "The tester records the emergency contact and stops if real customer data appears."
+          ],
+          "takeaway": "Permission and boundaries must be clear before reconnaissance or testing begins."
+        },
+        "question": "A company authorizes testing of its staging app but excludes its payment provider. May the tester probe the provider because the staging app redirects there?",
+        "options": [
+          {
+            "id": "yes",
+            "label": "Yes, because the app links to it"
+          },
+          {
+            "id": "no",
+            "label": "No, it is explicitly excluded"
+          },
+          {
+            "id": "maybe",
+            "label": "Yes, if the tester uses low request volume"
+          }
+        ],
+        "correctOption": "no",
+        "feedback": "The provider is explicitly excluded. A redirect or technical relationship does not extend the authorization boundary.",
+        "sources": [
+          {
+            "label": "NIST SP 800-115 — Technical Guide to Information Security Testing",
+            "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+          },
+          {
+            "label": "OWASP Web Security Testing Guide",
+            "url": "https://owasp.org/www-project-web-security-testing-guide/"
+          },
+          {
+            "label": "Penetration Testing Execution Standard",
+            "url": "http://www.pentest-standard.org/"
+          }
+        ]
+      },
+      {
+        "id": "assessment-planning-threat-model",
+        "title": "Understand the system before testing",
+        "duration": "11 min",
+        "summary": "Use asset context, trust boundaries and likely abuse cases to decide what a security assessment should examine.",
+        "objectives": [
+          "Identify important assets and trust boundaries.",
+          "Describe how a threat model informs test priorities."
+        ],
+        "blocks": [
+          {
+            "heading": "Start with the system",
+            "paragraphs": [
+              "A useful assessment begins with an understanding of what the system does, who uses it, what data it handles and which other services it trusts. A login portal, payment workflow and file-sharing API have different risks.",
+              "Map the main components and the information moving between them. Mark where users, services, networks or privilege levels change. These transitions are trust boundaries."
+            ]
+          },
+          {
+            "heading": "Turn context into test questions",
+            "bullets": [
+              "Assets: accounts, personal data, payment records, source code, signing keys and service availability.",
+              "Actors: customers, administrators, support staff, service accounts and external providers.",
+              "Entry points: browser pages, APIs, file uploads, authentication flows and administrative interfaces.",
+              "Trust boundaries: browser-to-server, service-to-service, tenant-to-tenant and public-to-private network.",
+              "Abuse cases: what could go wrong if a control fails or an identity is misused."
+            ],
+            "callout": "A threat model helps prioritize testing. It does not prove that a vulnerability exists."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Asset",
+            "definition": "Something valuable that needs protection, such as data, a service or an account."
+          },
+          {
+            "term": "Trust boundary",
+            "definition": "A point where data or control crosses between components with different trust or privilege levels."
+          },
+          {
+            "term": "Abuse case",
+            "definition": "A description of how a feature or system could be misused to cause harm."
+          }
+        ],
+        "workedExample": {
+          "title": "A document-sharing service",
+          "steps": [
+            "List the protected assets: private documents and user accounts.",
+            "Identify actors: document owner, invited collaborator and administrator.",
+            "Map the browser, API, object store and identity provider.",
+            "Mark the tenant boundary and the API-to-object-store boundary.",
+            "Prioritize checks for ownership, sharing permissions, session handling and storage access."
+          ],
+          "takeaway": "Testing is more effective when it follows the system's assets, actors and trust boundaries."
+        },
+        "question": "What does a trust boundary represent?",
+        "options": [
+          {
+            "id": "visual",
+            "label": "A point where components with different trust or privilege levels interact"
+          },
+          {
+            "id": "brand",
+            "label": "A user-interface design preference"
+          },
+          {
+            "id": "backup",
+            "label": "A scheduled backup time"
+          }
+        ],
+        "correctOption": "visual",
+        "feedback": "A trust boundary marks an interaction where identity, privilege or data crosses between components with different trust assumptions.",
+        "sources": [
+          {
+            "label": "NIST SP 800-115 — Technical Guide to Information Security Testing",
+            "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+          },
+          {
+            "label": "OWASP Web Security Testing Guide",
+            "url": "https://owasp.org/www-project-web-security-testing-guide/"
+          },
+          {
+            "label": "Penetration Testing Execution Standard",
+            "url": "http://www.pentest-standard.org/"
+          }
+        ]
+      },
+      {
+        "id": "assessment-reconnaissance",
+        "title": "Reconnaissance and attack-surface mapping",
+        "duration": "12 min",
+        "summary": "Learn to inventory an authorized environment using low-impact, evidence-led discovery.",
+        "objectives": [
+          "Distinguish passive discovery from active probing.",
+          "Create an asset inventory and record provenance."
+        ],
+        "blocks": [
+          {
+            "heading": "Discovery has a purpose",
+            "paragraphs": [
+              "Reconnaissance is the process of learning what is in an agreed assessment scope. Passive discovery uses information already available to the assessor; active discovery sends requests or probes to systems. Both must remain within the written scope.",
+              "The objective is not to collect as much data as possible. It is to identify relevant assets, technologies, exposed functions and questions that need validation."
+            ]
+          },
+          {
+            "heading": "Build a reliable inventory",
+            "bullets": [
+              "Record each hostname, address, application, API and environment with its source.",
+              "Record when the observation was made; assets and DNS records change.",
+              "Separate confirmed facts from guesses and third-party enrichment.",
+              "Use only approved discovery methods and request rates.",
+              "Stop when an asset cannot be tied confidently to the authorized scope."
+            ],
+            "callout": "A hostname that resembles an in-scope brand is not proof that its infrastructure is in scope."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Attack surface",
+            "definition": "The set of interfaces, assets and paths through which a system can be reached or influenced."
+          },
+          {
+            "term": "Passive reconnaissance",
+            "definition": "Collecting information without directly interacting with the target systems."
+          },
+          {
+            "term": "Active reconnaissance",
+            "definition": "Sending approved requests or probes to discover information about in-scope systems."
+          },
+          {
+            "term": "Provenance",
+            "definition": "The origin and collection context of an observation or piece of evidence."
+          }
+        ],
+        "workedExample": {
+          "title": "A staging asset inventory",
+          "steps": [
+            "Start with the exact staging hostname in the authorization letter.",
+            "Review the supplied architecture diagram and owner-provided endpoint list.",
+            "Record the approved API host and test account portal.",
+            "Mark a similarly named vendor hostname as excluded pending owner confirmation.",
+            "Attach source and timestamp to every inventory entry."
+          ],
+          "takeaway": "Good reconnaissance is scoped, documented and repeatable."
+        },
+        "question": "You discover a related vendor hostname that is not listed in the authorization. What should you do?",
+        "options": [
+          {
+            "id": "probe",
+            "label": "Probe it carefully"
+          },
+          {
+            "id": "stop",
+            "label": "Exclude it and ask the owner to clarify scope"
+          },
+          {
+            "id": "scan",
+            "label": "Run a broad scan to identify ownership"
+          }
+        ],
+        "correctOption": "stop",
+        "feedback": "Do not infer authorization from naming or technical relationships. Ask the owner to amend the written scope if testing is needed.",
+        "sources": [
+          {
+            "label": "NIST SP 800-115 — Technical Guide to Information Security Testing",
+            "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+          },
+          {
+            "label": "OWASP Web Security Testing Guide",
+            "url": "https://owasp.org/www-project-web-security-testing-guide/"
+          },
+          {
+            "label": "Penetration Testing Execution Standard",
+            "url": "http://www.pentest-standard.org/"
+          }
+        ]
+      },
+      {
+        "id": "assessment-validation-evidence",
+        "title": "Validate findings and preserve evidence",
+        "duration": "12 min",
+        "summary": "Learn to distinguish a real security finding from an interesting signal or an unverified hypothesis.",
+        "objectives": [
+          "Explain the difference between observation, hypothesis and validated finding.",
+          "Capture minimal, reproducible evidence without exposing unnecessary data."
+        ],
+        "blocks": [
+          {
+            "heading": "A signal is not yet a finding",
+            "paragraphs": [
+              "A scanner alert, unusual response or suspicious log entry is an observation. It may support a hypothesis, but it does not automatically prove an exploitable weakness.",
+              "Validation asks whether the behavior is reproducible, whether the security control actually failed, what boundary was crossed and what impact is supported by evidence. Use the least intrusive proof that answers those questions."
+            ]
+          },
+          {
+            "heading": "Evidence should be useful and safe",
+            "bullets": [
+              "Record the date, time zone, test account, asset and exact in-scope action.",
+              "Capture request/response excerpts or screenshots with secrets and personal data redacted.",
+              "Record expected behavior and observed behavior.",
+              "Repeat only as needed to establish reproducibility.",
+              "Do not access, alter, download or retain unrelated user data to make a finding look stronger."
+            ],
+            "callout": "A professional proof of concept demonstrates the control failure with minimum impact. It does not maximize damage."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Observation",
+            "definition": "A recorded behavior, output or event that may be relevant to security."
+          },
+          {
+            "term": "Hypothesis",
+            "definition": "A testable explanation for an observation."
+          },
+          {
+            "term": "Reproducibility",
+            "definition": "The ability to repeat a test and observe the same relevant result under stated conditions."
+          },
+          {
+            "term": "Evidence",
+            "definition": "Recorded information that supports or contradicts a conclusion."
+          }
+        ],
+        "workedExample": {
+          "title": "An access-control alert",
+          "steps": [
+            "A scanner reports that an invoice endpoint may expose another tenant's record.",
+            "Use two owner-provided synthetic test accounts and invoices.",
+            "Request only the two test records using the approved staging workflow.",
+            "Compare the authenticated identity, record owner and server response.",
+            "Save a redacted transcript showing the mismatch; do not browse unrelated records."
+          ],
+          "takeaway": "A finding needs a clear, minimal and reproducible evidence trail."
+        },
+        "question": "A scanner flags a possible issue, but a controlled retest shows the server correctly denies access. How should the report classify it?",
+        "options": [
+          {
+            "id": "confirmed",
+            "label": "Confirmed vulnerability"
+          },
+          {
+            "id": "false",
+            "label": "False positive or unconfirmed observation"
+          },
+          {
+            "id": "critical",
+            "label": "Critical incident"
+          }
+        ],
+        "correctOption": "false",
+        "feedback": "The scanner alert is not confirmed by validation. Record the test and disposition accurately rather than reporting an unsupported vulnerability.",
+        "sources": [
+          {
+            "label": "NIST SP 800-115 — Technical Guide to Information Security Testing",
+            "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+          },
+          {
+            "label": "OWASP Web Security Testing Guide",
+            "url": "https://owasp.org/www-project-web-security-testing-guide/"
+          },
+          {
+            "label": "Penetration Testing Execution Standard",
+            "url": "http://www.pentest-standard.org/"
+          }
+        ]
+      },
+      {
+        "id": "assessment-reporting-remediation",
+        "title": "Report risk and verify remediation",
+        "duration": "12 min",
+        "summary": "Turn technical evidence into clear findings that help an organization reduce risk.",
+        "objectives": [
+          "Write a finding with evidence, impact and remediation.",
+          "Explain severity as a reasoned risk judgment.",
+          "Describe retesting and closure criteria."
+        ],
+        "blocks": [
+          {
+            "heading": "A finding must answer practical questions",
+            "paragraphs": [
+              "A useful report explains what is wrong, which authorized asset is affected, how the issue was validated, what impact is supported and how the owner can fix it.",
+              "Avoid dramatic language. State assumptions and limitations. A reader should be able to understand the risk without needing to reproduce an unsafe action."
+            ]
+          },
+          {
+            "heading": "A clear finding structure",
+            "bullets": [
+              "Title and affected asset or component.",
+              "Severity and rationale, including likelihood and impact assumptions.",
+              "Short summary of the weakness and its security consequence.",
+              "Reproduction evidence using approved synthetic accounts or redacted data.",
+              "Specific remediation guidance and useful references.",
+              "Limitations, scope notes and a retest procedure."
+            ]
+          },
+          {
+            "heading": "Close the loop",
+            "paragraphs": [
+              "A retest checks whether the reported control has been corrected and whether the fix introduced a new issue. Record what was retested, the result and any remaining risk.",
+              "A report is not complete merely because a vulnerability was found. Its purpose is to support informed risk reduction."
+            ],
+            "callout": "Severity is context-dependent. A label without a clear impact rationale is not a risk assessment."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "Remediation",
+            "definition": "A change intended to remove or reduce the underlying security risk."
+          },
+          {
+            "term": "Retest",
+            "definition": "A follow-up assessment to verify that a remediation works as intended."
+          },
+          {
+            "term": "Residual risk",
+            "definition": "Risk that remains after controls or remediation have been applied."
+          }
+        ],
+        "workedExample": {
+          "title": "Reporting a tenant-isolation flaw",
+          "steps": [
+            "Title the issue: Missing object-level authorization on staging invoice API.",
+            "Describe that one synthetic tenant can retrieve another tenant's test invoice.",
+            "Include the minimal redacted request and response that reproduce the issue.",
+            "Recommend deriving identity server-side and checking ownership or explicit sharing permissions for every object.",
+            "Retest with both allowed and denied test-account cases after the fix."
+          ],
+          "takeaway": "A strong report connects evidence to impact and gives the owner a testable path to remediation."
+        },
+        "question": "Which element makes a remediation recommendation verifiable?",
+        "options": [
+          {
+            "id": "vague",
+            "label": "Improve security as soon as possible"
+          },
+          {
+            "id": "test",
+            "label": "A specific control change plus positive and negative retest cases"
+          },
+          {
+            "id": "blame",
+            "label": "Naming the developer responsible"
+          }
+        ],
+        "correctOption": "test",
+        "feedback": "A concrete control change and defined retest cases allow the owner to verify that the underlying weakness has been fixed.",
+        "sources": [
+          {
+            "label": "NIST SP 800-115 — Technical Guide to Information Security Testing",
+            "url": "https://csrc.nist.gov/pubs/sp/800/115/final"
+          },
+          {
+            "label": "OWASP Web Security Testing Guide",
+            "url": "https://owasp.org/www-project-web-security-testing-guide/"
+          },
+          {
+            "label": "Penetration Testing Execution Standard",
+            "url": "http://www.pentest-standard.org/"
+          }
+        ]
+      }
+    ]
+  }
+
 ];
 
 export type CyroLessonContext = {
