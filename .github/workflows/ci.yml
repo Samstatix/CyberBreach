@@ -41,6 +41,7 @@ on:
       - phase-35-web-security-training-environment
       - phase-36-infrastructure-security-labs
       - phase-37-identity-active-directory-security
+      - phase-38-web-api-penetration-testing
   pull_request:
     branches:
       - main
