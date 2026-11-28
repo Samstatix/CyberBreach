@@ -79,3 +79,22 @@
 .web-xss-preview{min-height:90px;margin:12px 0;padding:14px;border:1px dashed var(--accent-dim);border-radius:6px;background:#080e16;color:#d7e4ee;font:12px/1.7 var(--font-ui);white-space:pre-wrap;overflow-wrap:anywhere}
 .workbench-control-card textarea{width:100%;resize:vertical;padding:10px;border:1px solid var(--border);border-radius:6px;background:#080e16;color:var(--text-0);font:11px/1.6 var(--font-mono)}
 .web-security-tool-tabs button:focus-visible,.workbench-control-card input:focus-visible,.workbench-control-card textarea:focus-visible,.workbench-control-card select:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+
+/* Phase 36: practical infrastructure security workbench. */
+.infra-service-list,.infra-permission-list{display:grid;gap:10px;margin-top:12px}
+.infra-service-list>div{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1)}
+.infra-service-list>div>strong{color:var(--accent-bright);font:11px var(--font-mono)}
+.infra-service-list>div>span{color:var(--text-0);font-size:11px}
+.infra-service-list>div>small{grid-column:2;color:var(--text-2);font:9px var(--font-mono)}
+.infra-permission-list article{padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--bg-1)}
+.infra-permission-list article>div{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.infra-permission-list article code{color:var(--accent-bright);font:10px var(--font-mono);overflow-wrap:anywhere}
+.infra-permission-list article>div>strong{color:var(--text-0);font:11px var(--font-mono)}
+.infra-permission-list article>small{display:block;margin-top:7px;color:var(--text-2);font:9px var(--font-mono)}
+.infra-permission-list article>p{margin:8px 0 0;color:var(--text-1);font-size:10px;line-height:1.65}
+.infra-report-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.infra-report-metrics>div{display:grid;gap:6px;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1)}
+.infra-report-metrics strong{color:var(--accent-bright);font:22px var(--font-mono)}
+.infra-report-metrics small{color:var(--text-2);font:8px/1.5 var(--font-mono)}
+.workbench-control-card ol{padding-left:20px;color:var(--text-1);font-size:11px;line-height:1.8}
+@media(max-width:560px){.infra-report-metrics{grid-template-columns:1fr}.infra-service-list>div{grid-template-columns:68px 1fr}}
