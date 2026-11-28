@@ -56,7 +56,7 @@ Change record:
   A trusted origin must be compared against a configured list of complete serialized origins. Scheme, host and port are part of the origin.
 
 Task:
-Reassemble the phrase from parts A, B, C and D in alphabetical order. Part B is the literal word `exact`? No: use the change record to supply the missing policy concept, then submit the full phrase inside CB{...}.
+Reassemble the phrase from parts A, B, C and D in alphabetical order. Join parts A, B, C and D in alphabetical order with underscores, then submit the complete phrase inside CB{...}.
 
 Safety boundary:
 Static policy review only. No browser requests, credentialed cross-origin calls or real domains are involved.', 'hard', 350, 65, array['cors','origin-validation','code-review']::text[], array['Browser origin model','CORS basics','String matching versus exact validation']::text[], 'published', '["An origin includes scheme, host and port; it is not a substring.","The unsafe rule accepts hostile hostnames that merely contain the trusted text.","The four-word phrase describes the recommended allow-list strategy and year."]'::jsonb
