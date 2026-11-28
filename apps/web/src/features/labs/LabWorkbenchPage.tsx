@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Binary, Bug, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, Bug, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare, Users, Waypoints } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import {
@@ -10,8 +10,9 @@ import { checkLabAnswer, getLabHint, guidedLabExercises, type LabExerciseId } fr
 import { assessSessionCookie, escapeHtmlForDisplay, simulateSqlLogin, simulateWebRequest, type WebRequestMode } from "./webSecurityLabLogic";
 import { buildInfrastructureReport, evaluateFirewall, inspectTrainingHost, linuxPermissionSamples, summarizeWindowsBaseline, windowsBaseline } from "./infrastructureLabLogic";
 import { assessPasswordPolicy, detectIdentityAnomalies, directoryBaseline, directoryResources, directoryUsers, evaluateDirectoryAccess, identityEvents, summarizeDirectoryBaseline } from "./identityLabLogic";
+import { evaluateCors, evaluateRateLimit, evaluateUrlFetch, simulateApiRequest, simulateMassAssignment } from "./webApiLabLogic";
 
-type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity";
+type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity" | "webapi";
 const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; description: string }> = [
   { id: "web", label: "Web security", icon: Bug, description: "Object-level authorization" },
   { id: "crypto", label: "Cryptography", icon: KeyRound, description: "Encoding and classical ciphers" },
@@ -21,6 +22,7 @@ const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; descripti
   { id: "osint", label: "OSINT", icon: Globe2, description: "Source verification" },
   { id: "infrastructure", label: "Infrastructure", icon: Network, description: "Network and host hardening" },
   { id: "identity", label: "Identity & AD", icon: Users, description: "Directory and identity security" },
+  { id: "webapi", label: "Web & API testing", icon: Waypoints, description: "Authorized application assessment" },
 ];
 
 function WebSecurityLab() {
@@ -159,6 +161,52 @@ function IdentitySecurityLab() {
       {tool === "baseline" && <div className="workbench-grid"><div className="workbench-control-card"><span className="eyebrow">DIRECTORY HARDENING CHECKLIST</span>{directoryBaseline.map(item => <label className="web-security-toggle" key={item.id}><input type="checkbox" checked={item.enabled} readOnly/>{item.label}<small>{item.recommendation}</small></label>)}</div><div className="workbench-result-card"><span className="eyebrow">BASELINE STATUS</span><div className="workbench-output"><small>CONTROLS IN PLACE</small><strong>{baseline.passed} / {directoryBaseline.length}</strong></div><strong className="web-status-error">{baseline.gaps} HARDENING GAPS</strong>{baseline.recommendations.map(item => <p key={item}>{item}</p>)}</div></div>}
       {tool === "kerberos" && <div className="workbench-control-card"><span className="eyebrow">KERBEROS / AUTHENTICATION CONCEPTS</span><h3>How the ticket-based authentication flow works</h3><div className="identity-kerberos-flow"><div><strong>01 · Client</strong><p>The user requests authentication using their domain identity.</p></div><div><strong>02 · Authentication Service (AS)</strong><p>The Key Distribution Center (KDC) verifies the initial identity exchange and issues a Ticket-Granting Ticket (TGT).</p></div><div><strong>03 · Ticket-Granting Service (TGS)</strong><p>The client requests a service ticket for a specific service using the TGT.</p></div><div><strong>04 · Target Service</strong><p>The service validates the ticket and applies its own authorization rules.</p></div></div><h3>Defensive monitoring priorities</h3><ul><li>Investigate unusual authentication patterns and unexpected service-account activity.</li><li>Protect privileged identities and service credentials; prefer managed service accounts where supported.</li><li>Monitor directory changes, ticket-related anomalies and unusual access to sensitive services.</li><li>Keep domain controllers patched, time synchronized and audit policies appropriately configured.</li></ul><p className="workbench-hint">A ticket proves an authentication exchange occurred; it does not automatically grant permission to every resource. Authentication and authorization are separate controls.</p></div>}
       <div className="workbench-learning"><strong>Professional identity-security habit</strong><p>Establish who owns an identity, why it exists, what it can access, how it authenticates, when its privileges changed and how you would detect misuse. Document evidence before recommending containment.</p></div>
+    </div>
+  );
+}
+
+function WebApiPenetrationLab() {
+  const [tool, setTool] = useState<"idor" | "mass" | "rate" | "ssrf" | "cors" | "methodology">("idor");
+  const [principal, setPrincipal] = useState("user-101");
+  const [invoice, setInvoice] = useState("INV-1002");
+  const [secure, setSecure] = useState(true);
+  const [role, setRole] = useState("admin");
+  const [credit, setCredit] = useState("9999");
+  const [requests, setRequests] = useState("8");
+  const [host, setHost] = useState("169.254.169.254");
+  const [origin, setOrigin] = useState("https://evil.training.test");
+  const [corsPreset, setCorsPreset] = useState<"strict" | "reflect">("strict");
+  const requestResult = simulateApiRequest(`/api/invoices/${invoice}`, principal, secure);
+  const massResult = simulateMassAssignment({ displayName: "Taylor Updated", role, creditLimit: Number(credit) }, secure);
+  const rateResult = evaluateRateLimit(Number(requests), 5, 60);
+  const fetchResult = evaluateUrlFetch(host, secure);
+  const corsResult = evaluateCors(origin, corsPreset === "strict" ? ["https://app.training.test"] : [origin]);
+  const tabs = [
+    { id: "idor", label: "OBJECT ACCESS / IDOR" },
+    { id: "mass", label: "MASS ASSIGNMENT" },
+    { id: "rate", label: "RATE LIMITING" },
+    { id: "ssrf", label: "SSRF DEFENCES" },
+    { id: "cors", label: "CORS POLICY" },
+    { id: "methodology", label: "TESTING METHOD" },
+  ] as const;
+  return (
+    <div className="workbench-module">
+      <div className="workbench-module-heading"><span className="eyebrow">WEB & API SECURITY / AUTHORIZED ASSESSMENT</span><h2>Test the control. Prove the impact. Recommend the fix.</h2><p>Practice common application and API security assessment patterns against a fictional service. Compare insecure and secure configurations, inspect evidence and learn how to write actionable findings.</p></div>
+      <div className="workbench-safety-note"><ShieldCheck size={17}/><span>Closed simulation: only fixed training routes, users and records are evaluated locally. No HTTP requests, internet access, external URL fetches, credential checks or real targets are contacted. Use real testing tools only within written programme scope.</span></div>
+      <div className="web-security-tool-tabs" role="tablist" aria-label="Web and API security exercises">{tabs.map(item => <button type="button" key={item.id} role="tab" aria-selected={tool === item.id} className={tool === item.id ? "selected" : ""} onClick={() => setTool(item.id)}>{item.label}</button>)}</div>
+      {tool === "idor" && <div className="workbench-grid">
+        <div className="workbench-control-card"><span className="eyebrow">OBJECT-LEVEL AUTHORIZATION TEST</span><label>Authenticated user<select value={principal} onChange={event => setPrincipal(event.target.value)}><option value="guest">Guest / unauthenticated</option><option value="user-101">User 101 · owns INV-1001</option><option value="user-202">User 202 · owns INV-1002</option><option value="support-1">Support operator</option><option value="admin-1">Administrator</option></select></label><label>Requested object<select value={invoice} onChange={event => setInvoice(event.target.value)}><option value="INV-1001">INV-1001 · User 101</option><option value="INV-1002">INV-1002 · User 202</option></select></label><label className="web-security-toggle"><input type="checkbox" checked={secure} onChange={event => setSecure(event.target.checked)}/> Enforce object ownership and role checks<small>Turn off to demonstrate a broken object-level authorization control in this toy API.</small></label></div>
+        <div className="workbench-result-card"><span className="eyebrow">SIMULATED API RESPONSE</span><div className="workbench-output"><small>HTTP STATUS</small><strong>{requestResult.status}</strong></div><strong className={requestResult.status === 200 ? "web-status-ok" : "web-status-error"}>{requestResult.status === 200 ? "REQUEST ALLOWED" : "REQUEST BLOCKED"}</strong><pre className="web-security-code">{JSON.stringify({ path: `/api/invoices/${invoice}`, principal, status: requestResult.status, body: requestResult.message }, null, 2)}</pre><p className="workbench-hint">A user being authenticated does not mean they may access every object. Check authorization on every request, using the server-side principal and object relationship.</p></div>
+      </div>}
+      {tool === "mass" && <div className="workbench-grid">
+        <div className="workbench-control-card"><span className="eyebrow">PROFILE UPDATE / TOY JSON BODY</span><label>Submitted role<select value={role} onChange={event => setRole(event.target.value)}><option value="user">user</option><option value="admin">admin</option></select></label><label>Submitted credit limit<input type="number" value={credit} onChange={event => setCredit(event.target.value)}/></label><label className="web-security-toggle"><input type="checkbox" checked={secure} onChange={event => setSecure(event.target.checked)}/> Use explicit writable-field allow-list<small>Secure mode accepts only displayName and email; privileged properties remain server-controlled.</small></label><pre className="web-security-code">{JSON.stringify({ displayName: "Taylor Updated", role, creditLimit: Number(credit) }, null, 2)}</pre></div>
+        <div className="workbench-result-card"><span className="eyebrow">RESULTING TOY PROFILE</span><pre className="web-security-code">{JSON.stringify(massResult, null, 2)}</pre><strong className={massResult.role === "admin" || massResult.creditLimit !== 100 ? "web-status-error" : "web-status-ok"}>{massResult.role === "admin" || massResult.creditLimit !== 100 ? "UNEXPECTED PRIVILEGED FIELD CHANGE" : "PRIVILEGED FIELDS UNCHANGED"}</strong><p className="workbench-hint">Bind request fields to an explicit DTO/schema. Never mass-bind sensitive properties such as role, account status, ownership or financial limits.</p></div>
+      </div>}
+      {tool === "rate" && <div className="workbench-grid"><div className="workbench-control-card"><span className="eyebrow">REQUEST BURST SIMULATOR</span><label>Requests in a 60-second window<input type="number" min="0" max="100" value={requests} onChange={event => setRequests(event.target.value)}/></label><p className="workbench-hint">Training policy: 5 requests per 60 seconds. This is a calculation only; it does not send requests.</p></div><div className="workbench-result-card"><span className="eyebrow">RATE-LIMIT DECISION</span><strong className={rateResult.allowed ? "web-status-ok" : "web-status-error"}>{rateResult.allowed ? "WITHIN LIMIT" : "THROTTLED"}</strong><div className="infra-report-metrics"><div><strong>{rateResult.remaining}</strong><small>REQUESTS REMAINING</small></div><div><strong>{rateResult.retryAfterSeconds}s</strong><small>RETRY AFTER</small></div></div><p>{rateResult.message}</p><p className="workbench-hint">Apply limits by account and sensitive action, return clear 429 responses, use suitable shared storage in distributed deployments and avoid relying only on IP addresses.</p></div></div>}
+      {tool === "ssrf" && <div className="workbench-grid"><div className="workbench-control-card"><span className="eyebrow">SERVER-SIDE FETCH POLICY</span><label>Requested hostname<input value={host} onChange={event => setHost(event.target.value)} placeholder="docs.training.test"/></label><label className="web-security-toggle"><input type="checkbox" checked={secure} onChange={event => setSecure(event.target.checked)}/> Enforce strict host allow-list<small>Strict mode permits only docs.training.test and status.training.test.</small></label><p className="workbench-hint">This checks a string against a toy policy. It does not resolve DNS, follow redirects or fetch any URL.</p></div><div className="workbench-result-card"><span className="eyebrow">FETCH POLICY RESULT</span><strong className={fetchResult.allowed ? "web-status-ok" : "web-status-error"}>{fetchResult.allowed ? "HOST ACCEPTED" : "HOST BLOCKED"}</strong><p>{fetchResult.message}</p><p className="workbench-hint">Production SSRF defences must validate URL scheme and destination IP after DNS resolution, account for IPv4/IPv6 and alternate encodings, block redirects to forbidden destinations, and enforce network egress controls.</p></div></div>}
+      {tool === "cors" && <div className="workbench-grid"><div className="workbench-control-card"><span className="eyebrow">CROSS-ORIGIN POLICY</span><label>Origin header<input value={origin} onChange={event => setOrigin(event.target.value)}/></label><label>Server policy<select value={corsPreset} onChange={event => setCorsPreset(event.target.value as "strict" | "reflect")}><option value="strict">Strict exact allow-list</option><option value="reflect">Unsafe reflect-any-origin example</option></select></label><p className="workbench-hint">The unsafe preset is a conceptual anti-pattern: it models reflecting the supplied origin without validation.</p></div><div className="workbench-result-card"><span className="eyebrow">CORS RESPONSE POLICY</span><strong className={corsResult.allowed ? "web-status-ok" : "web-status-error"}>{corsResult.allowed ? "ORIGIN ACCEPTED" : "ORIGIN REJECTED"}</strong><pre className="web-security-code">{`Access-Control-Allow-Origin: ${corsResult.header}`}</pre><p>{corsResult.message}</p><p className="workbench-hint">CORS is a browser-enforced cross-origin sharing policy, not authentication. Never use wildcard or reflected origins with credentialed sensitive APIs.</p></div></div>}
+      {tool === "methodology" && <div className="workbench-control-card"><span className="eyebrow">PROFESSIONAL ASSESSMENT WORKFLOW</span><div className="identity-kerberos-flow"><div><strong>01 · Establish authorization and scope</strong><p>Read programme rules, allowed assets, prohibited tests, rate limits, data-handling requirements and reporting channels before touching a target.</p></div><div><strong>02 · Map the application</strong><p>Identify roles, workflows, API routes, object identifiers, trust boundaries and sensitive actions using permitted passive and active methods.</p></div><div><strong>03 · Form a testable hypothesis</strong><p>State the expected control, the possible failure, the test account or role needed, and the smallest safe validation.</p></div><div><strong>04 · Validate with minimal impact</strong><p>Use only accounts and records you control or explicit programme test fixtures. Stop if real personal data or unintended impact appears.</p></div><div><strong>05 · Document reproducible evidence</strong><p>Record prerequisites, sanitized request and response, expected versus actual behavior, impact, scope and confidence.</p></div><div><strong>06 · Recommend and retest</strong><p>Explain the root cause and server-side remediation, then verify the fix within authorization.</p></div></div><h3>Finding report checklist</h3><ul><li>Clear title and affected in-scope asset</li><li>Severity rationale and realistic impact</li><li>Prerequisites and minimal reproduction steps</li><li>Sanitized evidence with secrets and personal data removed</li><li>Root cause, remediation and retest result</li></ul></div>}
+      <div className="workbench-learning"><strong>Researcher mindset</strong><p>Don't confuse a suspicious response with a vulnerability. Establish a security boundary, test the control with the least possible impact, prove the difference between expected and actual behavior, and report only what the evidence supports.</p></div>
     </div>
   );
 }
@@ -339,9 +387,9 @@ export default function LabWorkbenchPage() {
         {active === "reverse" && <ReverseEngineeringLab/>}
         {active === "memory" && <BinaryMemoryLab/>}
         {active === "forensics" && <ForensicsLab/>}
-        {active === "osint" && <OsintLab/>}\n        {active === "infrastructure" && <InfrastructureSecurityLab/>}\n        {active === "identity" && <IdentitySecurityLab/>}
+        {active === "osint" && <OsintLab/>}\n        {active === "infrastructure" && <InfrastructureSecurityLab/>}\n        {active === "identity" && <IdentitySecurityLab/>}\n        {active === "webapi" && <WebApiPenetrationLab/>}
       </div>
-      {active !== "infrastructure" && active !== "identity" && <GuidedExercisePanel key={active} exerciseId={active}/>}
+      {active !== "infrastructure" && active !== "identity" && active !== "webapi" && <GuidedExercisePanel key={active} exerciseId={active}/>}
       <div className="workbench-next-step"><div><span className="eyebrow">READY FOR A CHALLENGE?</span><strong>Practice the concept, then solve an original CTF task.</strong></div><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
     </section>
   );
