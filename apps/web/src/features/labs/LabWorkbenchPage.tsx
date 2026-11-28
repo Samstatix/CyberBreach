@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Binary, Bug, Code2, Fingerprint, Globe2, KeyRound, ShieldCheck, TerminalSquare } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, Bug, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import {
@@ -8,8 +8,9 @@ import {
 } from "./labWorkbenchLogic";
 import { checkLabAnswer, getLabHint, guidedLabExercises, type LabExerciseId } from "./guidedLabExercises";
 import { assessSessionCookie, escapeHtmlForDisplay, simulateSqlLogin, simulateWebRequest, type WebRequestMode } from "./webSecurityLabLogic";
+import { buildInfrastructureReport, evaluateFirewall, inspectTrainingHost, linuxPermissionSamples, summarizeWindowsBaseline, windowsBaseline } from "./infrastructureLabLogic";
 
-type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint";
+type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure";
 const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; description: string }> = [
   { id: "web", label: "Web security", icon: Bug, description: "Object-level authorization" },
   { id: "crypto", label: "Cryptography", icon: KeyRound, description: "Encoding and classical ciphers" },
@@ -17,6 +18,7 @@ const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; descripti
   { id: "memory", label: "Binary / Pwn", icon: TerminalSquare, description: "Memory boundaries" },
   { id: "forensics", label: "Forensics", icon: Fingerprint, description: "Log investigation" },
   { id: "osint", label: "OSINT", icon: Globe2, description: "Source verification" },
+  { id: "infrastructure", label: "Infrastructure", icon: Network, description: "Network and host hardening" },
 ];
 
 function WebSecurityLab() {
@@ -72,6 +74,55 @@ function WebSecurityLab() {
         <div className="workbench-result-card"><span className="eyebrow">SAFE TEXT PREVIEW</span><div className="web-xss-preview">{xssInput || "Your text preview appears here."}</div><p className="workbench-hint">React escapes text children by default. Do not pass untrusted strings to dangerouslySetInnerHTML. Context-appropriate output encoding and a restrictive Content Security Policy provide additional protection.</p></div>
       </div>}
       <div className="workbench-learning"><strong>Key defensive takeaway</strong><p>Enforce object-level authorization on every request, use parameterized database queries, protect session cookies, and render untrusted content as text or encode it for the correct output context.</p></div>
+    </div>
+  );
+}
+
+function InfrastructureSecurityLab() {
+  const [tool, setTool] = useState<"network" | "firewall" | "linux" | "windows" | "report">("network");
+  const [hostAddress, setHostAddress] = useState("10.20.0.10");
+  const [source, setSource] = useState("10.20.0.10");
+  const [port, setPort] = useState("5432");
+  const [protocol, setProtocol] = useState<"tcp" | "udp">("tcp");
+  const [firewallMode, setFirewallMode] = useState<"strict" | "weak">("strict");
+  const [windowsChecks, setWindowsChecks] = useState<Record<string, boolean>>(() => Object.fromEntries(windowsBaseline.map(item => [item.id, item.enabled])));
+  const host = inspectTrainingHost(hostAddress);
+  const rules = firewallMode === "strict"
+    ? [{ id: "allow-https", action: "allow" as const, protocol: "tcp" as const, port: 443, source: "any" }, { id: "deny-db", action: "deny" as const, protocol: "tcp" as const, port: 5432, source: "any" }]
+    : [{ id: "allow-all-tcp", action: "allow" as const, protocol: "tcp" as const, port: "any" as const, source: "any" }];
+  const firewallResult = evaluateFirewall(rules, protocol, Number(port), source);
+  const windowsState = windowsBaseline.map(item => ({ ...item, enabled: windowsChecks[item.id] ?? false }));
+  const windowsSummary = summarizeWindowsBaseline(windowsState);
+  const report = buildInfrastructureReport();
+  const tools = [
+    { id: "network", label: "NETWORK DISCOVERY" },
+    { id: "firewall", label: "FIREWALL RULES" },
+    { id: "linux", label: "LINUX PERMISSIONS" },
+    { id: "windows", label: "WINDOWS BASELINE" },
+    { id: "report", label: "ASSESSMENT REPORT" },
+  ] as const;
+  return (
+    <div className="workbench-module">
+      <div className="workbench-module-heading"><span className="eyebrow">INFRASTRUCTURE SECURITY / DEFENSIVE ASSESSMENT</span><h2>Understand what is exposed. Reduce what is at risk.</h2><p>Investigate a fictional network, evaluate firewall policy, audit Linux permissions and harden a Windows baseline. Everything runs against fixed training evidence inside this page.</p></div>
+      <div className="workbench-safety-note"><ShieldCheck size={17}/><span>Simulation only: no packets are sent, no real ports are scanned, and no host operating system is queried. The 10.20.0.0/24 inventory is fictional training data.</span></div>
+      <div className="web-security-tool-tabs" role="tablist" aria-label="Infrastructure security exercises">
+        {tools.map(item => <button type="button" key={item.id} role="tab" aria-selected={tool === item.id} className={tool === item.id ? "selected" : ""} onClick={() => setTool(item.id)}>{item.label}</button>)}
+      </div>
+      {tool === "network" && <div className="workbench-grid">
+        <div className="workbench-control-card"><span className="eyebrow">TRAINING INVENTORY</span><label>Choose a known host<select value={hostAddress} onChange={event => setHostAddress(event.target.value)}>{["10.20.0.10","10.20.0.20","10.20.0.30"].map(address => <option key={address} value={address}>{address}</option>)}</select></label><p className="workbench-hint">Select a host to inspect the services already present in the fictional inventory. This is not a live scan.</p><div className="workbench-output"><small>HOSTNAME</small><strong>{host?.hostname ?? "Unknown training host"}</strong></div></div>
+        <div className="workbench-result-card"><span className="eyebrow">KNOWN SERVICE INVENTORY</span>{host ? <div className="infra-service-list">{host.services.map(service => <div key={service.port}><strong>{service.port}/tcp</strong><span>{service.service}</span><small>{service.version}</small><badge color={service.port === 22 || service.port === 3389 || service.port === 5432 ? "warning" : "success"}>{service.port === 22 || service.port === 3389 || service.port === 5432 ? "REVIEW ACCESS" : "WEB SERVICE"}</badge></div>)}</div> : <p>No host found in the training inventory.</p>}</div>
+      </div>}
+      {tool === "firewall" && <div className="workbench-grid">
+        <div className="workbench-control-card"><span className="eyebrow">FIREWALL POLICY TESTER</span><label>Policy preset<select value={firewallMode} onChange={event => setFirewallMode(event.target.value as "strict" | "weak")}><option value="strict">Restricted: allow HTTPS, deny database</option><option value="weak">Weak: allow all TCP</option></select></label><label>Source address<select value={source} onChange={event => setSource(event.target.value)}><option>10.20.0.10</option><option>10.20.0.20</option><option>10.20.0.30</option><option>198.51.100.50</option></select></label><label>Protocol<select value={protocol} onChange={event => setProtocol(event.target.value as "tcp" | "udp")}><option value="tcp">TCP</option><option value="udp">UDP</option></select></label><label>Destination port<select value={port} onChange={event => setPort(event.target.value)}><option value="22">22 · SSH</option><option value="53">53 · DNS</option><option value="80">80 · HTTP</option><option value="443">443 · HTTPS</option><option value="3389">3389 · RDP</option><option value="5432">5432 · PostgreSQL</option></select></label></div>
+        <div className="workbench-result-card"><span className="eyebrow">POLICY DECISION</span><strong className={firewallResult.action === "allow" ? "web-status-error" : "web-status-ok"}>{firewallResult.action.toUpperCase()} · {firewallResult.matchedRule}</strong><p>{firewallResult.explanation}</p><div className="workbench-code-block"><small>RULE ORDER</small><code>{rules.map(rule => rule.id + ": " + rule.action.toUpperCase() + " " + rule.protocol + "/" + rule.port).join("\n")}</code></div><p className="workbench-hint">Firewall rules are evaluated in order. A broad allow rule can expose services that should remain private.</p></div>
+      </div>}
+      {tool === "linux" && <div className="workbench-control-card"><span className="eyebrow">LINUX FILE PERMISSION AUDIT</span><p className="workbench-hint">Review each fictional file's owner, group and octal mode. Identify where excessive read or write access increases risk.</p><div className="infra-permission-list">{linuxPermissionSamples.map(item => <article key={item.path}><div><code>{item.path}</code><strong> {item.mode}</strong><badge color={item.risk === "high" ? "danger" : item.risk === "medium" ? "warning" : "success"}>{item.risk.toUpperCase()}</badge></div><small>Owner: {item.owner} · Group: {item.group}</small><p>{item.explanation}</p><p><strong>Remediation:</strong> {item.recommendation}</p></article>)}</div></div>}
+      {tool === "windows" && <div className="workbench-grid">
+        <div className="workbench-control-card"><span className="eyebrow">WINDOWS SECURITY BASELINE</span><p className="workbench-hint">Toggle the controls you have verified as enabled on a fictional workstation. A checked box means the control is in place.</p>{windowsState.map(item => <label className="web-security-toggle" key={item.id}><input type="checkbox" checked={item.enabled} onChange={event => setWindowsChecks(previous => ({ ...previous, [item.id]: event.target.checked }))}/>{item.label}<small>{item.importance.toUpperCase()} PRIORITY · {item.rationale}</small></label>)}</div>
+        <div className="workbench-result-card"><span className="eyebrow">BASELINE SCORE</span><div className="workbench-output"><small>CONTROLS VERIFIED</small><strong>{windowsSummary.passed} / {windowsState.length}</strong></div><strong className={windowsSummary.failed === 0 ? "web-status-ok" : "web-status-error"}>{windowsSummary.failed} FINDINGS · {windowsSummary.high} HIGH PRIORITY</strong>{windowsSummary.findings.map(item => <p key={item.id}><strong>{item.label}</strong><br/>{item.remediation}</p>)}</div>
+      </div>}
+      {tool === "report" && <div className="workbench-control-card"><span className="eyebrow">SAMPLE ASSESSMENT / FICTIONAL EVIDENCE</span><h3>Infrastructure remediation plan</h3><div className="infra-report-metrics"><div><strong>{report.critical}</strong><small>HIGH-RISK PERMISSION ISSUES</small></div><div><strong>{windowsSummary.high}</strong><small>HIGH-PRIORITY WINDOWS GAPS</small></div><div><strong>{windowsSummary.passed}/{windowsState.length}</strong><small>WINDOWS CONTROLS VERIFIED</small></div></div><h3>Recommended actions</h3><ol>{[...report.recommendations,...windowsSummary.findings.map(item => item.remediation)].map((item,index) => <li key={index}>{item}</li>)}</ol><p className="workbench-hint">This is a training summary, not a real security certification or scan report. Validate findings on systems you own or are authorized to assess.</p></div>}
+      <div className="workbench-learning"><strong>Professional habit</strong><p>Record the asset, evidence, exposure, business impact, confidence and remediation owner. Prioritize reachable high-impact weaknesses and verify the fix rather than treating a scan result as proof of compromise.</p></div>
     </div>
   );
 }
@@ -252,7 +303,7 @@ export default function LabWorkbenchPage() {
         {active === "reverse" && <ReverseEngineeringLab/>}
         {active === "memory" && <BinaryMemoryLab/>}
         {active === "forensics" && <ForensicsLab/>}
-        {active === "osint" && <OsintLab/>}
+        {active === "osint" && <OsintLab/>}\n        {active === "infrastructure" && <InfrastructureSecurityLab/>}
       </div>
       <GuidedExercisePanel key={active} exerciseId={active}/>
       <div className="workbench-next-step"><div><span className="eyebrow">READY FOR A CHALLENGE?</span><strong>Practice the concept, then solve an original CTF task.</strong></div><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
