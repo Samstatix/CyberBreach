@@ -147,7 +147,7 @@ export default function CyroAssistant() {
         <footer className="cyro-footer">CYRO can make mistakes. Never run commands or test systems unless you understand the risks and have permission.</footer>
       </section>}
       <button type="button" className="cyro-launcher" onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-label={open ? "Close CYRO assistant" : "Open CYRO assistant"}>
-        {open ? <X size={21}/> : <MessageCircle size={21}/>}<span>{open ? "CLOSE CYRO" : "ASK CYRO"}</span>
+        {open ? <X size={21}/> : !logoFailed ? <img className="cyro-launcher-logo" src="/cyro-logo.png" alt="" onError={() => setLogoFailed(true)} /> : <MessageCircle size={21}/>}<span>{open ? "CLOSE CYRO" : "ASK CYRO"}</span>
       </button>
     </div>
   );
