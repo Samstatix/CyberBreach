@@ -38,6 +38,7 @@ on:
       - phase-30/release-readiness
       - phase-33-ctf-expansion
       - phase-34-practical-linux-network-labs
+      - phase-35-web-security-training-environment
   pull_request:
     branches:
       - main
