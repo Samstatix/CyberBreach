@@ -17,7 +17,8 @@ The project is developed in this repository as an independent React application 
 - **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
 - **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
 - **Competitions** — register for scheduled individual or team CTF events and compete using verified challenge solves.
-- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.\n- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
+- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.
+- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
 
 CyberBreach is intended for a broad audience, from people with no prior cybersecurity experience to experienced learners. Learning content and challenges are designed to be free, without paid challenge advantages or premium-only learning tiers.
 
@@ -82,7 +83,11 @@ npm run build
 
 The production build is generated in `apps/web/dist`. The build also emits `apps/web/dist/cyberbreach.integration.css` for the future CollabCircle Next.js integration.
 
-## Release readiness\n\nBefore production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.\n\n## Deploy as a browser website on Vercel
+## Release readiness
+
+Before production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.
+
+## Deploy as a browser website on Vercel
 
 The repository includes a `vercel.json` configuration for deploying the active Vite application from the repository root.
 
