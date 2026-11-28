@@ -28,18 +28,18 @@ export default function AppShell() {
           <div><strong>CYBERBREACH</strong><span>BY COLLABCIRCLE</span></div>
         </div>
         <div className="nav-caption">TRAINING ENVIRONMENT</div>
-        <nav className="navigation" aria-label="Main navigation">
+        <nav id="cyberbreach-main-navigation" className="navigation" aria-label="Main navigation">
           {links.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} onClick={() => setOpen(false)} className={({ isActive }) => "nav-link " + (isActive ? "active" : "")}>
               <Icon size={17} strokeWidth={1.8} /><span>{label}</span>
             </NavLink>
           ))}
         </nav>
-        <div className="sidebar-foot"><span className="online-dot" /> SYSTEM ONLINE <small>PLATFORM BUILD 0.4</small></div>
+        <div className="sidebar-foot">CYBERSECURITY TRAINING <small>{import.meta.env.MODE.toUpperCase()} BUILD</small></div>
       </aside>
       <div className="main-column">
         <header className="topbar">
-          <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation"><Menu size={20} /></button>
+          <button type="button" className="mobile-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation" aria-expanded={open} aria-controls="cyberbreach-main-navigation"><Menu size={20} /></button>
           <div className="breadcrumb"><span>COLLABCIRCLE</span><b>/</b> CYBERSECURITY DEPARTMENT</div>
           <div className="topbar-actions">
             <Link className="player-progress-link" to="/progression" aria-label={"Level " + progress.level + ", " + progress.rank + ", " + progress.totalXp + " XP"}>
@@ -47,7 +47,7 @@ export default function AppShell() {
               <span className="player-progress-copy"><strong>{progress.rank}</strong><small>{progress.totalXp.toLocaleString()} XP</small></span>
               <Trophy size={15}/>
             </Link>
-            <div className="topbar-status"><span className="online-dot" /> DEVELOPMENT ENVIRONMENT</div>
+            <div className="topbar-status">{import.meta.env.MODE.toUpperCase()} BUILD</div>
             <Link className="account-link" to="/account"><UserRound size={15}/><span>{loading ? "CHECKING…" : user ? "MY ACCOUNT" : "SIGN IN"}</span></Link>
           </div>
         </header>
