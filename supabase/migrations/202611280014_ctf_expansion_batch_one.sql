@@ -253,7 +253,7 @@ Rule fragments:
 The pointer value did not change when the object was released.
 
 Task:
-Order the rule fragments 01–03 and join with underscores. Submit the resulting memory-safety lesson inside CB{...}.
+Order the rule fragments 01–03 and join with underscores. Submit the safe lifetime-management rule inside CB{...}.
 
 Safety boundary:
 Static allocator timeline only. No heap manipulation or executable exploit is performed.', 'hard', 350, 70, array['binary-exploitation','use-after-free','memory-safety']::text[], array['Pointers and references','Allocation and release','Object lifetime']::text[], 'published', '["A pointer''s numeric value can remain unchanged even when the object it once referenced no longer exists.","The allocator reuses the same slot for a different object.","The safe rule concerns ownership and object lifetime before reuse."]'::jsonb
