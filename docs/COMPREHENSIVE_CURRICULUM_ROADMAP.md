@@ -74,6 +74,10 @@ These are programme targets, not claims about what is already available.
 
 Content should be released in reviewed batches. A smaller number of excellent, tested exercises is preferable to a large catalogue of broken or repetitive challenges.
 
+## Phase 34 — Practical Linux and network investigation labs
+
+The Linux browser simulator expands from four to seven scored investigations. New allow-listed commands are `grep TEXT FILE` (literal substring matching against bundled evidence only) and `dig HOSTNAME` (a fixed training DNS zone only). New exercises cover repeated DNS failures, CNAME resolution and correlation of repeated HTTP 401 responses. The simulator must never invoke a real shell, process, filesystem, DNS resolver or network request. Task answers remain server-side and are provisioned with the existing private-content loader.
+
 ## CTF expansion policy
 
 The current six CTF categories are a starting point. Add challenges in balanced batches across web/API, cryptography, reverse engineering, binary exploitation, forensics and OSINT/misc. Later, consider dedicated cloud, identity, wireless/mobile and secure-code-review categories after reviewing the category model, database constraints, UI, tests and migration strategy.
