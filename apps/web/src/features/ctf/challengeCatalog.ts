@@ -581,7 +581,6 @@ export const challengeCatalog: Challenge[] = [
         "object-authorization",
         "multi-tenant"
       ],
-      "reflection": "Why must ownership be checked on the server after the object is loaded?"
     },
     {
       "id": "a3c8e1f7-2d94-4b60-8a15-6e0f9c2d7402",
@@ -612,7 +611,6 @@ export const challengeCatalog: Challenge[] = [
         "origin-validation",
         "code-review"
       ],
-      "reflection": "Which URL components are part of an origin, and why is substring matching unsafe?"
     },
     {
       "id": "c4d7a2e9-5b31-48f0-9c62-7a1e3d8b5403",
@@ -642,7 +640,6 @@ export const challengeCatalog: Challenge[] = [
         "nonce-reuse",
         "stream-ciphers"
       ],
-      "reflection": "Why can nonce reuse be catastrophic even when the key itself remains secret?"
     },
     {
       "id": "d5e8b3f0-6c42-49a1-8d73-8b2f4e9c6504",
@@ -673,7 +670,6 @@ export const challengeCatalog: Challenge[] = [
         "integrity",
         "secure-error-handling"
       ],
-      "reflection": "What can go wrong if an application uses plaintext before the authentication tag has been verified?"
     },
     {
       "id": "e6f9c4a1-7d53-40b2-9e84-9c3a5f0d7605",
@@ -704,7 +700,6 @@ export const challengeCatalog: Challenge[] = [
         "control-flow",
         "static-analysis"
       ],
-      "reflection": "Why can a control-flow graph be more informative than a list of extracted strings?"
     },
     {
       "id": "f7a0d5b2-8e64-41c3-a095-ad4b6e1e8706",
@@ -735,7 +730,6 @@ export const challengeCatalog: Challenge[] = [
         "bitwise",
         "program-analysis"
       ],
-      "reflection": "Why must inverse operations be applied in the reverse order of the original transformation?"
     },
     {
       "id": "08b1e6c3-9f75-42d4-b1a6-be5c7f2f9807",
@@ -766,7 +760,6 @@ export const challengeCatalog: Challenge[] = [
         "buffer-overflow",
         "secure-coding"
       ],
-      "reflection": "Why does checking the length after a copy fail to prevent a buffer overflow?"
     },
     {
       "id": "19c2f7d4-a086-43e5-c2b7-cf6d803a0918",
@@ -797,7 +790,6 @@ export const challengeCatalog: Challenge[] = [
         "use-after-free",
         "memory-safety"
       ],
-      "reflection": "Why is checking whether a pointer is non-null insufficient to prove that the referenced object is still alive?"
     },
     {
       "id": "2ad3f8e5-b197-44f6-d3c8-d07e914b1a29",
@@ -828,7 +820,6 @@ export const challengeCatalog: Challenge[] = [
         "chain-of-custody",
         "evidence-integrity"
       ],
-      "reflection": "What assurance does hashing provide, and what does it not prove about who handled the evidence?"
     },
     {
       "id": "3be409f6-c2a8-45a7-e4d9-e18f025c2b3a",
@@ -860,7 +851,6 @@ export const challengeCatalog: Challenge[] = [
         "pcap",
         "sequence-reassembly"
       ],
-      "reflection": "Which additional endpoint or network evidence would help distinguish benign DNS bursts from possible data exfiltration?"
     },
     {
       "id": "4cf510a7-d3b9-46b8-f8ea-f290136d3c4b",
@@ -891,7 +881,6 @@ export const challengeCatalog: Challenge[] = [
         "source-verification",
         "corroboration"
       ],
-      "reflection": "Why can two websites repeating the same claim still count as only one underlying source?"
     },
     {
       "id": "5df621b8-e4ca-47c9-09fb-a301247e4d5c",
@@ -922,7 +911,6 @@ export const challengeCatalog: Challenge[] = [
         "metadata-correlation",
         "artifact-identity"
       ],
-      "reflection": "Why is a cryptographic digest or immutable artifact ID more reliable than a version label for matching files?"
     }
   ]
 ];
