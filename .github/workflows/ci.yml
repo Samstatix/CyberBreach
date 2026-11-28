@@ -37,6 +37,7 @@ on:
       - phase-29/ollama-runtime-reliability
       - phase-30/release-readiness
       - phase-33-ctf-expansion
+      - phase-34-practical-linux-network-labs
   pull_request:
     branches:
       - main
