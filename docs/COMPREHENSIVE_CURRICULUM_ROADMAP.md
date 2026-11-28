@@ -74,6 +74,12 @@ These are programme targets, not claims about what is already available.
 
 Content should be released in reviewed batches. A smaller number of excellent, tested exercises is preferable to a large catalogue of broken or repetitive challenges.
 
+## Phase 38 — Web and API penetration testing mastery
+
+The workbench adds a dedicated application-security module with six interactive exercises: object-level authorization/IDOR using fictional invoice records and roles; mass-assignment behavior compared with explicit writable-field allow-lists; deterministic API rate-limit evaluation; SSRF destination-policy concepts using a fixed host allow-list (no DNS or fetch); exact-origin CORS policy evaluation; and a professional authorized-testing workflow covering scope, mapping, hypotheses, minimal-impact validation, evidence, remediation and retesting. All exercises are pure local simulations. No HTTP requests, real URLs, DNS lookups, credentials or external targets are contacted. Unit tests cover ownership enforcement, authentication requirements, mass-assignment controls, rate-limit thresholds, SSRF policy decisions and exact-origin CORS behavior.
+
+Curriculum extension: learners should progress from HTTP and browser fundamentals to authentication, authorization, input handling, API business logic, access-control testing, vulnerability validation and professional reporting. Real tooling practice belongs in provider-hosted or self-contained targets with explicit written authorization and documented scope.
+
 ## Phase 37 — Identity and Active Directory security
 
 The workbench adds a fictional enterprise directory module with six learning views: an identity and organizational-unit explorer; group-based resource authorization with disabled-account enforcement; a local-only password-policy checker; synthetic identity event review with deterministic service-account and privileged-group-change signals; a directory hardening baseline; and a conceptual Kerberos authentication flow explainer. Fixtures contain fictional users, groups, resources and events only. Password input is evaluated in memory by pure local code and is not transmitted or persisted. No Active Directory, domain controller, KDC or authentication service is contacted. Tests cover account state, group authorization, password policy, anomaly detection and baseline summaries.
