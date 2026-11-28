@@ -7,7 +7,6 @@ import { usePlayerProgress } from "../progression/progressionService";
 import { completeLabTask, syncGuestLabTasks } from "../../lib/labTaskProgress";
 import type { LabTaskResult } from "../../lib/labTaskProgress";
 import { findSimulatedMatches, getSimulatedDnsAnswer } from "./terminalSimulatorLogic";
-import { findSimulatedMatches, getSimulatedDnsAnswer } from "./terminalSimulatorLogic";
 
 type LineKind = "command" | "output" | "error";
 type TerminalLine = { id: number; kind: LineKind; text: string };
