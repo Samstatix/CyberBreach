@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import {
   assessBuffer, decodeBase64, decodeCaesarCipher, forensicEvents,
-  simulateInvoiceRequest, summarizeFailedLogins,
+  summarizeFailedLogins,
 } from "./labWorkbenchLogic";
 import { checkLabAnswer, getLabHint, guidedLabExercises, type LabExerciseId } from "./guidedLabExercises";
 import { assessSessionCookie, escapeHtmlForDisplay, simulateSqlLogin, simulateWebRequest, type WebRequestMode } from "./webSecurityLabLogic";
