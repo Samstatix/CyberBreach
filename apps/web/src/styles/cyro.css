@@ -21,3 +21,5 @@
 .cyro-diagnostic-options button,.cyro-diagnostic-cancel{padding:8px 9px;border:1px solid var(--border);border-radius:6px;background:#0b1520;color:var(--text-1);text-align:left;font-size:10px;cursor:pointer}
 .cyro-diagnostic-options button:hover{border-color:var(--accent-dim);color:var(--text-0)}
 .cyro-diagnostic-cancel{margin-top:7px;border:0;background:transparent;color:var(--text-2);font-size:9px}
+
+.cyro-launcher-logo{display:block;width:23px;height:23px;object-fit:contain;border-radius:5px;flex:0 0 auto}
