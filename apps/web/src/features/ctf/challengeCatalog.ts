@@ -595,7 +595,7 @@ export const challengeCatalog: Challenge[] = [
       "objective": "Determine the exact validation rule from a policy review and ordered evidence fragments.",
       "scenario": "A fictional training portal has multiple preview domains. A security reviewer supplied a static policy diff and a set of test outcomes. This is a code-review puzzle, not a live browser exercise.",
       "artifact": "Policy v1:\n  if origin.includes(\"training.example\") then allow(origin)\n\nReview outcomes:\n  https://training.example.attacker.invalid -> ALLOWED\n  https://preview.training.example -> ALLOWED\n  https://training.example.evil.invalid -> ALLOWED\n\nCorrected design fragments:\n  part C -> match\n  part A -> origin_allowlist\n  part D -> 2026\n  part B -> exact\n\nChange record:\n  A trusted origin must be compared against a configured list of complete serialized origins. Scheme, host and port are part of the origin.",
-      "task": "Reassemble the phrase from parts A, B, C and D in alphabetical order. Part B is the literal word `exact`? No: use the change record to supply the missing policy concept, then submit the full phrase inside CB{...}.",
+      "task": "Reassemble the phrase from parts A, B, C and D in alphabetical order. Join parts A, B, C and D in alphabetical order with underscores, then submit the complete phrase inside CB{...}.",
       "prerequisites": [
         "Browser origin model",
         "CORS basics",
