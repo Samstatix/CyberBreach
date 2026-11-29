@@ -11,7 +11,6 @@ export default function WirelessMobileIotLab() {
   const bleResult = assessBlePairing(ble);
   const [firmware, setFirmware] = useState({ versionCurrent: false, signatureVerified: false, secureBoot: false, debugInterfaceLocked: false, secretsInImage: true });
   const firmwareResult = assessFirmware(firmware);
-  const toggle = <T extends Record<string, boolean>>(setter: (fn: (current: T) => T) => void, key: keyof T, value: boolean) => setter(current => ({ ...current, [key]: value }));
   const checklist = (items: Array<{key:string;label:string;checked:boolean;change:(value:boolean)=>void}>) => items.map(item => <label className="web-security-toggle" key={item.key}><input type="checkbox" checked={item.checked} onChange={event=>item.change(event.target.checked)}/>{item.label}</label>);
   const score = (title:string,status:string,findings:string[],scoreValue?:number) => <div className="workbench-result-card"><span className="eyebrow">{title}</span><strong className={findings.length ? "web-status-error" : "web-status-ok"}>{status}{scoreValue === undefined ? "" : ` · ${scoreValue}/5`}</strong>{findings.length ? findings.map((finding,index)=><p key={index}>{finding}</p>) : <p>No modeled findings. Continue with a real security review in an authorized environment.</p>}</div>;
   return <div className="workbench-module">
