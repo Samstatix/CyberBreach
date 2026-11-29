@@ -259,3 +259,8 @@ Cyber Labs adds a synthetic malware-analysis workbench with three fictional PE32
 ## Phase 54 — Digital Forensics & Incident Investigation
 
 Cyber Labs adds a fictional workstation incident investigation. Learners correlate a unified event timeline, review filesystem and Windows Registry artefacts, reconstruct a process tree, inspect synthetic DNS/proxy and memory-region summaries, complete a four-question forensic reasoning check, and maintain an evidence register with collector, source, time, status and SHA-256 format validation. A case report combines the timeline, register and analyst notes. The case is entirely synthetic: no disk or memory image is loaded, no file carving or recovery is performed, and evidence hashes are not computed or verified. The module teaches evidence integrity and investigative reasoning without representing itself as a forensic acquisition tool.
+
+
+## Phase 55 — Enterprise Incident Response & SOC
+
+Cyber Labs adds an offline enterprise SOC tabletop workbench with four fictional incidents: ransomware affecting a finance file server, executive mailbox phishing and suspected token misuse, unusual cloud storage access, and endpoint persistence. Learners prioritise an incident queue, review evidence timelines and business impact, select phase-specific response actions, receive transparent decision feedback, advance through a constrained incident lifecycle, assess training severity using an explainable rubric, and generate a structured incident report. A six-stage response playbook covers preparation, identification, containment, eradication, recovery and lessons learned. No live accounts, endpoints, cloud resources, mailboxes, SIEM or EDR services are accessed; actions only affect local training state.
