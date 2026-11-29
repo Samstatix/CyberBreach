@@ -19,7 +19,7 @@ export function reviewLinuxServices(services: LinuxService[]) {
   return { findings: [...findings, ...exposed], unnecessaryEnabled: findings.length, unnecessaryExposed: exposed.length };
 }
 
-export type SshProfile = { passwordAuthentication: boolean; rootLogin: boolean; permitEmptyPasswords: boolean; allowUsersRestricted: boolean; protocol: 2 };
+export type SshProfile = { passwordAuthentication: boolean; rootLogin: boolean; permitEmptyPasswords: boolean; allowUsersRestricted: boolean; protocol: number };
 export function assessSshConfiguration(profile: SshProfile) {
   const findings: string[] = [];
   if (profile.passwordAuthentication) findings.push("Password authentication is enabled; prefer managed keys or an approved stronger authentication flow.");
