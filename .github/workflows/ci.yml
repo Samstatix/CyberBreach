@@ -48,10 +48,12 @@ on:
       - phase-42-47-professional-cyber-pathways
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
+      - phase-50-professional-mission-engine
   pull_request:
     branches:
       - main
       - phase-48-professional-learning-engine
+      - phase-49-interactive-practical-labs
   workflow_dispatch:
 
 permissions:
