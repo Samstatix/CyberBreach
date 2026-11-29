@@ -13,8 +13,9 @@ import { assessPasswordPolicy, detectIdentityAnomalies, directoryBaseline, direc
 import { evaluateCors, evaluateRateLimit, evaluateUrlFetch, simulateApiRequest, simulateMassAssignment } from "./webApiLabLogic";
 import CloudSecurityLab from "./CloudSecurityLab";
 import WirelessMobileIotLab from "./WirelessMobileIotLab";
+import AdvancedOsSecurityLab from "./AdvancedOsSecurityLab";
 
-type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity" | "webapi" | "cloud" | "wireless";
+type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity" | "webapi" | "cloud" | "wireless" | "advanced-os";
 const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; description: string }> = [
   { id: "web", label: "Web security", icon: Bug, description: "Object-level authorization" },
   { id: "crypto", label: "Cryptography", icon: KeyRound, description: "Encoding and classical ciphers" },
@@ -27,6 +28,7 @@ const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; descripti
   { id: "webapi", label: "Web & API testing", icon: Waypoints, description: "Authorized application assessment" },
   { id: "cloud", label: "Cloud & containers", icon: Cloud, description: "IAM, storage and workload hardening" },
   { id: "wireless", label: "Wireless, mobile & IoT", icon: Wifi, description: "Wi-Fi, app and device security" },
+  { id: "advanced-os", label: "Advanced Linux & Windows", icon: TerminalSquare, description: "Privilege, services, events and hardening" },
 ];
 
 function WebSecurityLab() {
@@ -377,7 +379,7 @@ export default function LabWorkbenchPage() {
       <Link className="back-link" to="/labs"><ArrowLeft size={14}/> BACK TO CYBER LABS</Link>
       <div className="eyebrow">CYBER LABS / MULTI-DISCIPLINE WORKBENCH</div>
       <h1>Learn by testing ideas.</h1>
-      <p className="section-description">Eleven safe, interactive practice rooms. Change an input, observe the result and understand the security concept before you take on a harder CTF challenge.</p>
+      <p className="section-description">Twelve safe, interactive practice rooms. Change an input, observe the result and understand the security concept before you take on a harder CTF challenge.</p>
       <div className="workbench-safety-note"><ShieldCheck size={17}/><span>All evidence and systems here are fictional simulations. No real targets, files, accounts or host commands are used. These practice rooms do not award competitive CTF points.</span></div>
       <div className="workbench-tabs" aria-label="Choose a practice room">
         {modules.map((module) => {
@@ -396,9 +398,9 @@ export default function LabWorkbenchPage() {
         {active === "identity" && <IdentitySecurityLab/>}
         {active === "webapi" && <WebApiPenetrationLab/>}
         {active === "cloud" && <CloudSecurityLab/>}
-        {active === "wireless" && <WirelessMobileIotLab/>}
+        {active === "wireless" && <WirelessMobileIotLab/>}\n        {active === "advanced-os" && <AdvancedOsSecurityLab/>}
       </div>
-      {active !== "infrastructure" && active !== "identity" && active !== "webapi" && active !== "cloud" && active !== "wireless" && <GuidedExercisePanel key={active} exerciseId={active}/>}
+      {active !== "infrastructure" && active !== "identity" && active !== "webapi" && active !== "cloud" && active !== "wireless" && active !== "advanced-os" && <GuidedExercisePanel key={active} exerciseId={active}/>}
       <div className="workbench-next-step"><div><span className="eyebrow">READY FOR A CHALLENGE?</span><strong>Practice the concept, then solve an original CTF task.</strong></div><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
     </section>
   );
