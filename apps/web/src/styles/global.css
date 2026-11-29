@@ -213,3 +213,53 @@ button { font: inherit; }
 .coverage-status.partial { color:var(--warning); background:rgba(210,150,50,.1); }
 .coverage-status.gap { color:var(--danger); background:rgba(220,70,70,.1); }
 @media(max-width:700px){.hunt-case-selector{grid-template-columns:1fr;}.threat-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.threat-event-table article{grid-template-columns:1fr 1fr;}.threat-event-table article > div:last-of-type{grid-column:1/-1;}}
+
+
+/* Phase 53 — Malware Analysis & Reverse Engineering */
+.malware-sample-selector { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:16px 0; }
+.malware-sample-selector button { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:13px; border:1px solid var(--border); border-radius:10px; background:var(--surface); color:var(--text); text-align:left; cursor:pointer; }
+.malware-sample-selector button.selected { border-color:var(--accent); background:rgba(75,145,255,.07); }
+.malware-sample-selector button > span,.malware-format-tag { padding:4px 6px; border-radius:4px; background:var(--surface-raised); color:var(--accent); font:9px var(--font-mono); }
+.malware-sample-selector strong { font-size:12px; }
+.malware-sample-selector small { color:var(--text-muted); font-size:10px; }
+.malware-sample-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin:18px 0 12px; }
+.malware-sample-heading h2 { margin:6px 0; font-size:20px; }
+.malware-sample-heading p { margin:0; color:var(--text-muted); font-size:12px; line-height:1.5; }
+.malware-metadata-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin:14px 0; }
+.malware-metadata-grid > div { display:flex; flex-direction:column; gap:6px; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.malware-metadata-grid span { color:var(--text-muted); font:9px var(--font-mono); }
+.malware-metadata-grid strong { color:var(--text); font:13px var(--font-mono); overflow-wrap:anywhere; }
+.malware-tabs { display:flex; flex-wrap:wrap; }
+.malware-tabs button { display:flex; align-items:center; gap:7px; }
+.malware-panel-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; align-items:start; }
+.malware-full-width { grid-column:1/-1; }
+.malware-definition-list { display:grid; grid-template-columns:1fr; gap:6px; margin:0; }
+.malware-definition-list dt { color:var(--text-muted); font:9px var(--font-mono); }
+.malware-definition-list dd { margin:0 0 8px; color:var(--text); font:11px/1.5 var(--font-mono); overflow-wrap:anywhere; }
+.malware-signal-row { padding:12px 0; border-bottom:1px solid var(--border); }
+.malware-signal-row:last-child { border-bottom:0; }
+.malware-signal-row > div { display:flex; justify-content:space-between; gap:10px; }
+.malware-signal-row strong { color:var(--text); font-size:12px; }
+.malware-signal-row span { color:var(--accent); font:10px var(--font-mono); }
+.malware-signal-row p { margin:7px 0 0; color:var(--text-muted); font-size:11px; line-height:1.5; }
+.malware-table { overflow:hidden; border:1px solid var(--border); border-radius:9px; }
+.malware-table-row { display:grid; grid-template-columns:.65fr 1.2fr .8fr .7fr; gap:8px; padding:12px; border-bottom:1px solid var(--border); align-items:center; }
+.malware-table-row:last-child { border-bottom:0; }
+.malware-table-row.header { color:var(--text-muted); font:9px var(--font-mono); background:var(--surface-raised); }
+.malware-table-row strong,.malware-table-row span { color:var(--text); font:10px var(--font-mono); overflow-wrap:anywhere; }
+.malware-table-row p { grid-column:1/-1; margin:0; color:var(--text-muted); font-size:11px; line-height:1.5; }
+.malware-token-list { display:flex; flex-wrap:wrap; gap:8px; }
+.malware-token-list code { max-width:100%; overflow-wrap:anywhere; padding:7px 9px; border:1px solid var(--border); border-radius:6px; background:var(--surface-raised); color:var(--text); font:10px var(--font-mono); }
+.malware-indicator-list { display:grid; gap:8px; }
+.malware-indicator-list > div { display:grid; grid-template-columns:65px 1fr auto; gap:10px; align-items:center; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.malware-indicator-list span,.malware-indicator-list small { color:var(--text-muted); font:9px var(--font-mono); }
+.malware-indicator-list code { color:var(--text); font:11px var(--font-mono); overflow-wrap:anywhere; }
+.malware-timeline { display:grid; }
+.malware-timeline article { display:grid; grid-template-columns:75px 1fr; gap:12px; padding:15px 0; border-bottom:1px solid var(--border); }
+.malware-timeline article:last-child { border-bottom:0; }
+.malware-timeline-time { color:var(--accent); font:10px var(--font-mono); }
+.malware-timeline article > div > div { display:flex; justify-content:space-between; gap:10px; }
+.malware-timeline article strong { color:var(--text); font-size:12px; text-transform:capitalize; }
+.malware-timeline article small { display:block; margin-top:5px; color:var(--text-muted); font:9px var(--font-mono); }
+.malware-timeline article p { margin:7px 0 0; color:var(--text-muted); font-size:11px; line-height:1.5; }
+@media(max-width:720px){.malware-sample-selector{grid-template-columns:1fr;}.malware-metadata-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.malware-panel-grid{grid-template-columns:1fr;}.malware-full-width{grid-column:auto;}.malware-table-row{grid-template-columns:.7fr 1fr;}.malware-table-row.header span:nth-child(n+3){display:none;}.malware-indicator-list > div{grid-template-columns:55px 1fr;}.malware-indicator-list small{grid-column:2;}}
