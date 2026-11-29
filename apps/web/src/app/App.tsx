@@ -16,6 +16,7 @@ const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
 const PurpleTeamOperationsPage=lazy(()=>import("../features/labs/PurpleTeamOperationsPage"));
+const ThreatHuntingEngineeringPage=lazy(()=>import("../features/labs/ThreatHuntingEngineeringPage"));
 const AccountPage=lazy(()=>import("../features/auth/AccountPage"));
 const OperationsPage=lazy(()=>import("../features/operations/OperationsPage"));
 const CommunityPage=lazy(()=>import("../features/community/CommunityPage"));
@@ -42,6 +43,7 @@ export default function App(){
   <Route path="labs/missions" element={<InteractiveMissionPage/>}/>
   <Route path="labs/professional-missions" element={<ProfessionalMissionEnginePage/>}/>
   <Route path="labs/purple-team" element={<PurpleTeamOperationsPage/>}/>
+  <Route path="labs/threat-hunting" element={<ThreatHuntingEngineeringPage/>}/>
   <Route path="labs/workbench" element={<LabWorkbenchPage/>}/>
   <Route path="progression" element={<ProgressionPage/>}/>
   <Route path="community" element={<CommunityPage/>}/>
