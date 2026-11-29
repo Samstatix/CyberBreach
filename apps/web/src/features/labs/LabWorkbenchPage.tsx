@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Binary, Bug, Cloud, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare, Users, Waypoints, Wifi } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, Bug, Cloud, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare, Users, Waypoints, Wifi, GraduationCap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import {
@@ -14,8 +14,9 @@ import { evaluateCors, evaluateRateLimit, evaluateUrlFetch, simulateApiRequest, 
 import CloudSecurityLab from "./CloudSecurityLab";
 import WirelessMobileIotLab from "./WirelessMobileIotLab";
 import AdvancedOsSecurityLab from "./AdvancedOsSecurityLab";
+import ProfessionalPathwaysLab from "./ProfessionalPathwaysLab";
 
-type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity" | "webapi" | "cloud" | "wireless" | "advanced-os";
+type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity" | "webapi" | "cloud" | "wireless" | "advanced-os" | "professional-pathways";
 const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; description: string }> = [
   { id: "web", label: "Web security", icon: Bug, description: "Object-level authorization" },
   { id: "crypto", label: "Cryptography", icon: KeyRound, description: "Encoding and classical ciphers" },
@@ -29,6 +30,7 @@ const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; descripti
   { id: "cloud", label: "Cloud & containers", icon: Cloud, description: "IAM, storage and workload hardening" },
   { id: "wireless", label: "Wireless, mobile & IoT", icon: Wifi, description: "Wi-Fi, app and device security" },
   { id: "advanced-os", label: "Advanced Linux & Windows", icon: TerminalSquare, description: "Privilege, services, events and hardening" },
+  { id: "professional-pathways", label: "Professional pathways 42–47", icon: GraduationCap, description: "Research, SOC, bug bounty and capstone" },
 ];
 
 function WebSecurityLab() {
@@ -379,7 +381,7 @@ export default function LabWorkbenchPage() {
       <Link className="back-link" to="/labs"><ArrowLeft size={14}/> BACK TO CYBER LABS</Link>
       <div className="eyebrow">CYBER LABS / MULTI-DISCIPLINE WORKBENCH</div>
       <h1>Learn by testing ideas.</h1>
-      <p className="section-description">Twelve safe, interactive practice rooms. Change an input, observe the result and understand the security concept before you take on a harder CTF challenge.</p>
+      <p className="section-description">Thirteen safe, interactive practice rooms, including six professional learning tracks. Change an input, observe the result and understand the security concept before you take on a harder CTF challenge.</p>
       <div className="workbench-safety-note"><ShieldCheck size={17}/><span>All evidence and systems here are fictional simulations. No real targets, files, accounts or host commands are used. These practice rooms do not award competitive CTF points.</span></div>
       <div className="workbench-tabs" aria-label="Choose a practice room">
         {modules.map((module) => {
@@ -398,9 +400,11 @@ export default function LabWorkbenchPage() {
         {active === "identity" && <IdentitySecurityLab/>}
         {active === "webapi" && <WebApiPenetrationLab/>}
         {active === "cloud" && <CloudSecurityLab/>}
-        {active === "wireless" && <WirelessMobileIotLab/>}\n        {active === "advanced-os" && <AdvancedOsSecurityLab/>}
+        {active === "wireless" && <WirelessMobileIotLab/>}
+        {active === "advanced-os" && <AdvancedOsSecurityLab/>}
+        {active === "professional-pathways" && <ProfessionalPathwaysLab/>}
       </div>
-      {active !== "infrastructure" && active !== "identity" && active !== "webapi" && active !== "cloud" && active !== "wireless" && active !== "advanced-os" && <GuidedExercisePanel key={active} exerciseId={active}/>}
+      {active !== "infrastructure" && active !== "identity" && active !== "webapi" && active !== "cloud" && active !== "wireless" && active !== "advanced-os" && active !== "professional-pathways" && <GuidedExercisePanel key={active} exerciseId={active}/>}
       <div className="workbench-next-step"><div><span className="eyebrow">READY FOR A CHALLENGE?</span><strong>Practice the concept, then solve an original CTF task.</strong></div><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
     </section>
   );
