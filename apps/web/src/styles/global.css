@@ -171,3 +171,45 @@ button { font: inherit; }
 .purple-score-line span { color:var(--text-muted); text-align:right; }
 @media(max-width:900px){.purple-team-grid{grid-template-columns:1fr;}}
 @media(max-width:620px){.purple-phase-strip{grid-template-columns:1fr;}.purple-score-line{flex-direction:column;}.purple-score-line span{text-align:left;}}
+
+
+/* Phase 52 — Threat Hunting & Detection Engineering */
+.threat-stats,.coverage-summary { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin:16px 0; }
+.threat-stats > div,.coverage-summary > div { display:flex; flex-direction:column; gap:5px; padding:13px; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+.threat-stats strong,.coverage-summary strong { font:22px var(--font-mono); color:var(--text); }
+.threat-stats span,.coverage-summary span { font:9px var(--font-mono); letter-spacing:.5px; color:var(--text-muted); }
+.threat-tabs { display:flex; flex-wrap:wrap; }
+.threat-tabs button { display:flex; align-items:center; gap:8px; }
+.hunt-case-selector { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:14px 0; }
+.hunt-case-selector button { display:flex; flex-direction:column; gap:7px; padding:12px; text-align:left; border:1px solid var(--border); border-radius:9px; background:var(--surface); color:var(--text); cursor:pointer; }
+.hunt-case-selector button.selected { border-color:var(--accent); background:rgba(75,145,255,.07); }
+.hunt-case-selector strong { font-size:12px; }
+.hunt-case-selector small { color:var(--text-muted); font-size:10px; line-height:1.45; }
+.threat-code-editor { display:block; width:100%; margin:8px 0 12px; padding:14px; border:1px solid var(--border); border-radius:9px; background:var(--surface-raised); color:var(--text); font:12px/1.65 var(--font-mono); tab-size:2; }
+.threat-code-editor:focus { outline:2px solid var(--accent); outline-offset:2px; }
+.threat-query-help { margin:8px 0 14px; color:var(--text-muted); font-size:11px; line-height:1.8; }
+.threat-query-help code { padding:3px 5px; border-radius:4px; background:var(--surface-raised); color:var(--text); }
+.threat-event-table { overflow:hidden; margin:16px 0; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+.threat-table-heading { display:flex; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--border); font:10px var(--font-mono); color:var(--text-muted); }
+.threat-event-table article { display:grid; grid-template-columns:1fr 1fr auto; gap:8px 14px; padding:12px 14px; border-bottom:1px solid var(--border); }
+.threat-event-table article:last-child { border-bottom:0; }
+.threat-event-table article > div { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.threat-event-table article strong { font:11px var(--font-mono); color:var(--text); }
+.threat-event-table article span,.threat-event-table article small { font-size:10px; color:var(--text-muted); overflow-wrap:anywhere; }
+.threat-event-table article p { grid-column:1/-1; margin:0; font-size:11px; color:var(--text-muted); line-height:1.5; overflow-wrap:anywhere; }
+.threat-severity { font:9px var(--font-mono)!important; }
+.threat-severity.critical,.threat-severity.high { color:var(--danger)!important; }
+.threat-severity.medium { color:var(--warning)!important; }
+.threat-severity.low { color:var(--success)!important; }
+.coverage-summary { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.coverage-list { display:grid; gap:9px; margin:15px 0; }
+.coverage-list article { padding:14px; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+.coverage-list article > div:first-child { display:flex; justify-content:space-between; gap:10px; align-items:center; }
+.coverage-list article > div:first-child strong { font-size:13px; }
+.coverage-list article > div:first-child span { color:var(--text-muted); font:10px var(--font-mono); }
+.coverage-list article p { margin:9px 0 0; color:var(--text-muted); font-size:11px; line-height:1.5; }
+.coverage-status { display:inline-flex; margin-top:9px; padding:4px 7px; border-radius:4px; font:9px var(--font-mono); }
+.coverage-status.covered { color:var(--success); background:rgba(46,160,100,.1); }
+.coverage-status.partial { color:var(--warning); background:rgba(210,150,50,.1); }
+.coverage-status.gap { color:var(--danger); background:rgba(220,70,70,.1); }
+@media(max-width:700px){.hunt-case-selector{grid-template-columns:1fr;}.threat-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.threat-event-table article{grid-template-columns:1fr 1fr;}.threat-event-table article > div:last-of-type{grid-column:1/-1;}}
