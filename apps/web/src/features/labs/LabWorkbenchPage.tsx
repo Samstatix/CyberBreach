@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Binary, Bluetooth, Bug, Cloud, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, Smartphone, TerminalSquare, Users, Waypoints, Wifi } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, Bug, Cloud, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare, Users, Waypoints, Wifi } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import {
