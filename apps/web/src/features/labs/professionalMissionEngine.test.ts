@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {buildMissionReport,evaluateMissionChoice,findProfessionalMission,getProfessionalMissionContext,professionalMissions} from "./professionalMissionEngine";
+import {buildMissionReport,evaluateMissionChoice,getProfessionalMissionContext,professionalMissions} from "./professionalMissionEngine";
 describe("professional mission engine",()=>{
  it("provides three distinct multi-stage authorised simulations",()=>{expect(professionalMissions).toHaveLength(3);expect(new Set(professionalMissions.map(m=>m.id)).size).toBe(3);for(const m of professionalMissions){expect(m.stages).toHaveLength(4);expect(m.authorisation.length).toBeGreaterThan(30);expect(m.successCriteria.length).toBeGreaterThanOrEqual(3);}});
  it("has valid decision keys and no answer key in CYRO context",()=>{for(const m of professionalMissions){for(const stage of m.stages.slice(0,3)){expect(stage.choices.length).toBe(3);expect(stage.choices.some(c=>c.id===stage.expectedChoiceId)).toBe(true);}}const context=getProfessionalMissionContext("northstar-identity-incident",1);expect(context?.title).toContain("Correlate");expect(context).not.toHaveProperty("expectedChoiceId");expect(context).not.toHaveProperty("choices");expect(getProfessionalMissionContext("unknown",0)).toBeUndefined();});
