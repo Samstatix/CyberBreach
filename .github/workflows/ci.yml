@@ -51,6 +51,7 @@ on:
       - phase-50-professional-mission-engine
       - phase-51-purple-team-operations
       - phase-52-threat-hunting-detection-engineering
+      - phase-53-malware-analysis-reverse-engineering
   pull_request:
     branches:
       - main
@@ -59,6 +60,7 @@ on:
       - phase-50-professional-mission-engine
       - phase-51-purple-team-operations
       - phase-52-threat-hunting-detection-engineering
+      - phase-53-malware-analysis-reverse-engineering
   workflow_dispatch:
 
 permissions:
