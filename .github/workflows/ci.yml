@@ -56,6 +56,8 @@ on:
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
       - phase-55-enterprise-incident-response-soc
+      - phase-56-advanced-threat-intelligence
+      - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
       - main
