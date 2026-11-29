@@ -234,3 +234,8 @@ The Academy now includes six additional professional courses and eighteen origin
 ## Phase 49 — Interactive Practical Labs
 
 Cyber Labs now includes a browser-based Interactive Mission Room with six evidence-driven exercises covering Linux permissions, networking, web API authorization, SOC event correlation, forensic timelines and Python log triage. Each mission provides fictional evidence, three progressive hints, feedback and a professional takeaway. The selected mission can be shared in the route query string, allowing CYRO to receive bounded mission context and coach without being given the answer key. The missions are practice-only and do not award XP or competitive CTF points.
+
+
+## Phase 50 — Professional Mission Engine
+
+Cyber Labs now includes a professional mission engine with three multi-stage, browser-only investigations: a fictional identity incident, an authorised mock API access-control review, and a cloud configuration exposure review. Each case moves through evidence review, staged decisions, decision-specific feedback, and a structured final handover report. The selected case and stage are supplied to CYRO as bounded fictional context without answer keys. All scenarios are synthetic and do not contact real infrastructure, identities, APIs or cloud accounts. Mission progress is session-only and does not award XP or claim certification.
