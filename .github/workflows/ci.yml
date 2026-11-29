@@ -44,6 +44,7 @@ on:
       - phase-38-web-api-penetration-testing
       - phase-39-cloud-container-security
       - phase-40-wireless-mobile-iot
+      - phase-41-advanced-linux-windows
   pull_request:
     branches:
       - main
