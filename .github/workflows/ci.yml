@@ -55,6 +55,7 @@ on:
       - main
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
+      - phase-50-professional-mission-engine
   workflow_dispatch:
 
 permissions:
