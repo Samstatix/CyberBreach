@@ -249,3 +249,8 @@ Cyber Labs includes a browser-only Purple Team range with three fictional scenar
 ## Phase 52 — Threat Hunting & Detection Engineering
 
 Cyber Labs adds a synthetic threat-hunting workbench with a fixed event dataset, three guided SIEM-style hunts, a deliberately constrained query language, a single-selection Sigma-style rule parser, a harmless YARA-inspired string-matching exercise, and a transparent ATT&CK detection-coverage review. Learners can generate an evidence-based hunt report. These are teaching subsets only: no production SIEM, full Sigma/YARA engine, endpoint scan, file execution, or network activity is provided.
+
+
+## Phase 53 — Malware Analysis & Reverse Engineering
+
+Cyber Labs adds a synthetic malware-analysis workbench with three fictional PE32/PE32+/ELF sample profiles. Learners inspect curated section metadata and entropy, review imported APIs and strings, extract reserved documentation-only IOC values, examine simulated process/file/network/registry/memory traces, compare transparent heuristic signals, and generate an analyst report. No binary is uploaded, opened, parsed or executed; the displayed hash values are illustrative fixture labels, not computed hashes. The module is an educational analysis simulation, not a malware sandbox or attribution engine.
