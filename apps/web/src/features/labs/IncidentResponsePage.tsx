@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Activity, AlertOctagon, ArrowLeft, BookOpenCheck, ClipboardList, FileText, ListChecks, ShieldAlert, ShieldCheck, Siren } from "lucide-react";
+import { Activity, AlertOctagon, ArrowLeft, FileText, ListChecks, ShieldAlert, ShieldCheck, Siren } from "lucide-react";
 import { Link } from "react-router-dom";
 import { assessSeverity, buildIncidentReport, calculateIncidentScore, getIncident, getRecommendedActions, incidentCases, prioritiseIncidents, responsePlaybook, updateIncidentStatus, type IncidentStatus, type ResponseAction } from "./incidentResponseEngine";
 type Panel="queue"|"case"|"playbook"|"severity"|"report";
