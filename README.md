@@ -219,3 +219,8 @@ The practice workbench includes synthetic Wi-Fi router, mobile app manifest, Blu
 ## Phase 41 — Advanced Linux and Windows security
 
 The practice workbench includes fictional Linux privilege, service and SSH configuration reviews, synthetic Linux/Windows event triage, and a Windows endpoint hardening checklist. Exercises use local deterministic logic and synthetic evidence only; they do not access a real operating system, shell, registry, event log or remote host.
+
+
+## Phases 42–47 — Professional cybersecurity pathways
+
+The workbench now includes six structured scenario tracks: reverse-engineering and patch reasoning; malware triage from synthetic indicators; SOC alert correlation; authorised bug-bounty scope and validation; purple-team detection validation; and an integrated capstone readiness rubric. The scenarios use fictional evidence only and do not execute binaries, handle malware or scan external systems.
