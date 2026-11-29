@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleHelp, RotateCcw, ShieldCheck } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { checkMissionAnswer, getMissionHint, practicalMissions, type PracticalMissionId } from "./interactiveMissions";
 
 export default function InteractiveMissionPage() {
-  const [activeId, setActiveId] = useState<PracticalMissionId>("linux");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedId = searchParams.get("mission");
+  const activeId: PracticalMissionId = practicalMissions.some((item) => item.id === requestedId) ? requestedId as PracticalMissionId : "linux";
   const [answers, setAnswers] = useState<Partial<Record<PracticalMissionId,string>>>({});
   const [hintLevels, setHintLevels] = useState<Partial<Record<PracticalMissionId,number>>>({});
   const [checked, setChecked] = useState<Partial<Record<PracticalMissionId,boolean>>>({});
