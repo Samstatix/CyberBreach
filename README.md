@@ -12,7 +12,7 @@ The project is developed in this repository as an independent React application 
 
 - **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking.
 - **CTF Arena** — solve original challenges across Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and Network Forensics, and OSINT & Misc.
-- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises.
+- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises, including web/API, infrastructure, identity, cloud and container security.
 - **Incident Response Operations** — investigate fictional security incidents, interpret evidence, and choose proportionate defensive actions.
 - **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
 - **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
@@ -204,3 +204,8 @@ Each of the six browser-simulated lab disciplines includes one short, unscored l
 ## CYRO learning activity profile (Phase 26)
 
 Signed-in learners can sync completion of the six guided browser-lab exercises. The database records only an allow-listed activity type and module ID, with one completion per learner and module. Reads are restricted by RLS to the owning account; writes go through an authenticated RPC that derives the user from `auth.uid()`. This history is separate from XP, CTF scores and diagnostic self-check answers. Apply migration `202611280012_cyro_learning_activity.sql` before enabling this sync. If the RPC is unavailable or the learner is signed out, the exercise remains usable locally and is not falsely reported as synced.
+
+
+## Phase 39 — Cloud and container security
+
+The practice workbench includes fictional cloud IAM, object-storage exposure, network ingress and container-baseline exercises. All checks run locally against synthetic fixtures; no cloud accounts, networks, registries or host systems are contacted. See the comprehensive curriculum roadmap for the learning objectives and safety requirements.
