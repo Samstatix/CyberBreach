@@ -229,3 +229,8 @@ The workbench now includes six structured scenario tracks: reverse-engineering a
 ## Phase 48 — Professional Learning Engine
 
 The Academy now includes six additional professional courses and eighteen original lessons across reverse engineering, malware analysis, SOC/SIEM operations, responsible bug bounty, purple-team operations and the final capstone. Lessons include objectives, explanations, worked examples, glossary terms, knowledge checks and further reading. A Supabase migration registers lesson IDs for trusted completion through the existing RPC. Apply the migration before expecting signed-in progress and XP to sync for these new lessons.
+
+
+## Phase 49 — Interactive Practical Labs
+
+Cyber Labs now includes a browser-based Interactive Mission Room with six evidence-driven exercises covering Linux permissions, networking, web API authorization, SOC event correlation, forensic timelines and Python log triage. Each mission provides fictional evidence, three progressive hints, feedback and a professional takeaway. The selected mission can be shared in the route query string, allowing CYRO to receive bounded mission context and coach without being given the answer key. The missions are practice-only and do not award XP or competitive CTF points.
