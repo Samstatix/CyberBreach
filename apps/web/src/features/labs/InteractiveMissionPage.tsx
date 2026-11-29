@@ -59,7 +59,7 @@ export default function InteractiveMissionPage() {
             {isCorrect && <p><strong>Professional takeaway:</strong> {mission.takeaway}</p>}
           </div>}
           {!isCorrect && <div className="guided-exercise-hints">
-            <button type="button" onClick={()=>setHintLevels(current=>({...current,[activeId]:Math.min(2,hintLevel+1)}))} disabled={hintLevel>=3}><CircleHelp size={14}/>{hintLevel===0?"GET FIRST HINT":"REVEAL NEXT HINT"}</button>
+            <button type="button" onClick={()=>setHintLevels(current=>({...current,[activeId]:Math.min(3,hintLevel+1)}))} disabled={hintLevel>=3}><CircleHelp size={14}/>{hintLevel===0?"GET FIRST HINT":"REVEAL NEXT HINT"}</button>
             {hintLevel>0 && <p><strong>Hint {hintLevel} / 3:</strong> {getMissionHint(mission,hintLevel-1)}</p>}
           </div>}
           <div className="guided-exercise-answer-row">
