@@ -51,6 +51,7 @@ on:
   pull_request:
     branches:
       - main
+      - phase-48-professional-learning-engine
   workflow_dispatch:
 
 permissions:
