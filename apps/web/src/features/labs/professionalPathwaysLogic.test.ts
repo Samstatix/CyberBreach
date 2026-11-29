@@ -8,6 +8,7 @@ describe("professional cybersecurity pathways", () => {
     for (const track of tracks) {
       expect(professionalScenarios[track].options).toContain(professionalScenarios[track].answer);
       expect(professionalScenarios[track].objective.length).toBeGreaterThan(30);
+      expect(professionalScenarios[track].lessons).toHaveLength(3);
     }
   });
   it("marks correct and incorrect scenario decisions", () => {
@@ -15,7 +16,7 @@ describe("professional cybersecurity pathways", () => {
     expect(assessTrackAnswer("malware", "Execute the file on a normal workstation").correct).toBe(false);
   });
   it("scores capstone evidence across all professional dimensions", () => {
-    expect(scoreCapstone({ scopeConfirmed:true,evidencePreserved:true,impactValidated:true,detectionConsidered:true,remediationProvided:true,reportClear:true })).toMatchObject({ score:100,status:"CAPSTONE READY" });
+    expect(scoreCapstone({ scopeConfirmed:true,evidencePreserved:true,impactValidated:true,detectionConsidered:true,remediationProvided:true,reportClear:true })).toMatchObject({ score:100,status:"CHECKLIST COMPLETE" });
     expect(scoreCapstone({ scopeConfirmed:true,evidencePreserved:true,impactValidated:false,detectionConsidered:false,remediationProvided:false,reportClear:false })).toMatchObject({ score:33,status:"FOUNDATION REQUIRED" });
   });
 });
