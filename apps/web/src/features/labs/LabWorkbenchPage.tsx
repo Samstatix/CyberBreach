@@ -391,7 +391,12 @@ export default function LabWorkbenchPage() {
         {active === "reverse" && <ReverseEngineeringLab/>}
         {active === "memory" && <BinaryMemoryLab/>}
         {active === "forensics" && <ForensicsLab/>}
-        {active === "osint" && <OsintLab/>}\n        {active === "infrastructure" && <InfrastructureSecurityLab/>}\n        {active === "identity" && <IdentitySecurityLab/>}\n        {active === "webapi" && <WebApiPenetrationLab/>}\n        {active === "cloud" && <CloudSecurityLab/>}\n        {active === "wireless" && <WirelessMobileIotLab/>}
+        {active === "osint" && <OsintLab/>}
+        {active === "infrastructure" && <InfrastructureSecurityLab/>}
+        {active === "identity" && <IdentitySecurityLab/>}
+        {active === "webapi" && <WebApiPenetrationLab/>}
+        {active === "cloud" && <CloudSecurityLab/>}
+        {active === "wireless" && <WirelessMobileIotLab/>}
       </div>
       {active !== "infrastructure" && active !== "identity" && active !== "webapi" && active !== "cloud" && active !== "wireless" && <GuidedExercisePanel key={active} exerciseId={active}/>}
       <div className="workbench-next-step"><div><span className="eyebrow">READY FOR A CHALLENGE?</span><strong>Practice the concept, then solve an original CTF task.</strong></div><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
