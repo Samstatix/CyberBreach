@@ -52,6 +52,7 @@ on:
       - phase-51-purple-team-operations
       - phase-52-threat-hunting-detection-engineering
       - phase-53-malware-analysis-reverse-engineering
+      - phase-54-digital-forensics-incident-investigation
   pull_request:
     branches:
       - main
@@ -61,6 +62,7 @@ on:
       - phase-51-purple-team-operations
       - phase-52-threat-hunting-detection-engineering
       - phase-53-malware-analysis-reverse-engineering
+      - phase-54-digital-forensics-incident-investigation
   workflow_dispatch:
 
 permissions:
