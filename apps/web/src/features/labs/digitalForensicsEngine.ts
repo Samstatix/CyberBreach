@@ -1,0 +1,55 @@
+export type EvidenceCategory="event-log"|"registry"|"filesystem"|"process"|"network"|"memory";
+export type ForensicEvent={id:string;timestamp:string;host:string;user:string;category:EvidenceCategory;event:string;artifact:string;description:string;relevance:"high"|"medium"|"low";};
+export type EvidenceItem={id:string;name:string;category:EvidenceCategory;source:string;collectedAt:string;collector:string;sha256:string;status:"acquired"|"verified"|"reviewed";notes:string;};
+export const forensicEvents:ForensicEvent[]=[
+{id:"DF-001",timestamp:"2026-11-18T08:41:12Z",host:"WS-FIN-22",user:"j.smith",category:"event-log",event:"interactive_logon",artifact:"Security.evtx / 4624",description:"Interactive logon recorded for the finance user.",relevance:"low"},
+{id:"DF-002",timestamp:"2026-11-18T08:43:06Z",host:"WS-FIN-22",user:"j.smith",category:"event-log",event:"failed_logon_burst",artifact:"Security.evtx / 4625",description:"Multiple failed logons precede a successful session.",relevance:"medium"},
+{id:"DF-003",timestamp:"2026-11-18T08:44:20Z",host:"WS-FIN-22",user:"j.smith",category:"filesystem",event:"file_created",artifact:"Downloads/Invoice_November.iso",description:"Disk metadata records a new archive-like file in Downloads.",relevance:"high"},
+{id:"DF-004",timestamp:"2026-11-18T08:45:01Z",host:"WS-FIN-22",user:"j.smith",category:"process",event:"process_start",artifact:"explorer.exe → wscript.exe",description:"Script host starts from the interactive desktop session in the supplied process trace.",relevance:"high"},
+{id:"DF-005",timestamp:"2026-11-18T08:45:09Z",host:"WS-FIN-22",user:"j.smith",category:"process",event:"child_process_start",artifact:"wscript.exe → powershell.exe",description:"PowerShell child process appears in the synthetic process tree; command execution is not reproduced.",relevance:"high"},
+{id:"DF-006",timestamp:"2026-11-18T08:46:15Z",host:"WS-FIN-22",user:"j.smith",category:"registry",event:"run_key_modified",artifact:"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",description:"A new per-user startup value is present in the registry snapshot.",relevance:"high"},
+{id:"DF-007",timestamp:"2026-11-18T08:47:32Z",host:"WS-FIN-22",user:"j.smith",category:"network",event:"dns_lookup",artifact:"cdn-files.example.invalid",description:"DNS query appears in the provided resolver log; domain is reserved for documentation.",relevance:"medium"},
+{id:"DF-008",timestamp:"2026-11-18T08:48:10Z",host:"WS-FIN-22",user:"j.smith",category:"network",event:"outbound_connection",artifact:"203.0.113.45:443",description:"Proxy log records an outbound attempt to a documentation-only IP address.",relevance:"medium"},
+{id:"DF-009",timestamp:"2026-11-18T08:51:44Z",host:"WS-FIN-22",user:"SYSTEM",category:"filesystem",event:"file_deleted",artifact:"AppData/Local/Temp/cache.tmp",description:"A temporary file deletion is recorded; recoverability is unknown.",relevance:"medium"},
+{id:"DF-010",timestamp:"2026-11-18T08:54:05Z",host:"WS-FIN-22",user:"j.smith",category:"memory",event:"suspicious_region_metadata",artifact:"process 4412 / region 0x00007FF6A000",description:"A memory snapshot summary marks a private executable region for analyst review.",relevance:"high"},
+{id:"DF-011",timestamp:"2026-11-18T09:02:17Z",host:"WS-FIN-22",user:"j.smith",category:"event-log",event:"log_clear_attempt",artifact:"System.evtx / 104",description:"A log-service event indicates a clear operation was attempted; success is not established.",relevance:"high"},
+{id:"DF-012",timestamp:"2026-11-18T09:10:00Z",host:"WS-FIN-22",user:"IR-ANALYST",category:"filesystem",event:"forensic_image_acquired",artifact:"WS-FIN-22.E01 (fixture)",description:"A fictional forensic image acquisition record is added to the case.",relevance:"low"}
+];
+export const registryArtifacts=[
+{path:"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",name:"OneDriveHealth",value:"wscript.exe //B %APPDATA%\\sync.vbs",interpretation:"Unexpected script-host startup value. Validate the binary, user intent and creation time."},
+{path:"HKCU\\Software\\ExampleCorp\\Update",name:"LastCheck",value:"2026-11-17T22:00:00Z",interpretation:"Ordinary-looking updater metadata; context alone does not establish maliciousness."},
+{path:"HKLM\\SYSTEM\\CurrentControlSet\\Services\\ExampleSvc",name:"Start",value:"2",interpretation:"Service startup configuration. No suspicious service binary is supplied in this case."}
+];
+export const filesystemArtifacts=[
+{path:"Users/j.smith/Downloads/Invoice_November.iso",size:7340032,kind:"archive-like",deleted:false,created:"2026-11-18T08:44:20Z",note:"Metadata-only fixture; no file content is present."},
+{path:"Users/j.smith/AppData/Roaming/sync.vbs",size:1840,kind:"script",deleted:false,created:"2026-11-18T08:45:12Z",note:"Fictional script metadata associated with a startup value; content is not provided."},
+{path:"Users/j.smith/AppData/Local/Temp/cache.tmp",size:65536,kind:"temporary",deleted:true,created:"2026-11-18T08:46:00Z",note:"Deletion record exists. Actual recovery depends on image state and storage behaviour."},
+{path:"ProgramData/ExampleCorp/agent.log",size:12040,kind:"log",deleted:false,created:"2026-11-17T10:00:00Z",note:"Baseline application log; included as a benign comparison artefact."}
+];
+export const processNodes=[
+{id:"P-100",pid:900,parentPid:null,name:"explorer.exe",user:"j.smith",time:"08:41:10",suspicion:"low",note:"Interactive desktop shell."},
+{id:"P-101",pid:4412,parentPid:900,name:"wscript.exe",user:"j.smith",time:"08:45:01",suspicion:"high",note:"Script host launched from desktop session."},
+{id:"P-102",pid:4480,parentPid:4412,name:"powershell.exe",user:"j.smith",time:"08:45:09",suspicion:"high",note:"Child process; supplied trace contains no executable command."},
+{id:"P-103",pid:4512,parentPid:4480,name:"conhost.exe",user:"j.smith",time:"08:45:10",suspicion:"low",note:"Console host associated with command-line process."},
+{id:"P-104",pid:1200,parentPid:null,name:"services.exe",user:"SYSTEM",time:"08:00:00",suspicion:"low",note:"Normal service control process baseline."}
+];
+export const networkArtifacts=[
+{time:"08:47:32",type:"DNS",source:"10.20.5.22",destination:"cdn-files.example.invalid",detail:"Resolver query observed in fixture."},
+{time:"08:48:10",type:"HTTPS",source:"10.20.5.22",destination:"203.0.113.45:443",detail:"Proxy connection attempt; payload and TLS details unavailable."},
+{time:"08:49:02",type:"DNS",source:"10.20.5.22",destination:"intranet.example.invalid",detail:"Internal documentation-only domain query; likely routine."}
+];
+export const memoryArtifacts=[
+{pid:4412,region:"0x00007FF6A000",size:131072,protection:"PAGE_EXECUTE_READWRITE",type:"Private",note:"Unusual writable/executable private region in the summary. Requires corroboration; no dump bytes supplied."},
+{pid:900,region:"0x00007FF61000",size:65536,protection:"PAGE_EXECUTE_READ",type:"Image",note:"Image-backed executable region; expected for a loaded module."}
+];
+export const forensicQuestions=[
+{id:"q1",prompt:"Which event is the clearest persistence indicator?",options:["A DNS lookup","A per-user Run key modification","A successful interactive logon"],answer:1,explanation:"The Run key is a common Windows auto-start location. Validate the value, timestamp and user context before concluding."},
+{id:"q2",prompt:"What does the process tree establish?",options:["That data was exfiltrated","That a script host spawned PowerShell in the supplied trace","The exact contents of the script"],answer:1,explanation:"The parent-child relationship is observed in the synthetic trace; it does not reveal the script's full behaviour or prove data theft."},
+{id:"q3",prompt:"What is the correct first principle when acquiring evidence?",options:["Work directly on the original disk","Preserve the source and document acquisition with integrity checks","Rename suspicious files before imaging"],answer:1,explanation:"Preserve the original, use an authorised forensic acquisition process, document custody and verify integrity with cryptographic hashes."},
+{id:"q4",prompt:"Can the analyst conclude that the temporary file is recoverable?",options:["Yes, every deleted file can be restored","No; recoverability depends on image and storage conditions","Yes, because its path is known"],answer:1,explanation:"A deletion record alone does not establish recoverability. Filesystem, TRIM, overwrite and acquisition conditions matter."}
+];
+export function filterForensicEvents(events:ForensicEvent[],query:string,category:string){const q=query.trim().toLowerCase();return events.filter(e=>(category==="all"||e.category===category)&&(!q||[e.id,e.host,e.user,e.event,e.artifact,e.description].some(v=>v.toLowerCase().includes(q))));}
+export function buildForensicTimeline(events:ForensicEvent[]){return [...events].sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp));}
+export function getProcessChildren(pid:number){return processNodes.filter(p=>p.parentPid===pid);}
+export function validateEvidence(evidence:EvidenceItem[]){const ids=new Set<string>();const issues:string[]=[];for(const item of evidence){if(ids.has(item.id))issues.push("Duplicate evidence ID: "+item.id);ids.add(item.id);if(!item.collector.trim())issues.push(item.id+": collector is missing");if(!/^([a-f0-9]{64})$/i.test(item.sha256))issues.push(item.id+": SHA-256 must be 64 hexadecimal characters");if(!item.source.trim())issues.push(item.id+": source is missing");}return {valid:issues.length===0,issues};}
+export function createForensicReport(events:ForensicEvent[],evidence:EvidenceItem[],notes:string){const timeline=buildForensicTimeline(events),checks=validateEvidence(evidence);return ["CYBERBREACH DIGITAL FORENSICS CASE REPORT","CASE: WS-FIN-22 / SYNTHETIC INCIDENT","SCOPE AND DATASET","Fictional workstation case. All event, registry, filesystem, process, network and memory records are synthetic teaching artefacts.","EVIDENCE REGISTER",evidence.length?evidence.map(x=>x.id+" | "+x.name+" | "+x.category+" | "+x.status+" | SHA-256 "+x.sha256+" | Collector "+x.collector).join("\n"):"No evidence items registered","CUSTODY VALIDATION",checks.valid?"No structural issues found in the register. This is not a cryptographic verification of source media.":checks.issues.join("\n"),"TIMELINE",timeline.map(e=>e.timestamp+" | "+e.id+" | "+e.category+" | "+e.event+" | "+e.artifact+" | "+e.description).join("\n"),"ANALYST NOTES",notes||"No analyst notes supplied.","FINDINGS AND LIMITATIONS","A script-host-to-PowerShell process chain and a per-user startup registry value are present in the synthetic records. DNS and proxy events are recorded but payload and destination reputation are unavailable. The log-clear event indicates an attempt only. No attribution, confirmed exfiltration, actual file recovery or real-world compromise can be established from this fixture.","HANDLING NOTE","This is an educational simulation, not legal advice or a real forensic acquisition. Preserve originals, follow organisational policy and applicable law, and document every evidence transfer."].join("\n\n");}
