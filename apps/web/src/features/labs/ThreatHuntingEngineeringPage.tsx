@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Bug, CheckCircle2, Code2, FileSearch, Radar, ShieldCheck, Target } from "lucide-react";
+import { ArrowLeft, Bug, Code2, FileSearch, Radar, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { buildHuntReport, detectionCoverage, huntCases, huntEvents, parseSigmaRule, parseYaraTrainingRule, runHuntQuery, testSigmaRule, testYaraTrainingRule, yaraSamples } from "./threatHuntingEngine";
 
