@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleHelp, FileText, RotateCcw, ShieldCheck, Target } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
-import { buildMissionReport, evaluateMissionChoice, findProfessionalMission, getProfessionalMissionContext, professionalMissions } from "./professionalMissionEngine";
+import { buildMissionReport, evaluateMissionChoice, findProfessionalMission, professionalMissions } from "./professionalMissionEngine";
 
 type MissionState = { decisions: Record<number,string>; submitted: Record<number,boolean>; hints: Record<number,boolean>; summary:string; impact:string; actions:string; limitations:string; };
 const emptyState=():MissionState=>({decisions:{},submitted:{},hints:{},summary:"",impact:"",actions:"",limitations:""});
