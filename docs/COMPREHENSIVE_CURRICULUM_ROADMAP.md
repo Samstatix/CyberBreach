@@ -170,6 +170,30 @@ CYRO should teach from the current lesson and approved CyberBreach material, not
 
 Track learner outcomes, not just page views or XP: lesson comprehension, practical completion, hint dependence, repeat attempts, remediation quality and capstone rubric performance.
 
+## Phase 42 — Reverse engineering and vulnerability research
+
+Teach executable formats (ELF and PE), headers and sections, imports, symbols, strings, control flow, assembly foundations, static versus dynamic analysis, patch comparison and vulnerability root-cause reasoning. Exercises use descriptions and synthetic metadata; they do not execute unknown binaries or generate working exploits. Learners should use isolated, disposable, explicitly authorised environments for later practical analysis.
+
+## Phase 43 — Malware analysis and threat intelligence
+
+Teach safe triage from hashes, file metadata, signer status, persistence indicators, process/network telemetry and sandbox reports. Cover IOC confidence, enrichment, ATT&CK-style behaviour mapping, false positives, containment, chain of custody and reporting. CyberBreach exercises use synthetic indicators and never distribute or execute malware samples.
+
+## Phase 44 — SOC and SIEM operations
+
+Teach log sources, event normalisation, identity/endpoint/network correlation, detection hypotheses, alert severity, false-positive tuning, incident timelines, escalation and response playbooks. Exercises use fictional event records and require analysts to explain evidence, confidence, impact and next steps.
+
+## Phase 45 — Professional bug bounty
+
+Teach programme policy interpretation, asset scope, exclusions, safe reconnaissance planning, test-account use, non-destructive validation, impact reasoning, evidence minimisation, reproducible reports, remediation guidance and responsible disclosure. Never test a real programme or third-party system without explicit permission and current written scope.
+
+## Phase 46 — Red Team / Blue Team / Purple Team
+
+Teach controlled adversary emulation planning, rules of engagement, telemetry expectations, defensive detections, alert triage, control validation and collaborative retesting. Use tabletop and synthetic scenarios; any later live emulation must occur in a dedicated isolated range with written approval, defined time windows and rollback.
+
+## Phase 47 — Professional cybersecurity capstone
+
+Integrate scope, technical analysis, evidence preservation, impact validation, detection, remediation and reporting into a multi-domain scenario. Assess learners against an evidence-based rubric rather than a multiple-choice score alone. A readiness result indicates demonstrated performance in this exercise, not a certification or guarantee of employment.
+
 ## First delivery sequence
 
 1. Expand the foundation: computer systems, networking, Linux/Windows and programming.
