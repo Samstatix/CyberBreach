@@ -46,6 +46,7 @@ on:
       - phase-40-wireless-mobile-iot
       - phase-41-advanced-linux-windows
       - phase-42-47-professional-cyber-pathways
+      - phase-48-professional-learning-engine
   pull_request:
     branches:
       - main
