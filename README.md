@@ -239,3 +239,8 @@ Cyber Labs now includes a browser-based Interactive Mission Room with six eviden
 ## Phase 50 — Professional Mission Engine
 
 Cyber Labs now includes a professional mission engine with three multi-stage, browser-only investigations: a fictional identity incident, an authorised mock API access-control review, and a cloud configuration exposure review. Each case moves through evidence review, staged decisions, decision-specific feedback, and a structured final handover report. The selected case and stage are supplied to CYRO as bounded fictional context without answer keys. All scenarios are synthetic and do not contact real infrastructure, identities, APIs or cloud accounts. Mission progress is session-only and does not award XP or claim certification.
+
+
+## Phase 51 — Purple Team Operations
+
+Cyber Labs includes a browser-only Purple Team range with three fictional scenarios: an identity intrusion chain, application access-control drift, and cloud workload permission drift. Learners select predefined red-team behaviour simulations that inject synthetic telemetry, inspect the corresponding blue-team detections, choose a proportionate response, and generate a purple-team improvement report mapped to MITRE ATT&CK technique references. The simulation performs no real attack, command execution, network request, authentication, API call, or cloud operation.
