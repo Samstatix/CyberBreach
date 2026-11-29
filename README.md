@@ -12,7 +12,7 @@ The project is developed in this repository as an independent React application 
 
 - **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking.
 - **CTF Arena** — solve original challenges across Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and Network Forensics, and OSINT & Misc.
-- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises, including web/API, infrastructure, identity, cloud and container security.
+- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises, including web/API, infrastructure, identity, cloud, wireless, mobile and IoT security.
 - **Incident Response Operations** — investigate fictional security incidents, interpret evidence, and choose proportionate defensive actions.
 - **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
 - **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
@@ -209,3 +209,8 @@ Signed-in learners can sync completion of the six guided browser-lab exercises. 
 ## Phase 39 — Cloud and container security
 
 The practice workbench includes fictional cloud IAM, object-storage exposure, network ingress and container-baseline exercises. All checks run locally against synthetic fixtures; no cloud accounts, networks, registries or host systems are contacted. See the comprehensive curriculum roadmap for the learning objectives and safety requirements.
+
+
+## Phase 40 — Wireless, mobile and IoT security
+
+The practice workbench includes synthetic Wi-Fi router, mobile app manifest, Bluetooth LE pairing and IoT firmware baseline reviews. All exercises run locally and do not scan radio networks, connect to devices, parse APKs or extract firmware. See the comprehensive curriculum roadmap for objectives and safety boundaries.
