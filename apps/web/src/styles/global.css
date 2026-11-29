@@ -137,3 +137,37 @@ button { font: inherit; }
 .workbench-control-card > textarea { display:block; width:100%; margin:8px 0 16px; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--surface-raised); color:var(--text); font:13px/1.55 var(--font-sans); }
 .workbench-control-card > textarea:focus { outline:2px solid var(--accent); outline-offset:2px; }
 @media (max-width:720px) { .professional-stage-track { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+
+/* Phase 51 — Purple Team Operations */
+.purple-phase-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:18px 0; }
+.purple-phase-strip > div { display:flex; align-items:center; gap:10px; padding:13px; border:1px solid var(--border); border-radius:10px; color:var(--text-muted); background:var(--surface); }
+.purple-phase-strip > div.active { border-color:var(--accent); color:var(--text); background:rgba(75,145,255,.07); }
+.purple-phase-strip > div.complete { color:var(--success); }
+.purple-phase-strip strong,.purple-phase-strip small { display:block; }
+.purple-phase-strip strong { font:10px var(--font-mono); letter-spacing:.6px; }
+.purple-phase-strip small { margin-top:3px; font-size:11px; }
+.purple-team-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; }
+.purple-action-list { display:grid; gap:10px; }
+.purple-action-card { padding:14px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+.purple-action-card.selected { border-color:var(--success); }
+.purple-action-card h3 { margin:10px 0 6px; font-size:15px; }
+.purple-action-card p { color:var(--text-muted); font-size:12px; line-height:1.5; }
+.purple-technique-tag { display:inline-flex; margin:8px 0 12px; padding:5px 8px; border-radius:5px; background:var(--surface-raised); color:var(--text-muted); font:10px var(--font-mono); }
+.purple-telemetry-console { overflow:hidden; border:1px solid var(--border); border-radius:10px; background:var(--surface-raised); }
+.purple-console-header { display:flex; justify-content:space-between; padding:11px 13px; border-bottom:1px solid var(--border); color:var(--text-muted); font:10px var(--font-mono); }
+.purple-console-header i { display:inline-block; width:7px; height:7px; margin-right:7px; border-radius:50%; background:var(--success); }
+.purple-empty-state { padding:30px 18px; color:var(--text-muted); text-align:center; font-size:12px; line-height:1.6; }
+.purple-event-group { display:grid; gap:8px; padding:13px; border-bottom:1px solid var(--border); }
+.purple-event-group:last-child { border-bottom:0; }
+.purple-detection-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; color:var(--text); font-size:12px; font-weight:600; }
+.purple-severity { padding:3px 6px; border-radius:4px; font:9px var(--font-mono); background:var(--surface); }
+.purple-severity.high { color:var(--danger); }
+.purple-severity.medium { color:var(--warning); }
+.purple-severity.low { color:var(--text-muted); }
+.purple-event-group code { overflow-wrap:anywhere; color:var(--text-muted); font:10px/1.5 var(--font-mono); }
+.purple-detection-footer { color:var(--accent); font:10px var(--font-mono); }
+.purple-score-line { display:flex; justify-content:space-between; gap:12px; margin:14px 0; padding:13px; border:1px solid var(--border); border-radius:9px; font-size:12px; }
+.purple-score-line span { color:var(--text-muted); text-align:right; }
+@media(max-width:900px){.purple-team-grid{grid-template-columns:1fr;}}
+@media(max-width:620px){.purple-phase-strip{grid-template-columns:1fr;}.purple-score-line{flex-direction:column;}.purple-score-line span{text-align:left;}}
