@@ -194,6 +194,18 @@ Teach controlled adversary emulation planning, rules of engagement, telemetry ex
 
 Integrate scope, technical analysis, evidence preservation, impact validation, detection, remediation and reporting into a multi-domain scenario. Assess learners against an evidence-based rubric rather than a multiple-choice score alone. A readiness result indicates demonstrated performance in this exercise, not a certification or guarantee of employment.
 
+## Phase 48 — Professional Learning Engine
+
+The six final pathways are now represented as complete Academy course records rather than scenario-only workbench tabs. This delivery adds six courses and eighteen original lessons across reverse engineering and vulnerability research, malware analysis and threat intelligence, SOC/SIEM operations, professional bug bounty, red/blue/purple team operations and the integrated capstone.
+
+Every lesson follows the Academy teaching format: learning objectives, plain-language explanations, technical detail, worked example, key terms, knowledge check, feedback and further reading. The course catalogue remains the single source of lesson IDs used by course navigation, CYRO lesson context and progress tracking.
+
+A Supabase migration registers all eighteen lesson IDs in the trusted Academy completion catalogue. Signed-in completion continues through the existing `complete_academy_lesson` RPC; the client does not write XP or arbitrary lesson completions directly. Guest progress remains local to the browser. The migration must be applied to the target Supabase project before signed-in learners can receive synced completion and XP for these new lessons.
+
+Automated tests check course presence, three lessons per course, unique course and lesson IDs, lesson structure, valid quiz answers, references and course/lesson lookup. Passing tests and production readiness must still be confirmed by CI and deployment validation.
+
+Safety boundaries: the content teaches analysis and professional judgement using fictional examples. It does not distribute or execute malware, run unknown binaries, scan third-party systems or grant permission to test real bug-bounty programmes. All real-world practice requires explicit written authorisation and suitable isolation.
+
 ## First delivery sequence
 
 1. Expand the foundation: computer systems, networking, Linux/Windows and programming.
