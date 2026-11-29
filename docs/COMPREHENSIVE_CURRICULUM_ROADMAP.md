@@ -80,6 +80,12 @@ The workbench adds four local exercises using fictional identities and infrastru
 
 Curriculum extension: follow these foundations with provider-neutral shared-responsibility models, cloud audit logging, workload identity, secrets management, image provenance, software bills of materials, CI/CD trust boundaries and Kubernetes security concepts. Real provider practice must use a learner-owned or explicitly authorized sandbox with budget alerts, least-privilege credentials and teardown steps.
 
+## Phase 40 — Wireless, mobile and IoT security
+
+The workbench adds four deterministic configuration-review exercises using fictional records: Wi-Fi encryption and router hardening; mobile-app permission, exported-component and release-build review; Bluetooth Low Energy pairing and bonding choices; and embedded-device firmware provenance, secure boot, debug-interface and secret-handling checks. Unit tests cover weak wireless settings, sensitive mobile permissions, unauthenticated BLE pairing and firmware-baseline gaps. No radio interfaces, Bluetooth devices, APKs, firmware images, networks or external services are accessed. Learners are taught to use written authorization and approved test devices for any real-world assessment.
+
+Curriculum extension: progress into 802.11 architecture and enterprise Wi-Fi controls, mobile application threat modelling, Android/iOS storage and platform security, BLE security properties, embedded update chains, hardware debug risks, device identity and IoT lifecycle management. Practical device work should use owned lab hardware and documented test boundaries.
+
 ## Phase 38 — Web and API penetration testing mastery
 
 The workbench adds a dedicated application-security module with six interactive exercises: object-level authorization/IDOR using fictional invoice records and roles; mass-assignment behavior compared with explicit writable-field allow-lists; deterministic API rate-limit evaluation; SSRF destination-policy concepts using a fixed host allow-list (no DNS or fetch); exact-origin CORS policy evaluation; and a professional authorized-testing workflow covering scope, mapping, hypotheses, minimal-impact validation, evidence, remediation and retesting. All exercises are pure local simulations. No HTTP requests, real URLs, DNS lookups, credentials or external targets are contacted. Unit tests cover ownership enforcement, authentication requirements, mass-assignment controls, rate-limit thresholds, SSRF policy decisions and exact-origin CORS behavior.
