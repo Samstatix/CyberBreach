@@ -43,6 +43,7 @@ on:
       - phase-37-identity-active-directory-security
       - phase-38-web-api-penetration-testing
       - phase-39-cloud-container-security
+      - phase-40-wireless-mobile-iot
   pull_request:
     branches:
       - main
