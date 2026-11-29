@@ -42,6 +42,7 @@ on:
       - phase-36-infrastructure-security-labs
       - phase-37-identity-active-directory-security
       - phase-38-web-api-penetration-testing
+      - phase-39-cloud-container-security
   pull_request:
     branches:
       - main
