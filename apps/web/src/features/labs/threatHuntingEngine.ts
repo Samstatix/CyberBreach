@@ -76,3 +76,7 @@ export const huntCases=[
 {id:"cloud-role-change",title:"Unapproved cloud privilege change",objective:"Find critical cloud events from the service identity.",starter:'source == "cloud" AND severity == "critical"',expected:["EVT-008"],hint:"Filter by source and severity, then inspect the change-ticket details.",lesson:"An unapproved role change is a high-priority finding. It does not, by itself, prove that protected data was accessed."},
 {id:"outbound-transfer",title:"Outbound transfer anomaly",objective:"Find proxy events with transfer volume greater than 1 MB.",starter:'source == "proxy" AND bytes > 1000000',expected:["EVT-007"],hint:"Use the numeric bytes field and a greater-than comparison.",lesson:"Transfer volume above baseline warrants investigation; without content and destination context it is not proof of exfiltration."}
 ];
+
+export function buildHuntReport(hunt:{title:string;objective:string;lesson:string},query:string,matches:SecurityEvent[],notes:string):string{
+ return [`CYBERBREACH THREAT-HUNTING REPORT\nCase: ${hunt.title}`,`OBJECTIVE\n${hunt.objective}`,`QUERY\n${query}`,`MATCHED EVENTS\n${matches.length?matches.map(e=>`${e.id} | ${e.timestamp} | ${e.source} | ${e.event} | ${e.severity} | ${e.details}`).join("\n"):"No matching events"}`,`ANALYST INTERPRETATION\n${notes||"No analyst notes supplied"}`,`ASSESSMENT GUIDANCE\n${hunt.lesson}\n\nThis report is based only on synthetic training records. It does not establish real-world compromise, attribution or data loss.`].join("\n\n");
+}
