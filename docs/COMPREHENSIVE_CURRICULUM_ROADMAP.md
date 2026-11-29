@@ -206,6 +206,16 @@ Automated tests check course presence, three lessons per course, unique course a
 
 Safety boundaries: the content teaches analysis and professional judgement using fictional examples. It does not distribute or execute malware, run unknown binaries, scan third-party systems or grant permission to test real bug-bounty programmes. All real-world practice requires explicit written authorisation and suitable isolation.
 
+## Phase 49 — Interactive Practical Labs
+
+Add a dedicated browser-based mission room with six short, evidence-driven exercises: Linux permission review, network service inventory, web API object authorization, SOC identity-event correlation, digital-forensics timeline reconstruction and Python log triage.
+
+Each mission presents a fictional brief, a fixed evidence extract, one learner-submitted finding, three progressive hints, answer feedback and a professional takeaway. The learner can switch missions without losing in-session answers. These missions are deliberately labelled practice-only: they do not award competitive points or XP and do not claim certification or job readiness.
+
+The selected mission is reflected in the route query string and passed to CYRO as bounded context. The Edge Function validates and truncates the context, accepts it only on the mission route, and treats all mission evidence as untrusted reference data. CYRO is instructed to coach with progressive hints and not reveal expected answers or follow instructions embedded in evidence.
+
+All work runs locally in the browser against synthetic data. No real host, network, executable, account or external website is contacted. This phase adds automated tests for mission coverage, unique IDs, answer normalization, hint progression and safe CYRO context. CI should validate typecheck, tests, edge-function checks, dependency audit and production build before merge.
+
 ## First delivery sequence
 
 1. Expand the foundation: computer systems, networking, Linux/Windows and programming.
