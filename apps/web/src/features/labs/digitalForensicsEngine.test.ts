@@ -1,0 +1,9 @@
+import {describe,expect,it} from "vitest";
+import {buildForensicTimeline,createForensicReport,filterForensicEvents,forensicEvents,forensicQuestions,getProcessChildren,processNodes,validateEvidence} from "./digitalForensicsEngine";
+describe("digital forensics training engine",()=>{
+it("provides a synthetic chronological investigation dataset",()=>{expect(forensicEvents.length).toBeGreaterThanOrEqual(10);expect(buildForensicTimeline(forensicEvents)[0].id).toBe("DF-001");expect(buildForensicTimeline([...forensicEvents].reverse())[0].id).toBe("DF-001");});
+it("filters records by category and free-text query",()=>{expect(filterForensicEvents(forensicEvents,"powershell","process").map(e=>e.id)).toContain("DF-005");expect(filterForensicEvents(forensicEvents,"does-not-exist","all")).toHaveLength(0);});
+it("returns process children from the supplied process tree",()=>{expect(getProcessChildren(4412).map(p=>p.name)).toEqual(["powershell.exe"]);expect(processNodes.find(p=>p.pid===900)?.parentPid).toBeNull();});
+it("validates evidence register metadata and hash format",()=>{const item={id:"E-01",name:"Disk image",category:"filesystem" as const,source:"Acquisition log",collectedAt:"2026-11-18T10:00:00Z",collector:"Analyst A",sha256:"a".repeat(64),status:"acquired" as const,notes:"Fixture"};expect(validateEvidence([item]).valid).toBe(true);expect(validateEvidence([{...item,sha256:"bad",collector:""}]).issues.length).toBe(2);expect(validateEvidence([item,item]).issues.some(x=>x.includes("Duplicate"))).toBe(true);});
+it("includes quiz answer rationale and report limitations",()=>{expect(forensicQuestions).toHaveLength(4);const report=createForensicReport(forensicEvents,[],"Correlate with endpoint telemetry");expect(report).toContain("Correlate with endpoint telemetry");expect(report).toContain("No attribution");expect(report).toContain("No evidence items registered");});
+});
