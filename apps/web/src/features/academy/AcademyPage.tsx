@@ -10,7 +10,8 @@ const courseIcons:Record<string,LucideIcon>={"cybersecurity-fundamentals":Shield
   "web-security-foundations":Globe,
   "cryptography-foundations":KeyRound,
   "digital-forensics-foundations":ScanSearch,
-  "ai-security-foundations":BrainCircuit,"security-assessment-methodology":ShieldCheck,"python-for-security-automation":Code2,\n  "reverse-engineering-research":FileSearch,"malware-threat-intelligence":ShieldCheck,"soc-siem-operations":Activity,"professional-bug-bounty":Bug,"purple-team-operations":Swords,"professional-capstone":Award};
+  "ai-security-foundations":BrainCircuit,"security-assessment-methodology":ShieldCheck,"python-for-security-automation":Code2,
+  "reverse-engineering-research":FileSearch,"malware-threat-intelligence":ShieldCheck,"soc-siem-operations":Activity,"professional-bug-bounty":Bug,"purple-team-operations":Swords,"professional-capstone":Award};
 
 export default function AcademyPage(){
  const {user}=useAuth();
