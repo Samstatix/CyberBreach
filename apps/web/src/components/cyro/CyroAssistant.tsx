@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { getCyroLessonContext } from "../../features/academy/academyContent";
 import { getPracticalLabContext } from "../../features/labs/interactiveMissions";
+import { getProfessionalMissionContext } from "../../features/labs/professionalMissionEngine";
 import { diagnosticQuestions, scoreDiagnostic } from "../../features/cyro/diagnosticAssessment";
 import { buildRemediationSuggestions } from "../../features/cyro/remediationPlanner";
 
@@ -107,7 +108,8 @@ export default function CyroAssistant() {
       const lessonMatch = location.pathname.match(/^\/academy\/lessons\/([a-z0-9-]+)$/);
       const lessonContext = lessonMatch ? getCyroLessonContext(lessonMatch[1]) : undefined;
       const missionId = new URLSearchParams(location.search).get("mission");
-      const practicalLabContext = location.pathname === "/labs/missions" ? getPracticalLabContext(missionId) : undefined;
+      const stageIndex = Number(new URLSearchParams(location.search).get("stage") ?? 0);
+      const practicalLabContext = location.pathname === "/labs/missions" ? getPracticalLabContext(missionId) : location.pathname === "/labs/professional-missions" ? getProfessionalMissionContext(new URLSearchParams(location.search).get("case"), stageIndex) : undefined;
       const { data, error: invokeError } = await supabase.functions.invoke("cyro-assistant", {
         body: { messages: next.slice(-12), page: location.pathname, mode, hintLevel: requestedHintLevel, lessonContext, practicalLabContext },
       });
