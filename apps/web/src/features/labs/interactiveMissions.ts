@@ -16,3 +16,26 @@ export const practicalMissions: PracticalMission[] = [
 export function normalizeMissionAnswer(value:string):string{return value.trim().toLowerCase().replace(/[.,!?]/g,"").replace(/\s+/g," ");}
 export function checkMissionAnswer(mission:PracticalMission,answer:string):boolean{const normalized=normalizeMissionAnswer(answer);return normalized.length>0&&mission.acceptedAnswers.some(candidate=>normalizeMissionAnswer(candidate)===normalized);}
 export function getMissionHint(mission:PracticalMission,level:number):string{const safeLevel=Number.isFinite(level)?Math.trunc(level):0;return mission.hints[Math.max(0,Math.min(mission.hints.length-1,safeLevel))];}
+
+export type PracticalLabContext = {
+  title: string;
+  discipline: string;
+  objective: string;
+  brief: string;
+  evidenceTitle: string;
+  evidence: string[];
+  task: string;
+};
+export function getPracticalLabContext(id: string | null): PracticalLabContext | undefined {
+  const mission = practicalMissions.find((item) => item.id === id);
+  if (!mission) return undefined;
+  return {
+    title: mission.title,
+    discipline: mission.discipline,
+    objective: mission.objective,
+    brief: mission.brief,
+    evidenceTitle: mission.evidenceTitle,
+    evidence: mission.evidence,
+    task: mission.task,
+  };
+}
