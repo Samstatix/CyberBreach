@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Binary, Bug, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare, Users, Waypoints } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, Bug, Cloud, Code2, Fingerprint, Globe2, KeyRound, Network, ShieldCheck, TerminalSquare, Users, Waypoints } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import {
@@ -11,8 +11,9 @@ import { assessSessionCookie, escapeHtmlForDisplay, simulateSqlLogin, simulateWe
 import { buildInfrastructureReport, evaluateFirewall, inspectTrainingHost, linuxPermissionSamples, summarizeWindowsBaseline, windowsBaseline } from "./infrastructureLabLogic";
 import { assessPasswordPolicy, detectIdentityAnomalies, directoryBaseline, directoryResources, directoryUsers, evaluateDirectoryAccess, identityEvents, summarizeDirectoryBaseline } from "./identityLabLogic";
 import { evaluateCors, evaluateRateLimit, evaluateUrlFetch, simulateApiRequest, simulateMassAssignment } from "./webApiLabLogic";
+import CloudSecurityLab from "./CloudSecurityLab";
 
-type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity" | "webapi";
+type LabModule = "web" | "crypto" | "reverse" | "memory" | "forensics" | "osint" | "infrastructure" | "identity" | "webapi" | "cloud";
 const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; description: string }> = [
   { id: "web", label: "Web security", icon: Bug, description: "Object-level authorization" },
   { id: "crypto", label: "Cryptography", icon: KeyRound, description: "Encoding and classical ciphers" },
@@ -23,6 +24,7 @@ const modules: Array<{ id: LabModule; label: string; icon: typeof Bug; descripti
   { id: "infrastructure", label: "Infrastructure", icon: Network, description: "Network and host hardening" },
   { id: "identity", label: "Identity & AD", icon: Users, description: "Directory and identity security" },
   { id: "webapi", label: "Web & API testing", icon: Waypoints, description: "Authorized application assessment" },
+  { id: "cloud", label: "Cloud & containers", icon: Cloud, description: "IAM, storage and workload hardening" },
 ];
 
 function WebSecurityLab() {
@@ -373,7 +375,7 @@ export default function LabWorkbenchPage() {
       <Link className="back-link" to="/labs"><ArrowLeft size={14}/> BACK TO CYBER LABS</Link>
       <div className="eyebrow">CYBER LABS / MULTI-DISCIPLINE WORKBENCH</div>
       <h1>Learn by testing ideas.</h1>
-      <p className="section-description">Six safe, interactive practice rooms. Change an input, observe the result and understand the security concept before you take on a harder CTF challenge.</p>
+      <p className="section-description">Ten safe, interactive practice rooms. Change an input, observe the result and understand the security concept before you take on a harder CTF challenge.</p>
       <div className="workbench-safety-note"><ShieldCheck size={17}/><span>All evidence and systems here are fictional simulations. No real targets, files, accounts or host commands are used. These practice rooms do not award competitive CTF points.</span></div>
       <div className="workbench-tabs" aria-label="Choose a practice room">
         {modules.map((module) => {
@@ -387,9 +389,9 @@ export default function LabWorkbenchPage() {
         {active === "reverse" && <ReverseEngineeringLab/>}
         {active === "memory" && <BinaryMemoryLab/>}
         {active === "forensics" && <ForensicsLab/>}
-        {active === "osint" && <OsintLab/>}\n        {active === "infrastructure" && <InfrastructureSecurityLab/>}\n        {active === "identity" && <IdentitySecurityLab/>}\n        {active === "webapi" && <WebApiPenetrationLab/>}
+        {active === "osint" && <OsintLab/>}\n        {active === "infrastructure" && <InfrastructureSecurityLab/>}\n        {active === "identity" && <IdentitySecurityLab/>}\n        {active === "webapi" && <WebApiPenetrationLab/>}\n        {active === "cloud" && <CloudSecurityLab/>}
       </div>
-      {active !== "infrastructure" && active !== "identity" && active !== "webapi" && <GuidedExercisePanel key={active} exerciseId={active}/>}
+      {active !== "infrastructure" && active !== "identity" && active !== "webapi" && active !== "cloud" && <GuidedExercisePanel key={active} exerciseId={active}/>}
       <div className="workbench-next-step"><div><span className="eyebrow">READY FOR A CHALLENGE?</span><strong>Practice the concept, then solve an original CTF task.</strong></div><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
     </section>
   );
