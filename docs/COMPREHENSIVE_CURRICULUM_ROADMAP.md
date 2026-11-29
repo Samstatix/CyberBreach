@@ -80,6 +80,12 @@ The workbench adds four local exercises using fictional identities and infrastru
 
 Curriculum extension: follow these foundations with provider-neutral shared-responsibility models, cloud audit logging, workload identity, secrets management, image provenance, software bills of materials, CI/CD trust boundaries and Kubernetes security concepts. Real provider practice must use a learner-owned or explicitly authorized sandbox with budget alerts, least-privilege credentials and teardown steps.
 
+## Phase 41 — Advanced Linux and Windows security assessment
+
+The workbench adds five synthetic OS-security exercises: Linux privilege delegation and stale-account review; service enablement and unnecessary exposure assessment; SSH daemon hardening; Linux/Windows event triage with fictional authentication, privileged-group, service-install and audit-integrity records; and a Windows endpoint baseline covering endpoint protection, firewall profiles, Secure Boot, disk encryption, PowerShell logging, managed local administrator credentials and SMBv1. Pure TypeScript evaluators and unit tests validate the findings. No shell, process, filesystem, registry, event log, remote host or operating-system API is accessed.
+
+Learners should progress to authorized host-based labs only after understanding change control, evidence preservation, service dependencies, rollback and business impact. Advanced practice should include Linux auditing and mandatory access control, systemd/service policy, Windows security policy, event correlation, PowerShell defensive logging, endpoint telemetry and hardening benchmarks.
+
 ## Phase 40 — Wireless, mobile and IoT security
 
 The workbench adds four deterministic configuration-review exercises using fictional records: Wi-Fi encryption and router hardening; mobile-app permission, exported-component and release-build review; Bluetooth Low Energy pairing and bonding choices; and embedded-device firmware provenance, secure boot, debug-interface and secret-handling checks. Unit tests cover weak wireless settings, sensitive mobile permissions, unauthenticated BLE pairing and firmware-baseline gaps. No radio interfaces, Bluetooth devices, APKs, firmware images, networks or external services are accessed. Learners are taught to use written authorization and approved test devices for any real-world assessment.
