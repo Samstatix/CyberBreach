@@ -402,3 +402,59 @@ button { font: inherit; }
 .soc-severity-result > strong { justify-self:start; font-size:12px; }
 .soc-severity-result p,.soc-severity-result small { margin:0; color:var(--text-muted); font-size:11px; line-height:1.5; }
 @media(max-width:680px){.soc-overview-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.soc-event-list article{grid-template-columns:62px 1fr;}.soc-decision-score{grid-template-columns:1fr;}.soc-case-toolbar{align-items:stretch;}.soc-case-toolbar select{flex-basis:100%;}}
+
+
+/* Phase 56 — Threat Intelligence & Threat Hunting */
+.ti-case-banner { display:flex; justify-content:space-between; align-items:flex-start; gap:14px; padding:16px; margin:16px 0; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+.ti-case-banner h2 { margin:6px 0; color:var(--text); font-size:17px; }
+.ti-case-banner p { max-width:570px; margin:0; color:var(--text-muted); font-size:11px; line-height:1.5; }
+.ti-case-banner select,.ti-filters input,.ti-filters select { min-width:0; padding:9px; border:1px solid var(--border); border-radius:6px; background:var(--surface-raised); color:var(--text); font-size:11px; }
+.ti-case-banner select { max-width:230px; }
+.ti-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; margin:14px 0; }
+.ti-stats > div { display:flex; flex-direction:column; gap:5px; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.ti-stats strong { color:var(--text); font:21px var(--font-mono); }
+.ti-stats span { color:var(--text-muted); font:9px var(--font-mono); }
+.ti-tabs { display:flex; flex-wrap:wrap; }
+.ti-tabs button { display:flex; align-items:center; gap:7px; }
+.ti-assessment { padding:13px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.ti-assessment-label { color:var(--accent); font:9px var(--font-mono); }
+.ti-assessment p { margin:7px 0 0; color:var(--text); font-size:12px; line-height:1.6; }
+.ti-subheading { margin:20px 0 10px; color:var(--text); font-size:13px; }
+.ti-event-list { display:grid; }
+.ti-event-list article { display:grid; grid-template-columns:70px 1fr; gap:11px; padding:12px 0; border-bottom:1px solid var(--border); }
+.ti-event-list article > span { color:var(--accent); font:10px var(--font-mono); }
+.ti-event-list strong { color:var(--text); font-size:11px; }
+.ti-event-list small { display:block; margin-top:4px; color:var(--text-muted); font:9px var(--font-mono); }
+.ti-event-list p { margin:6px 0 0; color:var(--text-muted); font-size:11px; line-height:1.5; }
+.ti-indicator-chips,.ti-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.ti-indicator-chips button,.ti-tags span { padding:6px 8px; border:1px solid var(--border); border-radius:5px; background:var(--surface-raised); color:var(--text); font:9px var(--font-mono); }
+.ti-filters { display:grid; grid-template-columns:1fr 140px 140px; gap:8px; margin:12px 0; }
+.ti-indicator-list,.ti-correlation-list,.ti-technique-list,.ti-source-list { display:grid; gap:9px; margin:14px 0; }
+.ti-indicator-list article,.ti-correlation-list article,.ti-technique-list article,.ti-source-list article { min-width:0; padding:13px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.ti-indicator-head,.ti-correlation-list article > div,.ti-technique-list article > div,.ti-source-list article > div { display:flex; align-items:center; justify-content:space-between; gap:9px; }
+.ti-indicator-head > div { display:flex; align-items:center; gap:8px; }
+.ti-indicator-list strong,.ti-correlation-list strong,.ti-technique-list strong,.ti-source-list strong { color:var(--text); font-size:11px; overflow-wrap:anywhere; }
+.ti-type,.ti-status,.ti-mapped,.ti-unmapped,.ti-source-grade { padding:4px 6px; border-radius:4px; font:9px var(--font-mono); white-space:nowrap; }
+.ti-type { color:var(--accent); background:rgba(75,145,255,.1); }
+.ti-status { color:var(--text-muted); background:var(--surface-raised); }
+.ti-status.validated,.ti-status.actioned { color:var(--success); background:rgba(46,160,100,.1); }
+.ti-status.closed { opacity:.65; }
+.ti-indicator-list code,.ti-correlation-list code { display:block; margin-top:9px; color:var(--accent); font:11px var(--font-mono); overflow-wrap:anywhere; }
+.ti-indicator-list p,.ti-correlation-list p,.ti-technique-list p,.ti-source-list p { margin:8px 0; color:var(--text-muted); font-size:11px; line-height:1.5; }
+.ti-meta { display:flex; flex-wrap:wrap; gap:8px 14px; margin:9px 0; color:var(--text-muted); font:9px var(--font-mono); }
+.ti-indicator-list article > button { margin-top:10px; padding:7px 9px; border:1px solid var(--border); border-radius:5px; background:var(--surface-raised); color:var(--text); font:9px var(--font-mono); cursor:pointer; }
+.ti-indicator-list article > button:disabled { opacity:.4; cursor:not-allowed; }
+.ti-warning { color:var(--danger)!important; }
+.ti-correlation-list small,.ti-technique-list small,.ti-source-list small { color:var(--text-muted); font:9px var(--font-mono); }
+.ti-mapped { color:var(--success); background:rgba(46,160,100,.1); }
+.ti-unmapped { color:var(--text-muted); background:var(--surface-raised); }
+.ti-source-grade.high { color:var(--success); background:rgba(46,160,100,.1); }
+.ti-source-grade.medium { color:var(--warning); background:rgba(210,150,50,.1); }
+.ti-source-grade.low { color:var(--text-muted); background:var(--surface-raised); }
+.ti-hunt-label { display:grid; gap:7px; margin:12px 0; color:var(--text-muted); font-size:11px; }
+.ti-hunt-label input,.ti-hunt-label textarea { width:100%; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--surface-raised); color:var(--text); font:11px inherit; }
+.ti-hunt-plan { margin-top:14px; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.ti-hunt-plan strong { color:var(--text); font-size:12px; }
+.ti-hunt-plan ol { display:grid; gap:9px; padding-left:20px; color:var(--text-muted); font-size:11px; line-height:1.5; }
+.ti-hunt-plan b { color:var(--text); }
+@media(max-width:680px){.ti-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.ti-filters{grid-template-columns:1fr;}.ti-case-banner{flex-direction:column;}.ti-case-banner select{max-width:none;width:100%;}.ti-event-list article{grid-template-columns:58px 1fr;}}
