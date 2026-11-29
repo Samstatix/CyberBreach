@@ -15,7 +15,7 @@ export function evaluateCloudIam(principal: CloudPrincipal, action: CloudAction,
   const request = `${action}:${resource}`;
   const allowed = leastPrivilege
     ? exactGrants[principal].includes(request)
-    : principal !== "analyst" || action === "storage:read";
+    : true;
   return {
     allowed,
     reason: allowed
