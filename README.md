@@ -244,3 +244,8 @@ Cyber Labs now includes a professional mission engine with three multi-stage, br
 ## Phase 51 — Purple Team Operations
 
 Cyber Labs includes a browser-only Purple Team range with three fictional scenarios: an identity intrusion chain, application access-control drift, and cloud workload permission drift. Learners select predefined red-team behaviour simulations that inject synthetic telemetry, inspect the corresponding blue-team detections, choose a proportionate response, and generate a purple-team improvement report mapped to MITRE ATT&CK technique references. The simulation performs no real attack, command execution, network request, authentication, API call, or cloud operation.
+
+
+## Phase 52 — Threat Hunting & Detection Engineering
+
+Cyber Labs adds a synthetic threat-hunting workbench with a fixed event dataset, three guided SIEM-style hunts, a deliberately constrained query language, a single-selection Sigma-style rule parser, a harmless YARA-inspired string-matching exercise, and a transparent ATT&CK detection-coverage review. Learners can generate an evidence-based hunt report. These are teaching subsets only: no production SIEM, full Sigma/YARA engine, endpoint scan, file execution, or network activity is provided.
