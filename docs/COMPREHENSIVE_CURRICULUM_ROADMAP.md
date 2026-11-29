@@ -74,6 +74,12 @@ These are programme targets, not claims about what is already available.
 
 Content should be released in reviewed batches. A smaller number of excellent, tested exercises is preferable to a large catalogue of broken or repetitive challenges.
 
+## Phase 39 — Cloud and container security foundations
+
+The workbench adds four local exercises using fictional identities and infrastructure: least-privilege cloud IAM decisions across roles, actions and resources; object-storage public-access controls; security-group ingress decisions with explicit review of broad CIDR exposure; and container baseline review covering root execution, mutable image tags, privileged mode, writable filesystems and embedded secrets. Pure deterministic helpers and unit tests validate the authorization matrix, exposure findings, ingress policy and baseline scoring. No cloud account, registry, network endpoint, container runtime or host operating system is contacted.
+
+Curriculum extension: follow these foundations with provider-neutral shared-responsibility models, cloud audit logging, workload identity, secrets management, image provenance, software bills of materials, CI/CD trust boundaries and Kubernetes security concepts. Real provider practice must use a learner-owned or explicitly authorized sandbox with budget alerts, least-privilege credentials and teardown steps.
+
 ## Phase 38 — Web and API penetration testing mastery
 
 The workbench adds a dedicated application-security module with six interactive exercises: object-level authorization/IDOR using fictional invoice records and roles; mass-assignment behavior compared with explicit writable-field allow-lists; deterministic API rate-limit evaluation; SSRF destination-policy concepts using a fixed host allow-list (no DNS or fetch); exact-origin CORS policy evaluation; and a professional authorized-testing workflow covering scope, mapping, hypotheses, minimal-impact validation, evidence, remediation and retesting. All exercises are pure local simulations. No HTTP requests, real URLs, DNS lookups, credentials or external targets are contacted. Unit tests cover ownership enforcement, authentication requirements, mass-assignment controls, rate-limit thresholds, SSRF policy decisions and exact-origin CORS behavior.
