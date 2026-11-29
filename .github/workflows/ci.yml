@@ -53,6 +53,7 @@ on:
       - phase-52-threat-hunting-detection-engineering
       - phase-53-malware-analysis-reverse-engineering
       - phase-54-digital-forensics-incident-investigation
+      - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
       - main
