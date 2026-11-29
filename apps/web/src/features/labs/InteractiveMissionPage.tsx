@@ -16,7 +16,7 @@ export default function InteractiveMissionPage() {
   const hintLevel = hintLevels[activeId] ?? 0;
 
   function chooseMission(id: PracticalMissionId) {
-    setActiveId(id);
+    setSearchParams({ mission: id });
   }
   function resetMission() {
     setAnswers((current) => ({...current,[activeId]:""}));
