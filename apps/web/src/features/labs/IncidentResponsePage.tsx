@@ -3,7 +3,6 @@ import { Activity, AlertOctagon, ArrowLeft, BookOpenCheck, ClipboardList, FileTe
 import { Link } from "react-router-dom";
 import { assessSeverity, buildIncidentReport, calculateIncidentScore, getIncident, getRecommendedActions, incidentCases, prioritiseIncidents, responsePlaybook, updateIncidentStatus, type IncidentStatus, type ResponseAction } from "./incidentResponseEngine";
 type Panel="queue"|"case"|"playbook"|"severity"|"report";
-const severityOrder={critical:4,high:3,medium:2,low:1};
 export default function IncidentResponsePage(){
  const [panel,setPanel]=useState<Panel>("queue");
  const [selectedId,setSelectedId]=useState(incidentCases[0].id);
