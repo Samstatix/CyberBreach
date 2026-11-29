@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { skillTrees } from "./skillTrees";
 
 describe("CyberBreach operator skill trees", () => {
-  it("provides thirteen non-empty specialization paths", () => {
+  it("provides eighteen non-empty specialization paths", () => {
     expect(skillTrees).toHaveLength(18);
     expect(skillTrees.every((tree) => tree.nodes.length > 0)).toBe(true);
     expect(new Set(skillTrees.map((tree) => tree.id)).size).toBe(skillTrees.length);
