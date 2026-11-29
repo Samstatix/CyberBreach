@@ -222,4 +222,60 @@ export const skillTrees: SkillTree[] = [
       ["python-regular-expressions-and-reporting", "Patterns, summaries and clear output"],
     ]),
   },
-];
+  
+    {
+      id: "malware-intelligence",
+      title: "Malware Analysis and Threat Intelligence",
+      description: "Triage suspicious artefacts safely, correlate behaviour and assess intelligence confidence.",
+      accent: "DEFENSIVE RESEARCH",
+      nodes: lessons([
+        ["malware-safe-triage", "Safe triage and evidence preservation"],
+        ["malware-behaviour-indicators", "Behaviour indicators and persistence"],
+        ["malware-threat-intelligence-confidence", "Threat intelligence and confidence"],
+      ]),
+    },
+    {
+      id: "soc-siem",
+      title: "SOC and SIEM Operations",
+      description: "Collect telemetry, investigate alerts and engineer reliable detections.",
+      accent: "SECURITY OPERATIONS",
+      nodes: lessons([
+        ["soc-telemetry-foundations", "Telemetry: what your systems can tell you"],
+        ["soc-alert-correlation", "Alert triage and event correlation"],
+        ["soc-detection-engineering", "Detection engineering and tuning"],
+      ]),
+    },
+    {
+      id: "professional-bug-bounty",
+      title: "Professional Bug Bounty",
+      description: "Work within written scope, validate safely and communicate actionable findings.",
+      accent: "AUTHORISED ASSESSMENT",
+      nodes: lessons([
+        ["bb-scope-rules-of-engagement", "Scope, permission and rules of engagement"],
+        ["bb-safe-validation-impact", "Safe validation and impact assessment"],
+        ["bb-professional-reporting", "Write a high-quality vulnerability report"],
+      ]),
+    },
+    {
+      id: "purple-team",
+      title: "Red, Blue and Purple Team Operations",
+      description: "Plan controlled emulation, map behaviour to telemetry and retest defensive improvements.",
+      accent: "DEFENSIVE VALIDATION",
+      nodes: lessons([
+        ["purple-rules-of-engagement", "Rules of engagement and safe emulation"],
+        ["purple-telemetry-detection-mapping", "Map behaviour to defensive telemetry"],
+        ["purple-retest-improvement", "Retest, measure and improve"],
+      ]),
+    },
+    {
+      id: "professional-capstone",
+      title: "Professional Cybersecurity Capstone",
+      description: "Integrate scope, evidence, analysis, remediation and communication in a fictional organisation scenario.",
+      accent: "FINAL INTEGRATION",
+      nodes: lessons([
+        ["capstone-engagement-planning", "Plan the engagement"],
+        ["capstone-investigation-evidence", "Investigate and preserve evidence"],
+        ["capstone-professional-report", "Deliver the professional report"],
+      ]),
+    },
+  ];
