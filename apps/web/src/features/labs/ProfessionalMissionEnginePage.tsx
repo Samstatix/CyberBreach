@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, CircleHelp, ClipboardList, FileText, LockKeyhole, RotateCcw, ShieldCheck, Target } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, CircleHelp, FileText, RotateCcw, ShieldCheck, Target } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { buildMissionReport, evaluateMissionChoice, findProfessionalMission, getProfessionalMissionContext, professionalMissions } from "./professionalMissionEngine";
 
@@ -19,7 +19,6 @@ export default function ProfessionalMissionEnginePage(){
  const decision=current.decisions[stageIndex]??"";
  const selected=stage?.choices.find((choice)=>choice.id===decision);
  const correct=Boolean(stage&&evaluateMissionChoice(stage,decision));
- const answered=mission?mission.stages.filter((item,index)=>item.choices.length===0?false:Boolean(current.submitted[index])).length:0;
  const decisionsMade=mission?mission.stages.filter((item,index)=>item.choices.length>0&&Boolean(current.submitted[index])).length:0;
  const score=mission?mission.stages.filter((item,index)=>item.choices.length>0&&current.submitted[index]&&evaluateMissionChoice(item,current.decisions[index]??"")).length:0;
  const report=useMemo(()=>mission?buildMissionReport(mission,mission.stages.map((_,index)=>current.decisions[index]??""),current.summary,current.impact,current.actions,current.limitations):"",[mission,current]);
@@ -29,7 +28,6 @@ export default function ProfessionalMissionEnginePage(){
  function startCase(id:string){setParams({case:id,stage:"0"});setReportOpen(false);}
  function resetCase(){if(!mission)return;setStates((all)=>({...all,[mission.id]:emptyState()}));setParams({case:mission.id,stage:"0"});setReportOpen(false);}
  function updateReport(key:"summary"|"impact"|"actions"|"limitations",value:string){update({[key]:value});}
- const cyroContext=mission?getProfessionalMissionContext(mission.id,stageIndex):undefined;
  if(!mission)return <section className="section-page labs-page">
   <Link className="back-link" to="/labs"><ArrowLeft size={14}/> BACK TO CYBER LABS</Link>
   <div className="eyebrow">PROFESSIONAL PRACTICE / MISSION ENGINE</div><h1>Choose your investigation.</h1>
@@ -48,7 +46,7 @@ export default function ProfessionalMissionEnginePage(){
   <div className="course-progress-panel">
    <div className="course-progress-copy"><div><strong>Investigation progress</strong><span>{decisionsMade} of {mission.stages.length-1} decision stages submitted · {score} defensible decisions</span></div><strong>{Math.round(decisionsMade/(mission.stages.length-1)*100)}%</strong></div>
    <div className="course-progress-track"><span style={{width:(decisionsMade/(mission.stages.length-1)*100)+"%"}}/></div>
-   <div className="professional-stage-track">{mission.stages.map((item,index)=><button type="button" key={item.title} className={index===stageIndex?"active":current.submitted[index]?"done":""} onClick={()=>goStage(index)} aria-label={`Open stage ${index+1}: ${item.title}`}><span>{current.submitted[index]?<CheckCircle2 size={14}/>:index+1}</span><small>{item.title}</small></button>)}</div>
+   <div className="professional-stage-track">{mission.stages.map((item,index)=><button type="button" key={item.title} className={index===stageIndex?"active":current.submitted[index]?"done":""} onClick={()=>goStage(index)} disabled={index>0&&!current.submitted[index-1]} aria-label={`Open stage ${index+1}: ${item.title}`}><span>{current.submitted[index]?<CheckCircle2 size={14}/>:index+1}</span><small>{item.title}</small></button>)}</div>
   </div>
   <div className="workbench-module">
    <div className="workbench-module-heading"><span className="eyebrow">STAGE {stageIndex+1} / {mission.stages.length} · {isReportStage?"FINAL HANDOVER":"INVESTIGATION"}</span><h2>{stage?.title}</h2><p>{stage?.objective}</p></div>
