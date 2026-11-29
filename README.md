@@ -254,3 +254,8 @@ Cyber Labs adds a synthetic threat-hunting workbench with a fixed event dataset,
 ## Phase 53 — Malware Analysis & Reverse Engineering
 
 Cyber Labs adds a synthetic malware-analysis workbench with three fictional PE32/PE32+/ELF sample profiles. Learners inspect curated section metadata and entropy, review imported APIs and strings, extract reserved documentation-only IOC values, examine simulated process/file/network/registry/memory traces, compare transparent heuristic signals, and generate an analyst report. No binary is uploaded, opened, parsed or executed; the displayed hash values are illustrative fixture labels, not computed hashes. The module is an educational analysis simulation, not a malware sandbox or attribution engine.
+
+
+## Phase 54 — Digital Forensics & Incident Investigation
+
+Cyber Labs adds a fictional workstation incident investigation. Learners correlate a unified event timeline, review filesystem and Windows Registry artefacts, reconstruct a process tree, inspect synthetic DNS/proxy and memory-region summaries, complete a four-question forensic reasoning check, and maintain an evidence register with collector, source, time, status and SHA-256 format validation. A case report combines the timeline, register and analyst notes. The case is entirely synthetic: no disk or memory image is loaded, no file carving or recovery is performed, and evidence hashes are not computed or verified. The module teaches evidence integrity and investigative reasoning without representing itself as a forensic acquisition tool.
