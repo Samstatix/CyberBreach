@@ -155,6 +155,9 @@ export const skillTrees: SkillTree[] = [
       ...lessons([
         ["reverse-static-inspection", "Read a program without running it"],
         ["reverse-control-flow", "Follow the program's decisions"],
+        ["re-elf-pe-anatomy", "Executable anatomy: ELF and PE"],
+        ["re-static-analysis-control-flow", "Static analysis and control-flow reasoning"],
+        ["re-patch-root-cause", "Patch comparison and root-cause analysis"],
       ]),
       ...challenges("reverse-engineering"),
     ],
