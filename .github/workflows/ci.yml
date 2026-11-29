@@ -45,6 +45,7 @@ on:
       - phase-39-cloud-container-security
       - phase-40-wireless-mobile-iot
       - phase-41-advanced-linux-windows
+      - phase-42-47-professional-cyber-pathways
   pull_request:
     branches:
       - main
