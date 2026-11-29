@@ -50,12 +50,15 @@ on:
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
       - phase-51-purple-team-operations
+      - phase-52-threat-hunting-detection-engineering
   pull_request:
     branches:
       - main
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
+      - phase-51-purple-team-operations
+      - phase-52-threat-hunting-detection-engineering
   workflow_dispatch:
 
 permissions:
