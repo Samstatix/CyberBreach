@@ -3,6 +3,7 @@ import { Bot, MessageCircle, Minimize2, Send, ShieldCheck, X } from "lucide-reac
 import { useLocation } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { getCyroLessonContext } from "../../features/academy/academyContent";
+import { getPracticalLabContext } from "../../features/labs/interactiveMissions";
 import { diagnosticQuestions, scoreDiagnostic } from "../../features/cyro/diagnosticAssessment";
 import { buildRemediationSuggestions } from "../../features/cyro/remediationPlanner";
 
@@ -105,8 +106,10 @@ export default function CyroAssistant() {
     try {
       const lessonMatch = location.pathname.match(/^\/academy\/lessons\/([a-z0-9-]+)$/);
       const lessonContext = lessonMatch ? getCyroLessonContext(lessonMatch[1]) : undefined;
+      const missionId = new URLSearchParams(location.search).get("mission");
+      const practicalLabContext = location.pathname === "/labs/missions" ? getPracticalLabContext(missionId) : undefined;
       const { data, error: invokeError } = await supabase.functions.invoke("cyro-assistant", {
-        body: { messages: next.slice(-12), page: location.pathname, mode, hintLevel: requestedHintLevel, lessonContext },
+        body: { messages: next.slice(-12), page: location.pathname, mode, hintLevel: requestedHintLevel, lessonContext, practicalLabContext },
       });
       if (invokeError) throw invokeError;
       if (typeof data?.reply !== "string" || !data.reply.trim()) throw new Error("CYRO did not return an answer. Please try again.");
