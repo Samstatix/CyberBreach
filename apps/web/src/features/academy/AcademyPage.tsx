@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, BrainCircuit, GraduationCap, Globe, KeyRound, Network, ScanSearch, Shield, ShieldCheck, Code2, Terminal } from "lucide-react";
+import { ArrowRight, BookOpen, BrainCircuit, GraduationCap, Globe, KeyRound, Network, ScanSearch, Shield, ShieldCheck, Code2, Terminal, FileSearch, Bug, Activity, Swords, Award } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { academyCourses } from "./academyContent";
@@ -10,7 +10,7 @@ const courseIcons:Record<string,LucideIcon>={"cybersecurity-fundamentals":Shield
   "web-security-foundations":Globe,
   "cryptography-foundations":KeyRound,
   "digital-forensics-foundations":ScanSearch,
-  "ai-security-foundations":BrainCircuit,"security-assessment-methodology":ShieldCheck,"python-for-security-automation":Code2};
+  "ai-security-foundations":BrainCircuit,"security-assessment-methodology":ShieldCheck,"python-for-security-automation":Code2,\n  "reverse-engineering-research":FileSearch,"malware-threat-intelligence":ShieldCheck,"soc-siem-operations":Activity,"professional-bug-bounty":Bug,"purple-team-operations":Swords,"professional-capstone":Award};
 
 export default function AcademyPage(){
  const {user}=useAuth();
