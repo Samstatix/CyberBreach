@@ -224,3 +224,8 @@ The practice workbench includes fictional Linux privilege, service and SSH confi
 ## Phases 42–47 — Professional cybersecurity pathways
 
 The workbench now includes six structured scenario tracks: reverse-engineering and patch reasoning; malware triage from synthetic indicators; SOC alert correlation; authorised bug-bounty scope and validation; purple-team detection validation; and an integrated capstone readiness rubric. The scenarios use fictional evidence only and do not execute binaries, handle malware or scan external systems.
+
+
+## Phase 48 — Professional Learning Engine
+
+The Academy now includes six additional professional courses and eighteen original lessons across reverse engineering, malware analysis, SOC/SIEM operations, responsible bug bounty, purple-team operations and the final capstone. Lessons include objectives, explanations, worked examples, glossary terms, knowledge checks and further reading. A Supabase migration registers lesson IDs for trusted completion through the existing RPC. Apply the migration before expecting signed-in progress and XP to sync for these new lessons.
