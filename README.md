@@ -214,3 +214,8 @@ The practice workbench includes fictional cloud IAM, object-storage exposure, ne
 ## Phase 40 — Wireless, mobile and IoT security
 
 The practice workbench includes synthetic Wi-Fi router, mobile app manifest, Bluetooth LE pairing and IoT firmware baseline reviews. All exercises run locally and do not scan radio networks, connect to devices, parse APKs or extract firmware. See the comprehensive curriculum roadmap for objectives and safety boundaries.
+
+
+## Phase 41 — Advanced Linux and Windows security
+
+The practice workbench includes fictional Linux privilege, service and SSH configuration reviews, synthetic Linux/Windows event triage, and a Windows endpoint hardening checklist. Exercises use local deterministic logic and synthetic evidence only; they do not access a real operating system, shell, registry, event log or remote host.
