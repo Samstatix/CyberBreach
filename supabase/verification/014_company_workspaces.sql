@@ -31,7 +31,11 @@ begin
      or has_function_privilege('anon','public.accept_company_invitation(text)','EXECUTE')
      or not has_function_privilege('authenticated','public.accept_company_invitation(text)','EXECUTE')
      or has_function_privilege('anon','public.get_company_workspace_audit(uuid,integer)','EXECUTE')
-     or not has_function_privilege('authenticated','public.get_company_workspace_audit(uuid,integer)','EXECUTE') then
+     or not has_function_privilege('authenticated','public.get_company_workspace_audit(uuid,integer)','EXECUTE')
+     or has_function_privilege('anon','public.get_company_workspace_members(uuid)','EXECUTE')
+     or not has_function_privilege('authenticated','public.get_company_workspace_members(uuid)','EXECUTE')
+     or has_function_privilege('anon','public.transfer_company_workspace_ownership(uuid,uuid)','EXECUTE')
+     or not has_function_privilege('authenticated','public.transfer_company_workspace_ownership(uuid,uuid)','EXECUTE') then
     raise exception 'Company workspace RPCs must be authenticated-only';
   end if;
 
@@ -42,6 +46,7 @@ begin
   end if;
 
   if position('auth.uid()' in lower(pg_get_functiondef('public.create_company_workspace(text,text,text)'::regprocedure)))=0
+     or position('only the current workspace owner' in lower(pg_get_functiondef('public.transfer_company_workspace_ownership(uuid,uuid)'::regprocedure)))=0
      or position('extensions.digest' in lower(pg_get_functiondef('public.create_company_invitation(uuid,text,text)'::regprocedure)))=0
      or position('v_email<>v_invite.email' in lower(pg_get_functiondef('public.accept_company_invitation(text)'::regprocedure)))=0 then
     raise exception 'Workspace identity, invitation hashing or email binding checks are missing';
