@@ -1,5 +1,5 @@
 import { useMemo,useState } from "react";
-import { ArrowLeft,ArrowRight,BookOpen,CheckCircle2,ChevronRight,File,Folder,FolderOpen,HardDrive,KeyRound,ListFilter,Lock,Play,Search,ShieldCheck,Terminal,Users,Activity,ClipboardList } from "lucide-react";
+import { ArrowLeft,ArrowRight,BookOpen,CheckCircle2,File,Folder,FolderOpen,HardDrive,ListFilter,Lock,Search,ShieldCheck,Terminal,Activity,ClipboardList } from "lucide-react";
 import { Link } from "react-router-dom";
 import { describeOctalPermissions,filterTrainingLogs,permissionMeaning,searchTrainingProcesses,trainingLogs,trainingProcesses,filesystemEntries } from "./linuxFoundationsLogic";
 
