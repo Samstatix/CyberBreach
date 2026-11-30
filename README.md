@@ -279,3 +279,8 @@ Cyber Labs adds an offline identity-security workbench with five synthetic acces
 ## Phase 58 — Cloud Security Architecture & Zero Trust Infrastructure
 
 Cyber Labs adds an offline cloud-security architecture workbench with ten synthetic AWS, Azure, GCP and Kubernetes assets. It includes deterministic posture checks for wildcard IAM permissions, public object storage, broad ingress, Kubernetes cluster-admin bindings, service-account token automount, privileged containers, root execution, mutable image tags, overdue secrets and missing ownership. A constrained IAM policy simulator demonstrates explicit-Deny precedence and default-deny behaviour; network and Kubernetes request simulators demonstrate exposure and RBAC scope; container hardening findings and a prioritised remediation report support analyst practice. This is a transparent teaching subset, not a complete cloud provider policy engine. No cloud APIs, accounts, clusters, registries, secrets or production networks are accessed.
+
+
+## Phase 59 — Security Automation, Detection Engineering & SOAR
+
+Adds an offline SOC automation workbench with a synthetic cross-source event stream (endpoint, identity, cloud and network), deterministic detection rules mapped to MITRE ATT&CK technique IDs, entity-based event correlation, four response playbooks, explicit approval gates for disruptive steps, execution history and SOC handover reports. All enrichment, evidence collection, containment, credential revocation, indicator blocking and notifications are simulations only. No SIEM, EDR, identity provider, cloud tenant, firewall or messaging service is connected. The rule engine and event data are intentionally transparent training fixtures, not production detection coverage.
