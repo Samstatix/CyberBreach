@@ -55,11 +55,15 @@ on:
       - phase-54-digital-forensics-incident-investigation
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
+      - phase-57-identity-zero-trust
+      - phase-58-cloud-security-zero-trust-infrastructure
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-57-identity-zero-trust
+      - phase-58-cloud-security-zero-trust-infrastructure
       - main
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
