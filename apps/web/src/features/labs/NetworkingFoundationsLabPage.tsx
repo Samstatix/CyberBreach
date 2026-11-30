@@ -1,7 +1,7 @@
 import { useMemo,useState } from "react";
-import { ArrowLeft,ArrowRight,CheckCircle2,ChevronDown,Globe2,Layers,Network,RefreshCw,ShieldCheck,Workflow } from "lucide-react";
+import { ArrowLeft,ArrowRight,CheckCircle2,ChevronDown,Globe2,Layers,Network,ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
-import { explainTrainingPort,isValidTrainingIpv4,lookupTrainingDns,simulateTrainingHttp,websitePacketJourney } from "./networkingLabLogic";
+import { explainTrainingPort,lookupTrainingDns,simulateTrainingHttp,websitePacketJourney } from "./networkingLabLogic";
 
 type Tab="journey"|"dns"|"ports"|"http";
 const tabs:Array<{id:Tab;label:string;description:string}>=[
