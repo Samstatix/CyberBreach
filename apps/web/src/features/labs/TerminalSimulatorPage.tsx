@@ -196,7 +196,7 @@ export default function TerminalSimulatorPage() {
       } else if (args.includes("-l") || args.includes("-la") || args.includes("-al")) {
         output = ["total " + entries.length, ...entries.map((entry) => {
           const directory = entry.endsWith("/");
-          const name = entry.replace(/\\/$/, "");
+          const name = entry.replace(/\/$/, "");
           const permissions = directory ? "drwxr-xr-x" : name === "auth.log" || name === "notes.txt" ? "-rw-r-----" : "-rw-r--r--";
           return permissions + " 1 analyst analyst " + (directory ? "4096" : "256") + " Nov 28 09:00 " + entry;
         })];
