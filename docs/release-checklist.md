@@ -104,3 +104,13 @@
 - [ ] Session expiry, abuse limits and automatic teardown.
 - [ ] Logging and incident-response process established.
 - [ ] Independent security review completed before public activation.
+
+
+## Company workspaces (migration 014)
+- [ ] Apply 202612010014_company_workspaces.sql in staging.
+- [ ] Run supabase/verification/014_company_workspaces.sql as database owner.
+- [ ] Test workspace creation with two separate authenticated accounts.
+- [ ] Verify a non-member cannot read another workspace's audit history.
+- [ ] Verify invitations expire, are single-use and require the invited email address.
+- [ ] Verify admin cannot invite another admin and non-admin roles cannot issue invitations.
+- [ ] Confirm account deletion behaviour for workspace owners and members before production use; owner deletion is restricted by the workspace foreign key and requires a reviewed ownership-transfer/deprovisioning flow.
