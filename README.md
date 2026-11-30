@@ -269,3 +269,8 @@ Cyber Labs adds an offline enterprise SOC tabletop workbench with four fictional
 ## Phase 56 — Advanced Threat Intelligence & Threat Hunting
 
 Cyber Labs adds an offline threat intelligence workbench with six synthetic indicators, six source profiles and two fictional campaigns. Learners validate indicator formats and source references, calculate an explainable source-quality confidence score, search and triage indicators through a constrained lifecycle, correlate indicators with campaigns, map observed or hypothesised behaviours to selected MITRE ATT&CK techniques, evaluate source reliability, build a hypothesis-driven hunt plan and generate an intelligence report. All indicators are documentation-only: domains use .invalid, IPv4 values use documentation ranges, and hashes are illustrative fixture labels rather than computed digests. No live enrichment, DNS resolution, URL visits, sandbox detonation, network scanning or threat actor attribution is performed.
+
+
+## Phase 57 — Identity Security & Zero Trust
+
+Cyber Labs adds an offline identity-security workbench with five synthetic access requests, a deterministic conditional-access policy evaluator, step-up and deny outcomes, a quarterly entitlement review for five fictional identities, two identity-to-resource attack-path maps, and a governance handover report. The policy considers identity proof, approved role, MFA, device management and compliance, resource sensitivity, risk telemetry and network context; network location alone never establishes trust. Learners record retain/remove/escalate decisions locally. No identity provider, directory, cloud tenant or production access policy is queried or modified. All identities and evidence use reserved fictional domains and training-only fixtures.
