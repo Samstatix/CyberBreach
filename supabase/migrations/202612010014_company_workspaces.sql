@@ -84,7 +84,7 @@ declare v_user uuid:=auth.uid(); v_email text:=lower(trim(coalesce(p_email,'')))
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000'; end if;
  select role into v_actor_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
- if v_actor_role not in ('owner','admin') then raise exception 'Only workspace owners and admins can invite members' using errcode='42501'; end if;
+ if v_actor_role is null or v_actor_role not in ('owner','admin') then raise exception 'Only workspace owners and admins can invite members' using errcode='42501'; end if;
  if v_role not in ('admin','security_lead','analyst','auditor','member') then raise exception 'Invalid invitation role' using errcode='22023'; end if;
  if v_actor_role<>'owner' and v_role='admin' then raise exception 'Only the workspace owner can invite another admin' using errcode='42501'; end if;
  if length(v_email)<3 or length(v_email)>320 or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then raise exception 'Enter a valid invitation email address' using errcode='22023'; end if;
@@ -121,7 +121,7 @@ declare v_user uuid:=auth.uid(); v_role text; v_result jsonb;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000'; end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
- if v_role not in ('owner','admin','security_lead','auditor') then raise exception 'Insufficient workspace permissions' using errcode='42501'; end if;
+ if v_role is null or v_role not in ('owner','admin','security_lead','auditor') then raise exception 'Insufficient workspace permissions' using errcode='42501'; end if;
  select coalesce(jsonb_agg(jsonb_build_object('id',a.id,'actor',coalesce(p.display_name,'Former member'),'action',a.action,'target_type',a.target_type,'target_id',a.target_id,'metadata',a.metadata,'created_at',a.created_at) order by a.created_at desc),'[]'::jsonb)
  into v_result from (select * from public.company_workspace_audit_log where workspace_id=p_workspace_id order by created_at desc limit greatest(1,least(coalesce(p_limit,50),100))) a left join public.profiles p on p.id=a.actor_id;
  return v_result;
