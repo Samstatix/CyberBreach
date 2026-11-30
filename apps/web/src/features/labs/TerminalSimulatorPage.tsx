@@ -25,6 +25,7 @@ const helpText = [
   "  whoami                   Show the simulated current user",
   "  pwd                      Print the simulated working directory",
   "  ls [path]                List simulated files",
+  "  ls -l [path]            Show simulated file permissions and ownership",
   "  cd [path]                Change the simulated directory",
   "  cat README.md            Read the lab notes",
   "  cat /etc/os-release      Read simulated OS information",
@@ -32,6 +33,8 @@ const helpText = [
   "  ip addr                  Show simulated network interfaces",
   "  ip route                 Show the simulated route table",
   "  ss -tuln                 Show simulated listening sockets",
+  "  ps                       Show the simulated process list",
+  "  top                      Show a fixed training snapshot of process activity",
   "  grep TEXT FILE           Find a literal string in a simulated evidence file",
   "  dig HOSTNAME             Query the simulated training DNS zone",
   "  id                       Show simulated user and group IDs",
@@ -44,7 +47,10 @@ const filesByDirectory: Record<string, string[]> = {
   "/home/analyst": ["README.md", "notes.txt", "evidence/"],
   "/home/analyst/evidence": ["auth.log", "network-summary.txt"],
   "/var/log": ["auth.log", "syslog", "kern.log", "dns.log", "web-access.log"],
-  "/etc": ["hostname", "os-release", "hosts"],
+  "/etc": ["hostname", "os-release", "hosts", "ssh/"],
+  "/etc/ssh": ["sshd_config"],
+  "/tmp": ["README.tmp"],
+  "/usr/bin": ["cat", "grep", "ls", "ssh"],
   "/": ["etc/", "home/", "tmp/", "usr/", "var/"],
 };
 
@@ -90,6 +96,13 @@ const fileContents: Record<string, string[]> = {
     "198.51.100.23 - - [28/Nov/2026:09:12:28 +0000] \\\"POST /login HTTP/1.1\\\" 401 128",
     "192.0.2.25 - - [28/Nov/2026:09:13:03 +0000] \\\"GET /health HTTP/1.1\\\" 200 22",
   ],
+  "sshd_config": [
+    "# Simulated OpenSSH server configuration",
+    "PermitRootLogin no",
+    "PasswordAuthentication no",
+    "PubkeyAuthentication yes",
+  ],
+  "README.tmp": ["Temporary training file. No real files are stored."],
   "/etc/os-release": [
     "NAME=\"CyberBreach Training Linux\"",
     "ID=cyberbreach-lab",
@@ -174,9 +187,20 @@ export default function TerminalSimulatorPage() {
     else if (name === "pwd") output = [workingDirectory];
     else if (name === "id") output = ["uid=1001(analyst) gid=1001(analyst) groups=1001(analyst),27(sudo-lab)"];
     else if (name === "ls") {
-      const target = args[0] ? normalizePath(workingDirectory, args[0]) : workingDirectory;
-      output = filesByDirectory[target] ?? ["ls: cannot access '" + (args[0] ?? target) + "': No such file or directory"];
-      if (output[0]?.startsWith("ls:")) kind = "error";
+      const requestedPath = args.find((argument) => !argument.startsWith("-"));
+      const target = requestedPath ? normalizePath(workingDirectory, requestedPath) : workingDirectory;
+      const entries = filesByDirectory[target];
+      if (!entries) {
+        output = ["ls: cannot access '" + (requestedPath ?? target) + "': No such file or directory"];
+        kind = "error";
+      } else if (args.includes("-l") || args.includes("-la") || args.includes("-al")) {
+        output = ["total " + entries.length, ...entries.map((entry) => {
+          const directory = entry.endsWith("/");
+          const name = entry.replace(/\/$/, "");
+          const permissions = directory ? "drwxr-xr-x" : name === "auth.log" || name === "notes.txt" ? "-rw-r-----" : "-rw-r--r--";
+          return permissions + " 1 analyst analyst " + (directory ? "4096" : "256") + " Nov 28 09:00 " + entry;
+        })];
+      } else output = entries;
     } else if (name === "cd") {
       const target = args[0] ? normalizePath(workingDirectory, args[0]) : "/home/analyst";
       if (filesByDirectory[target]) {
@@ -213,6 +237,24 @@ export default function TerminalSimulatorPage() {
         "tcp   LISTEN 0.0.0.0:22",
         "tcp   LISTEN 0.0.0.0:80",
         "tcp   LISTEN 0.0.0.0:443",
+      ];
+    } else if (name === "ps") {
+      output = [
+        "PID TTY          TIME CMD",
+        "  1 ?        00:00:02 systemd",
+        "412 ?        00:00:00 sshd",
+        "731 pts/0    00:00:00 bash",
+        "802 ?        00:00:01 nginx",
+        "911 pts/0    00:00:00 log-review",
+      ];
+    } else if (name === "top") {
+      output = [
+        "top - 09:20:00 up 12 days,  load average: 0.08, 0.12, 0.10",
+        "Tasks: 5 total, 1 running, 4 sleeping",
+        "%Cpu(s): 2.1 us, 1.0 sy, 96.9 id",
+        "PID USER   %CPU %MEM COMMAND",
+        "731 analyst 1.4 2.1 bash",
+        "802 www-data 0.7 3.4 nginx",
       ];
     } else if (name === "grep" && args.length >= 2) {
       const pattern = args[0];
@@ -315,7 +357,7 @@ export default function TerminalSimulatorPage() {
         </form>
       </div>
 
-      <div className="terminal-suggestions"><strong>Try a command</strong>{["help", "pwd", "ls", "cat README.md", "cat /var/log/auth.log", "grep NXDOMAIN /var/log/dns.log", "dig api.training.test", "grep 401 /var/log/web-access.log", "ip addr", "ss -tuln"].map((item) => <button key={item} type="button" onClick={() => useSuggestion(item)}>{item}</button>)}</div>
+      <div className="terminal-suggestions"><strong>Try a command</strong>{["help", "pwd", "ls", "cat README.md", "cat /var/log/auth.log", "grep NXDOMAIN /var/log/dns.log", "dig api.training.test", "grep 401 /var/log/web-access.log", "ip addr", "ss -tuln", "ls -l", "ps", "top"].map((item) => <button key={item} type="button" onClick={() => useSuggestion(item)}>{item}</button>)}</div>
 
       <div className="terminal-task-list">
         <div className="terminal-task-list-heading"><div><CircleHelp size={18}/><strong>Linux mini investigations</strong></div><span>{labTasks.length} TASKS · 50 XP EACH</span></div>
