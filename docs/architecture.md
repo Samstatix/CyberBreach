@@ -126,3 +126,19 @@ The source stays here until integration is explicitly scheduled. Later:
 7. Verify auth redirects, nested routes, CSS isolation, RLS and scoring in preview.
 
 See `apps/web/src/integration/README.md` for exact steps.
+
+
+## Company and enterprise operating model (Phase 60)
+
+CyberBreach is intended to develop as an independent cybersecurity technology company initiative. The product strategy is organized around Cyber Academy, Cyber Defense, Cloud Security, Offensive Security, Security Intelligence, Security Products, Research & Innovation and Enterprise Solutions. These are planned business divisions and product/service lines, not a statement that a legal entity has been incorporated or that employees, customer contracts or certifications already exist.
+
+### Company workspace tenancy
+- company_workspaces represents a private organization tenant.
+- company_workspace_members assigns one of six scoped workspace roles: owner, admin, security_lead, analyst, auditor or member.
+- company_workspace_invitations stores only SHA-256 invitation-code digests, binds invitations to an email address, expires them after seven days and permits one-time acceptance.
+- company_workspace_audit_log records workspace creation, invitations and membership events.
+- All four tables have RLS enabled and direct anon/authenticated table privileges revoked. Browser operations use authenticated SECURITY DEFINER RPCs only.
+- Company workspaces are separate from public community teams and existing learner progression. No existing learner or CTF records are migrated into organization tenants in this phase.
+
+### Planned company systems
+Future phases should add service delivery case management, client asset authorization and scope records, security assessment reporting, customer support, product licensing, billing, contracts, partner management, internal HR/finance operations and a service delivery knowledge base. Any paid service must use written authorization, scoped rules of engagement, evidence handling controls and explicit customer approvals. Do not describe planned capabilities as active services until deployed and operationally reviewed.
