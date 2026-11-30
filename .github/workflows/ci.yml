@@ -59,7 +59,6 @@ on:
       - phase-58-cloud-security-zero-trust-infrastructure
       - phase-59-security-automation-detection-soar
       - phase-60-company-platform-enterprise-foundation
-      - phase-62-networking-foundations-lab
       - phase-61-guided-learning-experience
       - phase-62-networking-foundations-lab
       - phase-55-enterprise-incident-response-soc
@@ -68,6 +67,7 @@ on:
   pull_request:
     branches:
       - phase-62-networking-foundations-lab
+      - phase-61-guided-learning-experience
       - phase-60-company-platform-enterprise-foundation
       - phase-59-security-automation-detection-soar
       - phase-57-identity-zero-trust
