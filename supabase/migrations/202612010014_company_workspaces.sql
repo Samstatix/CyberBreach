@@ -87,6 +87,7 @@ begin
  if v_actor_role is null or v_actor_role not in ('owner','admin') then raise exception 'Only workspace owners and admins can invite members' using errcode='42501'; end if;
  if v_role not in ('admin','security_lead','analyst','auditor','member') then raise exception 'Invalid invitation role' using errcode='22023'; end if;
  if v_actor_role<>'owner' and v_role='admin' then raise exception 'Only the workspace owner can invite another admin' using errcode='42501'; end if;
+ if (select count(*) from public.company_workspace_invitations where workspace_id=p_workspace_id and accepted_at is null and revoked_at is null and expires_at>now())>=20 then raise exception 'Workspace has reached its active invitation limit' using errcode='54000'; end if;
  if length(v_email)<3 or length(v_email)>320 or v_email !~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$' then raise exception 'Enter a valid invitation email address' using errcode='22023'; end if;
  v_code:=encode(extensions.gen_random_bytes(24),'hex');
  insert into public.company_workspace_invitations(workspace_id,email,role,invite_code_hash,invited_by)
