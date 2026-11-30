@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, Box, Cloud, FileCode2, KeyRound, Network, ShieldAlert, ShieldCheck, ClipboardList } from "lucide-react";
+import { ArrowLeft, Box, Cloud, KeyRound, Network, ShieldCheck, ClipboardList } from "lucide-react";
 import { Link } from "react-router-dom";
 import { analyzeCloudPosture, buildCloudReport, cloudAssets, evaluateIamPolicy, evaluateKubernetesAccess, evaluateNetworkRequest, getPostureSummary, k8sRequests, networkRequests } from "./cloudSecurityEngine";
 type Panel="posture"|"iam"|"network"|"kubernetes"|"containers"|"report";
