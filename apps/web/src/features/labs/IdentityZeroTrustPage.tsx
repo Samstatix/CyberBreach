@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, BadgeCheck, ClipboardCheck, Fingerprint, KeyRound, Network, ShieldAlert, ShieldCheck } from "lucide-react";
+import { ArrowLeft, BadgeCheck, ClipboardCheck, Fingerprint, KeyRound, Network, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { accessRequests, attackPaths, buildZeroTrustReport, entitlements, evaluateAccessRequest, reviewEntitlement, type IdentityRequest } from "./identityZeroTrustEngine";
 type Panel = "access" | "policy" | "review" | "paths" | "report";
