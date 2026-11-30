@@ -137,7 +137,7 @@ CyberBreach is intended to develop as an independent cybersecurity technology co
 - company_workspace_members assigns one of six scoped workspace roles: owner, admin, security_lead, analyst, auditor or member.
 - company_workspace_invitations stores only SHA-256 invitation-code digests, binds invitations to an email address, expires them after seven days and permits one-time acceptance.
 - company_workspace_audit_log records workspace creation, invitations and membership events.
-- All four tables have RLS enabled and direct anon/authenticated table privileges revoked. Browser operations use authenticated SECURITY DEFINER RPCs only.
+- All four tables have RLS enabled and direct anon/authenticated table privileges revoked. Browser operations use authenticated SECURITY DEFINER RPCs only. Workspace members can be listed by authorized roles; ownership transfer is restricted to the current owner, promotes the new owner, demotes the former owner to admin and updates the creator reference so account deletion can proceed after transfer.
 - Company workspaces are separate from public community teams and existing learner progression. No existing learner or CTF records are migrated into organization tenants in this phase.
 
 ### Planned company systems
