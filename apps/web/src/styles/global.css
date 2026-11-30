@@ -508,3 +508,46 @@ button { font: inherit; }
 .zt-node.control { color:var(--success); }
 .zt-report { max-height:420px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--surface-raised); color:var(--text); font:10px/1.7 var(--font-mono); }
 @media(max-width:760px){.zt-request-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.zt-decision-card{grid-template-columns:1fr;}.zt-path-flow{grid-template-columns:1fr 1fr;}}
+
+
+/* Phase 58 — Cloud Security Architecture & Zero Trust Infrastructure */
+.cloud-stats { margin-top:14px; }
+.cloud-filters { display:flex; gap:8px; margin:12px 0; }
+.cloud-filters select,.cloud-select-label select,.cloud-form-grid input { min-width:0; width:100%; padding:9px; border:1px solid var(--border); border-radius:6px; background:var(--surface-raised); color:var(--text); font-size:11px; }
+.cloud-asset-card { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.cloud-asset-card h3 { margin:6px 0; color:var(--text); font-size:13px; }
+.cloud-asset-card p { margin:0; color:var(--text-muted); font-size:10px; line-height:1.5; }
+.cloud-asset-id { color:var(--text-muted); font:9px var(--font-mono); white-space:nowrap; }
+.cloud-finding-list { display:grid; gap:8px; margin:14px 0; }
+.cloud-finding-list article { padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.cloud-finding-list article > div { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.cloud-finding-list article strong { color:var(--text); font-size:11px; }
+.cloud-finding-list article p { margin:6px 0 10px; color:var(--text-muted); font-size:10px; line-height:1.5; }
+.cloud-finding-list article small { color:var(--accent); font:9px var(--font-mono); }
+.cloud-finding-list article code { color:var(--text-muted); font:9px var(--font-mono); }
+.cloud-severity { display:inline-flex; padding:4px 6px; border-radius:4px; font:8px var(--font-mono); white-space:nowrap; }
+.cloud-severity.critical { color:var(--danger); background:rgba(220,70,70,.12); }
+.cloud-severity.high { color:#d58a32; background:rgba(210,140,50,.12); }
+.cloud-severity.medium { color:var(--warning); background:rgba(210,180,50,.12); }
+.cloud-severity.low { color:var(--success); background:rgba(46,160,100,.12); }
+.cloud-finding-row { display:grid; grid-template-columns:70px 1fr auto; align-items:center; gap:9px; padding:10px; border:1px solid var(--border); border-radius:6px; background:var(--surface); color:var(--text); text-align:left; cursor:pointer; }
+.cloud-finding-row strong { font-size:10px; }
+.cloud-finding-row small { color:var(--text-muted); font:9px var(--font-mono); }
+.cloud-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 0; }
+.cloud-form-grid label,.cloud-select-label { display:grid; gap:6px; color:var(--text-muted); font-size:10px; }
+.cloud-form-grid .wide { grid-column:1/-1; }
+.cloud-evaluation { display:grid; gap:8px; margin:14px 0; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.cloud-evaluation strong { justify-self:start; font:13px var(--font-mono); }
+.cloud-evaluation p { margin:0; color:var(--text); font-size:11px; line-height:1.5; }
+.cloud-evaluation small { color:var(--text-muted); font:9px var(--font-mono); }
+.cloud-evaluation.allow,.cloud-evaluation.restricted { border-left:3px solid var(--success); }
+.cloud-evaluation.deny,.cloud-evaluation.exposed { border-left:3px solid var(--danger); }
+.cloud-evaluation.allow strong,.cloud-evaluation.restricted strong { color:var(--success); }
+.cloud-evaluation.deny strong,.cloud-evaluation.exposed strong { color:var(--danger); }
+.cloud-container-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin:12px 0; }
+.cloud-container-grid article { min-width:0; padding:13px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.cloud-container-grid h3 { margin:7px 0 10px; color:var(--text); font-size:12px; overflow-wrap:anywhere; }
+.cloud-container-grid p { color:var(--text-muted); font-size:10px; line-height:1.5; }
+.cloud-container-facts { display:grid; gap:6px; padding:10px; border-radius:6px; background:var(--surface-raised); color:var(--text-muted); font:9px var(--font-mono); }
+.cloud-report { max-height:460px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--surface-raised); color:var(--text); font:10px/1.7 var(--font-mono); }
+@media(max-width:760px){.cloud-form-grid,.cloud-container-grid{grid-template-columns:1fr;}.cloud-finding-row{grid-template-columns:65px 1fr;}.cloud-finding-row small{grid-column:2;}.cloud-asset-card{flex-direction:column;}}
