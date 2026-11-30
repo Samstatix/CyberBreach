@@ -115,6 +115,37 @@ begin
  return jsonb_build_object('workspace_id',v_invite.workspace_id,'workspace_name',v_name,'role',v_invite.role);
 end; $$;
 
+
+create or replace function public.get_company_workspace_members(p_workspace_id uuid)
+returns jsonb language plpgsql stable security definer set search_path=public as $
+declare v_user uuid:=auth.uid(); v_role text; v_result jsonb;
+begin
+ if v_user is null then raise exception 'Authentication required' using errcode='28000'; end if;
+ select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
+ if v_role is null or v_role not in ('owner','admin','security_lead','auditor') then raise exception 'Insufficient workspace permissions' using errcode='42501'; end if;
+ select coalesce(jsonb_agg(jsonb_build_object('user_id',m.user_id,'username',p.username,'display_name',p.display_name,'role',m.role,'joined_at',m.joined_at) order by case when m.role='owner' then 0 when m.role='admin' then 1 else 2 end,m.joined_at),'[]'::jsonb)
+ into v_result from public.company_workspace_members m join public.profiles p on p.id=m.user_id where m.workspace_id=p_workspace_id;
+ return v_result;
+end; $;
+
+create or replace function public.transfer_company_workspace_ownership(p_workspace_id uuid,p_new_owner_id uuid)
+returns boolean language plpgsql security definer set search_path=public as $
+declare v_user uuid:=auth.uid(); v_role text; v_new_role text;
+begin
+ if v_user is null then raise exception 'Authentication required' using errcode='28000'; end if;
+ select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user for update;
+ if v_role is distinct from 'owner' then raise exception 'Only the current workspace owner can transfer ownership' using errcode='42501'; end if;
+ if p_new_owner_id is null or p_new_owner_id=v_user then raise exception 'Choose another existing workspace member' using errcode='22023'; end if;
+ select role into v_new_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=p_new_owner_id for update;
+ if v_new_role is null then raise exception 'The new owner must already be a workspace member' using errcode='P0002'; end if;
+ update public.company_workspace_members set role='admin' where workspace_id=p_workspace_id and user_id=v_user;
+ update public.company_workspace_members set role='owner' where workspace_id=p_workspace_id and user_id=p_new_owner_id;
+ update public.company_workspaces set created_by=p_new_owner_id,updated_at=now() where id=p_workspace_id;
+ insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
+ values(p_workspace_id,v_user,'workspace.ownership_transferred','member',p_new_owner_id::text,jsonb_build_object('previous_owner',v_user,'new_owner',p_new_owner_id));
+ return true;
+end; $;
+
 create or replace function public.get_company_workspace_audit(p_workspace_id uuid,p_limit integer default 50)
 returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare v_user uuid:=auth.uid(); v_role text; v_result jsonb;
@@ -132,8 +163,12 @@ revoke all on function public.get_my_company_workspaces() from public,anon;
 revoke all on function public.create_company_invitation(uuid,text,text) from public,anon;
 revoke all on function public.accept_company_invitation(text) from public,anon;
 revoke all on function public.get_company_workspace_audit(uuid,integer) from public,anon;
+revoke all on function public.get_company_workspace_members(uuid) from public,anon;
+revoke all on function public.transfer_company_workspace_ownership(uuid,uuid) from public,anon;
 grant execute on function public.create_company_workspace(text,text,text) to authenticated;
 grant execute on function public.get_my_company_workspaces() to authenticated;
 grant execute on function public.create_company_invitation(uuid,text,text) to authenticated;
 grant execute on function public.accept_company_invitation(text) to authenticated;
 grant execute on function public.get_company_workspace_audit(uuid,integer) to authenticated;
+grant execute on function public.get_company_workspace_members(uuid) to authenticated;
+grant execute on function public.transfer_company_workspace_ownership(uuid,uuid) to authenticated;
