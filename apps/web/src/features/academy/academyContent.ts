@@ -1,5 +1,5 @@
 /**
- * CollabCircle-authored Academy curriculum.
+ * CyberBreach-authored Academy curriculum.
  *
  * These lessons are original explanations informed by public learning references.
  * External links are provided for further reading; CyberBreach does not copy their
