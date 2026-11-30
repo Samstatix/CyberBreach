@@ -113,4 +113,5 @@
 - [ ] Verify a non-member cannot read another workspace's audit history.
 - [ ] Verify invitations expire, are single-use and require the invited email address.
 - [ ] Verify admin cannot invite another admin and non-admin roles cannot issue invitations.
-- [ ] Confirm account deletion behaviour for workspace owners and members before production use; owner deletion is restricted by the workspace foreign key and requires a reviewed ownership-transfer/deprovisioning flow.
+- [ ] Verify ownership transfer is owner-only, updates the workspace creator reference and writes an audit event.
+- [ ] Verify the former owner becomes an admin and can subsequently delete their account without orphaning the workspace.
