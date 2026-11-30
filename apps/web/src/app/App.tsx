@@ -22,6 +22,7 @@ const DigitalForensicsPage=lazy(()=>import("../features/labs/DigitalForensicsPag
 const IncidentResponsePage=lazy(()=>import("../features/labs/IncidentResponsePage"));
 const ThreatIntelligencePage=lazy(()=>import("../features/labs/ThreatIntelligencePage"));
 const IdentityZeroTrustPage=lazy(()=>import("../features/labs/IdentityZeroTrustPage"));
+const CloudSecurityPage=lazy(()=>import("../features/labs/CloudSecurityPage"));
 const AccountPage=lazy(()=>import("../features/auth/AccountPage"));
 const OperationsPage=lazy(()=>import("../features/operations/OperationsPage"));
 const CommunityPage=lazy(()=>import("../features/community/CommunityPage"));
@@ -54,6 +55,7 @@ export default function App(){
   <Route path="labs/incident-response" element={<IncidentResponsePage/>}/>
   <Route path="labs/threat-intelligence" element={<ThreatIntelligencePage/>}/>
   <Route path="labs/identity-zero-trust" element={<IdentityZeroTrustPage/>}/>
+  <Route path="labs/cloud-security" element={<CloudSecurityPage/>}/>
   <Route path="labs/workbench" element={<LabWorkbenchPage/>}/>
   <Route path="progression" element={<ProgressionPage/>}/>
   <Route path="community" element={<CommunityPage/>}/>
