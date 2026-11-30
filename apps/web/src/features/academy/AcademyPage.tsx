@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, BrainCircuit, GraduationCap, Globe, KeyRound, Network, ScanSearch, Shield, ShieldCheck, Code2, Terminal, FileSearch, Bug, Activity, Swords, Award } from "lucide-react";
+import { ArrowRight, BookOpen, BrainCircuit, GraduationCap, Globe, KeyRound, Network, ScanSearch, Shield, ShieldCheck, Code2, Terminal, FileSearch, Bug, Activity, Swords, Award, Route } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { academyCourses } from "./academyContent";
@@ -21,6 +21,7 @@ export default function AcademyPage(){
   <div className="eyebrow">LEARN / CYBER ACADEMY</div><h1>Build understanding, not just vocabulary.</h1>
   <p className="section-description">Start from zero. Every lesson explains the idea in plain language, introduces the correct technical terms, walks through an example and checks whether you understood it.</p>
   <div className="academy-promise"><BookOpen size={21}/><div><strong>How every lesson is taught</strong><p>Why it matters → simple explanation → technical detail → worked example → glossary → knowledge check.</p></div></div>
+  <Link className="learning-path-finder-promo" to="/academy/starting-point"><span><Route size={21}/></span><div><small>NEW LEARNER? START HERE</small><strong>Find your personal learning path</strong><p>Tell us what you know, what interests you and how much time you have. Get a free course sequence built around your goals.</p></div><ArrowRight size={19}/></Link>
   <div className="section-heading"><div><span className="eyebrow">AVAILABLE LEARNING PATHS</span><h2>Choose your starting point</h2></div><span className="section-note">{academyCourses.length} COURSES · FREE</span></div>
   <div className="academy-grid">{academyCourses.map(course=>{const Icon=courseIcons[course.id]??GraduationCap;const completeCount=course.lessons.filter(lesson=>completedIds.includes(lesson.id)).length;const progress=Math.round(completeCount/course.lessons.length*100);return <article className="academy-card" key={course.id}><div className="academy-card-head"><span className="area-icon"><Icon size={20}/></span><span className="area-tag">{course.level}</span></div><h3>{course.title}</h3><p>{course.description}</p><div className="topic-list">{course.outcomes.map(outcome=><span key={outcome}>{outcome}</span>)}</div><div className="course-mini-progress"><span>{completeCount}/{course.lessons.length} lessons completed</span><strong>{progress}%</strong><div><i style={{width:`${progress}%`}}/></div></div><Link to={`/academy/courses/${course.id}`}>{progress>0?"CONTINUE LEARNING":"OPEN LEARNING PATH"} <ArrowRight size={14}/></Link></article>;})}</div>
   <div className="section-heading"><div><span className="eyebrow">GUIDED PRACTICE</span><h2>Learn by investigating</h2></div><span className="section-note">PRACTICE MODE</span></div>
