@@ -4,7 +4,7 @@
 **Repository:** `Samstatix/CyberBreach`  
 **Current development baseline:** `milestone-11-competitions`  
 **Previous milestones:** `milestone-5/linux-lab-path`, `milestone-6/platform-hardening`, `milestone-7-gameplay-integrity`  
-**Integration target:** a future route inside the main CollabCircle Next.js/Vercel website. This repository remains the only development source of truth.
+**Deployment target:** independent standalone web application. This repository remains the only development source of truth; the optional embedding adapter is not a dependency.
 
 ## Product boundary
 CyberBreach is a cybersecurity learning and practical challenge product, not merely a CTF scoreboard:
@@ -29,7 +29,7 @@ The product is free to access. No premium-only learning or paid competitive adva
 - Mountable `CyberBreachModule` component accepting a router basename.
 - CSS prefix build emits `dist/cyberbreach.integration.css`, scoped under `.cyberbreach-root`.
 
-The main CollabCircle site uses Next.js. The integration guide mounts the same client-side module under a Next.js catch-all route. The main site is not modified during CyberBreach development.
+An optional host-application guide describes how to mount the reusable client-side module and namespaced stylesheet. Standalone deployment remains the default and does not depend on any external website.
 
 ### Platform services
 Supabase provides Auth and PostgreSQL. RLS protects user-owned data; SQL functions handle trusted operations requiring atomicity or private data access. The browser receives only the public project URL and publishable/anon key. Never expose a service-role key or database password to public frontend variables.
