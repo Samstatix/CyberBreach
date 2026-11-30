@@ -585,3 +585,49 @@ button { font: inherit; }
 .soar-run-step span { color:var(--text-muted); font-size:9px; line-height:1.4; }
 .soar-run-step .secondary-button { flex:0 0 auto; }
 @media(max-width:760px){.soar-pipeline{grid-template-columns:repeat(3,minmax(0,1fr));}.soar-run-step{align-items:flex-start;flex-direction:column;}}
+
+
+/* Phase 60 — Company workspace control plane */
+.company-page .company-message { margin:12px 0; padding:11px 13px; border:1px solid var(--border); border-radius:7px; font-size:11px; }
+.company-message.success { color:var(--success); border-color:rgba(46,160,100,.4); }
+.company-message.error { color:var(--danger); border-color:rgba(220,70,70,.4); }
+.company-message.info { color:var(--accent); }
+.company-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:15px 0; }
+.company-stats > div { display:grid; gap:5px; padding:13px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.company-stats strong { color:var(--text); font:18px var(--font-mono); overflow-wrap:anywhere; }
+.company-stats span { color:var(--text-muted); font:8px var(--font-mono); }
+.company-tabs { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 12px; border-bottom:1px solid var(--border); }
+.company-tabs button { padding:10px 12px; border:0; border-bottom:2px solid transparent; background:transparent; color:var(--text-muted); font:9px var(--font-mono); cursor:pointer; }
+.company-tabs button.active { border-color:var(--accent); color:var(--accent); }
+.company-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.company-panel { min-width:0; padding:16px; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+.company-panel h2 { margin:7px 0; color:var(--text); font-size:15px; }
+.company-panel > p { color:var(--text-muted); font-size:10px; line-height:1.55; }
+.company-panel select,.company-form input,.company-form select { width:100%; min-width:0; padding:9px; border:1px solid var(--border); border-radius:6px; background:var(--surface-raised); color:var(--text); font-size:11px; }
+.company-workspace-card { display:flex; align-items:center; gap:12px; margin:12px 0; padding:12px; border:1px solid var(--border); border-radius:7px; color:var(--accent); }
+.company-workspace-card div { display:grid; gap:4px; min-width:0; }
+.company-workspace-card strong { color:var(--text); font-size:12px; }
+.company-workspace-card span,.company-workspace-card small { color:var(--text-muted); font:9px var(--font-mono); overflow-wrap:anywhere; }
+.company-form { display:grid; gap:10px; margin-top:15px; padding-top:13px; border-top:1px solid var(--border); }
+.company-form h3 { display:flex; align-items:center; gap:7px; color:var(--text); font-size:11px; }
+.company-form label { display:grid; gap:6px; color:var(--text-muted); font-size:10px; }
+.company-form .primary-button { justify-self:start; }
+.company-empty { padding:13px; border:1px dashed var(--border); border-radius:7px; color:var(--text-muted); font-size:10px; line-height:1.5; }
+.company-invite-code { display:grid; gap:8px; margin:13px 0; padding:13px; border:1px solid var(--border); border-radius:7px; background:var(--surface-raised); }
+.company-invite-code strong { color:var(--text); font-size:11px; }
+.company-invite-code code { display:block; padding:9px; border-radius:5px; background:var(--surface); color:var(--accent); overflow-wrap:anywhere; font:10px var(--font-mono); }
+.company-invite-code button,.company-footer button { display:inline-flex; justify-self:start; align-items:center; gap:6px; padding:7px 9px; border:1px solid var(--border); border-radius:5px; background:var(--surface); color:var(--text); font:9px var(--font-mono); cursor:pointer; }
+.company-invite-code small { color:var(--text-muted); font-size:9px; line-height:1.45; }
+.company-role-list { display:grid; gap:8px; margin-top:17px; }
+.company-role-list h3 { display:flex; align-items:center; gap:7px; color:var(--text); font-size:11px; }
+.company-role-list > div { display:grid; grid-template-columns:115px 1fr; gap:8px; padding:9px; border:1px solid var(--border); border-radius:6px; }
+.company-role-list strong { color:var(--text); font-size:10px; }
+.company-role-list span { color:var(--text-muted); font-size:9px; line-height:1.45; }
+.company-audit-list { display:grid; gap:8px; margin-top:12px; }
+.company-audit-list article { display:grid; gap:5px; padding:11px; border:1px solid var(--border); border-radius:7px; }
+.company-audit-list article > div { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.company-audit-list strong { color:var(--text); font-size:10px; }
+.company-audit-list time,.company-audit-list span,.company-audit-list small { color:var(--text-muted); font:9px var(--font-mono); overflow-wrap:anywhere; }
+.company-footer { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-top:15px; padding:11px 0; color:var(--text-muted); font-size:9px; }
+.company-footer span { flex:1; }
+@media(max-width:760px){.company-grid{grid-template-columns:1fr;}.company-stats{grid-template-columns:1fr 1fr;}.company-role-list>div{grid-template-columns:1fr;}}
