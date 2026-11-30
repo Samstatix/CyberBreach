@@ -1,10 +1,10 @@
 # CyberBreach
 
-**A browser-based cybersecurity learning, practice, and competition platform by CollabCircle.**
+**An independent cybersecurity technology platform and company initiative.**
 
 CyberBreach helps people move from cybersecurity fundamentals to practical, hands-on skills through guided learning paths, interactive browser labs, original Capture the Flag (CTF) challenges, incident-response scenarios, team activities, and scheduled competitions.
 
-The project is developed in this repository as an independent React application and a reusable module for a future integration with the main CollabCircle website. This repository remains the source of truth; work here does not modify the main CollabCircle website.
+CyberBreach is developed independently in this personal repository. It is designed to stand as its own product and company initiative; any future third-party integration is optional and does not define ownership, product direction or the source of truth.
 
 > **For learners:** CyberBreach is designed to be used in a modern web browser. Learners do not need to install Node.js, npm, Python, Docker, a terminal, or any development tools. Open the deployed website, create an account or sign in, and start learning. Development tools described below are only for contributors, maintainers, and deployment builds.
 
@@ -284,3 +284,19 @@ Cyber Labs adds an offline cloud-security architecture workbench with ten synthe
 ## Phase 59 — Security Automation, Detection Engineering & SOAR
 
 Adds an offline SOC automation workbench with a synthetic cross-source event stream (endpoint, identity, cloud and network), deterministic detection rules mapped to MITRE ATT&CK technique IDs, entity-based event correlation, four response playbooks, explicit approval gates for disruptive steps, execution history and SOC handover reports. All enrichment, evidence collection, containment, credential revocation, indicator blocking and notifications are simulations only. No SIEM, EDR, identity provider, cloud tenant, firewall or messaging service is connected. The rule engine and event data are intentionally transparent training fixtures, not production detection coverage.
+
+
+## CyberBreach as a cybersecurity company
+
+CyberBreach is being developed as an independent cybersecurity technology company initiative, not only as a learner application. The long-term operating model has eight connected divisions: Cyber Academy, Cyber Defense, Cloud Security, Offensive Security, Security Intelligence, Security Products, Research & Innovation, and Enterprise Solutions. These are strategic product and service lines, not claims that a registered legal entity, staffed departments, certifications or customer contracts already exist.
+
+### Company control plane
+
+The Company Workspace area introduces the first enterprise foundation:
+- Private multi-tenant company workspaces.
+- Owner, admin, security lead, analyst, auditor and member roles.
+- Email-bound, single-use invitation codes with seven-day expiry; only a SHA-256 digest is stored.
+- Workspace administration audit events.
+- Authenticated RPC access with RLS enabled and direct browser table privileges revoked.
+
+Existing public learning, CTF scoring and community teams remain separate. Company workspaces do not grant access to another tenant's learner data, private challenge material or security operations. Enterprise commercial plans, invoicing, client case management and managed service integrations are future work and are not represented as live capabilities.
