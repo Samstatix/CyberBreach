@@ -80,7 +80,7 @@ npm test
 npm run build
 ```
 
-The production build is generated in `apps/web/dist`. The build also emits `apps/web/dist/cyberbreach.integration.css` for the future CollabCircle Next.js integration.
+The production build is generated in `apps/web/dist`. The build also emits `apps/web/dist/cyberbreach.integration.css` for optional embedding in an external host application.
 
 ## Release readiness\n\nBefore production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.\n\n## Deploy as a browser website on Vercel
 
@@ -159,7 +159,7 @@ See [the security review](docs/security-review.md), [administrator setup](docs/a
 │       ├── app/             # Application composition and routing
 │       ├── components/      # Shared interface components
 │       ├── features/        # Academy, CTF, labs, teams, etc.
-│       ├── integration/     # Reusable CollabCircle mount
+│       ├── integration/     # Optional host-application mount adapter
 │       └── main.tsx         # React bootstrap
 ├── docs/                    # Security, operations, release, handoff guides
 ├── scripts/                 # Security scan and private-content loader
@@ -173,9 +173,9 @@ See [the security review](docs/security-review.md), [administrator setup](docs/a
 └── vercel.json              # Browser app deployment configuration
 ```
 
-## Integrate into CollabCircle later
+## Optional host-application embedding
 
-CyberBreach is intentionally maintained as an independent project until the main CollabCircle website is ready for integration. Follow the [Next.js integration guide](apps/web/src/integration/README.md) when that work is approved. The guide explains the reusable React module, namespaced stylesheet, route mounting, environment variables, and backend setup.
+CyberBreach is designed to operate as a standalone product. A small optional embedding adapter is retained for future integrations with external host applications, but no external site is required to build, deploy or operate the product. See the [embedding guide](apps/web/src/integration/README.md) only when a separate integration is explicitly approved.
 
 ## Safety boundaries
 
