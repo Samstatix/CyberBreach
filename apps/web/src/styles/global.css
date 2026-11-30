@@ -458,3 +458,53 @@ button { font: inherit; }
 .ti-hunt-plan ol { display:grid; gap:9px; padding-left:20px; color:var(--text-muted); font-size:11px; line-height:1.5; }
 .ti-hunt-plan b { color:var(--text); }
 @media(max-width:680px){.ti-stats{grid-template-columns:repeat(2,minmax(0,1fr));}.ti-filters{grid-template-columns:1fr;}.ti-case-banner{flex-direction:column;}.ti-case-banner select{max-width:none;width:100%;}.ti-event-list article{grid-template-columns:58px 1fr;}}
+
+
+/* Phase 57 — Identity Security & Zero Trust */
+.zt-stats { margin-top:14px; }
+.zt-request-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:12px 0; }
+.zt-request-grid > div { display:grid; gap:6px; padding:12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); min-width:0; }
+.zt-request-grid span { color:var(--text-muted); font:9px var(--font-mono); }
+.zt-request-grid strong { color:var(--text); font-size:11px; overflow-wrap:anywhere; }
+.zt-decision-card { display:grid; grid-template-columns:180px 1fr 1fr; gap:13px; padding:15px; border:1px solid var(--border); border-radius:9px; background:var(--surface); }
+.zt-decision-card > div:first-child { display:grid; align-content:start; gap:8px; }
+.zt-decision-card .eyebrow { font-size:8px; }
+.zt-decision-card small { color:var(--text-muted); font:10px var(--font-mono); }
+.zt-decision-card h3 { margin:0 0 8px; color:var(--text); font-size:12px; }
+.zt-decision-card p { margin:0 0 8px; color:var(--text-muted); font-size:10px; line-height:1.55; }
+.zt-decision { display:inline-flex; justify-self:start; padding:6px 8px; border-radius:5px; font:10px var(--font-mono); }
+.zt-decision.allow { color:var(--success); background:rgba(46,160,100,.12); }
+.zt-decision.step-up { color:var(--warning); background:rgba(210,150,50,.12); }
+.zt-decision.deny { color:var(--danger); background:rgba(220,70,70,.12); }
+.zt-policy-table { display:grid; overflow:auto; border:1px solid var(--border); border-radius:8px; }
+.zt-policy-row { display:grid; grid-template-columns:1.6fr 1fr .55fr .65fr .8fr .8fr; align-items:center; gap:8px; min-width:680px; padding:11px; border:0; border-bottom:1px solid var(--border); background:var(--surface); color:var(--text); text-align:left; font-size:10px; cursor:pointer; }
+.zt-policy-row:last-child { border-bottom:0; }
+.zt-policy-row.header { background:var(--surface-raised); color:var(--text-muted); font:9px var(--font-mono); cursor:default; }
+.zt-policy-row:not(.header):hover { background:var(--surface-raised); }
+.zt-policy-row > span:first-child { overflow-wrap:anywhere; }
+.zt-entitlement-list { display:grid; gap:10px; margin:14px 0; }
+.zt-entitlement-list article,.zt-path-card { padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--surface); }
+.zt-entitlement-head { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.zt-entitlement-head h3,.zt-path-card h3 { margin:6px 0; color:var(--text); font-size:13px; }
+.zt-entitlement-head p,.zt-path-card p { margin:0; color:var(--text-muted); font-size:10px; line-height:1.55; }
+.zt-risk { padding:5px 7px; border-radius:4px; font:9px var(--font-mono); white-space:nowrap; }
+.zt-risk.high { color:var(--danger); background:rgba(220,70,70,.12); }
+.zt-risk.medium { color:var(--warning); background:rgba(210,150,50,.12); }
+.zt-risk.low { color:var(--success); background:rgba(46,160,100,.12); }
+.zt-entitlement-facts { display:flex; flex-wrap:wrap; gap:7px 14px; margin:12px 0; color:var(--text-muted); font:9px var(--font-mono); }
+.zt-entitlement-list ul,.zt-path-card ul { display:grid; gap:6px; padding-left:18px; color:var(--text-muted); font-size:10px; line-height:1.5; }
+.zt-recommendation { padding:9px; border-left:2px solid var(--accent); background:var(--surface-raised); color:var(--text); font-size:10px; line-height:1.5; }
+.zt-review-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.zt-review-actions button { padding:7px 10px; border:1px solid var(--border); border-radius:5px; background:var(--surface-raised); color:var(--text); font:9px var(--font-mono); cursor:pointer; }
+.zt-review-actions button.selected { border-color:var(--accent); color:var(--accent); background:rgba(75,145,255,.1); }
+.zt-path-card { margin:12px 0; }
+.zt-path-flow { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin:14px 0; }
+.zt-path-flow > div { display:grid; align-content:start; gap:6px; min-width:0; padding:9px; border:1px solid var(--border); border-radius:6px; background:var(--surface-raised); }
+.zt-path-flow strong { color:var(--text); font-size:10px; line-height:1.4; overflow-wrap:anywhere; }
+.zt-path-flow small { color:var(--accent); font:8px var(--font-mono); }
+.zt-node { color:var(--text-muted); font:8px var(--font-mono); text-transform:uppercase; }
+.zt-node.identity { color:var(--warning); }
+.zt-node.resource { color:var(--danger); }
+.zt-node.control { color:var(--success); }
+.zt-report { max-height:420px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding:14px; border:1px solid var(--border); border-radius:8px; background:var(--surface-raised); color:var(--text); font:10px/1.7 var(--font-mono); }
+@media(max-width:760px){.zt-request-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.zt-decision-card{grid-template-columns:1fr;}.zt-path-flow{grid-template-columns:1fr 1fr;}}
