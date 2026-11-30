@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
 import { ArrowLeft, Building2, ClipboardList, Copy, Plus, RefreshCw, ShieldCheck, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { supabase } from "../../lib/supabase";
 type Workspace={id:string;name:string;slug:string;industry:string;role:string;member_count:number;created_at:string;};
+type WorkspaceMember={user_id:string;username:string;display_name:string;role:string;joined_at:string;};
 type AuditEntry={id:number;actor:string;action:string;target_type:string;target_id:string|null;metadata:Record<string,string>;created_at:string;};
 type Message={kind:"success"|"error"|"info";text:string;};
 export default function CompanyWorkspacePage(){
@@ -11,6 +13,8 @@ export default function CompanyWorkspacePage(){
  const [workspaces,setWorkspaces]=useState<Workspace[]>([]);
  const [selected,setSelected]=useState("");
  const [audit,setAudit]=useState<AuditEntry[]>([]);
+ const [members,setMembers]=useState<WorkspaceMember[]>([]);
+ const [newOwnerId,setNewOwnerId]=useState("");
  const [name,setName]=useState("");
  const [industry,setIndustry]=useState("Technology");
  const [inviteEmail,setInviteEmail]=useState("");
@@ -38,7 +42,23 @@ export default function CompanyWorkspacePage(){
  },[workspace]);
  useEffect(()=>{void load();},[load]);
  useEffect(()=>{void loadAudit();},[loadAudit]);
- async function createWorkspace(event:React.FormEvent<HTMLFormElement>){
+ const loadMembers=useCallback(async()=>{
+  if(!supabase||!workspace)return;
+  const {data,error}=await supabase.rpc("get_company_workspace_members",{p_workspace_id:workspace.id});
+  if(error){notify("error",error.message);return;}
+  const rows=(data||[]) as WorkspaceMember[];setMembers(rows);
+  setNewOwnerId(current=>rows.some(x=>x.user_id===current&&x.role!=="owner")?current:rows.find(x=>x.role!=="owner")?.user_id||"");
+ },[workspace]);
+ useEffect(()=>{void loadMembers();},[loadMembers]);
+ async function transferOwnership(){
+  if(!supabase||!workspace||!newOwnerId)return;
+  const chosen=members.find(m=>m.user_id===newOwnerId);
+  if(!chosen||!window.confirm("Transfer workspace ownership to "+chosen.display_name+"? You will become an administrator."))return;
+  setBusy(true);const {error}=await supabase.rpc("transfer_company_workspace_ownership",{p_workspace_id:workspace.id,p_new_owner_id:newOwnerId});setBusy(false);
+  if(error){notify("error",error.message);return;}
+  notify("success","Workspace ownership transferred. Your role is now administrator.");await load();await loadMembers();await loadAudit();
+ }
+ async function createWorkspace(event:FormEvent<HTMLFormElement>){
   event.preventDefault();if(!supabase)return;
   setBusy(true);setMessage(null);
   const slug=name.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
@@ -48,7 +68,7 @@ export default function CompanyWorkspacePage(){
   notify("success","Company workspace created. You are its owner.");
   setName("");await load();if(data?.id)setSelected(data.id);
  }
- async function createInvite(event:React.FormEvent<HTMLFormElement>){
+ async function createInvite(event:FormEvent<HTMLFormElement>){
   event.preventDefault();if(!supabase||!workspace)return;
   setBusy(true);setMessage(null);
   const {data,error}=await supabase.rpc("create_company_invitation",{p_workspace_id:workspace.id,p_email:inviteEmail.trim(),p_role:inviteRole});
@@ -58,7 +78,7 @@ export default function CompanyWorkspacePage(){
   notify("success","Invitation created. Share the one-time code securely with the intended recipient.");
   await loadAudit();
  }
- async function acceptInvite(event:React.FormEvent<HTMLFormElement>){
+ async function acceptInvite(event:FormEvent<HTMLFormElement>){
   event.preventDefault();if(!supabase)return;
   setBusy(true);setMessage(null);
   const {data,error}=await supabase.rpc("accept_company_invitation",{p_invite_code:acceptCode.trim()});
@@ -83,8 +103,8 @@ export default function CompanyWorkspacePage(){
    <form onSubmit={createWorkspace} className="company-form"><h3><Plus size={15}/> Create a workspace</h3><label>Organization name<input required minLength={2} maxLength={80} value={name} onChange={e=>setName(e.target.value)} placeholder="e.g. Northstar Security"/></label><label>Industry<select value={industry} onChange={e=>setIndustry(e.target.value)}><option>Technology</option><option>Financial Services</option><option>Healthcare</option><option>Education</option><option>Government</option><option>Professional Services</option><option>Other</option></select></label><button className="primary-button" disabled={busy||!name.trim()}>CREATE COMPANY WORKSPACE</button></form></article>
    <article className="company-panel"><span className="eyebrow">02 / INVITATION</span><h2>Join an organization</h2><p>Use a one-time invitation code from your workspace administrator. The account email must match the invitation.</p><form onSubmit={acceptInvite} className="company-form"><label>Invitation code<input required value={acceptCode} onChange={e=>setAcceptCode(e.target.value)} placeholder="Paste your 48-character code"/></label><button className="primary-button" disabled={busy||acceptCode.trim().length!==48}>ACCEPT INVITATION</button></form></article>
   </div>}
-  {tab==="members"&&<div className="company-panel"><span className="eyebrow">03 / TEAM & ACCESS</span><h2>Invite a colleague</h2><p>Owners and administrators can issue email-bound, single-use invitation codes. The platform stores only a SHA-256 digest of each code.</p>{workspace&&<form onSubmit={createInvite} className="company-form"><label>Work email<input type="email" required maxLength={320} value={inviteEmail} onChange={e=>setInviteEmail(e.target.value)} placeholder="colleague@company.com"/></label><label>Workspace role<select value={inviteRole} onChange={e=>setInviteRole(e.target.value)}><option value="member">Member</option><option value="analyst">Security analyst</option><option value="auditor">Auditor</option><option value="security_lead">Security lead</option>{workspace.role==="owner"&&<option value="admin">Administrator</option>}</select></label><button className="primary-button" disabled={busy||!["owner","admin"].includes(workspace.role)}>GENERATE INVITATION</button></form>}{inviteCode&&<div className="company-invite-code"><strong>One-time invitation code</strong><code>{inviteCode}</code><button type="button" onClick={()=>void navigator.clipboard?.writeText(inviteCode)}><Copy size={14}/> COPY CODE</button><small>Share privately. It expires in seven days and can be used once by the invited email address.</small></div>}<div className="company-role-list"><h3><Users size={15}/> Permission model</h3>{[["Owner","Full workspace control and admin delegation."],["Admin","Manage members and invitations; no owner transfer."],["Security lead","Review audit history and coordinate security operations."],["Analyst","Operate approved security workflows."],["Auditor","Read workspace audit history."],["Member","Standard workspace participation."]].map(([r,d])=><div key={r}><strong>{r}</strong><span>{d}</span></div>)}</div></div>}
+  {tab==="members"&&<div className="company-panel"><span className="eyebrow">03 / TEAM & ACCESS</span><h2>Invite a colleague</h2><p>Owners and administrators can issue email-bound, single-use invitation codes. The platform stores only a SHA-256 digest of each code.</p>{workspace&&<form onSubmit={createInvite} className="company-form"><label>Work email<input type="email" required maxLength={320} value={inviteEmail} onChange={e=>setInviteEmail(e.target.value)} placeholder="colleague@company.com"/></label><label>Workspace role<select value={inviteRole} onChange={e=>setInviteRole(e.target.value)}><option value="member">Member</option><option value="analyst">Security analyst</option><option value="auditor">Auditor</option><option value="security_lead">Security lead</option>{workspace.role==="owner"&&<option value="admin">Administrator</option>}</select></label><button className="primary-button" disabled={busy||!["owner","admin"].includes(workspace.role)}>GENERATE INVITATION</button></form>}{inviteCode&&<div className="company-invite-code"><strong>One-time invitation code</strong><code>{inviteCode}</code><button type="button" onClick={()=>void navigator.clipboard?.writeText(inviteCode)}><Copy size={14}/> COPY CODE</button><small>Share privately. It expires in seven days and can be used once by the invited email address.</small></div>}<div className="company-member-list"><h3><Users size={15}/> Workspace members</h3>{members.map(m=><div key={m.user_id}><strong>{m.display_name}</strong><span>@{m.username}</span><badge className="company-role-tag">{m.role.replace("_"," ").toUpperCase()}</badge></div>)}</div>{workspace?.role==="owner"&&members.filter(m=>m.role!=="owner").length>0&&<div className="company-transfer"><label>Transfer ownership to<select value={newOwnerId} onChange={e=>setNewOwnerId(e.target.value)}>{members.filter(m=>m.role!=="owner").map(m=><option key={m.user_id} value={m.user_id}>{m.display_name} · {m.role}</option>)}</select></label><button type="button" className="secondary-button" disabled={busy||!newOwnerId} onClick={()=>void transferOwnership()}>TRANSFER OWNERSHIP</button></div>}<div className="company-role-list"><h3><Users size={15}/> Permission model</h3>{[["Owner","Full workspace control and admin delegation."],["Admin","Manage members and invitations; no owner transfer."],["Security lead","Review audit history and coordinate security operations."],["Analyst","Operate approved security workflows."],["Auditor","Read workspace audit history."],["Member","Standard workspace participation."]].map(([r,d])=><div key={r}><strong>{r}</strong><span>{d}</span></div>)}</div></div>}
   {tab==="audit"&&<div className="company-panel"><span className="eyebrow">04 / GOVERNANCE</span><h2>Administrative audit trail</h2><p>Append-only workspace events, visible to owners, admins, security leads and auditors.</p>{audit.length===0?<p className="company-empty">No audit entries available for this workspace.</p>:<div className="company-audit-list">{audit.map(a=><article key={a.id}><div><strong>{a.action}</strong><time>{new Date(a.created_at).toLocaleString()}</time></div><span>{a.actor} · {a.target_type} {a.target_id||""}</span><small>{JSON.stringify(a.metadata)}</small></article>)}</div>}</div>}
-  <div className="company-footer"><ClipboardList size={15}/><span>Enterprise foundation · Private multi-tenant workspaces · Role-based access · Auditable administration</span><button type="button" onClick={()=>{void load();void loadAudit();}}><RefreshCw size={13}/> REFRESH</button></div>
+  <div className="company-footer"><ClipboardList size={15}/><span>Enterprise foundation · Private multi-tenant workspaces · Role-based access · Auditable administration</span><button type="button" onClick={()=>{void load();void loadMembers();void loadAudit();}}><RefreshCw size={13}/> REFRESH</button></div>
  </section>;
 }
