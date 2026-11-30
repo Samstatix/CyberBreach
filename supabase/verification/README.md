@@ -14,4 +14,4 @@ Do not run these scripts against production as a substitute for a reviewed relea
 - `011_012_cyro_learning_data.sql` checks private learner-preference and activity history RLS, anonymous denial, read/write privileges and authenticated-only activity recording.\n- `013_cyro_rate_limits.sql` checks the private CYRO rate-limit table, direct table privileges, authenticated-only RPC grants, identity derivation and both request windows.
 
 
-- Migration 014: company workspace RLS, direct browser privilege denial, authenticated RPC grants, invitation digest storage and email binding. Run 014_company_workspaces.sql after migration 202612010014 in staging.
+- Migration 014: company workspace RLS, direct browser privilege denial, authenticated RPC grants, invitation digest storage, email binding, member listing and owner-only ownership transfer. Run 014_company_workspaces.sql after migration 202612010014 in staging.
