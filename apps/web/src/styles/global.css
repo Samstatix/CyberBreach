@@ -631,3 +631,13 @@ button { font: inherit; }
 .company-footer { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-top:15px; padding:11px 0; color:var(--text-muted); font-size:9px; }
 .company-footer span { flex:1; }
 @media(max-width:760px){.company-grid{grid-template-columns:1fr;}.company-stats{grid-template-columns:1fr 1fr;}.company-role-list>div{grid-template-columns:1fr;}}
+
+.company-member-list { display:grid; gap:8px; margin-top:16px; }
+.company-member-list h3 { display:flex; align-items:center; gap:7px; color:var(--text); font-size:11px; }
+.company-member-list > div { display:grid; grid-template-columns:1fr 1fr auto; align-items:center; gap:8px; padding:9px; border:1px solid var(--border); border-radius:6px; }
+.company-member-list strong { color:var(--text); font-size:10px; }
+.company-member-list > div > span:nth-child(2) { color:var(--text-muted); font:9px var(--font-mono); }
+.company-role-tag { justify-self:end; padding:4px 6px; border-radius:4px; background:var(--surface-raised); color:var(--accent); font:8px var(--font-mono); }
+.company-transfer { display:grid; gap:8px; margin-top:14px; padding:12px; border:1px solid var(--border); border-radius:7px; }
+.company-transfer label { display:grid; gap:6px; color:var(--text-muted); font-size:10px; }
+.company-transfer select { width:100%; padding:9px; border:1px solid var(--border); border-radius:6px; background:var(--surface-raised); color:var(--text); font-size:10px; }
