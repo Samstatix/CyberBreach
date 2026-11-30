@@ -294,7 +294,7 @@ CyberBreach is being developed as an independent cybersecurity technology compan
 
 The Company Workspace area introduces the first enterprise foundation:
 - Private multi-tenant company workspaces.
-- Owner, admin, security lead, analyst, auditor and member roles.
+- Owner, admin, security lead, analyst, auditor and member roles, including an audited ownership-transfer flow.
 - Email-bound, single-use invitation codes with seven-day expiry; only a SHA-256 digest is stored.
 - Workspace administration audit events.
 - Authenticated RPC access with RLS enabled and direct browser table privileges revoked.
