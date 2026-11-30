@@ -15,10 +15,10 @@ export const learningGoals: Array<{id:LearningGoal;title:string;description:stri
 const foundationIds=["cybersecurity-fundamentals","networking-essentials","linux-foundations"];
 const goalCourseIds:Record<LearningGoal,string[]> = {
  defense:["digital-forensics-foundations","malware-threat-intelligence","soc-siem-operations","purple-team-operations","professional-capstone"],
- web:["web-security-foundations","security-assessment-methodology","professional-bug-bounty","professional-capstone"],
- offensive:["web-security-foundations","security-assessment-methodology","professional-bug-bounty","python-for-security-automation","professional-capstone"],
+ web:["web-security-foundations","professional-bug-bounty","purple-team-operations","professional-capstone"],
+ offensive:["web-security-foundations","reverse-engineering-foundations","binary-exploitation-foundations","professional-bug-bounty","professional-capstone"],
  investigation:["osint-foundations","digital-forensics-foundations","malware-threat-intelligence","professional-capstone"],
- engineering:["cryptography-foundations","python-for-security-automation","reverse-engineering-research","ai-security-foundations","professional-capstone"],
+ engineering:["cryptography-foundations","reverse-engineering-foundations","binary-exploitation-foundations","reverse-engineering-research","ai-security-foundations","professional-capstone"],
 };
 
 export type RecommendedLearningPlan = {
