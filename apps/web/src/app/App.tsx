@@ -24,6 +24,7 @@ const ThreatIntelligencePage=lazy(()=>import("../features/labs/ThreatIntelligenc
 const IdentityZeroTrustPage=lazy(()=>import("../features/labs/IdentityZeroTrustPage"));
 const CloudSecurityPage=lazy(()=>import("../features/labs/CloudSecurityPage"));
 const SecurityAutomationPage=lazy(()=>import("../features/labs/SecurityAutomationPage"));
+const CompanyWorkspacePage=lazy(()=>import("../features/company/CompanyWorkspacePage"));
 const AccountPage=lazy(()=>import("../features/auth/AccountPage"));
 const OperationsPage=lazy(()=>import("../features/operations/OperationsPage"));
 const CommunityPage=lazy(()=>import("../features/community/CommunityPage"));
@@ -37,6 +38,7 @@ export default function App(){
  return <Suspense fallback={<PageLoading/>}><Routes><Route element={<AppShell/>}>
   <Route index element={<DashboardPage/>}/>
   <Route path="account" element={<AccountPage/>}/>
+  <Route path="company" element={<CompanyWorkspacePage/>}/>
   <Route path="academy" element={<AcademyPage/>}/>
   <Route path="academy/courses/:courseId" element={<AcademyCoursePage/>}/>
   <Route path="academy/lessons/:lessonId" element={<AcademyLessonPage/>}/>
