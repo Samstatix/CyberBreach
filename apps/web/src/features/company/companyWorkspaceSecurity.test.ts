@@ -1,8 +1,8 @@
 import {describe,expect,it} from "vitest";
 import {readFileSync} from "node:fs";
-import {resolve} from "node:path";
-const migration=readFileSync(resolve(process.cwd(),"../../supabase/migrations/202612010014_company_workspaces.sql"),"utf8").toLowerCase();
-const verification=readFileSync(resolve(process.cwd(),"../../supabase/verification/014_company_workspaces.sql"),"utf8").toLowerCase();
+import {fileURLToPath} from "node:url";
+const migration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612010014_company_workspaces.sql",import.meta.url)),"utf8").toLowerCase();
+const verification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/014_company_workspaces.sql",import.meta.url)),"utf8").toLowerCase();
 describe("Phase 60 company workspace security contract",()=>{
  it("enables RLS and revokes direct browser access for all tenant tables",()=>{for(const table of ["company_workspaces","company_workspace_members","company_workspace_invitations","company_workspace_audit_log"]){expect(migration).toContain("alter table public."+table+" enable row level security");}expect(migration).toContain("from public,anon,authenticated");});
  it("uses authenticated RPCs and denies anonymous execution",()=>{for(const fn of ["create_company_workspace","get_my_company_workspaces","create_company_invitation","accept_company_invitation","get_company_workspace_audit"]){expect(migration).toContain("revoke all on function public."+fn);expect(migration).toContain("to authenticated");}});
