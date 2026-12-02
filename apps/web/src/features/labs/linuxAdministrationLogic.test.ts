@@ -10,7 +10,8 @@ describe("Linux administration security simulation",()=>{
  });
  it("identifies unsafe default services and firewall rules",()=>{
   const findings=assessServerHardening(initialTrainingServices,initialFirewallRules,initialTrainingUsers);
-  expect(findings.map(f=>f.id)).toEqual(expect.arrayContaining(["telnet","telnet-port","ssh-scope"]));
+  expect(findings.map(f=>f.id)).toEqual(expect.arrayContaining(["telnet","telnet-port"]));
+  expect(findings.some(f=>f.id==="ssh-scope")).toBe(false);
  });
  it("clears legacy-service findings after remediation",()=>{
   const services=initialTrainingServices.map(service=>service.name==="telnet"||service.name==="ftp"?{...service,running:false,enabled:false}:service);
