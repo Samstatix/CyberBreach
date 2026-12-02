@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {ArrowLeft,ArrowRight,ClipboardCheck,Cloud,KeyRound,Lock,RefreshCw,ShieldAlert,ShieldCheck,Users,UserCog,FileSearch} from "lucide-react";
+import {ArrowLeft,ArrowRight,ClipboardCheck,Cloud,KeyRound,Lock,RefreshCw,ShieldAlert,ShieldCheck,Users,UserCog} from "lucide-react";
 import {Link} from "react-router-dom";
 import {cloudAuditEvents,cloudFindings,cloudIdentities,evaluateCloudAccess,getCloudIdentityRisk,summarizeCloudFindings,type AuthMethod,type CloudAction,type SignInRisk} from "./cloudIdentityLogic";
 type Tab="overview"|"identities"|"access"|"audit"|"findings"|"report";
