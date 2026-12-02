@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {ArrowLeft,ArrowRight,BookOpen,CheckCircle2,ClipboardList,Command,Lock,Monitor,Play,RefreshCw,ShieldCheck,Terminal} from "lucide-react";
+import {ArrowLeft,ArrowRight,BookOpen,CheckCircle2,ClipboardList,Command,Lock,Play,RefreshCw,ShieldCheck,Terminal} from "lucide-react";
 import {Link} from "react-router-dom";
 import {runPowerShellTrainingCommand,type PowerShellResult} from "./powerShellDefensiveLogic";
 const examples=[
