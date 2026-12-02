@@ -1,5 +1,5 @@
 import { useMemo,useState } from "react";
-import { ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,FileSearch,KeyRound,Lock,RefreshCw,Shield,ShieldAlert,ShieldCheck,Terminal,Workflow } from "lucide-react";
+import { ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,FileSearch,KeyRound,Lock,RefreshCw,Shield,ShieldAlert,ShieldCheck,Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getOpenPrivilegeFindings,getPrivilegeRiskSummary,privilegeEvidence,privilegeFindings } from "./linuxPrivilegeDefenseLogic";
 
