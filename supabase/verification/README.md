@@ -20,3 +20,8 @@ Do not run these scripts against production as a substitute for a reviewed relea
 ## Phase 80 — Company evidence register
 
 Run `016_company_evidence_register.sql` after applying migration `202612020002_company_evidence_register.sql`. Confirm RLS is enabled, direct table reads are unavailable to anon/authenticated roles, and only authenticated users can execute the role-checked RPCs.
+
+
+## Phase 81 — Company incident management
+
+Run `017_company_incident_management.sql` after applying migration `202612020003_company_incident_management.sql`. Confirm all three tenant-scoped tables have RLS enabled and no direct SELECT is available to anon/authenticated roles. Confirm only authenticated users can execute the role-checked incident RPCs.
