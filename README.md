@@ -308,3 +308,7 @@ Cyber Labs adds a fictional cloud audit investigation with eight synthetic ident
 ## Phase 77 — DevSecOps & Software Supply Chain Security
 
 Cyber Labs adds a fictional software delivery pipeline review covering secret scanning, workflow action integrity, build provenance, immutable container references, SBOM generation, dependency review and repository governance. Learners inspect inert evidence snippets, filter seven findings, review positive controls, complete five knowledge checks and generate release-readiness conditions. No repository, registry or pipeline is accessed or executed.
+
+## Phase 78 — Security Governance & Risk Management
+
+Cyber Labs adds a fictional quarterly enterprise security review with eight risk items, six control areas, inherent and residual risk scoring, owner accountability, treatment tracking, five knowledge checks and a management handover report. The scoring model is an educational example, not a universal enterprise formula or compliance certification.
