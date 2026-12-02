@@ -60,16 +60,14 @@ on:
       - phase-59-security-automation-detection-soar
       - phase-60-company-platform-enterprise-foundation
       - phase-61-guided-learning-experience
-      - phase-62-networking-foundations-lab
-      - phase-63-linux-foundations-clean
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
-      - phase-65-linux-privilege-escalation-defense
-      - phase-63-linux-foundations-clean
       - phase-62-networking-foundations-lab
+      - phase-63-linux-foundations-clean-rebase
+      - phase-63-linux-foundations-rebased
       - phase-61-guided-learning-experience
       - phase-60-company-platform-enterprise-foundation
       - phase-59-security-automation-detection-soar
