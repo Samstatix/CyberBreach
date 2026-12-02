@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
 import {ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,Eye,FileSearch,HardDrive,Network,RefreshCw,Search,ShieldAlert,ShieldCheck,Workflow} from "lucide-react";
 import {Link} from "react-router-dom";
-import {filterMemoryProcesses,getConnectionsForProcess,getProcessLineage,isKnownMemoryProcess,memoryConnections,memoryFindings,memoryModules,memoryProcesses,memorySnapshot,summarizeMemoryRisk} from "./windowsMemoryForensicsLogic";
+import {filterMemoryProcesses,getConnectionsForProcess,getProcessLineage,memoryConnections,memoryFindings,memoryModules,memoryProcesses,memorySnapshot,summarizeMemoryRisk} from "./windowsMemoryForensicsLogic";
 type Tab="overview"|"processes"|"network"|"modules"|"findings"|"report";
 const tabs:Array<{id:Tab;label:string}>=[{id:"overview",label:"OVERVIEW"},{id:"processes",label:"PROCESSES"},{id:"network",label:"NETWORK"},{id:"modules",label:"MODULES"},{id:"findings",label:"FINDINGS"},{id:"report",label:"REPORT"}];
 const sev=(value:string)=>value.toUpperCase();
