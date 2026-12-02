@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
-import {ArrowLeft,ArrowRight,Activity,CheckCircle2,ClipboardCheck,FileSearch,HardDrive,Lock,Monitor,RefreshCw,Shield,ShieldAlert,ShieldCheck,Users} from "lucide-react";
+import {ArrowLeft,ArrowRight,Activity,CheckCircle2,ClipboardCheck,FileSearch,Monitor,RefreshCw,Shield,ShieldAlert,ShieldCheck,Users} from "lucide-react";
 import {Link} from "react-router-dom";
-import {getOpenWindowsControls,getWindowsEventIds,getWindowsRiskSummary,isValidWindowsControlSet,windowsControls,windowsEvents,windowsUsers} from "./windowsFoundationsLogic";
+import {getOpenWindowsControls,getWindowsEventIds,getWindowsRiskSummary,windowsControls,windowsEvents,windowsUsers} from "./windowsFoundationsLogic";
 type Tab="overview"|"identity"|"baseline"|"events"|"hardening"|"report";
 const tabs:Array<{id:Tab,label:string}>=[{id:"overview",label:"OVERVIEW"},{id:"identity",label:"IDENTITY"},{id:"baseline",label:"SECURITY BASELINE"},{id:"events",label:"EVENT VIEWER"},{id:"hardening",label:"HARDENING"},{id:"report",label:"REPORT"}];
 const sev={critical:"CRITICAL",high:"HIGH",medium:"MEDIUM",low:"LOW"};
