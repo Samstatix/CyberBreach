@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {Activity,AlertTriangle,ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,Clock3,Eye,FileSearch,Filter,RefreshCw,Search,ShieldAlert,ShieldCheck} from "lucide-react";
+import {Activity,AlertTriangle,ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,Clock3,Eye,Filter,RefreshCw,Search,ShieldAlert,ShieldCheck} from "lucide-react";
 import {Link} from "react-router-dom";
 import {detectionRules,evaluateDetectionRules,filterHuntEvents,getHuntTimeline,getUniqueHuntEventIds,huntEvents,summarizeHuntEvents} from "./windowsThreatHuntingLogic";
 type Tab="overview"|"telemetry"|"detections"|"investigation"|"assessment"|"report";
