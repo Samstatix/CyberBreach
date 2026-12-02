@@ -65,6 +65,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-62-networking-foundations-lab
       - phase-63-linux-foundations-clean-rebase
       - phase-63-linux-foundations-rebased
       - phase-61-guided-learning-experience
