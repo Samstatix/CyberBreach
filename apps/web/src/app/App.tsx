@@ -21,6 +21,7 @@ const LinuxIncidentResponsePage=lazy(()=>import("../features/labs/LinuxIncidentR
 const WindowsFoundationsPage=lazy(()=>import("../features/labs/WindowsFoundationsPage"));
 const PowerShellDefensivePage=lazy(()=>import("../features/labs/PowerShellDefensivePage"));
 const ActiveDirectoryPage=lazy(()=>import("../features/labs/ActiveDirectoryPage"));
+const WindowsServerGpoPage=lazy(()=>import("../features/labs/WindowsServerGpoPage"));
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
@@ -67,6 +68,7 @@ export default function App(){
   <Route path="labs/windows-foundations" element={<WindowsFoundationsPage/>}/>
   <Route path="labs/powershell-defensive" element={<PowerShellDefensivePage/>}/>
   <Route path="labs/active-directory-security" element={<ActiveDirectoryPage/>}/>
+  <Route path="labs/windows-server-gpo" element={<WindowsServerGpoPage/>}/>
   <Route path="labs/missions" element={<InteractiveMissionPage/>}/>
   <Route path="labs/professional-missions" element={<ProfessionalMissionEnginePage/>}/>
   <Route path="labs/purple-team" element={<PurpleTeamOperationsPage/>}/>
