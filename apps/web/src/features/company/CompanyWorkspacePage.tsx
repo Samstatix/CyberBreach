@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowLeft, Building2, ClipboardList, Copy, Plus, RefreshCw, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, ClipboardList, Copy, Plus, RefreshCw, ShieldCheck, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { supabase } from "../../lib/supabase";
