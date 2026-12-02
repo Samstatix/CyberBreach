@@ -25,6 +25,7 @@ const WindowsServerGpoPage=lazy(()=>import("../features/labs/WindowsServerGpoPag
 const WindowsThreatHuntingPage=lazy(()=>import("../features/labs/WindowsThreatHuntingPage"));
 const WindowsIncidentResponsePage=lazy(()=>import("../features/labs/WindowsIncidentResponsePage"));
 const WindowsMemoryForensicsPage=lazy(()=>import("../features/labs/WindowsMemoryForensicsPage"));
+const CloudIdentityPage=lazy(()=>import("../features/labs/CloudIdentityPage"));
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
@@ -75,6 +76,7 @@ export default function App(){
   <Route path="labs/windows-threat-hunting" element={<WindowsThreatHuntingPage/>}/>
   <Route path="labs/windows-incident-response" element={<WindowsIncidentResponsePage/>}/>
   <Route path="labs/windows-memory-forensics" element={<WindowsMemoryForensicsPage/>}/>
+  <Route path="labs/cloud-identity-security" element={<CloudIdentityPage/>}/>
   <Route path="labs/missions" element={<InteractiveMissionPage/>}/>
   <Route path="labs/professional-missions" element={<ProfessionalMissionEnginePage/>}/>
   <Route path="labs/purple-team" element={<PurpleTeamOperationsPage/>}/>
