@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
 import {ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,Cloud,Database,Filter,Globe,Lock,RefreshCw,Search,ShieldAlert,ShieldCheck,KeyRound} from "lucide-react";
 import {Link} from "react-router-dom";
-import {cloudResources,filterCloudResources,getOpenPostureFindings,getPostureProgress,isKnownCloudResource,postureCategories,summarizeCloudPosture,type PostureSeverity} from "./cloudPostureLogic";
+import {cloudResources,filterCloudResources,getPostureProgress,isKnownCloudResource,postureCategories,summarizeCloudPosture,type PostureSeverity} from "./cloudPostureLogic";
 type Tab="overview"|"inventory"|"findings"|"remediation"|"report";
 const tabs:Array<{id:Tab;label:string}>=[{id:"overview",label:"OVERVIEW"},{id:"inventory",label:"INVENTORY"},{id:"findings",label:"FINDINGS"},{id:"remediation",label:"REMEDIATION"},{id:"report",label:"REPORT"}];
 const sev=(s:PostureSeverity)=>s.toUpperCase();
