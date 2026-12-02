@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {filterSupplyChainFindings,getPipelineControlSummary,isPipelineAnswerCorrect,pipelineControls,pipelineEvidence,pipelineQuestions,summarizeSupplyChain,supplyChainFindings} from "./devSecOpsLogic";
+import {filterSupplyChainFindings,getPipelineControlSummary,isPipelineAnswerCorrect,pipelineEvidence,pipelineQuestions,summarizeSupplyChain,supplyChainFindings} from "./devSecOpsLogic";
 describe("DevSecOps and software supply-chain security",()=>{
  it("contains seven findings with the expected severity distribution",()=>{expect(supplyChainFindings).toHaveLength(7);expect(summarizeSupplyChain()).toEqual({total:7,critical:1,high:3,medium:2,low:1});});
  it("filters findings by text, severity and area",()=>{expect(filterSupplyChainFindings(supplyChainFindings,"secret").length).toBe(1);expect(filterSupplyChainFindings(supplyChainFindings,"","high").length).toBe(3);expect(filterSupplyChainFindings(supplyChainFindings,"","all","Artifact integrity").length).toBe(1);});
