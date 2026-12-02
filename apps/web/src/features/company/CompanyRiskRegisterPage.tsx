@@ -9,6 +9,7 @@ type Workspace={id:string;name:string;role:string;member_count:number};
 type Risk={id:string;workspace_id:string;title:string;description:string;area:string;likelihood:number;impact:number;control_strength:number;treatment:string;status:"open"|"in-progress"|"treated";owner_id:string|null;owner_name:string;created_at:string;updated_at:string};
 type Message={kind:"success"|"error";text:string};
 const canWrite=(role:string)=>["owner","admin","security_lead","analyst"].includes(role);
+const canRead=(role:string)=>canWrite(role)||role==="auditor";
 const levelName={critical:"CRITICAL",high:"HIGH",medium:"MEDIUM",low:"LOW"};
 export default function CompanyRiskRegisterPage(){
  const {user,loading}=useAuth();
@@ -26,7 +27,7 @@ export default function CompanyRiskRegisterPage(){
  const [treatment,setTreatment]=useState("");
  const workspace=workspaces.find(w=>w.id===workspaceId)||workspaces[0];
  const loadWorkspaces=useCallback(async()=>{if(!supabase||!user)return;const {data,error}=await supabase.rpc("get_my_company_workspaces");if(error){setMessage({kind:"error",text:error.message});return;}const rows=(data||[]) as Workspace[];setWorkspaces(rows);setWorkspaceId(current=>rows.some(w=>w.id===current)?current:rows[0]?.id||"");},[user]);
- const loadRisks=useCallback(async()=>{if(!supabase||!workspace)return;const {data,error}=await supabase.rpc("get_company_workspace_risks",{p_workspace_id:workspace.id});if(error){setMessage({kind:"error",text:error.message});return;}setRisks((data||[]) as Risk[]);},[workspace]);
+ const loadRisks=useCallback(async()=>{if(!supabase||!workspace)return;if(!canRead(workspace.role)){setRisks([]);setMessage({kind:"error",text:"Your workspace role does not have permission to view the risk register."});return;}const {data,error}=await supabase.rpc("get_company_workspace_risks",{p_workspace_id:workspace.id});if(error){setMessage({kind:"error",text:error.message});return;}setRisks((data||[]) as Risk[]);},[workspace]);
  useEffect(()=>{void loadWorkspaces();},[loadWorkspaces]);
  useEffect(()=>{void loadRisks();},[loadRisks]);
  const summary=useMemo(()=>{const scored=risks.map(r=>({r,level:classifyRisk(calculateRiskScore(r.likelihood,r.impact,r.control_strength).residual)}));return {total:risks.length,critical:scored.filter(x=>x.level==="critical").length,high:scored.filter(x=>x.level==="high").length,open:risks.filter(r=>r.status==="open").length};},[risks]);
