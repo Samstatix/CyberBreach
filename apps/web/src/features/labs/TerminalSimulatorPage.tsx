@@ -46,6 +46,10 @@ const helpText = [
   "  ufw status               Show the training firewall rules",
   "  chmod MODE FILE          Preview a simulated permission change",
   "  chown USER:GROUP FILE    Preview simulated ownership changes",
+  "  find /usr -perm -4000   Show fixed SUID inventory evidence",
+  "  getcap -r /usr/local/bin Show fixed file-capability evidence",
+  "  crontab -l              Show fixed analyst scheduled tasks",
+  "  ssh-key-review          Show synthetic authorised-key review notes",
   "  history                  Show commands entered in this session",
   "",
   "Tip: try pwd, ls, then cat README.md.",
@@ -202,6 +206,10 @@ export default function TerminalSimulatorPage() {
     else if (name === "ufw" && args[0] === "status") output = ["Status: active", "To                         Action      From", "--                         ------      ----", "22/tcp                     ALLOW       192.0.2.0/24", "80/tcp                     ALLOW       Anywhere", "23/tcp                     ALLOW       Anywhere", "Use the administration lab to practise firewall remediation."];
     else if (name === "chmod" && args.length === 2) output = ["Training preview: chmod " + args[0] + " " + args[1], "No file permissions were changed. Use the Linux Foundations permission visualiser to explore modes."];
     else if (name === "chown" && args.length === 2) output = ["Training preview: chown " + args[0] + " " + args[1], "No file ownership was changed. Use the Linux Administration lab to practise access reviews."];
+    else if (name === "find" && args[0] === "/usr" && args[1] === "-perm" && args[2] === "-4000") output = ["/usr/bin/passwd", "/usr/bin/su", "/usr/local/bin/backup-helper  [REVIEW: unexpected custom SUID file]", "Fixed synthetic inventory. No host filesystem is searched."];
+    else if (name === "getcap" && args[0] === "-r" && args[1] === "/usr/local/bin") output = ["/usr/local/bin/diag-agent cap_setuid=ep  [REVIEW: validate business need]", "Fixed synthetic capability inventory. No file capabilities are inspected on your device."];
+    else if (name === "crontab" && args[0] === "-l") output = ["# Training user crontab", "15 2 * * * /usr/local/bin/rotate-user-logs", "# System cron definitions are reviewed in the Linux defensive investigation lab."];
+    else if (name === "ssh-key-review") output = ["Synthetic evidence: analyst authorized_keys includes an unverified key comment 'temp-access'.", "Correlate key ownership, approval records and auth.log before revocation.", "No real SSH keys or authentication records are accessed."];
     else if (name === "ls") {
       const requestedPath = args.find((argument) => !argument.startsWith("-"));
       const target = requestedPath ? normalizePath(workingDirectory, requestedPath) : workingDirectory;

@@ -16,6 +16,17 @@ const TerminalSimulatorPage=lazy(()=>import("../features/labs/TerminalSimulatorP
 const NetworkingFoundationsLabPage=lazy(()=>import("../features/labs/NetworkingFoundationsLabPage"));
 const LinuxFoundationsLabPage=lazy(()=>import("../features/labs/LinuxFoundationsLabPage"));
 const LinuxAdministrationSecurityPage=lazy(()=>import("../features/labs/LinuxAdministrationSecurityPage"));
+const LinuxPrivilegeDefensePage=lazy(()=>import("../features/labs/LinuxPrivilegeDefensePage"));
+const LinuxIncidentResponsePage=lazy(()=>import("../features/labs/LinuxIncidentResponsePage"));
+const WindowsFoundationsPage=lazy(()=>import("../features/labs/WindowsFoundationsPage"));
+const PowerShellDefensivePage=lazy(()=>import("../features/labs/PowerShellDefensivePage"));
+const ActiveDirectoryPage=lazy(()=>import("../features/labs/ActiveDirectoryPage"));
+const WindowsServerGpoPage=lazy(()=>import("../features/labs/WindowsServerGpoPage"));
+const WindowsThreatHuntingPage=lazy(()=>import("../features/labs/WindowsThreatHuntingPage"));
+const WindowsIncidentResponsePage=lazy(()=>import("../features/labs/WindowsIncidentResponsePage"));
+const WindowsMemoryForensicsPage=lazy(()=>import("../features/labs/WindowsMemoryForensicsPage"));
+const CloudIdentityPage=lazy(()=>import("../features/labs/CloudIdentityPage"));
+const CloudPosturePage=lazy(()=>import("../features/labs/CloudPosturePage"));
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
@@ -57,6 +68,17 @@ export default function App(){
   <Route path="labs/networking-foundations" element={<NetworkingFoundationsLabPage/>}/>
   <Route path="labs/linux-foundations" element={<LinuxFoundationsLabPage/>}/>
   <Route path="labs/linux-administration" element={<LinuxAdministrationSecurityPage/>}/>
+  <Route path="labs/linux-privilege-defense" element={<LinuxPrivilegeDefensePage/>}/>
+  <Route path="labs/linux-incident-response" element={<LinuxIncidentResponsePage/>}/>
+  <Route path="labs/windows-foundations" element={<WindowsFoundationsPage/>}/>
+  <Route path="labs/powershell-defensive" element={<PowerShellDefensivePage/>}/>
+  <Route path="labs/active-directory-security" element={<ActiveDirectoryPage/>}/>
+  <Route path="labs/windows-server-gpo" element={<WindowsServerGpoPage/>}/>
+  <Route path="labs/windows-threat-hunting" element={<WindowsThreatHuntingPage/>}/>
+  <Route path="labs/windows-incident-response" element={<WindowsIncidentResponsePage/>}/>
+  <Route path="labs/windows-memory-forensics" element={<WindowsMemoryForensicsPage/>}/>
+  <Route path="labs/cloud-identity-security" element={<CloudIdentityPage/>}/>
+  <Route path="labs/cloud-security-posture" element={<CloudPosturePage/>}/>
   <Route path="labs/missions" element={<InteractiveMissionPage/>}/>
   <Route path="labs/professional-missions" element={<ProfessionalMissionEnginePage/>}/>
   <Route path="labs/purple-team" element={<PurpleTeamOperationsPage/>}/>
