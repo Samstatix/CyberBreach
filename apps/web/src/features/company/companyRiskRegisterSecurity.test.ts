@@ -1,0 +1,12 @@
+import {describe,expect,it} from "vitest";
+import {readFileSync} from "node:fs";
+import {fileURLToPath} from "node:url";
+const migration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612020001_company_risk_register.sql",import.meta.url)),"utf8").toLowerCase();
+describe("Phase 79 tenant-scoped company risk register security",()=>{
+ it("creates a constrained risk table with RLS and no direct browser table grants",()=>{expect(migration).toContain("create table if not exists public.company_workspace_risks");expect(migration).toContain("alter table public.company_workspace_risks enable row level security");expect(migration).toContain("revoke all on public.company_workspace_risks from public,anon,authenticated");});
+ it("enforces likelihood, impact, control strength and status bounds",()=>{expect(migration).toContain("check (likelihood between 1 and 5)");expect(migration).toContain("check (impact between 1 and 5)");expect(migration).toContain("check (control_strength between 0 and 5)");expect(migration).toContain("check (status in ('open','in-progress','treated'))");});
+ it("requires authentication and workspace membership for every RPC",()=>{for(const fn of ["get_company_workspace_risks","create_company_workspace_risk","update_company_workspace_risk"]){const i=migration.indexOf("create or replace function public."+fn);expect(i).toBeGreaterThanOrEqual(0);expect(migration.slice(i,i+2500)).toContain("auth.uid()");expect(migration.slice(i,i+2500)).toContain("company_workspace_members");}});
+ it("limits write functions to approved roles and keeps auditors read-only",()=>{expect(migration).toContain("('owner','admin','security_lead','analyst','auditor')");expect(migration).toContain("('owner','admin','security_lead','analyst')");});
+ it("writes create and update actions to the workspace audit log",()=>{expect(migration).toContain("'risk.created'");expect(migration).toContain("'risk.updated'");expect(migration.match(/insert into public.company_workspace_audit_log/g)?.length).toBe(2);});
+ it("revokes public and anonymous execution and grants authenticated execution",()=>{expect(migration).toContain("revoke all on function public.get_company_workspace_risks(uuid) from public,anon");expect(migration).toContain("grant execute on function public.get_company_workspace_risks(uuid) to authenticated");expect(migration).toContain("grant execute on function public.create_company_workspace_risk");expect(migration).toContain("grant execute on function public.update_company_workspace_risk");});
+});
