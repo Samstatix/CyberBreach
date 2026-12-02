@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
-import {ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,Cloud,KeyRound,Lock,RefreshCw,ShieldAlert,ShieldCheck,Users,UserCog,Globe,FileSearch} from "lucide-react";
+import {ArrowLeft,ArrowRight,ClipboardCheck,Cloud,KeyRound,Lock,RefreshCw,ShieldAlert,ShieldCheck,Users,UserCog,FileSearch} from "lucide-react";
 import {Link} from "react-router-dom";
-import {cloudAuditEvents,cloudFindings,cloudIdentities,evaluateCloudAccess,getCloudIdentityRisk,getPrivilegedCloudIdentities,isKnownCloudIdentity,summarizeCloudFindings,type AuthMethod,type CloudAction,type SignInRisk} from "./cloudIdentityLogic";
+import {cloudAuditEvents,cloudFindings,cloudIdentities,evaluateCloudAccess,getCloudIdentityRisk,summarizeCloudFindings,type AuthMethod,type CloudAction,type SignInRisk} from "./cloudIdentityLogic";
 type Tab="overview"|"identities"|"access"|"audit"|"findings"|"report";
 const tabs:Array<{id:Tab;label:string}>=[{id:"overview",label:"OVERVIEW"},{id:"identities",label:"IDENTITIES"},{id:"access",label:"ACCESS SIMULATOR"},{id:"audit",label:"AUDIT LOG"},{id:"findings",label:"FINDINGS"},{id:"report",label:"REPORT"}];
 export default function CloudIdentityPage(){
