@@ -300,3 +300,7 @@ The Company Workspace area introduces the first enterprise foundation:
 - Authenticated RPC access with RLS enabled and direct browser table privileges revoked.
 
 Existing public learning, CTF scoring and community teams remain separate. Company workspaces do not grant access to another tenant's learner data, private challenge material or security operations. Enterprise commercial plans, invoicing, client case management and managed service integrations are future work and are not represented as live capabilities.
+
+## Phase 76 — Cloud Audit Trail Investigation
+
+Cyber Labs adds a fictional cloud audit investigation with eight synthetic identity, storage, logging and credential events. Learners filter records, reconstruct a timeline, correlate privileged actions, distinguish observed facts from hypotheses, answer five knowledge checks and generate an evidence-led analyst handover. The exercise is browser-only and does not access a real cloud account.
