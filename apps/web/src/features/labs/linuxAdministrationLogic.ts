@@ -41,7 +41,7 @@ export function assessServerHardening(services:TrainingService[],rules:FirewallR
 export function validateFirewallRule(portText:string,protocol:string,source:string):string|null{
  const port=Number(portText);
  if(!Number.isInteger(port)||port<1||port>65535)return "Enter a valid port between 1 and 65535.";
- if(protocol!=="tcp"&&protocol!=="udp")return "Choose TCP or UDP.";
+ if(protocol!=="tcp"&&protocol!=="udp")return "Invalid protocol. Choose TCP or UDP.";
  if(!source.trim())return "Enter a source address or 'any'.";
  if(source.trim().length>64)return "Source range is too long.";
  return null;
