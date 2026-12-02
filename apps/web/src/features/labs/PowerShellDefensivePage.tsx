@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {ArrowLeft,ArrowRight,BookOpen,CheckCircle2,ClipboardList,Command,Lock,Monitor,Play,RefreshCw,ShieldCheck,Terminal} from "lucide-react";
 import {Link} from "react-router-dom";
-import {powerShellCommands,runPowerShellTrainingCommand,type PowerShellResult} from "./powerShellDefensiveLogic";
+import {runPowerShellTrainingCommand,type PowerShellResult} from "./powerShellDefensiveLogic";
 const examples=[
 {label:"Host information",command:"Get-ComputerInfo",topic:"System inventory"},
 {label:"Local accounts",command:"Get-LocalUser",topic:"Identity review"},
