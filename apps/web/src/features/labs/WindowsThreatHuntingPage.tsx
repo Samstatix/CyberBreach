@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
 import {Activity,AlertTriangle,ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,Clock3,Eye,FileSearch,Filter,RefreshCw,Search,ShieldAlert,ShieldCheck} from "lucide-react";
 import {Link} from "react-router-dom";
-import {detectionRules,evaluateDetectionRules,filterHuntEvents,getHuntTimeline,getUniqueHuntEventIds,huntEvents,summarizeHuntEvents,type HuntEvent,type HuntSeverity} from "./windowsThreatHuntingLogic";
+import {detectionRules,evaluateDetectionRules,filterHuntEvents,getHuntTimeline,getUniqueHuntEventIds,huntEvents,summarizeHuntEvents} from "./windowsThreatHuntingLogic";
 type Tab="overview"|"telemetry"|"detections"|"investigation"|"assessment"|"report";
 const tabs:Array<{id:Tab;label:string}>=[{id:"overview",label:"OVERVIEW"},{id:"telemetry",label:"TELEMETRY"},{id:"detections",label:"DETECTIONS"},{id:"investigation",label:"INVESTIGATION"},{id:"assessment",label:"ASSESSMENT"},{id:"report",label:"REPORT"}];
 const questions=[
