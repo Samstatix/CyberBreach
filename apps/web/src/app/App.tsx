@@ -28,6 +28,7 @@ const WindowsMemoryForensicsPage=lazy(()=>import("../features/labs/WindowsMemory
 const CloudIdentityPage=lazy(()=>import("../features/labs/CloudIdentityPage"));
 const CloudPosturePage=lazy(()=>import("../features/labs/CloudPosturePage"));
 const CloudAuditInvestigationPage=lazy(()=>import("../features/labs/CloudAuditInvestigationPage"));
+const DevSecOpsSupplyChainPage=lazy(()=>import("../features/labs/DevSecOpsSupplyChainPage"));
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
@@ -81,6 +82,7 @@ export default function App(){
   <Route path="labs/cloud-identity-security" element={<CloudIdentityPage/>}/>
   <Route path="labs/cloud-security-posture" element={<CloudPosturePage/>}/>
   <Route path="labs/cloud-audit-investigation" element={<CloudAuditInvestigationPage/>}/>
+  <Route path="labs/devsecops-supply-chain" element={<DevSecOpsSupplyChainPage/>}/>
   <Route path="labs/missions" element={<InteractiveMissionPage/>}/>
   <Route path="labs/professional-missions" element={<ProfessionalMissionEnginePage/>}/>
   <Route path="labs/purple-team" element={<PurpleTeamOperationsPage/>}/>
