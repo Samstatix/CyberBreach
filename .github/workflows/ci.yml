@@ -4,6 +4,7 @@ name: CyberBreach CI
 on:
   push:
     branches:
+      - phase-67-windows-foundations-security
       - main
       - milestone-1/react-foundation
       - milestone-2/game-progression
