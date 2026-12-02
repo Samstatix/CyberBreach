@@ -12,7 +12,7 @@ const results:Record<string,{output:string[];explanation:string}>={
 };
 export const powerShellCommands=Object.keys(results);
 export function runPowerShellTrainingCommand(raw:string):PowerShellResult{
- const command=raw.trim().replace(/\s+/g," ").toLowerCase();
+ const command=raw.trim().replace(/\s+/g," ").replace(/["\x27]/g,"").toLowerCase();
  const found=results[command];
  if(!command)return {command:raw,output:[],status:"error",explanation:"Enter one of the exact training commands."};
  if(found)return {command:raw,output:found.output,status:"success",explanation:found.explanation};
