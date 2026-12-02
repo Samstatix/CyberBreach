@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {ArrowLeft,ArrowRight,CheckCircle2,Clock3,FileSearch,FileText,GitBranch,Lock,RefreshCw,Shield,ShieldAlert,ShieldCheck,Target,Workflow} from "lucide-react";
+import {ArrowLeft,ArrowRight,CheckCircle2,Clock3,FileSearch,FileText,GitBranch,RefreshCw,ShieldAlert,ShieldCheck,Target} from "lucide-react";
 import {Link} from "react-router-dom";
 import {correlateIncidentEvents,getIncidentScore,incidentArtifacts,incidentEvents,incidentQuestions} from "./linuxIncidentResponseLogic";
 type Tab="brief"|"evidence"|"timeline"|"analysis"|"response"|"report";
