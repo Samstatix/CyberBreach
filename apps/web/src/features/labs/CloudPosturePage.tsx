@@ -16,7 +16,6 @@ export default function CloudPosturePage(){
  const [generated,setGenerated]=useState(false);
  const summary=summarizeCloudPosture();
  const progress=getPostureProgress(reviewed);
- const open=getOpenPostureFindings(reviewed);
  const filtered=useMemo(()=>filterCloudResources(cloudResources,query,category,severity,status),[query,category,severity,status]);
  const resource=filtered.find(r=>r.id===selected)??filtered[0]??cloudResources.find(r=>r.id===selected)??cloudResources[0];
  function toggle(id:string){if(!isKnownCloudResource(id))return;setReviewed(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);}
