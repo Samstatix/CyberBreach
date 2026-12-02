@@ -312,3 +312,7 @@ Cyber Labs adds a fictional software delivery pipeline review covering secret sc
 ## Phase 79 — Tenant-Scoped Company Risk Register
 
 The Company Control Plane adds a persistent risk register per private workspace. Authenticated RPCs enforce workspace membership and role permissions, direct browser table access remains revoked, auditors receive read-only access, and risk creation/treatment updates append to the workspace audit log. The new database migration must be applied to the connected Supabase project before this feature is available in production.
+
+## Phase 80 — Tenant-Scoped Company Evidence Register
+
+The Company Control Plane adds a persistent evidence register for policies, procedures, configurations, logs, assessments and test results. Evidence can be linked to a risk in the same workspace, assigned an owner and review date, and tracked as pending, reviewed or expired. Read and write permissions are enforced through authenticated tenant-scoped RPCs, with auditor read-only access and audit events. Evidence references are metadata only; file uploads are not included. Apply migration 202612020002 after the Phase 79 risk-register migration.

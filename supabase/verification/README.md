@@ -15,3 +15,8 @@ Do not run these scripts against production as a substitute for a reviewed relea
 
 
 - Migration 014: company workspace RLS, direct browser privilege denial, authenticated RPC grants, invitation digest storage, email binding, member listing and owner-only ownership transfer. Run 014_company_workspaces.sql after migration 202612010014 in staging.
+
+
+## Phase 80 — Company evidence register
+
+Run `016_company_evidence_register.sql` after applying migration `202612020002_company_evidence_register.sql`. Confirm RLS is enabled, direct table reads are unavailable to anon/authenticated roles, and only authenticated users can execute the role-checked RPCs.
