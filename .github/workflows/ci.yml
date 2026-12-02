@@ -62,13 +62,11 @@ on:
       - phase-61-guided-learning-experience
       - phase-62-networking-foundations-lab
       - phase-63-linux-foundations-clean
-      - phase-64-linux-administration-security
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
-      - phase-64-linux-administration-security
       - phase-63-linux-foundations-clean
       - phase-62-networking-foundations-lab
       - phase-61-guided-learning-experience
