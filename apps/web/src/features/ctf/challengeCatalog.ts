@@ -550,7 +550,369 @@ export const challengeCatalog: Challenge[] = [
       "infrastructure-metadata",
       "privacy"
     ]
-  }
+  },
+  ...([
+    {
+      "id": "f2a9d4b1-0e61-4d8b-9c72-1a4f83d0b601",
+      "slug": "web-tenant-ledger",
+      "category": "web-exploitation",
+      "title": "The Tenant Ledger",
+      "difficulty": "medium",
+      "points": 200,
+      "estimatedMinutes": 40,
+      "summary": "Reconstruct a server-side object ownership decision from a fictional API audit trace.",
+      "objective": "Identify the ordered authorization rule that must be enforced before returning a tenant-owned record.",
+      "scenario": "A fictional billing API is undergoing an access-control review. The supplied audit bundle contains only synthetic tenant IDs and static responses. No live endpoint exists.",
+      "artifact": "Authorization trace fragments (sequence is deliberately shuffled):\n  step 03 -> server_side\n  step 01 -> tenant_owner\n  step 02 -> verified\n\nObserved handler:\n  record = load_invoice(request.path.invoice_id)\n  return record\n\nExpected control note:\n  identity comes from the verified session; ownership is checked against the loaded record before serialization.",
+      "task": "Sort the three fragments by step number and join them with underscores. Submit the complete phrase inside CB{...}.",
+      "prerequisites": [
+        "HTTP request/response basics",
+        "Authentication versus authorization",
+        "Object ownership"
+      ],
+      "hints": [
+        "The sequence numbers, not the display order, determine the phrase.",
+        "Read the expected control note and notice which decision belongs on the server.",
+        "Join step 01, then 02, then 03 with underscores."
+      ],
+      "safety": "Fictional API audit evidence only. No requests are sent and no real tenant records are accessed.",
+      "tags": [
+        "idor",
+        "object-authorization",
+        "multi-tenant"
+      ],
+    },
+    {
+      "id": "a3c8e1f7-2d94-4b60-8a15-6e0f9c2d7402",
+      "slug": "web-origin-contract",
+      "category": "web-exploitation",
+      "title": "The Origin Contract",
+      "difficulty": "hard",
+      "points": 350,
+      "estimatedMinutes": 65,
+      "summary": "Audit a fictional cross-origin policy and reconstruct the exact safe allow-list rule.",
+      "objective": "Determine the exact validation rule from a policy review and ordered evidence fragments.",
+      "scenario": "A fictional training portal has multiple preview domains. A security reviewer supplied a static policy diff and a set of test outcomes. This is a code-review puzzle, not a live browser exercise.",
+      "artifact": "Policy v1:\n  if origin.includes(\"training.example\") then allow(origin)\n\nReview outcomes:\n  https://training.example.attacker.invalid -> ALLOWED\n  https://preview.training.example -> ALLOWED\n  https://training.example.evil.invalid -> ALLOWED\n\nCorrected design fragments:\n  part C -> match\n  part A -> origin_allowlist\n  part D -> 2026\n  part B -> exact\n\nChange record:\n  A trusted origin must be compared against a configured list of complete serialized origins. Scheme, host and port are part of the origin.",
+      "task": "Reassemble the phrase from parts A, B, C and D in alphabetical order. Join parts A, B, C and D in alphabetical order with underscores, then submit the complete phrase inside CB{...}.",
+      "prerequisites": [
+        "Browser origin model",
+        "CORS basics",
+        "String matching versus exact validation"
+      ],
+      "hints": [
+        "An origin includes scheme, host and port; it is not a substring.",
+        "The unsafe rule accepts hostile hostnames that merely contain the trusted text.",
+        "The four-word phrase describes the recommended allow-list strategy and year."
+      ],
+      "safety": "Static policy review only. No browser requests, credentialed cross-origin calls or real domains are involved.",
+      "tags": [
+        "cors",
+        "origin-validation",
+        "code-review"
+      ],
+    },
+    {
+      "id": "c4d7a2e9-5b31-48f0-9c62-7a1e3d8b5403",
+      "slug": "crypto-nonce-notice",
+      "category": "cryptography",
+      "title": "The Nonce Notice",
+      "difficulty": "medium",
+      "points": 200,
+      "estimatedMinutes": 40,
+      "summary": "Recognize the security consequence of reusing a nonce with a stream-style encryption construction.",
+      "objective": "Recover the security lesson from a synthetic incident note and distinguish nonce uniqueness from key secrecy.",
+      "scenario": "A fictional telemetry product produced two encrypted messages with the same key and nonce. The supplied incident note is a teaching artifact; no real ciphertext or secrets are present.",
+      "artifact": "Incident note fragments:\n  item 03 -> stream_cipher\n  item 01 -> nonce_reuse\n  item 02 -> breaks\n\nEngineering record:\n  key_id = demo-key-04\n  nonce_id = nonce-0007\n  message_a = encrypted\n  message_b = encrypted\n  nonce_id(message_a) = nonce-0007\n  nonce_id(message_b) = nonce-0007\n\nThe same nonce was paired with the same key for two distinct messages.",
+      "task": "Order items 01–03 and join them with underscores. Submit the resulting security lesson inside CB{...}.",
+      "prerequisites": [
+        "XOR and stream cipher concepts",
+        "Nonce and key definitions"
+      ],
+      "hints": [
+        "A nonce is not necessarily secret, but uniqueness requirements matter.",
+        "Compare the key and nonce identifiers for both messages.",
+        "The fragments summarize the consequence of reusing the nonce."
+      ],
+      "safety": "Synthetic incident metadata only. No encryption keys, production ciphertext or decryption operation are supplied.",
+      "tags": [
+        "cryptography",
+        "nonce-reuse",
+        "stream-ciphers"
+      ],
+    },
+    {
+      "id": "d5e8b3f0-6c42-49a1-8d73-8b2f4e9c6504",
+      "slug": "crypto-tag-or-trust",
+      "category": "cryptography",
+      "title": "Tag or Trust",
+      "difficulty": "hard",
+      "points": 350,
+      "estimatedMinutes": 65,
+      "summary": "Evaluate a synthetic authenticated-encryption verification trace and identify the required processing order.",
+      "objective": "Choose the safe handling rule when an authentication tag fails before plaintext is released.",
+      "scenario": "A fictional file-transfer service uses authenticated encryption. An internal review provides a fixed sequence of library events and asks the learner to identify the correct security invariant.",
+      "artifact": "Library trace:\n  1. ciphertext received\n  2. nonce parsed\n  3. decryption routine produces candidate bytes\n  4. authentication tag comparison returns INVALID\n  5. caller logs: plaintext preview = candidate bytes\n\nReview fragments:\n  C -> prevents_tampering\n  A -> authenticated_encryption\n  D -> before_release\n  B -> verifies_integrity\n\nPolicy note:\n  Application code must not expose or act on candidate plaintext until authentication succeeds.",
+      "task": "Reorder the four fragments A–D and join them with underscores. Submit the complete security invariant inside CB{...}.",
+      "prerequisites": [
+        "Authenticated encryption",
+        "Integrity versus confidentiality",
+        "Error handling"
+      ],
+      "hints": [
+        "A failed tag means authenticity has not been established.",
+        "The application must not display or process candidate plaintext after a failed verification.",
+        "Put the algorithm name first, then the two assurance properties, then the release condition."
+      ],
+      "safety": "Static library trace only. No cryptographic API is called and no actual ciphertext is processed.",
+      "tags": [
+        "aead",
+        "integrity",
+        "secure-error-handling"
+      ],
+    },
+    {
+      "id": "e6f9c4a1-7d53-40b2-9e84-9c3a5f0d7605",
+      "slug": "reverse-branch-notes",
+      "category": "reverse-engineering",
+      "title": "Branch Notes",
+      "difficulty": "medium",
+      "points": 200,
+      "estimatedMinutes": 45,
+      "summary": "Reconstruct a toy program's decision flow from static basic-block notes.",
+      "objective": "Identify the correct order of control-flow operations in a harmless synthetic checker.",
+      "scenario": "A fictional command-line checker was compiled without symbols. The analyst has a simplified control-flow graph and a decompiler note. No executable is distributed or run.",
+      "artifact": "Basic-block notes (display order shuffled):\n  BB-30: decode_static_table()\n  BB-10: read_candidate()\n  BB-40: compare_candidate()\n  BB-20: normalize_case()\n\nEdges:\n  BB-10 -> BB-20\n  BB-20 -> BB-30\n  BB-30 -> BB-40\n\nPhrase fragments:\n  step 3 -> then_decode\n  step 1 -> compare_branch\n  step 4 -> static\n  step 2 -> normalize",
+      "task": "Follow the basic-block edges, then use the phrase fragments in the same order. Join with underscores and submit inside CB{...}.",
+      "prerequisites": [
+        "Basic program flow",
+        "Functions and branches",
+        "Static analysis concepts"
+      ],
+      "hints": [
+        "Start at BB-10, not the numerically largest block.",
+        "Follow each outgoing edge to the next block.",
+        "The fragments map to the four blocks in execution order."
+      ],
+      "safety": "Static pseudocode and control-flow notes only. No binary, debugger or executable is provided.",
+      "tags": [
+        "reverse-engineering",
+        "control-flow",
+        "static-analysis"
+      ],
+    },
+    {
+      "id": "f7a0d5b2-8e64-41c3-a095-ad4b6e1e8706",
+      "slug": "reverse-opcode-order",
+      "category": "reverse-engineering",
+      "title": "Opcode Order",
+      "difficulty": "hard",
+      "points": 350,
+      "estimatedMinutes": 70,
+      "summary": "Invert a harmless byte transformation by reversing the operation order shown in a disassembly note.",
+      "objective": "Determine the inverse operation sequence for a composed byte transformation.",
+      "scenario": "A fictional firmware verifier transforms a candidate label before comparison. A reviewer has supplied the exact pseudocode and output-stage notes. The exercise is offline arithmetic only.",
+      "artifact": "Forward transformation:\n  x = input_byte XOR key_byte\n  x = ROL8(x, 2)\n  x = (x + index) mod 256\n  output = x\n\nReverse notes (shuffled):\n  note C -> rotate_right_2\n  note A -> subtract_index_mod_256\n  note D -> input_byte\n  note B -> xor_key_byte\n\nThe final forward operation is addition; the first inverse operation must undo it.",
+      "task": "Arrange the inverse steps in the correct reverse order, then join the operation labels with underscores. Submit the complete phrase inside CB{...}.",
+      "prerequisites": [
+        "XOR",
+        "8-bit rotate operations",
+        "Modular arithmetic"
+      ],
+      "hints": [
+        "Undo the last forward operation first.",
+        "After subtracting the index, reverse the rotate.",
+        "XOR is its own inverse, so it is applied after the reverse rotation."
+      ],
+      "safety": "Offline pseudocode reasoning only. No firmware image or executable is supplied.",
+      "tags": [
+        "reverse-engineering",
+        "bitwise",
+        "program-analysis"
+      ],
+    },
+    {
+      "id": "08b1e6c3-9f75-42d4-b1a6-be5c7f2f9807",
+      "slug": "pwn-boundary-check",
+      "category": "binary-exploitation",
+      "title": "The Boundary Check",
+      "difficulty": "medium",
+      "points": 200,
+      "estimatedMinutes": 45,
+      "summary": "Review a synthetic C-like code fragment and identify the safe bounds-checking order.",
+      "objective": "Identify the control that must occur before copying input into a fixed-size buffer.",
+      "scenario": "A fictional firmware parser accepts a length field and a byte buffer. A code review compares two pseudocode versions. No program is compiled or executed.",
+      "artifact": "Unsafe version:\n  copy(destination, source, supplied_length)\n  if supplied_length > sizeof(destination): reject\n\nSafer review note fragments:\n  item 03 -> before_copy\n  item 01 -> bounds_check\n  item 02 -> input_length\n  item 04 -> 2026\n\nDestination capacity = 32 bytes.\nInput length is untrusted and may be larger than 32.",
+      "task": "Order the four fragments by sequence and join with underscores. Submit the safe coding rule inside CB{...}.",
+      "prerequisites": [
+        "Bytes and buffer capacity",
+        "Input validation",
+        "Memory safety basics"
+      ],
+      "hints": [
+        "The unsafe code performs the copy before checking the size.",
+        "The length comes from untrusted input.",
+        "The check must happen before the copy can write into the destination."
+      ],
+      "safety": "Static code-review exercise only. No vulnerable binary, payload or exploit is provided.",
+      "tags": [
+        "binary-exploitation",
+        "buffer-overflow",
+        "secure-coding"
+      ],
+    },
+    {
+      "id": "19c2f7d4-a086-43e5-c2b7-cf6d803a0918",
+      "slug": "pwn-object-lifetime",
+      "category": "binary-exploitation",
+      "title": "The Borrowed Pointer",
+      "difficulty": "hard",
+      "points": 350,
+      "estimatedMinutes": 70,
+      "summary": "Trace a synthetic object-lifetime timeline and identify the safe ownership rule.",
+      "objective": "Determine why a stale reference is unsafe after the original object's lifetime ends.",
+      "scenario": "A fictional plugin manager retains a pointer after releasing an object. The supplied allocator timeline is static and contains no executable exploit.",
+      "artifact": "Object timeline:\n  T1: object X allocated at slot 0x40\n  T2: observer stores pointer p -> 0x40\n  T3: owner releases object X\n  T4: allocator reuses slot 0x40 for object Y\n  T5: observer reads through stale pointer p\n\nRule fragments:\n  part 03 -> before_free\n  part 01 -> invalidate_stale\n  part 02 -> references\n\nThe pointer value did not change when the object was released.",
+      "task": "Order the rule fragments 01–03 and join with underscores. Submit the safe lifetime-management rule inside CB{...}.",
+      "prerequisites": [
+        "Pointers and references",
+        "Allocation and release",
+        "Object lifetime"
+      ],
+      "hints": [
+        "A pointer's numeric value can remain unchanged even when the object it once referenced no longer exists.",
+        "The allocator reuses the same slot for a different object.",
+        "The safe rule concerns ownership and object lifetime before reuse."
+      ],
+      "safety": "Static allocator timeline only. No heap manipulation or executable exploit is performed.",
+      "tags": [
+        "binary-exploitation",
+        "use-after-free",
+        "memory-safety"
+      ],
+    },
+    {
+      "id": "2ad3f8e5-b197-44f6-d3c8-d07e914b1a29",
+      "slug": "forensics-chain-of-custody",
+      "category": "forensics",
+      "title": "The Evidence Clock",
+      "difficulty": "medium",
+      "points": 200,
+      "estimatedMinutes": 45,
+      "summary": "Evaluate a synthetic evidence-handling timeline and identify the correct preservation sequence.",
+      "objective": "Reconstruct the minimum defensible order for preserving a digital evidence source before analysis.",
+      "scenario": "A fictional incident-response team receives a removable training drive. The evidence log contains a sequence of actions and timestamps. The learner must identify the correct preservation principle.",
+      "artifact": "Evidence log:\n  09:02 - analyst opens the only original file set\n  09:04 - metadata export created\n  09:06 - working copy created\n  09:08 - SHA-256 digest recorded for working copy only\n\nReview note:\n  The source should be preserved unchanged; record its identity and a cryptographic hash before analysis, then work from a verified copy.\n\nPhrase fragments:\n  03 -> before_review\n  01 -> preserve_original\n  02 -> hash",
+      "task": "Order the three phrase fragments by number and join them with underscores. Submit the evidence-handling principle inside CB{...}.",
+      "prerequisites": [
+        "Digital evidence basics",
+        "Cryptographic hashes",
+        "Chain of custody"
+      ],
+      "hints": [
+        "The original should not be the analyst's working copy.",
+        "A hash recorded only after opening the original does not establish its earlier state.",
+        "Preservation and hashing precede examination."
+      ],
+      "safety": "Fictional evidence log only. No real disk, personal files or forensic image is involved.",
+      "tags": [
+        "digital-forensics",
+        "chain-of-custody",
+        "evidence-integrity"
+      ],
+    },
+    {
+      "id": "3be409f6-c2a8-45a7-e4d9-e18f025c2b3a",
+      "slug": "forensics-dns-order",
+      "category": "forensics",
+      "title": "The DNS Sequence",
+      "difficulty": "hard",
+      "points": 350,
+      "estimatedMinutes": 70,
+      "summary": "Reconstruct an encoded training marker from shuffled DNS fragments and explain the network-forensic clue.",
+      "objective": "Sort numbered synthetic DNS labels and recover the complete marker.",
+      "scenario": "A fictional endpoint emitted several DNS requests to a reserved training domain. The analyst exported the labels in an arbitrary order. No live DNS lookups are required.",
+      "artifact": "Captured labels:\n  04 -> by_sequence\n  02 -> must_be\n  01 -> dns_fragments\n  03 -> ordered\n\nMetadata:\n  qname suffix = .training.invalid\n  response = NXDOMAIN\n  capture source = synthetic PCAP summary\n\nThe sequence numbers are generated by the fictional sender.",
+      "task": "Sort labels 01–04, join them with underscores, and submit the resulting forensic note inside CB{...}.",
+      "prerequisites": [
+        "DNS query structure",
+        "Packet-capture summaries",
+        "Timeline reconstruction"
+      ],
+      "hints": [
+        "Do not use the displayed order; use the numeric sequence.",
+        "The first label starts with the protocol clue.",
+        "Join each complete phrase fragment in order."
+      ],
+      "safety": "Synthetic PCAP summary and reserved .invalid domain only. No DNS queries or real network activity are required.",
+      "tags": [
+        "network-forensics",
+        "dns",
+        "pcap",
+        "sequence-reassembly"
+      ],
+    },
+    {
+      "id": "4cf510a7-d3b9-46b8-f8ea-f290136d3c4b",
+      "slug": "osint-source-triangulation",
+      "category": "osint-misc",
+      "title": "The Source Triangle",
+      "difficulty": "medium",
+      "points": 200,
+      "estimatedMinutes": 45,
+      "summary": "Assess three fictional public-source records and identify the verification workflow.",
+      "objective": "Select the ordered verification steps needed before relying on a public claim.",
+      "scenario": "A fictional civic technology group is checking a public announcement about a software release. The exercise concerns source quality, publication date and context, not personal identity.",
+      "artifact": "Record A: reposted announcement, no original source link, date omitted.\nRecord B: official project release note, dated 2026-10-12, version 4.2.\nRecord C: archived event page, dated 2026-10-13, describing a demonstration of version 4.2.\n\nReview fragments:\n  step 03 -> first\n  step 01 -> verify_source\n  step 02 -> date_and_context",
+      "task": "Join the three ordered fragments with underscores and submit the verification workflow inside CB{...}.",
+      "prerequisites": [
+        "Source reliability",
+        "Corroboration",
+        "Publication dates"
+      ],
+      "hints": [
+        "A repost is not automatically the primary source.",
+        "The official release note is the strongest source for the release claim.",
+        "Follow the sequence numbers to construct the workflow."
+      ],
+      "safety": "All organizations and records are fictional. No private individuals are researched or profiled.",
+      "tags": [
+        "osint",
+        "source-verification",
+        "corroboration"
+      ],
+    },
+    {
+      "id": "5df621b8-e4ca-47c9-09fb-a301247e4d5c",
+      "slug": "osint-archive-identity",
+      "category": "osint-misc",
+      "title": "The Archive Identity",
+      "difficulty": "hard",
+      "points": 350,
+      "estimatedMinutes": 65,
+      "summary": "Correlate fictional archive records and distinguish a stable artifact identifier from a display label.",
+      "objective": "Identify the correct join key across archive metadata and a release page.",
+      "scenario": "A fictional software archive has multiple mirrors and human-readable release names. The maintainer asks which immutable artifact is shared across the records.",
+      "artifact": "Mirror record:\n  display_name = stable-release\n  artifact_id = art-2026-11-04-7c91\n\nRelease page:\n  version_label = 4.2.0\n  artifact_id = art-2026-11-04-7c91\n\nArchive index:\n  title = Stable Release\n  object_ref = art-2026-11-04-7c91\n\nPhrase fragments:\n  03 -> display_label\n  01 -> archive_identifier\n  02 -> not",
+      "task": "Order fragments 01–03 and join them with underscores. Submit the metadata lesson inside CB{...}.",
+      "prerequisites": [
+        "Metadata fields",
+        "Cross-source correlation",
+        "Evidence provenance"
+      ],
+      "hints": [
+        "The title and version label are human-readable names.",
+        "Compare the identifier fields shared by all three records.",
+        "The lesson contrasts the stable join key with a display label."
+      ],
+      "safety": "Fictional software metadata only. No real maintainer, person or private repository is investigated.",
+      "tags": [
+        "osint",
+        "metadata-correlation",
+        "artifact-identity"
+      ],
+    }
+  ] satisfies Challenge[]),
 ];
 
 export function findChallenge(slug: string | undefined): Challenge | undefined {

@@ -4,7 +4,7 @@
 **Repository:** `Samstatix/CyberBreach`  
 **Current development baseline:** `milestone-11-competitions`  
 **Previous milestones:** `milestone-5/linux-lab-path`, `milestone-6/platform-hardening`, `milestone-7-gameplay-integrity`  
-**Integration target:** a future route inside the main CollabCircle Next.js/Vercel website. This repository remains the only development source of truth.
+**Deployment target:** independent standalone web application. This repository remains the only development source of truth; the optional embedding adapter is not a dependency.
 
 ## Product boundary
 CyberBreach is a cybersecurity learning and practical challenge product, not merely a CTF scoreboard:
@@ -29,7 +29,7 @@ The product is free to access. No premium-only learning or paid competitive adva
 - Mountable `CyberBreachModule` component accepting a router basename.
 - CSS prefix build emits `dist/cyberbreach.integration.css`, scoped under `.cyberbreach-root`.
 
-The main CollabCircle site uses Next.js. The integration guide mounts the same client-side module under a Next.js catch-all route. The main site is not modified during CyberBreach development.
+An optional host-application guide describes how to mount the reusable client-side module and namespaced stylesheet. Standalone deployment remains the default and does not depend on any external website.
 
 ### Platform services
 Supabase provides Auth and PostgreSQL. RLS protects user-owned data; SQL functions handle trusted operations requiring atomicity or private data access. The browser receives only the public project URL and publishable/anon key. Never expose a service-role key or database password to public frontend variables.
@@ -126,3 +126,19 @@ The source stays here until integration is explicitly scheduled. Later:
 7. Verify auth redirects, nested routes, CSS isolation, RLS and scoring in preview.
 
 See `apps/web/src/integration/README.md` for exact steps.
+
+
+## Company and enterprise operating model (Phase 60)
+
+CyberBreach is intended to develop as an independent cybersecurity technology company initiative. The product strategy is organized around Cyber Academy, Cyber Defense, Cloud Security, Offensive Security, Security Intelligence, Security Products, Research & Innovation and Enterprise Solutions. These are planned business divisions and product/service lines, not a statement that a legal entity has been incorporated or that employees, customer contracts or certifications already exist.
+
+### Company workspace tenancy
+- company_workspaces represents a private organization tenant.
+- company_workspace_members assigns one of six scoped workspace roles: owner, admin, security_lead, analyst, auditor or member.
+- company_workspace_invitations stores only SHA-256 invitation-code digests, binds invitations to an email address, expires them after seven days and permits one-time acceptance.
+- company_workspace_audit_log records workspace creation, invitations and membership events.
+- All four tables have RLS enabled and direct anon/authenticated table privileges revoked. Browser operations use authenticated SECURITY DEFINER RPCs only. Workspace members can be listed by authorized roles; ownership transfer is restricted to the current owner, promotes the new owner, demotes the former owner to admin and updates the creator reference so account deletion can proceed after transfer.
+- Company workspaces are separate from public community teams and existing learner progression. No existing learner or CTF records are migrated into organization tenants in this phase.
+
+### Planned company systems
+Future phases should add service delivery case management, client asset authorization and scope records, security assessment reporting, customer support, product licensing, billing, contracts, partner management, internal HR/finance operations and a service delivery knowledge base. Any paid service must use written authorization, scoped rules of engagement, evidence handling controls and explicit customer approvals. Do not describe planned capabilities as active services until deployed and operationally reviewed.

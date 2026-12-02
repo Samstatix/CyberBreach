@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
-import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Menu, Shield, Trophy, Users, UserRound } from "lucide-react";
+import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Menu, Shield, Trophy, Users, UserRound, Building2 } from "lucide-react";
 import { useState } from "react";
 import { useAuth } from "../../features/auth/AuthProvider";
 import { usePlayerProgress } from "../../features/progression/progressionService";
@@ -13,6 +13,7 @@ const links = [
   { to: "/progression", label: "Progression", icon: Award },
   { to: "/community", label: "Community", icon: Users },
   { to: "/research", label: "AI Security Research", icon: BrainCircuit },
+  { to: "/company", label: "Company Workspace", icon: Building2 },
 ];
 
 export default function AppShell() {
@@ -25,9 +26,9 @@ export default function AppShell() {
       <aside className={"sidebar " + (open ? "sidebar-open" : "")}>
         <div className="brand">
           <div className="brand-mark"><Shield size={21} /></div>
-          <div><strong>CYBERBREACH</strong><span>BY COLLABCIRCLE</span></div>
+          <div><strong>CYBERBREACH</strong><span>SECURITY TECHNOLOGY</span></div>
         </div>
-        <div className="nav-caption">TRAINING ENVIRONMENT</div>
+        <div className="nav-caption">CYBERBREACH PLATFORM</div>
         <nav className="navigation" aria-label="Main navigation">
           {links.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} onClick={() => setOpen(false)} className={({ isActive }) => "nav-link " + (isActive ? "active" : "")}>
@@ -40,7 +41,7 @@ export default function AppShell() {
       <div className="main-column">
         <header className="topbar">
           <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation"><Menu size={20} /></button>
-          <div className="breadcrumb"><span>COLLABCIRCLE</span><b>/</b> CYBERSECURITY DEPARTMENT</div>
+          <div className="breadcrumb"><span>CYBERBREACH</span><b>/</b> SECURITY TECHNOLOGY</div>
           <div className="topbar-actions">
             <Link className="player-progress-link" to="/progression" aria-label={"Level " + progress.level + ", " + progress.rank + ", " + progress.totalXp + " XP"}>
               <span className="player-level-mark">LV {progress.level}</span>

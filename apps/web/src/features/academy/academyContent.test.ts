@@ -3,9 +3,11 @@ import { academyCourses, findCourse, findLesson, getCyroLessonContext } from "./
 
 describe("CyberBreach Academy curriculum", () => {
   it("includes the extended web, cryptography, forensics and AI learning paths", () => {
-    expect(academyCourses.length).toBeGreaterThanOrEqual(10);
+    expect(academyCourses.length).toBeGreaterThanOrEqual(12);
+    expect(findCourse("security-assessment-methodology")?.lessons).toHaveLength(6);
+    expect(findCourse("python-for-security-automation")?.lessons).toHaveLength(4);
     const totalLessons = academyCourses.reduce((total, course) => total + course.lessons.length, 0);
-    expect(totalLessons).toBeGreaterThanOrEqual(25);
+    expect(totalLessons).toBeGreaterThanOrEqual(28);
   });
 
   it("uses unique course and lesson identifiers", () => {

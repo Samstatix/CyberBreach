@@ -68,7 +68,7 @@ export default function AcademyLessonPage() {
         {completionError && <p className="account-status error" role="alert">{completionError}</p>}
         {alreadyComplete && <p className="already-complete"><CheckCircle2 size={14}/> You have completed this lesson before.</p>}
       </article>
-      <article className="further-reading"><span className="eyebrow">GO DEEPER</span><h2>Further reading</h2><p>These independent resources can help you explore the subject in more depth. The lesson above is written by CollabCircle.</p>{lesson.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}<ExternalLink size={13}/></a>)}</article>
+      <article className="further-reading"><span className="eyebrow">GO DEEPER</span><h2>Further reading</h2><p>These independent resources can help you explore the subject in more depth. The lesson above is original CyberBreach learning content.</p>{lesson.sources.map((source) => <a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label}<ExternalLink size={13}/></a>)}</article>
     </section>
   );
 }

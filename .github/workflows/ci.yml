@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - main
+      - phase-77-devsecops-supply-chain-security
+      - phase-76-cloud-audit-trail-investigation
       - milestone-1/react-foundation
       - milestone-2/game-progression
       - milestone-2/progression-system
@@ -36,9 +38,55 @@ on:
       - phase-28/cyro-edge-hardening
       - phase-29/ollama-runtime-reliability
       - phase-30/release-readiness
+      - phase-33-ctf-expansion
+      - phase-34-practical-linux-network-labs
+      - phase-35-web-security-training-environment
+      - phase-36-infrastructure-security-labs
+      - phase-37-identity-active-directory-security
+      - phase-38-web-api-penetration-testing
+      - phase-39-cloud-container-security
+      - phase-40-wireless-mobile-iot
+      - phase-41-advanced-linux-windows
+      - phase-42-47-professional-cyber-pathways
+      - phase-48-professional-learning-engine
+      - phase-49-interactive-practical-labs
+      - phase-50-professional-mission-engine
+      - phase-51-purple-team-operations
+      - phase-52-threat-hunting-detection-engineering
+      - phase-53-malware-analysis-reverse-engineering
+      - phase-54-digital-forensics-incident-investigation
+      - phase-55-enterprise-incident-response-soc
+      - phase-56-advanced-threat-intelligence
+      - phase-57-identity-zero-trust
+      - phase-58-cloud-security-zero-trust-infrastructure
+      - phase-59-security-automation-detection-soar
+      - phase-60-company-platform-enterprise-foundation
+      - phase-61-guided-learning-experience
+      - phase-55-enterprise-incident-response-soc
+      - phase-56-advanced-threat-intelligence
+      - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-62-networking-foundations-lab
+      - phase-77-devsecops-supply-chain-security
+      - phase-76-cloud-audit-trail-investigation
+      - phase-63-linux-foundations-clean-rebase
+      - phase-63-linux-foundations-rebased
+      - phase-61-guided-learning-experience
+      - phase-60-company-platform-enterprise-foundation
+      - phase-59-security-automation-detection-soar
+      - phase-57-identity-zero-trust
+      - phase-58-cloud-security-zero-trust-infrastructure
       - main
+      - phase-48-professional-learning-engine
+      - phase-49-interactive-practical-labs
+      - phase-50-professional-mission-engine
+      - phase-51-purple-team-operations
+      - phase-52-threat-hunting-detection-engineering
+      - phase-53-malware-analysis-reverse-engineering
+      - phase-54-digital-forensics-incident-investigation
+      - phase-55-enterprise-incident-response-soc
+      - phase-56-advanced-threat-intelligence
   workflow_dispatch:
 
 permissions:
@@ -55,7 +103,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Deno
         uses: denoland/setup-deno@v2
@@ -63,9 +111,10 @@ jobs:
           deno-version: v2.x
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
+          package-manager-cache: false
 
       - name: Scan public source for private answer material
         run: npm run security:scan

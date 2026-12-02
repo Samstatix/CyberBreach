@@ -143,6 +143,102 @@
       "walkthroughMd": "REPLACE_ME_WITH_A_NEW_PRIVATE_WALKTHROUGH",
       "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES",
       "reflectionQuestion": "REPLACE_ME_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "web-tenant-ledger",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Why must ownership be checked on the server after the object is loaded?"
+    },
+    {
+      "slug": "web-origin-contract",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Which URL components are part of an origin, and why is substring matching unsafe?"
+    },
+    {
+      "slug": "crypto-nonce-notice",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Why can nonce reuse be catastrophic even when the key itself remains secret?"
+    },
+    {
+      "slug": "crypto-tag-or-trust",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "What can go wrong if an application uses plaintext before the authentication tag has been verified?"
+    },
+    {
+      "slug": "reverse-branch-notes",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Why can a control-flow graph be more informative than a list of extracted strings?"
+    },
+    {
+      "slug": "reverse-opcode-order",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Why must inverse operations be applied in the reverse order of the original transformation?"
+    },
+    {
+      "slug": "pwn-boundary-check",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Why does checking the length after a copy fail to prevent a buffer overflow?"
+    },
+    {
+      "slug": "pwn-object-lifetime",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Why is checking whether a pointer is non-null insufficient to prove that the referenced object is still alive?"
+    },
+    {
+      "slug": "forensics-chain-of-custody",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "What assurance does hashing provide, and what does it not prove about who handled the evidence?"
+    },
+    {
+      "slug": "forensics-dns-order",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Which additional endpoint or network evidence would help distinguish benign DNS bursts from possible data exfiltration?"
+    },
+    {
+      "slug": "osint-source-triangulation",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Why can two websites repeating the same claim still count as only one underlying source?"
+    },
+    {
+      "slug": "osint-archive-identity",
+      "releaseVersion": 2,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
+      "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "Why is a cryptographic digest or immutable artifact ID more reliable than a version label for matching files?"
     }
   ],
   "operationsMissions": [
@@ -175,6 +271,18 @@
     {
       "taskId": "linux-current-user",
       "answer": "REPLACE_ME_WITH_THE_ROTATED_TASK_ANSWER"
+    },
+    {
+      "taskId": "linux-dns-failures",
+      "answer": "3"
+    },
+    {
+      "taskId": "linux-dns-alias",
+      "answer": "edge.training.test."
+    },
+    {
+      "taskId": "linux-web-failed-logins",
+      "answer": "198.51.100.23"
     }
   ]
 }

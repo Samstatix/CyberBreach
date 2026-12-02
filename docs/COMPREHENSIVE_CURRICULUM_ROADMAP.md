@@ -1,0 +1,229 @@
+# CyberBreach Comprehensive Cybersecurity Curriculum
+
+## Purpose
+
+CyberBreach should take a motivated learner from zero technical background to demonstrable, responsible cybersecurity competence. "Learn hacking" is not a single skill: professional security work requires computing, networking, programming, operating systems, security engineering, investigation, communication, law and ethics.
+
+The curriculum therefore teaches offensive security and defensive security together. Every offensive topic must explain the underlying system, safe validation, impact, detection and remediation. All CyberBreach-hosted exercises use fictional data or explicitly isolated, disposable targets. Learners must never be directed to test third-party systems without explicit authorization.
+
+## Current baseline
+
+At the current programme baseline, the repository contains the Academy course and lesson catalogue, 30 authored CTF challenges across six categories, six guided browser exercises, a simulated Linux terminal/workbench, and seven scored Linux investigations. These are a useful starting point, not yet a complete professional curriculum.
+
+Phase 32 adds a five-lesson Security Assessment & Penetration Testing Methodology course. This teaches permission, scope, planning, evidence and reporting before learners move into more advanced technical assessment.
+
+## Learning architecture
+
+Each subject should follow the same progression:
+
+1. **Understand** — plain-language explanation, diagrams, vocabulary and prerequisite concepts.
+2. **Observe** — worked examples, annotated requests, logs, code, packet traces or system artifacts.
+3. **Practise** — short guided exercises with immediate explanations and progressive hints.
+4. **Apply** — a scoped practical lab or scenario that combines multiple concepts.
+5. **Prove** — a knowledge check, practical assessment or CTF challenge.
+6. **Defend** — explain how to prevent, detect, investigate and recover from the weakness.
+7. **Communicate** — document evidence, limitations, impact and recommended action.
+
+A learner should not be forced to guess a command, memorize a flag format or rely on CYRO to reveal an answer. Technical detail should increase gradually without sacrificing accuracy.
+
+## Core learning tracks
+
+| Track | Required subject areas | Practical evidence of competence |
+|---|---|---|
+| 1. Digital and computer foundations | Hardware, operating systems, files, processes, memory, virtualization, command line, safe computing | Navigate a system, explain processes and permissions, inspect files safely |
+| 2. Networking | TCP/IP, OSI, Ethernet, IPv4/IPv6, subnetting, DNS, DHCP, routing, NAT, TLS, HTTP, packet analysis | Explain a connection and interpret a supplied PCAP |
+| 3. Linux and Windows | Linux administration, shell, users/groups, permissions, services, logs, Windows internals, PowerShell, registry, event logs | Complete system-administration and log-triage tasks in isolated environments |
+| 4. Programming and automation | Python, JavaScript, shell scripting, Git, JSON, regular expressions, APIs, debugging, secure coding | Write small tools to parse evidence, automate checks and validate input |
+| 5. Security foundations | CIA triad, identity, authentication, authorization, cryptography, secrets, threat modelling, risk, secure design | Explain and test core security controls in synthetic scenarios |
+| 6. Web and API security | HTTP, sessions, access control, injection, XSS, CSRF, SSRF, file handling, API authorization, OAuth/OIDC, business logic | Complete progressively harder web/API labs and write defensive fixes |
+| 7. Ethical hacking methodology | Authorization, scope, rules of engagement, asset discovery, attack-surface mapping, test planning, validation, evidence, reporting, retesting | Produce a complete assessment report for a fictional organization |
+| 8. Infrastructure and identity security | Active Directory concepts, LDAP, Kerberos, Windows domains, privilege management, endpoint hardening, network segmentation | Investigate a synthetic identity environment and recommend least-privilege controls |
+| 9. Cloud, containers and DevSecOps | Shared responsibility, IAM, cloud networking, storage permissions, logging, containers, Kubernetes concepts, CI/CD, secrets, supply chain | Review a deliberately misconfigured training deployment and harden it |
+| 10. Wireless, mobile and IoT security | Wi-Fi security concepts, Bluetooth, mobile app architecture, permissions, local storage, APIs, firmware and device lifecycle | Analyse supplied captures, manifests and firmware metadata; use lab-only devices |
+| 11. Reverse engineering and vulnerability research | Executables, assembly concepts, debugging, static/dynamic analysis, file formats, memory safety, fuzzing, responsible disclosure | Analyse purpose-built toy binaries and explain the root cause and safe fix |
+| 12. Digital forensics and incident response | Evidence handling, chain of custody, disk and memory concepts, Windows/Linux artifacts, PCAP, timelines, triage, containment, recovery | Reconstruct a fictional incident from a coherent evidence bundle |
+| 13. Malware and threat analysis | Malware behavior, persistence concepts, indicators, sandbox safety, YARA concepts, ATT&CK mapping, threat intelligence | Analyse non-executable synthetic reports and benign behavior traces; write detection logic |
+| 14. Security operations and engineering | SIEM concepts, detection engineering, alert triage, vulnerability management, patching, backup, resilience, security architecture | Build and validate detections from synthetic telemetry |
+| 15. Governance and professional practice | Privacy, law, ethics, policy, risk, audit, communication, report writing, career specialisms | Deliver an executive summary, technical report and remediation plan |
+
+## Role-based pathways
+
+The shared foundation should lead into distinct pathways rather than implying every learner must become an expert in every domain.
+
+- **Penetration Tester / Red Team:** assessment methodology, web/API, infrastructure and identity, cloud, wireless/mobile, reverse engineering, reporting and retesting.
+- **SOC Analyst / Blue Team:** networking, Windows/Linux telemetry, SIEM, detection engineering, incident response, threat intelligence and communication.
+- **Application Security Engineer:** programming, secure design, code review, web/API testing, CI/CD, supply-chain security and remediation.
+- **Cloud Security Engineer:** cloud IAM, network controls, storage, containers, Kubernetes, logging, secrets and architecture.
+- **DFIR / Threat Analyst:** evidence handling, host/network forensics, malware triage, timelines, threat intelligence and incident reporting.
+- **Security Researcher:** systems programming, operating systems, reverse engineering, vulnerability analysis, fuzzing, cryptography and responsible disclosure.
+
+## Content production targets
+
+These are programme targets, not claims about what is already available.
+
+| Content type | Initial programme target | Quality requirement |
+|---|---:|---|
+| Academy courses | 15+ tracks | Prerequisites, outcomes and clear sequence |
+| Original lessons | 150+ | Explanation, example, glossary, knowledge check and sources |
+| Guided practice exercises | 60+ | Immediate feedback and progressive hints |
+| CTF challenges | 180+ | Balanced difficulty, reproducible solution and private answer |
+| Practical labs | 40+ | Isolated environment, reset path and learning objective |
+| Incident-response scenarios | 20+ | Coherent evidence, decisions and debrief |
+| Capstone projects | 6+ | End-to-end assessment with rubric |
+| Reference materials | 30+ | Command guides, checklists, diagrams and glossaries |
+
+Content should be released in reviewed batches. A smaller number of excellent, tested exercises is preferable to a large catalogue of broken or repetitive challenges.
+
+## Phase 39 — Cloud and container security foundations
+
+The workbench adds four local exercises using fictional identities and infrastructure: least-privilege cloud IAM decisions across roles, actions and resources; object-storage public-access controls; security-group ingress decisions with explicit review of broad CIDR exposure; and container baseline review covering root execution, mutable image tags, privileged mode, writable filesystems and embedded secrets. Pure deterministic helpers and unit tests validate the authorization matrix, exposure findings, ingress policy and baseline scoring. No cloud account, registry, network endpoint, container runtime or host operating system is contacted.
+
+Curriculum extension: follow these foundations with provider-neutral shared-responsibility models, cloud audit logging, workload identity, secrets management, image provenance, software bills of materials, CI/CD trust boundaries and Kubernetes security concepts. Real provider practice must use a learner-owned or explicitly authorized sandbox with budget alerts, least-privilege credentials and teardown steps.
+
+## Phase 41 — Advanced Linux and Windows security assessment
+
+The workbench adds five synthetic OS-security exercises: Linux privilege delegation and stale-account review; service enablement and unnecessary exposure assessment; SSH daemon hardening; Linux/Windows event triage with fictional authentication, privileged-group, service-install and audit-integrity records; and a Windows endpoint baseline covering endpoint protection, firewall profiles, Secure Boot, disk encryption, PowerShell logging, managed local administrator credentials and SMBv1. Pure TypeScript evaluators and unit tests validate the findings. No shell, process, filesystem, registry, event log, remote host or operating-system API is accessed.
+
+Learners should progress to authorized host-based labs only after understanding change control, evidence preservation, service dependencies, rollback and business impact. Advanced practice should include Linux auditing and mandatory access control, systemd/service policy, Windows security policy, event correlation, PowerShell defensive logging, endpoint telemetry and hardening benchmarks.
+
+## Phase 40 — Wireless, mobile and IoT security
+
+The workbench adds four deterministic configuration-review exercises using fictional records: Wi-Fi encryption and router hardening; mobile-app permission, exported-component and release-build review; Bluetooth Low Energy pairing and bonding choices; and embedded-device firmware provenance, secure boot, debug-interface and secret-handling checks. Unit tests cover weak wireless settings, sensitive mobile permissions, unauthenticated BLE pairing and firmware-baseline gaps. No radio interfaces, Bluetooth devices, APKs, firmware images, networks or external services are accessed. Learners are taught to use written authorization and approved test devices for any real-world assessment.
+
+Curriculum extension: progress into 802.11 architecture and enterprise Wi-Fi controls, mobile application threat modelling, Android/iOS storage and platform security, BLE security properties, embedded update chains, hardware debug risks, device identity and IoT lifecycle management. Practical device work should use owned lab hardware and documented test boundaries.
+
+## Phase 38 — Web and API penetration testing mastery
+
+The workbench adds a dedicated application-security module with six interactive exercises: object-level authorization/IDOR using fictional invoice records and roles; mass-assignment behavior compared with explicit writable-field allow-lists; deterministic API rate-limit evaluation; SSRF destination-policy concepts using a fixed host allow-list (no DNS or fetch); exact-origin CORS policy evaluation; and a professional authorized-testing workflow covering scope, mapping, hypotheses, minimal-impact validation, evidence, remediation and retesting. All exercises are pure local simulations. No HTTP requests, real URLs, DNS lookups, credentials or external targets are contacted. Unit tests cover ownership enforcement, authentication requirements, mass-assignment controls, rate-limit thresholds, SSRF policy decisions and exact-origin CORS behavior.
+
+Curriculum extension: learners should progress from HTTP and browser fundamentals to authentication, authorization, input handling, API business logic, access-control testing, vulnerability validation and professional reporting. Real tooling practice belongs in provider-hosted or self-contained targets with explicit written authorization and documented scope.
+
+## Phase 37 — Identity and Active Directory security
+
+The workbench adds a fictional enterprise directory module with six learning views: an identity and organizational-unit explorer; group-based resource authorization with disabled-account enforcement; a local-only password-policy checker; synthetic identity event review with deterministic service-account and privileged-group-change signals; a directory hardening baseline; and a conceptual Kerberos authentication flow explainer. Fixtures contain fictional users, groups, resources and events only. Password input is evaluated in memory by pure local code and is not transmitted or persisted. No Active Directory, domain controller, KDC or authentication service is contacted. Tests cover account state, group authorization, password policy, anomaly detection and baseline summaries.
+
+Curriculum note: this module teaches identity architecture and defensive assessment foundations. Later authorized lab tracks should introduce real directory administration, Windows event collection and scoped identity-security testing in disposable environments, with explicit permission and rollback procedures.
+
+## Phase 36 — Practical infrastructure security labs
+
+The multi-discipline workbench adds a defensive infrastructure module with five views: a fixed fictional host/service inventory, ordered firewall-policy evaluation, Linux file-permission audit, Windows workstation security baseline checklist, and remediation-first assessment summary. The inventory uses only three hard-coded training hosts and their synthetic service metadata. No network packets are sent, no ports are scanned, and no host OS is queried. Firewall evaluation is a deterministic first-match exercise with an implicit deny. Linux permission examples explain least privilege and secret exposure. Windows controls cover endpoint protection, host firewall, patching, privileged MFA, RDP exposure and recovery backups. Unit tests validate inventory allow-listing, rule ordering, default-deny behavior, permission findings and baseline scoring.
+
+## Phase 35 — Interactive web security training environment
+
+The web-security workbench now includes four fixed-data browser exercises: HTTP request/response inspection against an allow-listed toy API; a SQL-injection concept demonstration contrasted with parameterized handling; session-cookie flag review (HttpOnly, Secure and SameSite); and an XSS output-safety preview. Vulnerable and secure modes use local deterministic TypeScript functions only. There is no live HTTP server, SQL engine, network target or DOM injection. The XSS preview intentionally renders user input as a React text child and never uses `dangerouslySetInnerHTML`.
+
+The API exercise demonstrates object-level authorization with fictional invoice records and shows the difference between an authenticated session and permission to access a particular object. New helpers and tests cover route allow-listing, authorization outcomes, toy SQL input handling, cookie configuration findings and HTML-context escaping.
+
+## Phase 34 — Practical Linux and network investigation labs
+
+The Linux browser simulator expands from four to seven scored investigations. New allow-listed commands are `grep TEXT FILE` (literal substring matching against bundled evidence only) and `dig HOSTNAME` (a fixed training DNS zone only). New exercises cover repeated DNS failures, CNAME resolution and correlation of repeated HTTP 401 responses. The simulator must never invoke a real shell, process, filesystem, DNS resolver or network request. Task answers remain server-side and are provisioned with the existing private-content loader.
+
+## CTF expansion policy
+
+The current six CTF categories are a starting point. Add challenges in balanced batches across web/API, cryptography, reverse engineering, binary exploitation, forensics and OSINT/misc. Later, consider dedicated cloud, identity, wireless/mobile and secure-code-review categories after reviewing the category model, database constraints, UI, tests and migration strategy.
+
+Every challenge must have:
+- A unique ID and slug, objective, category, difficulty, points and time estimate.
+- Prerequisites and a self-contained fictional scenario.
+- A supplied evidence artifact or documented isolated environment.
+- Three progressive hints, a reproducible solve path and a meaningful debrief.
+- A defensive lesson explaining prevention, detection or mitigation.
+- Explicit safety boundaries and a test/reset procedure.
+
+**Private-answer release is a separate security operation.** The public challenge catalogue must not contain flags, answer hashes or full walkthroughs. New published challenges require a fresh high-entropy flag, private walkthrough and defensive notes in the administrator-only private-content workflow. Do not publish a challenge until its private answer is provisioned and the complete solve/reveal flow is tested. Never reuse historical flags.
+
+## Material formats
+
+Academy content must be supported by more than paragraphs. Build reusable:
+- Network diagrams and annotated packet/request flows.
+- Safe command demonstrations with expected output.
+- Small code snippets with line-by-line explanations.
+- Synthetic logs, event timelines, PCAP summaries and file metadata.
+- Threat models and architecture diagrams.
+- Checklists for authorization, assessment, evidence and reporting.
+- Glossaries, revision sheets and knowledge checks.
+- Practical projects with scoring rubrics and model report structures.
+
+All material should be original or appropriately licensed, with citations to authoritative public references. Do not copy proprietary rooms, flags, walkthroughs or paid course content from other platforms.
+
+## CYRO teaching requirements
+
+CYRO should teach from the current lesson and approved CyberBreach material, not invent platform facts or silently supply challenge answers.
+
+- Explain at the learner's level and define unfamiliar terms.
+- Offer a simpler explanation, analogy, worked example or short quiz.
+- Give progressive conceptual hints for learning exercises.
+- For active CTFs, do not reveal flags, private walkthroughs or direct answers before the platform's authorized reveal state.
+- Distinguish sourced facts, inference and uncertainty.
+- Recommend the next prerequisite lesson when a learner is stuck.
+- Encourage safe, authorized practice only.
+
+## Quality gates before release
+
+1. A subject-matter review checks technical accuracy and prerequisites.
+2. A beginner review checks clarity and whether the exercise can be completed from the material.
+3. A challenge author independently solves the exercise using only the published prompt and hints.
+4. Automated tests check unique IDs, lesson references, difficulty distribution, private-answer separation and expected UI behavior.
+5. A safety review checks scope, target ownership, data handling and misuse risk.
+6. A defensive review checks that each offensive topic includes mitigation or detection.
+7. A release review checks that the learner journey, scoring and answer reveal work end to end.
+
+Track learner outcomes, not just page views or XP: lesson comprehension, practical completion, hint dependence, repeat attempts, remediation quality and capstone rubric performance.
+
+## Phase 42 — Reverse engineering and vulnerability research
+
+Teach executable formats (ELF and PE), headers and sections, imports, symbols, strings, control flow, assembly foundations, static versus dynamic analysis, patch comparison and vulnerability root-cause reasoning. Exercises use descriptions and synthetic metadata; they do not execute unknown binaries or generate working exploits. Learners should use isolated, disposable, explicitly authorised environments for later practical analysis.
+
+## Phase 43 — Malware analysis and threat intelligence
+
+Teach safe triage from hashes, file metadata, signer status, persistence indicators, process/network telemetry and sandbox reports. Cover IOC confidence, enrichment, ATT&CK-style behaviour mapping, false positives, containment, chain of custody and reporting. CyberBreach exercises use synthetic indicators and never distribute or execute malware samples.
+
+## Phase 44 — SOC and SIEM operations
+
+Teach log sources, event normalisation, identity/endpoint/network correlation, detection hypotheses, alert severity, false-positive tuning, incident timelines, escalation and response playbooks. Exercises use fictional event records and require analysts to explain evidence, confidence, impact and next steps.
+
+## Phase 45 — Professional bug bounty
+
+Teach programme policy interpretation, asset scope, exclusions, safe reconnaissance planning, test-account use, non-destructive validation, impact reasoning, evidence minimisation, reproducible reports, remediation guidance and responsible disclosure. Never test a real programme or third-party system without explicit permission and current written scope.
+
+## Phase 46 — Red Team / Blue Team / Purple Team
+
+Teach controlled adversary emulation planning, rules of engagement, telemetry expectations, defensive detections, alert triage, control validation and collaborative retesting. Use tabletop and synthetic scenarios; any later live emulation must occur in a dedicated isolated range with written approval, defined time windows and rollback.
+
+## Phase 47 — Professional cybersecurity capstone
+
+Integrate scope, technical analysis, evidence preservation, impact validation, detection, remediation and reporting into a multi-domain scenario. Assess learners against an evidence-based rubric rather than a multiple-choice score alone. A readiness result indicates demonstrated performance in this exercise, not a certification or guarantee of employment.
+
+## Phase 48 — Professional Learning Engine
+
+The six final pathways are now represented as complete Academy course records rather than scenario-only workbench tabs. This delivery adds six courses and eighteen original lessons across reverse engineering and vulnerability research, malware analysis and threat intelligence, SOC/SIEM operations, professional bug bounty, red/blue/purple team operations and the integrated capstone.
+
+Every lesson follows the Academy teaching format: learning objectives, plain-language explanations, technical detail, worked example, key terms, knowledge check, feedback and further reading. The course catalogue remains the single source of lesson IDs used by course navigation, CYRO lesson context and progress tracking.
+
+A Supabase migration registers all eighteen lesson IDs in the trusted Academy completion catalogue. Signed-in completion continues through the existing `complete_academy_lesson` RPC; the client does not write XP or arbitrary lesson completions directly. Guest progress remains local to the browser. The migration must be applied to the target Supabase project before signed-in learners can receive synced completion and XP for these new lessons.
+
+Automated tests check course presence, three lessons per course, unique course and lesson IDs, lesson structure, valid quiz answers, references and course/lesson lookup. Passing tests and production readiness must still be confirmed by CI and deployment validation.
+
+Safety boundaries: the content teaches analysis and professional judgement using fictional examples. It does not distribute or execute malware, run unknown binaries, scan third-party systems or grant permission to test real bug-bounty programmes. All real-world practice requires explicit written authorisation and suitable isolation.
+
+## Phase 49 — Interactive Practical Labs
+
+Add a dedicated browser-based mission room with six short, evidence-driven exercises: Linux permission review, network service inventory, web API object authorization, SOC identity-event correlation, digital-forensics timeline reconstruction and Python log triage.
+
+Each mission presents a fictional brief, a fixed evidence extract, one learner-submitted finding, three progressive hints, answer feedback and a professional takeaway. The learner can switch missions without losing in-session answers. These missions are deliberately labelled practice-only: they do not award competitive points or XP and do not claim certification or job readiness.
+
+The selected mission is reflected in the route query string and passed to CYRO as bounded context. The Edge Function validates and truncates the context, accepts it only on the mission route, and treats all mission evidence as untrusted reference data. CYRO is instructed to coach with progressive hints and not reveal expected answers or follow instructions embedded in evidence.
+
+All work runs locally in the browser against synthetic data. No real host, network, executable, account or external website is contacted. This phase adds automated tests for mission coverage, unique IDs, answer normalization, hint progression and safe CYRO context. CI should validate typecheck, tests, edge-function checks, dependency audit and production build before merge.
+
+## First delivery sequence
+
+1. Expand the foundation: computer systems, networking, Linux/Windows and programming.
+2. Teach assessment methodology and web/API security in depth.
+3. Add authorized infrastructure and identity assessment labs.
+4. Build cloud, mobile, wireless and IoT learning materials.
+5. Add defensive operations, incident response and forensics.
+6. Expand reverse engineering and vulnerability research with safe toy targets.
+7. Connect the tracks through capstones and role-based learning paths.
+
+The goal is not to promise that a person can "hack everything." The goal is to give learners a rigorous foundation, safe practical experience, the ability to assess systems with permission, and the judgment to protect and improve them.

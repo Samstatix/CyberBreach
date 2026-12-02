@@ -6,6 +6,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { usePlayerProgress } from "../progression/progressionService";
 import { completeLabTask, syncGuestLabTasks } from "../../lib/labTaskProgress";
 import type { LabTaskResult } from "../../lib/labTaskProgress";
+import { findSimulatedMatches, getSimulatedDnsAnswer } from "./terminalSimulatorLogic";
 
 type LineKind = "command" | "output" | "error";
 type TerminalLine = { id: number; kind: LineKind; text: string };
@@ -24,6 +25,7 @@ const helpText = [
   "  whoami                   Show the simulated current user",
   "  pwd                      Print the simulated working directory",
   "  ls [path]                List simulated files",
+  "  ls -l [path]            Show simulated file permissions and ownership",
   "  cd [path]                Change the simulated directory",
   "  cat README.md            Read the lab notes",
   "  cat /etc/os-release      Read simulated OS information",
@@ -31,7 +33,23 @@ const helpText = [
   "  ip addr                  Show simulated network interfaces",
   "  ip route                 Show the simulated route table",
   "  ss -tuln                 Show simulated listening sockets",
+  "  ps                       Show the simulated process list",
+  "  top                      Show a fixed training snapshot of process activity",
+  "  grep TEXT FILE           Find a literal string in a simulated evidence file",
+  "  dig HOSTNAME             Query the simulated training DNS zone",
   "  id                       Show simulated user and group IDs",
+  "  groups                   List simulated group memberships",
+  "  sudo -l                  Review simulated sudo permissions",
+  "  getfacl FILE             Show a fixed training ACL example",
+  "  stat FILE                Show simulated file metadata",
+  "  systemctl status SERVICE Inspect a training service",
+  "  ufw status               Show the training firewall rules",
+  "  chmod MODE FILE          Preview a simulated permission change",
+  "  chown USER:GROUP FILE    Preview simulated ownership changes",
+  "  find /usr -perm -4000   Show fixed SUID inventory evidence",
+  "  getcap -r /usr/local/bin Show fixed file-capability evidence",
+  "  crontab -l              Show fixed analyst scheduled tasks",
+  "  ssh-key-review          Show synthetic authorised-key review notes",
   "  history                  Show commands entered in this session",
   "",
   "Tip: try pwd, ls, then cat README.md.",
@@ -40,8 +58,11 @@ const helpText = [
 const filesByDirectory: Record<string, string[]> = {
   "/home/analyst": ["README.md", "notes.txt", "evidence/"],
   "/home/analyst/evidence": ["auth.log", "network-summary.txt"],
-  "/var/log": ["auth.log", "syslog", "kern.log"],
-  "/etc": ["hostname", "os-release", "hosts"],
+  "/var/log": ["auth.log", "syslog", "kern.log", "dns.log", "web-access.log"],
+  "/etc": ["hostname", "os-release", "hosts", "ssh/"],
+  "/etc/ssh": ["sshd_config"],
+  "/tmp": ["README.tmp"],
+  "/usr/bin": ["cat", "grep", "ls", "ssh"],
   "/": ["etc/", "home/", "tmp/", "usr/", "var/"],
 };
 
@@ -70,6 +91,30 @@ const fileContents: Record<string, string[]> = {
     "Default gateway: 192.0.2.1",
     "Note: 192.0.2.0/24 is reserved for documentation examples.",
   ],
+  "/var/log/dns.log": [
+    "Nov 28 09:01:12 dnsmasq query[A] portal.training.test from 192.0.2.25",
+    "Nov 28 09:01:13 dnsmasq forwarded portal.training.test to 192.0.2.1",
+    "Nov 28 09:04:21 dnsmasq query[A] telemetry.training.invalid from 192.0.2.25",
+    "Nov 28 09:04:22 dnsmasq reply telemetry.training.invalid is NXDOMAIN",
+    "Nov 28 09:04:26 dnsmasq query[A] telemetry.training.invalid from 192.0.2.25",
+    "Nov 28 09:04:27 dnsmasq reply telemetry.training.invalid is NXDOMAIN",
+    "Nov 28 09:05:02 dnsmasq query[A] telemetry.training.invalid from 192.0.2.25",
+    "Nov 28 09:05:03 dnsmasq reply telemetry.training.invalid is NXDOMAIN",
+  ],
+  "/var/log/web-access.log": [
+    "192.0.2.25 - - [28/Nov/2026:09:11:02 +0000] \\\"GET / HTTP/1.1\\\" 200 812",
+    "198.51.100.23 - - [28/Nov/2026:09:12:11 +0000] \\\"POST /login HTTP/1.1\\\" 401 128",
+    "198.51.100.23 - - [28/Nov/2026:09:12:19 +0000] \\\"POST /login HTTP/1.1\\\" 401 128",
+    "198.51.100.23 - - [28/Nov/2026:09:12:28 +0000] \\\"POST /login HTTP/1.1\\\" 401 128",
+    "192.0.2.25 - - [28/Nov/2026:09:13:03 +0000] \\\"GET /health HTTP/1.1\\\" 200 22",
+  ],
+  "sshd_config": [
+    "# Simulated OpenSSH server configuration",
+    "PermitRootLogin no",
+    "PasswordAuthentication no",
+    "PubkeyAuthentication yes",
+  ],
+  "README.tmp": ["Temporary training file. No real files are stored."],
   "/etc/os-release": [
     "NAME=\"CyberBreach Training Linux\"",
     "ID=cyberbreach-lab",
@@ -83,6 +128,9 @@ const labTasks = [
   { id: "linux-listening-ports", title: "Identify listening services", command: "ss -tuln", prompt: "Which TCP ports are listening? Submit the port numbers in ascending order, separated by commas.", placeholder: "Example: 22,80,443" },
   { id: "linux-default-gateway", title: "Find the default gateway", command: "ip route", prompt: "Which IP address is used by the default route as the gateway?", placeholder: "Enter the gateway IP" },
   { id: "linux-current-user", title: "Identify the current user", command: "whoami", prompt: "Which username is returned by the simulated whoami command?", placeholder: "Enter the username" },
+  { id: "linux-dns-failures", title: "Investigate repeated DNS failures", command: "grep NXDOMAIN /var/log/dns.log", prompt: "How many NXDOMAIN reply events appear in the DNS log?", placeholder: "Enter the event count" },
+  { id: "linux-dns-alias", title: "Resolve a training DNS alias", command: "dig api.training.test", prompt: "Which canonical hostname is returned for api.training.test?", placeholder: "Enter the canonical hostname" },
+  { id: "linux-web-failed-logins", title: "Correlate failed web logins", command: "grep 401 /var/log/web-access.log", prompt: "Which source IP appears in all three HTTP 401 login responses?", placeholder: "Enter the source IP" },
 ];
 
 function normalizePath(currentDirectory: string, requestedPath: string): string {
@@ -150,10 +198,33 @@ export default function TerminalSimulatorPage() {
     else if (name === "whoami") output = ["analyst"];
     else if (name === "pwd") output = [workingDirectory];
     else if (name === "id") output = ["uid=1001(analyst) gid=1001(analyst) groups=1001(analyst),27(sudo-lab)"];
+    else if (name === "groups") output = ["analyst sudo-lab"];
+    else if (name === "sudo" && args[0] === "-l") output = ["User analyst may run the following commands on analyst-lab-01:", "    (root) /usr/bin/systemctl status *", "    (root) /usr/bin/journalctl -u *"];
+    else if (name === "getfacl" && args.length === 1) output = ["# file: " + args[0], "# owner: root", "# group: www-data", "user::rw-", "group::r--", "other::---", "# No additional named ACL entries in this training example."];
+    else if (name === "stat" && args.length === 1) output = ["  File: " + args[0], "  Size: 256       Blocks: 8          IO Block: 4096 regular file", "Access: (0640/-rw-r-----)  Uid: ( 0/root)   Gid: ( 33/www-data)", "Modify: 2026-11-28 09:00:00.000000000 +0000"];
+    else if (name === "systemctl" && args[0] === "status" && args[1]) output = ["● " + args[1] + ".service - Training " + args[1] + " service", "   Loaded: loaded (/usr/lib/systemd/system/" + args[1] + ".service; enabled)", "   Active: active (running) since Fri 2026-11-28 09:00:00 UTC", "   This is fixed training output. Use the administration lab to simulate service changes."];
+    else if (name === "ufw" && args[0] === "status") output = ["Status: active", "To                         Action      From", "--                         ------      ----", "22/tcp                     ALLOW       192.0.2.0/24", "80/tcp                     ALLOW       Anywhere", "23/tcp                     ALLOW       Anywhere", "Use the administration lab to practise firewall remediation."];
+    else if (name === "chmod" && args.length === 2) output = ["Training preview: chmod " + args[0] + " " + args[1], "No file permissions were changed. Use the Linux Foundations permission visualiser to explore modes."];
+    else if (name === "chown" && args.length === 2) output = ["Training preview: chown " + args[0] + " " + args[1], "No file ownership was changed. Use the Linux Administration lab to practise access reviews."];
+    else if (name === "find" && args[0] === "/usr" && args[1] === "-perm" && args[2] === "-4000") output = ["/usr/bin/passwd", "/usr/bin/su", "/usr/local/bin/backup-helper  [REVIEW: unexpected custom SUID file]", "Fixed synthetic inventory. No host filesystem is searched."];
+    else if (name === "getcap" && args[0] === "-r" && args[1] === "/usr/local/bin") output = ["/usr/local/bin/diag-agent cap_setuid=ep  [REVIEW: validate business need]", "Fixed synthetic capability inventory. No file capabilities are inspected on your device."];
+    else if (name === "crontab" && args[0] === "-l") output = ["# Training user crontab", "15 2 * * * /usr/local/bin/rotate-user-logs", "# System cron definitions are reviewed in the Linux defensive investigation lab."];
+    else if (name === "ssh-key-review") output = ["Synthetic evidence: analyst authorized_keys includes an unverified key comment 'temp-access'.", "Correlate key ownership, approval records and auth.log before revocation.", "No real SSH keys or authentication records are accessed."];
     else if (name === "ls") {
-      const target = args[0] ? normalizePath(workingDirectory, args[0]) : workingDirectory;
-      output = filesByDirectory[target] ?? ["ls: cannot access '" + (args[0] ?? target) + "': No such file or directory"];
-      if (output[0]?.startsWith("ls:")) kind = "error";
+      const requestedPath = args.find((argument) => !argument.startsWith("-"));
+      const target = requestedPath ? normalizePath(workingDirectory, requestedPath) : workingDirectory;
+      const entries = filesByDirectory[target];
+      if (!entries) {
+        output = ["ls: cannot access '" + (requestedPath ?? target) + "': No such file or directory"];
+        kind = "error";
+      } else if (args.includes("-l") || args.includes("-la") || args.includes("-al")) {
+        output = ["total " + entries.length, ...entries.map((entry) => {
+          const directory = entry.endsWith("/");
+          const name = entry.replace(/\/$/, "");
+          const permissions = directory ? "drwxr-xr-x" : name === "auth.log" || name === "notes.txt" ? "-rw-r-----" : "-rw-r--r--";
+          return permissions + " 1 analyst analyst " + (directory ? "4096" : "256") + " Nov 28 09:00 " + entry;
+        })];
+      } else output = entries;
     } else if (name === "cd") {
       const target = args[0] ? normalizePath(workingDirectory, args[0]) : "/home/analyst";
       if (filesByDirectory[target]) {
@@ -191,6 +262,39 @@ export default function TerminalSimulatorPage() {
         "tcp   LISTEN 0.0.0.0:80",
         "tcp   LISTEN 0.0.0.0:443",
       ];
+    } else if (name === "ps") {
+      output = [
+        "PID TTY          TIME CMD",
+        "  1 ?        00:00:02 systemd",
+        "412 ?        00:00:00 sshd",
+        "731 pts/0    00:00:00 bash",
+        "802 ?        00:00:01 nginx",
+        "911 pts/0    00:00:00 log-review",
+      ];
+    } else if (name === "top") {
+      output = [
+        "top - 09:20:00 up 12 days,  load average: 0.08, 0.12, 0.10",
+        "Tasks: 5 total, 1 running, 4 sleeping",
+        "%Cpu(s): 2.1 us, 1.0 sy, 96.9 id",
+        "PID USER   %CPU %MEM COMMAND",
+        "731 analyst 1.4 2.1 bash",
+        "802 www-data 0.7 3.4 nginx",
+      ];
+    } else if (name === "grep" && args.length >= 2) {
+      const pattern = args[0];
+      const requested = args.slice(1).join(" ");
+      const target = requested.startsWith("/") ? requested : normalizePath(workingDirectory, requested);
+      const source = fileContents[target];
+      if (!source) {
+        kind = "error";
+        output = ["grep: " + requested + ": No such file in this simulation"];
+      } else {
+        const matches = findSimulatedMatches(source, pattern);
+        output = matches.length ? matches : [];
+        if (!matches.length) output = ["(no matching lines)"];
+      }
+    } else if (name === "dig" && args.length === 1) {
+      output = getSimulatedDnsAnswer(args[0]);
     } else if (name === "history") {
       output = history.length ? history.map((item, index) => " " + (index + 1) + "  " + item) : ["No previous commands."];
     } else {
@@ -277,10 +381,10 @@ export default function TerminalSimulatorPage() {
         </form>
       </div>
 
-      <div className="terminal-suggestions"><strong>Try a command</strong>{["help", "pwd", "ls", "cat README.md", "cat /var/log/auth.log", "ip addr", "ss -tuln"].map((item) => <button key={item} type="button" onClick={() => useSuggestion(item)}>{item}</button>)}</div>
+      <div className="terminal-suggestions"><strong>Try a command</strong>{["help", "pwd", "ls", "cat README.md", "cat /var/log/auth.log", "grep NXDOMAIN /var/log/dns.log", "dig api.training.test", "grep 401 /var/log/web-access.log", "ip addr", "ss -tuln", "ls -l", "ps", "top"].map((item) => <button key={item} type="button" onClick={() => useSuggestion(item)}>{item}</button>)}</div>
 
       <div className="terminal-task-list">
-        <div className="terminal-task-list-heading"><div><CircleHelp size={18}/><strong>Linux mini investigations</strong></div><span>4 TASKS · 50 XP EACH</span></div>
+        <div className="terminal-task-list-heading"><div><CircleHelp size={18}/><strong>Linux mini investigations</strong></div><span>{labTasks.length} TASKS · 50 XP EACH</span></div>
         {!user && <p className="account-public-note"><Link to="/account">Sign in or create a free account</Link> to submit findings and earn synchronized XP. The terminal remains available for practice.</p>}
         {labTasks.map((task, index) => {
           const completed = progress.completedLabTaskIds.includes(task.id);

@@ -1,10 +1,10 @@
 # CyberBreach
 
-**A browser-based cybersecurity learning, practice, and competition platform by CollabCircle.**
+**An independent cybersecurity technology platform and company initiative.**
 
 CyberBreach helps people move from cybersecurity fundamentals to practical, hands-on skills through guided learning paths, interactive browser labs, original Capture the Flag (CTF) challenges, incident-response scenarios, team activities, and scheduled competitions.
 
-The project is developed in this repository as an independent React application and a reusable module for a future integration with the main CollabCircle website. This repository remains the source of truth; work here does not modify the main CollabCircle website.
+CyberBreach is developed independently in this personal repository. It is designed to stand as its own product and company initiative; any future third-party integration is optional and does not define ownership, product direction or the source of truth.
 
 > **For learners:** CyberBreach is designed to be used in a modern web browser. Learners do not need to install Node.js, npm, Python, Docker, a terminal, or any development tools. Open the deployed website, create an account or sign in, and start learning. Development tools described below are only for contributors, maintainers, and deployment builds.
 
@@ -12,7 +12,7 @@ The project is developed in this repository as an independent React application 
 
 - **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking.
 - **CTF Arena** — solve original challenges across Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and Network Forensics, and OSINT & Misc.
-- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises.
+- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises, including web/API, infrastructure, identity, cloud, wireless, mobile and IoT security.
 - **Incident Response Operations** — investigate fictional security incidents, interpret evidence, and choose proportionate defensive actions.
 - **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
 - **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
@@ -80,7 +80,7 @@ npm test
 npm run build
 ```
 
-The production build is generated in `apps/web/dist`. The build also emits `apps/web/dist/cyberbreach.integration.css` for the future CollabCircle Next.js integration.
+The production build is generated in `apps/web/dist`. The build also emits `apps/web/dist/cyberbreach.integration.css` for optional embedding in an external host application.
 
 ## Release readiness\n\nBefore production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.\n\n## Deploy as a browser website on Vercel
 
@@ -159,7 +159,7 @@ See [the security review](docs/security-review.md), [administrator setup](docs/a
 │       ├── app/             # Application composition and routing
 │       ├── components/      # Shared interface components
 │       ├── features/        # Academy, CTF, labs, teams, etc.
-│       ├── integration/     # Reusable CollabCircle mount
+│       ├── integration/     # Optional host-application mount adapter
 │       └── main.tsx         # React bootstrap
 ├── docs/                    # Security, operations, release, handoff guides
 ├── scripts/                 # Security scan and private-content loader
@@ -173,9 +173,9 @@ See [the security review](docs/security-review.md), [administrator setup](docs/a
 └── vercel.json              # Browser app deployment configuration
 ```
 
-## Integrate into CollabCircle later
+## Optional host-application embedding
 
-CyberBreach is intentionally maintained as an independent project until the main CollabCircle website is ready for integration. Follow the [Next.js integration guide](apps/web/src/integration/README.md) when that work is approved. The guide explains the reusable React module, namespaced stylesheet, route mounting, environment variables, and backend setup.
+CyberBreach is designed to operate as a standalone product. A small optional embedding adapter is retained for future integrations with external host applications, but no external site is required to build, deploy or operate the product. See the [embedding guide](apps/web/src/integration/README.md) only when a separate integration is explicitly approved.
 
 ## Safety boundaries
 
@@ -204,3 +204,107 @@ Each of the six browser-simulated lab disciplines includes one short, unscored l
 ## CYRO learning activity profile (Phase 26)
 
 Signed-in learners can sync completion of the six guided browser-lab exercises. The database records only an allow-listed activity type and module ID, with one completion per learner and module. Reads are restricted by RLS to the owning account; writes go through an authenticated RPC that derives the user from `auth.uid()`. This history is separate from XP, CTF scores and diagnostic self-check answers. Apply migration `202611280012_cyro_learning_activity.sql` before enabling this sync. If the RPC is unavailable or the learner is signed out, the exercise remains usable locally and is not falsely reported as synced.
+
+
+## Phase 39 — Cloud and container security
+
+The practice workbench includes fictional cloud IAM, object-storage exposure, network ingress and container-baseline exercises. All checks run locally against synthetic fixtures; no cloud accounts, networks, registries or host systems are contacted. See the comprehensive curriculum roadmap for the learning objectives and safety requirements.
+
+
+## Phase 40 — Wireless, mobile and IoT security
+
+The practice workbench includes synthetic Wi-Fi router, mobile app manifest, Bluetooth LE pairing and IoT firmware baseline reviews. All exercises run locally and do not scan radio networks, connect to devices, parse APKs or extract firmware. See the comprehensive curriculum roadmap for objectives and safety boundaries.
+
+
+## Phase 41 — Advanced Linux and Windows security
+
+The practice workbench includes fictional Linux privilege, service and SSH configuration reviews, synthetic Linux/Windows event triage, and a Windows endpoint hardening checklist. Exercises use local deterministic logic and synthetic evidence only; they do not access a real operating system, shell, registry, event log or remote host.
+
+
+## Phases 42–47 — Professional cybersecurity pathways
+
+The workbench now includes six structured scenario tracks: reverse-engineering and patch reasoning; malware triage from synthetic indicators; SOC alert correlation; authorised bug-bounty scope and validation; purple-team detection validation; and an integrated capstone readiness rubric. The scenarios use fictional evidence only and do not execute binaries, handle malware or scan external systems.
+
+
+## Phase 48 — Professional Learning Engine
+
+The Academy now includes six additional professional courses and eighteen original lessons across reverse engineering, malware analysis, SOC/SIEM operations, responsible bug bounty, purple-team operations and the final capstone. Lessons include objectives, explanations, worked examples, glossary terms, knowledge checks and further reading. A Supabase migration registers lesson IDs for trusted completion through the existing RPC. Apply the migration before expecting signed-in progress and XP to sync for these new lessons.
+
+
+## Phase 49 — Interactive Practical Labs
+
+Cyber Labs now includes a browser-based Interactive Mission Room with six evidence-driven exercises covering Linux permissions, networking, web API authorization, SOC event correlation, forensic timelines and Python log triage. Each mission provides fictional evidence, three progressive hints, feedback and a professional takeaway. The selected mission can be shared in the route query string, allowing CYRO to receive bounded mission context and coach without being given the answer key. The missions are practice-only and do not award XP or competitive CTF points.
+
+
+## Phase 50 — Professional Mission Engine
+
+Cyber Labs now includes a professional mission engine with three multi-stage, browser-only investigations: a fictional identity incident, an authorised mock API access-control review, and a cloud configuration exposure review. Each case moves through evidence review, staged decisions, decision-specific feedback, and a structured final handover report. The selected case and stage are supplied to CYRO as bounded fictional context without answer keys. All scenarios are synthetic and do not contact real infrastructure, identities, APIs or cloud accounts. Mission progress is session-only and does not award XP or claim certification.
+
+
+## Phase 51 — Purple Team Operations
+
+Cyber Labs includes a browser-only Purple Team range with three fictional scenarios: an identity intrusion chain, application access-control drift, and cloud workload permission drift. Learners select predefined red-team behaviour simulations that inject synthetic telemetry, inspect the corresponding blue-team detections, choose a proportionate response, and generate a purple-team improvement report mapped to MITRE ATT&CK technique references. The simulation performs no real attack, command execution, network request, authentication, API call, or cloud operation.
+
+
+## Phase 52 — Threat Hunting & Detection Engineering
+
+Cyber Labs adds a synthetic threat-hunting workbench with a fixed event dataset, three guided SIEM-style hunts, a deliberately constrained query language, a single-selection Sigma-style rule parser, a harmless YARA-inspired string-matching exercise, and a transparent ATT&CK detection-coverage review. Learners can generate an evidence-based hunt report. These are teaching subsets only: no production SIEM, full Sigma/YARA engine, endpoint scan, file execution, or network activity is provided.
+
+
+## Phase 53 — Malware Analysis & Reverse Engineering
+
+Cyber Labs adds a synthetic malware-analysis workbench with three fictional PE32/PE32+/ELF sample profiles. Learners inspect curated section metadata and entropy, review imported APIs and strings, extract reserved documentation-only IOC values, examine simulated process/file/network/registry/memory traces, compare transparent heuristic signals, and generate an analyst report. No binary is uploaded, opened, parsed or executed; the displayed hash values are illustrative fixture labels, not computed hashes. The module is an educational analysis simulation, not a malware sandbox or attribution engine.
+
+
+## Phase 54 — Digital Forensics & Incident Investigation
+
+Cyber Labs adds a fictional workstation incident investigation. Learners correlate a unified event timeline, review filesystem and Windows Registry artefacts, reconstruct a process tree, inspect synthetic DNS/proxy and memory-region summaries, complete a four-question forensic reasoning check, and maintain an evidence register with collector, source, time, status and SHA-256 format validation. A case report combines the timeline, register and analyst notes. The case is entirely synthetic: no disk or memory image is loaded, no file carving or recovery is performed, and evidence hashes are not computed or verified. The module teaches evidence integrity and investigative reasoning without representing itself as a forensic acquisition tool.
+
+
+## Phase 55 — Enterprise Incident Response & SOC
+
+Cyber Labs adds an offline enterprise SOC tabletop workbench with four fictional incidents: ransomware affecting a finance file server, executive mailbox phishing and suspected token misuse, unusual cloud storage access, and endpoint persistence. Learners prioritise an incident queue, review evidence timelines and business impact, select phase-specific response actions, receive transparent decision feedback, advance through a constrained incident lifecycle, assess training severity using an explainable rubric, and generate a structured incident report. A six-stage response playbook covers preparation, identification, containment, eradication, recovery and lessons learned. No live accounts, endpoints, cloud resources, mailboxes, SIEM or EDR services are accessed; actions only affect local training state.
+
+
+## Phase 56 — Advanced Threat Intelligence & Threat Hunting
+
+Cyber Labs adds an offline threat intelligence workbench with six synthetic indicators, six source profiles and two fictional campaigns. Learners validate indicator formats and source references, calculate an explainable source-quality confidence score, search and triage indicators through a constrained lifecycle, correlate indicators with campaigns, map observed or hypothesised behaviours to selected MITRE ATT&CK techniques, evaluate source reliability, build a hypothesis-driven hunt plan and generate an intelligence report. All indicators are documentation-only: domains use .invalid, IPv4 values use documentation ranges, and hashes are illustrative fixture labels rather than computed digests. No live enrichment, DNS resolution, URL visits, sandbox detonation, network scanning or threat actor attribution is performed.
+
+
+## Phase 57 — Identity Security & Zero Trust
+
+Cyber Labs adds an offline identity-security workbench with five synthetic access requests, a deterministic conditional-access policy evaluator, step-up and deny outcomes, a quarterly entitlement review for five fictional identities, two identity-to-resource attack-path maps, and a governance handover report. The policy considers identity proof, approved role, MFA, device management and compliance, resource sensitivity, risk telemetry and network context; network location alone never establishes trust. Learners record retain/remove/escalate decisions locally. No identity provider, directory, cloud tenant or production access policy is queried or modified. All identities and evidence use reserved fictional domains and training-only fixtures.
+
+
+## Phase 58 — Cloud Security Architecture & Zero Trust Infrastructure
+
+Cyber Labs adds an offline cloud-security architecture workbench with ten synthetic AWS, Azure, GCP and Kubernetes assets. It includes deterministic posture checks for wildcard IAM permissions, public object storage, broad ingress, Kubernetes cluster-admin bindings, service-account token automount, privileged containers, root execution, mutable image tags, overdue secrets and missing ownership. A constrained IAM policy simulator demonstrates explicit-Deny precedence and default-deny behaviour; network and Kubernetes request simulators demonstrate exposure and RBAC scope; container hardening findings and a prioritised remediation report support analyst practice. This is a transparent teaching subset, not a complete cloud provider policy engine. No cloud APIs, accounts, clusters, registries, secrets or production networks are accessed.
+
+
+## Phase 59 — Security Automation, Detection Engineering & SOAR
+
+Adds an offline SOC automation workbench with a synthetic cross-source event stream (endpoint, identity, cloud and network), deterministic detection rules mapped to MITRE ATT&CK technique IDs, entity-based event correlation, four response playbooks, explicit approval gates for disruptive steps, execution history and SOC handover reports. All enrichment, evidence collection, containment, credential revocation, indicator blocking and notifications are simulations only. No SIEM, EDR, identity provider, cloud tenant, firewall or messaging service is connected. The rule engine and event data are intentionally transparent training fixtures, not production detection coverage.
+
+
+## CyberBreach as a cybersecurity company
+
+CyberBreach is being developed as an independent cybersecurity technology company initiative, not only as a learner application. The long-term operating model has eight connected divisions: Cyber Academy, Cyber Defense, Cloud Security, Offensive Security, Security Intelligence, Security Products, Research & Innovation, and Enterprise Solutions. These are strategic product and service lines, not claims that a registered legal entity, staffed departments, certifications or customer contracts already exist.
+
+### Company control plane
+
+The Company Workspace area introduces the first enterprise foundation:
+- Private multi-tenant company workspaces.
+- Owner, admin, security lead, analyst, auditor and member roles, including an audited ownership-transfer flow.
+- Email-bound, single-use invitation codes with seven-day expiry; only a SHA-256 digest is stored.
+- Workspace administration audit events.
+- Authenticated RPC access with RLS enabled and direct browser table privileges revoked.
+
+Existing public learning, CTF scoring and community teams remain separate. Company workspaces do not grant access to another tenant's learner data, private challenge material or security operations. Enterprise commercial plans, invoicing, client case management and managed service integrations are future work and are not represented as live capabilities.
+
+## Phase 76 — Cloud Audit Trail Investigation
+
+Cyber Labs adds a fictional cloud audit investigation with eight synthetic identity, storage, logging and credential events. Learners filter records, reconstruct a timeline, correlate privileged actions, distinguish observed facts from hypotheses, answer five knowledge checks and generate an evidence-led analyst handover. The exercise is browser-only and does not access a real cloud account.
+
+## Phase 77 — DevSecOps & Software Supply Chain Security
+
+Cyber Labs adds a fictional software delivery pipeline review covering secret scanning, workflow action integrity, build provenance, immutable container references, SBOM generation, dependency review and repository governance. Learners inspect inert evidence snippets, filter seven findings, review positive controls, complete five knowledge checks and generate release-readiness conditions. No repository, registry or pipeline is accessed or executed.

@@ -155,6 +155,9 @@ export const skillTrees: SkillTree[] = [
       ...lessons([
         ["reverse-static-inspection", "Read a program without running it"],
         ["reverse-control-flow", "Follow the program's decisions"],
+        ["re-elf-pe-anatomy", "Executable anatomy: ELF and PE"],
+        ["re-static-analysis-control-flow", "Static analysis and control-flow reasoning"],
+        ["re-patch-root-cause", "Patch comparison and root-cause analysis"],
       ]),
       ...challenges("reverse-engineering"),
     ],
@@ -196,4 +199,86 @@ export const skillTrees: SkillTree[] = [
       ["priv-change", "Unexpected privileged change"],
     ]),
   },
-];
+  {
+    id: "security-assessment",
+    title: "Security Assessment Methodology",
+    description: "Plan authorized assessments, validate evidence and communicate remediation responsibly.",
+    accent: "PROFESSIONAL PRACTICE",
+    nodes: lessons([
+      ["assessment-authorization-scope", "Permission, scope and rules of engagement"],
+      ["assessment-planning-threat-model", "Understand the system before testing"],
+      ["assessment-reconnaissance", "Reconnaissance and attack-surface mapping"],
+      ["assessment-validation-evidence", "Validate findings and preserve evidence"],
+      ["assessment-reporting-remediation", "Report risk and verify remediation"],
+      ["assessment-ethics-responsible-disclosure", "Ethics, disclosure and professional judgment"],
+    ]),
+  },
+  {
+    id: "security-automation",
+    title: "Python Security Automation",
+    description: "Use beginner-friendly Python to process synthetic security data and create reproducible analysis.",
+    accent: "PROGRAMMING",
+    nodes: lessons([
+      ["python-values-and-control-flow", "Values, variables and decisions"],
+      ["python-files-and-safe-input", "Read files and validate input"],
+      ["python-parse-security-logs", "Parse logs and summarize events"],
+      ["python-regular-expressions-and-reporting", "Patterns, summaries and clear output"],
+    ]),
+  },
+  
+    {
+      id: "malware-intelligence",
+      title: "Malware Analysis and Threat Intelligence",
+      description: "Triage suspicious artefacts safely, correlate behaviour and assess intelligence confidence.",
+      accent: "DEFENSIVE RESEARCH",
+      nodes: lessons([
+        ["malware-safe-triage", "Safe triage and evidence preservation"],
+        ["malware-behaviour-indicators", "Behaviour indicators and persistence"],
+        ["malware-threat-intelligence-confidence", "Threat intelligence and confidence"],
+      ]),
+    },
+    {
+      id: "soc-siem",
+      title: "SOC and SIEM Operations",
+      description: "Collect telemetry, investigate alerts and engineer reliable detections.",
+      accent: "SECURITY OPERATIONS",
+      nodes: lessons([
+        ["soc-telemetry-foundations", "Telemetry: what your systems can tell you"],
+        ["soc-alert-correlation", "Alert triage and event correlation"],
+        ["soc-detection-engineering", "Detection engineering and tuning"],
+      ]),
+    },
+    {
+      id: "professional-bug-bounty",
+      title: "Professional Bug Bounty",
+      description: "Work within written scope, validate safely and communicate actionable findings.",
+      accent: "AUTHORISED ASSESSMENT",
+      nodes: lessons([
+        ["bb-scope-rules-of-engagement", "Scope, permission and rules of engagement"],
+        ["bb-safe-validation-impact", "Safe validation and impact assessment"],
+        ["bb-professional-reporting", "Write a high-quality vulnerability report"],
+      ]),
+    },
+    {
+      id: "purple-team",
+      title: "Red, Blue and Purple Team Operations",
+      description: "Plan controlled emulation, map behaviour to telemetry and retest defensive improvements.",
+      accent: "DEFENSIVE VALIDATION",
+      nodes: lessons([
+        ["purple-rules-of-engagement", "Rules of engagement and safe emulation"],
+        ["purple-telemetry-detection-mapping", "Map behaviour to defensive telemetry"],
+        ["purple-retest-improvement", "Retest, measure and improve"],
+      ]),
+    },
+    {
+      id: "professional-capstone",
+      title: "Professional Cybersecurity Capstone",
+      description: "Integrate scope, evidence, analysis, remediation and communication in a fictional organisation scenario.",
+      accent: "FINAL INTEGRATION",
+      nodes: lessons([
+        ["capstone-engagement-planning", "Plan the engagement"],
+        ["capstone-investigation-evidence", "Investigate and preserve evidence"],
+        ["capstone-professional-report", "Deliver the professional report"],
+      ]),
+    },
+  ];

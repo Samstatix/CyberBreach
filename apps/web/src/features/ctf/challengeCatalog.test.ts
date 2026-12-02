@@ -4,9 +4,9 @@ import { challengeCatalog, getChallengesForCategory } from "./challengeCatalog";
 const categories = ["web-exploitation", "cryptography", "reverse-engineering", "binary-exploitation", "forensics", "osint-misc"] as const;
 
 describe("CyberBreach CTF catalogue", () => {
-  it("contains three original challenges in each agreed category", () => {
-    for (const category of categories) expect(getChallengesForCategory(category)).toHaveLength(3);
-    expect(challengeCatalog).toHaveLength(18);
+  it("contains five original challenges in each agreed category", () => {
+    for (const category of categories) expect(getChallengesForCategory(category)).toHaveLength(5);
+    expect(challengeCatalog).toHaveLength(30);
   });
 
   it("covers medium, hard and expert reasoning in every category", () => {
