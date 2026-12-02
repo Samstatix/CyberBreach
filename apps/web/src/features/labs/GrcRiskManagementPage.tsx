@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,ClipboardList,FileText,Gauge,Lock,RefreshCw,ShieldAlert,ShieldCheck,Target,Users} from "lucide-react";
+import {ArrowLeft,ArrowRight,CheckCircle2,ClipboardList,FileText,Gauge,Lock,RefreshCw,ShieldAlert,ShieldCheck,Target,Users} from "lucide-react";
 import {Link} from "react-router-dom";
 import {calculateRiskScore,classifyRisk,enterpriseRisks,filterEnterpriseRisks,isRiskAnswerCorrect,riskQuestions,securityControls,summariseControls,summariseEnterpriseRisks,type TreatmentStatus} from "./grcRiskLogic";
 type Tab="overview"|"register"|"controls"|"treatment"|"assessment"|"report";
