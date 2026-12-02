@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-78-grc-risk-management
       - phase-77-devsecops-supply-chain-security
       - phase-76-cloud-audit-trail-investigation
       - milestone-1/react-foundation
