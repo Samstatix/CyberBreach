@@ -17,6 +17,7 @@ const NetworkingFoundationsLabPage=lazy(()=>import("../features/labs/NetworkingF
 const LinuxFoundationsLabPage=lazy(()=>import("../features/labs/LinuxFoundationsLabPage"));
 const LinuxAdministrationSecurityPage=lazy(()=>import("../features/labs/LinuxAdministrationSecurityPage"));
 const LinuxPrivilegeDefensePage=lazy(()=>import("../features/labs/LinuxPrivilegeDefensePage"));
+const LinuxIncidentResponsePage=lazy(()=>import("../features/labs/LinuxIncidentResponsePage"));
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
@@ -59,6 +60,7 @@ export default function App(){
   <Route path="labs/linux-foundations" element={<LinuxFoundationsLabPage/>}/>
   <Route path="labs/linux-administration" element={<LinuxAdministrationSecurityPage/>}/>
   <Route path="labs/linux-privilege-defense" element={<LinuxPrivilegeDefensePage/>}/>
+  <Route path="labs/linux-incident-response" element={<LinuxIncidentResponsePage/>}/>
   <Route path="labs/missions" element={<InteractiveMissionPage/>}/>
   <Route path="labs/professional-missions" element={<ProfessionalMissionEnginePage/>}/>
   <Route path="labs/purple-team" element={<PurpleTeamOperationsPage/>}/>
