@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-77-devsecops-supply-chain-security
       - phase-76-cloud-audit-trail-investigation
       - milestone-1/react-foundation
       - milestone-2/game-progression
@@ -67,6 +68,7 @@ on:
   pull_request:
     branches:
       - phase-62-networking-foundations-lab
+      - phase-77-devsecops-supply-chain-security
       - phase-76-cloud-audit-trail-investigation
       - phase-63-linux-foundations-clean-rebase
       - phase-63-linux-foundations-rebased
