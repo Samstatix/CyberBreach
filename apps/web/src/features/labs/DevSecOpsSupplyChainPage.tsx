@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
 import {ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,FileCode2,FileSearch,GitBranch,Lock,Package,RefreshCw,ShieldAlert,ShieldCheck,Workflow} from "lucide-react";
 import {Link} from "react-router-dom";
-import {filterSupplyChainFindings,getPipelineControlSummary,isPipelineAnswerCorrect,pipelineControls,pipelineEvidence,pipelineQuestions,summarizeSupplyChain,type SupplyChainFinding} from "./devSecOpsLogic";
+import {filterSupplyChainFindings,getPipelineControlSummary,isPipelineAnswerCorrect,pipelineControls,pipelineEvidence,pipelineQuestions,summarizeSupplyChain} from "./devSecOpsLogic";
 type Tab="brief"|"evidence"|"findings"|"controls"|"assessment"|"report";
 const tabs:Array<{id:Tab;label:string}>=[{id:"brief",label:"PIPELINE BRIEF"},{id:"evidence",label:"EVIDENCE"},{id:"findings",label:"FINDINGS"},{id:"controls",label:"CONTROL REVIEW"},{id:"assessment",label:"ASSESSMENT"},{id:"report",label:"REPORT"}];
 const severityLabel={critical:"CRITICAL",high:"HIGH",medium:"MEDIUM",low:"LOW"};
