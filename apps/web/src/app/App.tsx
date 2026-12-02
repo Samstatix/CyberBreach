@@ -15,6 +15,7 @@ const PhishingHunterPage=lazy(()=>import("../features/academy/PhishingHunterPage
 const TerminalSimulatorPage=lazy(()=>import("../features/labs/TerminalSimulatorPage"));
 const NetworkingFoundationsLabPage=lazy(()=>import("../features/labs/NetworkingFoundationsLabPage"));
 const LinuxFoundationsLabPage=lazy(()=>import("../features/labs/LinuxFoundationsLabPage"));
+const LinuxAdministrationSecurityPage=lazy(()=>import("../features/labs/LinuxAdministrationSecurityPage"));
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
@@ -55,6 +56,7 @@ export default function App(){
   <Route path="labs/linux-terminal" element={<TerminalSimulatorPage/>}/>
   <Route path="labs/networking-foundations" element={<NetworkingFoundationsLabPage/>}/>
   <Route path="labs/linux-foundations" element={<LinuxFoundationsLabPage/>}/>
+  <Route path="labs/linux-administration" element={<LinuxAdministrationSecurityPage/>}/>
   <Route path="labs/missions" element={<InteractiveMissionPage/>}/>
   <Route path="labs/professional-missions" element={<ProfessionalMissionEnginePage/>}/>
   <Route path="labs/purple-team" element={<PurpleTeamOperationsPage/>}/>
