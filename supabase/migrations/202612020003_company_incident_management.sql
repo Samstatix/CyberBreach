@@ -112,12 +112,15 @@ begin
  if p_severity not in ('p1','p2','p3','p4') then raise exception 'Invalid incident severity' using errcode='22023'; end if;
  if length(v_note)<3 or length(v_note)>2000 or length(v_impact)>2000 then raise exception 'Update note must be 3–2000 characters and impact must be at most 2000' using errcode='22023'; end if;
  if p_owner_id is not null and not exists(select 1 from public.company_workspace_members where workspace_id=p_workspace_id and user_id=p_owner_id) then raise exception 'Incident owner must be a current workspace member' using errcode='22023'; end if;
+ select status,title into v_old_status,v_title
+ from public.company_workspace_incidents
+ where id=p_incident_id and workspace_id=p_workspace_id
+ for update;
+ if v_title is null then raise exception 'Incident not found in this workspace' using errcode='P0002'; end if;
  update public.company_workspace_incidents
  set status=p_status,severity=p_severity,impact=v_impact,owner_id=coalesce(p_owner_id,owner_id),
      closed_at=case when p_status='closed' then coalesce(closed_at,now()) else null end,updated_at=now()
- where id=p_incident_id and workspace_id=p_workspace_id
- returning status,title into v_old_status,v_title;
- if v_title is null then raise exception 'Incident not found in this workspace' using errcode='P0002'; end if;
+ where id=p_incident_id and workspace_id=p_workspace_id;
  insert into public.company_workspace_incident_events(workspace_id,incident_id,actor_id,event_type,note,metadata)
  values(p_workspace_id,p_incident_id,v_user,case when v_old_status=p_status then 'incident.updated' else 'incident.status_changed' end,v_note,jsonb_build_object('status',p_status,'severity',p_severity));
  insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
@@ -127,7 +130,7 @@ end; $$;
 
 create or replace function public.link_company_workspace_incident_evidence(p_workspace_id uuid,p_incident_id uuid,p_evidence_id uuid,p_note text default '')
 returns boolean language plpgsql security definer set search_path=public as $$
-declare v_user uuid:=auth.uid(); v_role text; v_title text; v_evidence_title text; v_note text:=coalesce(p_note,'');
+declare v_user uuid:=auth.uid(); v_role text; v_title text; v_evidence_title text; v_note text:=coalesce(p_note,''); v_inserted integer;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000'; end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
@@ -139,6 +142,8 @@ begin
  if v_evidence_title is null then raise exception 'Evidence not found in this workspace' using errcode='P0002'; end if;
  insert into public.company_workspace_incident_evidence(workspace_id,incident_id,evidence_id,added_by)
  values(p_workspace_id,p_incident_id,p_evidence_id,v_user) on conflict do nothing;
+ get diagnostics v_inserted = row_count;
+ if v_inserted=0 then return true; end if;
  insert into public.company_workspace_incident_events(workspace_id,incident_id,actor_id,event_type,note,metadata)
  values(p_workspace_id,p_incident_id,v_user,'incident.evidence_linked',v_note,jsonb_build_object('evidence_id',p_evidence_id,'evidence_title',v_evidence_title));
  insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
