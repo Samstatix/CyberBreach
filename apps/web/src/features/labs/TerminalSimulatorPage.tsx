@@ -38,6 +38,14 @@ const helpText = [
   "  grep TEXT FILE           Find a literal string in a simulated evidence file",
   "  dig HOSTNAME             Query the simulated training DNS zone",
   "  id                       Show simulated user and group IDs",
+  "  groups                   List simulated group memberships",
+  "  sudo -l                  Review simulated sudo permissions",
+  "  getfacl FILE             Show a fixed training ACL example",
+  "  stat FILE                Show simulated file metadata",
+  "  systemctl status SERVICE Inspect a training service",
+  "  ufw status               Show the training firewall rules",
+  "  chmod MODE FILE          Preview a simulated permission change",
+  "  chown USER:GROUP FILE    Preview simulated ownership changes",
   "  history                  Show commands entered in this session",
   "",
   "Tip: try pwd, ls, then cat README.md.",
@@ -186,6 +194,14 @@ export default function TerminalSimulatorPage() {
     else if (name === "whoami") output = ["analyst"];
     else if (name === "pwd") output = [workingDirectory];
     else if (name === "id") output = ["uid=1001(analyst) gid=1001(analyst) groups=1001(analyst),27(sudo-lab)"];
+    else if (name === "groups") output = ["analyst sudo-lab"];
+    else if (name === "sudo" && args[0] === "-l") output = ["User analyst may run the following commands on analyst-lab-01:", "    (root) /usr/bin/systemctl status *", "    (root) /usr/bin/journalctl -u *"];
+    else if (name === "getfacl" && args.length === 1) output = ["# file: " + args[0], "# owner: root", "# group: www-data", "user::rw-", "group::r--", "other::---", "# No additional named ACL entries in this training example."];
+    else if (name === "stat" && args.length === 1) output = ["  File: " + args[0], "  Size: 256       Blocks: 8          IO Block: 4096 regular file", "Access: (0640/-rw-r-----)  Uid: ( 0/root)   Gid: ( 33/www-data)", "Modify: 2026-11-28 09:00:00.000000000 +0000"];
+    else if (name === "systemctl" && args[0] === "status" && args[1]) output = ["● " + args[1] + ".service - Training " + args[1] + " service", "   Loaded: loaded (/usr/lib/systemd/system/" + args[1] + ".service; enabled)", "   Active: active (running) since Fri 2026-11-28 09:00:00 UTC", "   This is fixed training output. Use the administration lab to simulate service changes."];
+    else if (name === "ufw" && args[0] === "status") output = ["Status: active", "To                         Action      From", "--                         ------      ----", "22/tcp                     ALLOW       192.0.2.0/24", "80/tcp                     ALLOW       Anywhere", "23/tcp                     ALLOW       Anywhere", "Use the administration lab to practise firewall remediation."];
+    else if (name === "chmod" && args.length === 2) output = ["Training preview: chmod " + args[0] + " " + args[1], "No file permissions were changed. Use the Linux Foundations permission visualiser to explore modes."];
+    else if (name === "chown" && args.length === 2) output = ["Training preview: chown " + args[0] + " " + args[1], "No file ownership was changed. Use the Linux Administration lab to practise access reviews."];
     else if (name === "ls") {
       const requestedPath = args.find((argument) => !argument.startsWith("-"));
       const target = requestedPath ? normalizePath(workingDirectory, requestedPath) : workingDirectory;
