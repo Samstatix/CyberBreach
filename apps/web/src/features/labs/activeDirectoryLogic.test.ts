@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {adEvents,adFindings,adGroups,adUsers,getAdEventIds,getOpenAdFindings,getPrivilegedAdUsers,isValidAdFindingSet,summarizeAdRisk} from "./activeDirectoryLogic";
+import {adEvents,adFindings,adGroups,getAdEventIds,getOpenAdFindings,getPrivilegedAdUsers,isValidAdFindingSet,summarizeAdRisk} from "./activeDirectoryLogic";
 describe("Active Directory security foundations",()=>{
  it("provides six findings, six event records and four groups",()=>{expect(adFindings).toHaveLength(6);expect(adEvents).toHaveLength(6);expect(adGroups).toHaveLength(4);});
  it("summarises the starting directory risk correctly",()=>{expect(summarizeAdRisk(adFindings)).toEqual({critical:1,high:3,medium:2,total:6});});
