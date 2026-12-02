@@ -1,7 +1,8 @@
 import { useMemo,useState } from "react";
-import { ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,KeyRound,Lock,Network,RefreshCw,Server,Shield,ShieldAlert,ShieldCheck,Terminal,Users,UserPlus,Workflow } from "lucide-react";
+import { ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,KeyRound,Lock,Network,RefreshCw,Server,Shield,ShieldAlert,ShieldCheck,Users,UserPlus,Workflow } from "lucide-react";
 import { Link } from "react-router-dom";
 import { assessServerHardening,canAccessFile,initialFirewallRules,initialTrainingServices,initialTrainingUsers,validateFirewallRule } from "./linuxAdministrationLogic";
+import type { FirewallRule,TrainingService,TrainingUser } from "./linuxAdministrationLogic";
 
 type Section="identity"|"files"|"services"|"firewall"|"capstone";
 const nav:Array<{id:Section;label:string;description:string}>=[
