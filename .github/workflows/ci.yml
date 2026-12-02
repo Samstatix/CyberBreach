@@ -65,6 +65,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-63-linux-foundations-rebased
       - phase-61-guided-learning-experience
       - phase-60-company-platform-enterprise-foundation
       - phase-59-security-automation-detection-soar
