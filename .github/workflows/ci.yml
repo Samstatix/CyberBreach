@@ -63,6 +63,7 @@ on:
       - phase-62-networking-foundations-lab
       - phase-63-linux-foundations-clean
       - phase-64-linux-administration-security
+      - phase-65-linux-privilege-escalation-defense
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
       - phase-55-enterprise-incident-response-soc
