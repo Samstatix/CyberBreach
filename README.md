@@ -316,3 +316,7 @@ The Company Control Plane adds a persistent risk register per private workspace.
 ## Phase 80 — Tenant-Scoped Company Evidence Register
 
 The Company Control Plane adds a persistent evidence register for policies, procedures, configurations, logs, assessments and test results. Evidence can be linked to a risk in the same workspace, assigned an owner and review date, and tracked as pending, reviewed or expired. Read and write permissions are enforced through authenticated tenant-scoped RPCs, with auditor read-only access and audit events. Evidence references are metadata only; file uploads are not included. Apply migration 202612020002 after the Phase 79 risk-register migration.
+
+## Phase 81 — Tenant-Scoped Incident Management
+
+The Company Control Plane adds persistent incident cases with P1–P4 severity, lifecycle status, analyst timelines and links to evidence records in the same workspace. Authenticated role-checked RPCs enforce tenant membership, auditors have read-only access, and case actions are written to the workspace audit log. This is manual case management, not live SIEM/EDR ingestion. Apply migration 202612020003 after the Phase 79 and 80 migrations.
