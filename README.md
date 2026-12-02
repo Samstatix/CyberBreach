@@ -304,3 +304,7 @@ Existing public learning, CTF scoring and community teams remain separate. Compa
 ## Phase 76 — Cloud Audit Trail Investigation
 
 Cyber Labs adds a fictional cloud audit investigation with eight synthetic identity, storage, logging and credential events. Learners filter records, reconstruct a timeline, correlate privileged actions, distinguish observed facts from hypotheses, answer five knowledge checks and generate an evidence-led analyst handover. The exercise is browser-only and does not access a real cloud account.
+
+## Phase 77 — DevSecOps & Software Supply Chain Security
+
+Cyber Labs adds a fictional software delivery pipeline review covering secret scanning, workflow action integrity, build provenance, immutable container references, SBOM generation, dependency review and repository governance. Learners inspect inert evidence snippets, filter seven findings, review positive controls, complete five knowledge checks and generate release-readiness conditions. No repository, registry or pipeline is accessed or executed.
