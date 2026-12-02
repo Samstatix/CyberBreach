@@ -6,6 +6,7 @@ export type MemoryFinding={id:string;severity:"critical"|"high"|"medium";title:s
 export const memorySnapshot={caseId:"MEM-073",host:"FIN-WS-067",acquiredAt:"2026-12-02 09:10 UTC",analyst:"IR-Analyst-02",size:"16 GB (training snapshot)",trainingChecksum:"SIM-MEM-73A1-88C2",status:"Synthetic snapshot metadata"};
 export const memoryProcesses:MemoryProcess[]=[
 {pid:4,ppid:0,name:"System",user:"NT AUTHORITY\\SYSTEM",path:"System",signature:"system",risk:"low",note:"Core operating-system process."},
+{pid:512,ppid:4,name:"smss.exe",user:"NT AUTHORITY\\SYSTEM",path:"C:\\Windows\\System32\\smss.exe",signature:"valid",risk:"low",note:"Expected Windows Session Manager process."},
 {pid:640,ppid:512,name:"wininit.exe",user:"NT AUTHORITY\\SYSTEM",path:"C:\\Windows\\System32\\wininit.exe",signature:"valid",risk:"low",note:"Expected Windows initialisation process."},
 {pid:720,ppid:640,name:"services.exe",user:"NT AUTHORITY\\SYSTEM",path:"C:\\Windows\\System32\\services.exe",signature:"valid",risk:"low",note:"Windows Service Control Manager process."},
 {pid:900,ppid:720,name:"svchost.exe",user:"NT AUTHORITY\\SYSTEM",path:"C:\\Windows\\System32\\svchost.exe",signature:"valid",risk:"low",note:"Expected service host; validate service grouping in context."},
