@@ -1,4 +1,4 @@
-import { Activity, AlertOctagon, ArrowRight, Bug, Clock3, Crosshair, ExternalLink, HardDrive, MonitorPlay, Radar, Server, ShieldCheck, Tags, KeyRound, Cloud, Bot, Network, Terminal, Shield } from "lucide-react";
+import { Activity, AlertOctagon, ArrowRight, Bug, Clock3, Crosshair, ExternalLink, HardDrive, MonitorPlay, Radar, Server, ShieldAlert, ShieldCheck, Tags, KeyRound, Cloud, Bot, Network, Terminal, Shield } from "lucide-react";
 import { Link } from "react-router-dom";
 import { runtimeConfig } from "../../lib/runtimeConfig";
 
