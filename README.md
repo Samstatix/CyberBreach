@@ -308,3 +308,7 @@ Cyber Labs adds a fictional cloud audit investigation with eight synthetic ident
 ## Phase 77 — DevSecOps & Software Supply Chain Security
 
 Cyber Labs adds a fictional software delivery pipeline review covering secret scanning, workflow action integrity, build provenance, immutable container references, SBOM generation, dependency review and repository governance. Learners inspect inert evidence snippets, filter seven findings, review positive controls, complete five knowledge checks and generate release-readiness conditions. No repository, registry or pipeline is accessed or executed.
+
+## Phase 79 — Tenant-Scoped Company Risk Register
+
+The Company Control Plane adds a persistent risk register per private workspace. Authenticated RPCs enforce workspace membership and role permissions, direct browser table access remains revoked, auditors receive read-only access, and risk creation/treatment updates append to the workspace audit log. The new database migration must be applied to the connected Supabase project before this feature is available in production.

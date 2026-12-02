@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-79-company-risk-register
       - phase-78-grc-risk-management-main
       - phase-77-devsecops-supply-chain-security
       - phase-76-cloud-audit-trail-investigation
