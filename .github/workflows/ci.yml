@@ -69,6 +69,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-67-windows-foundations-security
       - phase-66-linux-incident-response-forensics
       - phase-65-linux-privilege-escalation-defense
       - phase-64-linux-administration-security
