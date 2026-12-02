@@ -1,7 +1,7 @@
 import {useMemo,useState} from "react";
 import {ArrowLeft,ArrowRight,CheckCircle2,ClipboardCheck,FileSearch,Lock,Network,RefreshCw,Server,ShieldAlert,ShieldCheck,SlidersHorizontal} from "lucide-react";
 import {Link} from "react-router-dom";
-import {getApplicableGpos,getOpenServerFindings,getPolicyConflicts,isKnownServerFinding,policyTargets,resolveEffectivePolicy,serverFindings,summarizeServerRisk,type ServerFinding} from "./windowsServerGpoLogic";
+import {getApplicableGpos,getOpenServerFindings,getPolicyConflicts,policyTargets,resolveEffectivePolicy,serverFindings,summarizeServerRisk} from "./windowsServerGpoLogic";
 type Tab="overview"|"gpo"|"effective"|"hardening"|"assessment"|"report";
 const tabs:Array<{id:Tab;label:string}>=[{id:"overview",label:"OVERVIEW"},{id:"gpo",label:"GPO LIBRARY"},{id:"effective",label:"POLICY RESULT"},{id:"hardening",label:"HARDENING"},{id:"assessment",label:"ASSESSMENT"},{id:"report",label:"REPORT"}];
 const questions=[
