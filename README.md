@@ -330,3 +330,8 @@ The Company Control Plane adds a manually maintained asset inventory covering en
 ## Phase 83 — Vulnerability & Remediation Management
 
 The Company Control Plane now supports tenant-scoped vulnerability findings linked to registered assets, including CVE identifiers, CVSS scores, severity, technical notes, ownership and target dates. Remediation tasks can be assigned, tracked and verified with a required verification note. Finding and remediation changes produce activity and workspace audit events. Auditor read-only access and role-checked authenticated RPCs protect the records. This is a manually curated findings workflow; it does not scan or probe assets. Apply migration `202612030002_company_vulnerability_remediation.sql` after Phase 82.
+
+
+## Phase 84 — SOC Alert Management
+
+The Company Control Plane now includes a tenant-scoped SOC alert queue. Analysts can record alerts with source, category, severity, detection rule, description and optional asset association; assign them, track triage status and retain event history. Confirmed alerts can be escalated into the existing incident-management workflow. Auditors are read-only. This phase does not collect endpoint telemetry or inspect network traffic. Apply migration `202612030003_company_soc_alert_management.sql` after Phase 83.
