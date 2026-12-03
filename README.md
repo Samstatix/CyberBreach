@@ -320,3 +320,8 @@ The Company Control Plane adds a persistent evidence register for policies, proc
 ## Phase 81 — Tenant-Scoped Incident Management
 
 The Company Control Plane adds persistent incident cases with P1–P4 severity, lifecycle status, analyst timelines and links to evidence records in the same workspace. Authenticated role-checked RPCs enforce tenant membership, auditors have read-only access, and case actions are written to the workspace audit log. This is manual case management, not live SIEM/EDR ingestion. Apply migration 202612020003 after the Phase 79 and 80 migrations.
+
+
+## Phase 82 — Tenant-Scoped Enterprise Asset Inventory
+
+The Company Control Plane adds a manually maintained asset inventory covering endpoints, servers, network, cloud, applications, databases, identities, mobile, IoT and third-party services. Records include environment, criticality, data classification, owner and lifecycle status. Assets can link to risks, evidence and incident cases in the same workspace. The feature uses tenant-scoped RLS, authenticated role-checked RPCs, composite same-workspace foreign keys and audit events. It does not perform scanning or automatic discovery. Apply migration `202612030001_company_asset_inventory.sql` after the Phase 81 incident-management migration.
