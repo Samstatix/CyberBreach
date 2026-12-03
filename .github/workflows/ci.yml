@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-83-vulnerability-remediation
       - phase-82-company-asset-inventory
       - phase-81-company-incident-management
       - phase-80-company-evidence-register
