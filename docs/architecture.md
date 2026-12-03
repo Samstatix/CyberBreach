@@ -142,3 +142,12 @@ CyberBreach is intended to develop as an independent cybersecurity technology co
 
 ### Planned company systems
 Future phases should add service delivery case management, client asset authorization and scope records, security assessment reporting, customer support, product licensing, billing, contracts, partner management, internal HR/finance operations and a service delivery knowledge base. Any paid service must use written authorization, scoped rules of engagement, evidence handling controls and explicit customer approvals. Do not describe planned capabilities as active services until deployed and operationally reviewed.
+
+
+## SOC alert management (Phase 84)
+
+- `company_workspace_alerts` stores tenant-scoped alert intake and triage records, optionally linked to a same-workspace asset and incident.
+- `company_workspace_alert_events` records analyst triage and escalation history.
+- Browser access uses authenticated SECURITY DEFINER RPCs only; direct table privileges are revoked and composite foreign keys preserve workspace boundaries.
+- Alert escalation creates a record in the existing incident workflow and links the alert to that incident.
+- Alert source labels may describe manual intake or future SIEM/EDR integration feeds; this phase does not collect telemetry, run agents or inspect network traffic.

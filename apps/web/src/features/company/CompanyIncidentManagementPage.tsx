@@ -74,6 +74,6 @@ export default function CompanyIncidentManagementPage(){
  <form className="company-incident-link-evidence" onSubmit={linkEvidence}><span className="eyebrow">EVIDENCE LINK / WORKSPACE REGISTER</span><label>Evidence item<select required value={evidenceId} onChange={e=>setEvidenceId(e.target.value)}><option value="">Choose evidence</option>{evidenceOptions.map(e=><option key={e.id} value={e.id}>{e.title} · {e.status}</option>)}</select></label><label>Link note<input maxLength={1000} value={evidenceNote} onChange={e=>setEvidenceNote(e.target.value)} placeholder="Why is this evidence relevant?"/></label><button className="secondary-button" disabled={busy||!evidenceId}><Plus size={13}/> LINK EVIDENCE</button></form></>}
  </>}</section>
  </div></>}
- <div className="company-incident-footer"><ShieldCheck size={15}/><span>Tenant-scoped incident cases · Append-only timeline · Same-workspace evidence links · Role-checked RPCs</span><div><Link to="/company/evidence">EVIDENCE REGISTER <ArrowRight size={13}/></Link><Link to="/company">COMPANY CONTROL PLANE <ArrowRight size={13}/></Link></div></div>
+ <div className="company-incident-footer"><ShieldCheck size={15}/><span>Tenant-scoped incident cases · Append-only timeline · Same-workspace evidence links · Role-checked RPCs</span><div><Link to="/company/evidence">EVIDENCE REGISTER <ArrowRight size={13}/></Link><Link to="/company/alerts">SOC ALERT QUEUE <ArrowRight size={13}/></Link><Link to="/company">COMPANY CONTROL PLANE <ArrowRight size={13}/></Link></div></div>
  </section>;
 }
