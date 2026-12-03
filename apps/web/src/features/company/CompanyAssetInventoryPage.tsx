@@ -78,6 +78,6 @@ export default function CompanyAssetInventoryPage(){
     </>:<div className="company-incident-empty"><Boxes size={22}/><h2>Select an asset</h2><p>Choose an asset from the register or add the first asset.</p></div>}</section>
    </div>
   </>}
-  <div className="company-incident-footer"><ShieldCheck size={15}/><span>Tenant-scoped asset metadata · RLS · Role-checked RPCs · Same-workspace governance links · Audit history</span><div><Link to="/company/incidents">INCIDENTS</Link><Link to="/company/evidence">EVIDENCE</Link><Link to="/company/risks">RISKS</Link></div></div>
+  <div className="company-incident-footer"><ShieldCheck size={15}/><span>Tenant-scoped asset metadata · RLS · Role-checked RPCs · Same-workspace governance links · Audit history</span><div><Link to="/company/incidents">INCIDENTS</Link><Link to="/company/vulnerabilities">VULNERABILITIES</Link><Link to="/company/evidence">EVIDENCE</Link><Link to="/company/risks">RISKS</Link></div></div>
  </section>;
 }
