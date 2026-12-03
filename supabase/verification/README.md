@@ -30,3 +30,8 @@ Run `017_company_incident_management.sql` after applying migration `202612020003
 ## Phase 82 — Company asset inventory
 
 Run `018_company_asset_inventory.sql` after applying migration `202612030001_company_asset_inventory.sql`. Confirm all three tenant-scoped tables have RLS enabled and direct SELECT is unavailable to anon/authenticated roles. Confirm only authenticated users can execute the role-checked RPCs.
+
+
+## Phase 83 — Vulnerability and remediation
+
+Run `019_company_vulnerability_remediation.sql` after applying migration `202612030002_company_vulnerability_remediation.sql`. Confirm the three tenant-scoped tables have RLS enabled and direct SELECT is unavailable to anon/authenticated roles. Confirm only authenticated users can execute the role-checked RPCs.
