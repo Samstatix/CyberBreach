@@ -125,3 +125,8 @@ Run `035_company_security_posture_command_center.sql` after migration `202612040
 ## Phase 100 — Unified Security Operations Platform
 
 Run `036_company_unified_security_operations.sql` after migration `202612040016_company_unified_security_operations.sql`. Confirm anonymous execution is denied, authenticated execution is granted and workspace membership checks and bounded queue results are enforced.
+
+
+## Phase 101 — Student Battle Arena
+
+Run `037_student_battle_arena.sql` after `202612040017_student_battle_arena.sql`. Validate table RLS, no direct browser write grants, authenticated RPC execution, invitation ownership, fixed team rosters, 1–8 member constraints, rate limiting, one challenge claim per battle, global first-solve XP and opt-in public battle rankings.
