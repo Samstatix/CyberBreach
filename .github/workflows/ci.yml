@@ -76,6 +76,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-89-event-correlation-engine
       - phase-88-detection-rules-engine
       - phase-87-edr-integration-framework
       - phase-86-siem-integration-framework
