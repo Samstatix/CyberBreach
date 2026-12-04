@@ -195,3 +195,11 @@ Future phases should add service delivery case management, client asset authoriz
 - New events trigger same-workspace, same-asset correlation. A unique rule/asset/window key ensures one alert per correlated bucket.
 - Correlation matches retain the alert, event threshold and source-diversity evidence. Management is governance-role-only and tables have RLS with no direct browser grants.
 - This is bounded fixed-window correlation, not a sliding-window stream processor or graph analytics engine.
+
+
+## Threat intelligence platform (Phase 90)
+
+- `company_workspace_threat_indicators` stores tenant-scoped IOC records with confidence, risk, source and expiration metadata; `company_workspace_threat_matches` records exact event matches.
+- An after-insert trigger extracts values only from an allow-list of named event fields, performs exact normalized matching in the same workspace and creates SOC alerts only above configured confidence/risk thresholds.
+- IOC management is governance-role-only; indicator and match tables have RLS and no direct browser grants.
+- Feed polling, remote lookups, sandboxing and actor attribution are not part of this phase.
