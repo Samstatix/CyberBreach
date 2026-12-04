@@ -55,3 +55,8 @@ Run `022_company_siem_integration_framework.sql` after migration `202612040002_c
 ## Phase 87 — EDR integration framework
 
 Run `023_company_edr_integration_framework.sql` after migration `202612040003_company_edr_integration_framework.sql`. Confirm EDR profile RLS, browser privilege denial, governance-only profile management and service-role-only adapter lookup.
+
+
+## Phase 87 — EDR integration framework
+
+Run `023_company_edr_integration_framework.sql` after migration `202612040003_company_edr_integration_framework.sql`. Confirm EDR profile RLS, browser privilege denial, governance-only profile management and service-role-only adapter lookup.
