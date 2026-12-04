@@ -53,6 +53,7 @@ const CompanyAttackSurfacePage=lazy(()=>import("../features/company/CompanyAttac
 const CompanySocAnalyticsPage=lazy(()=>import("../features/company/CompanySocAnalyticsPage"));
 const CompanyThreatHuntingPage=lazy(()=>import("../features/company/CompanyThreatHuntingPage"));
 const CompanyCompliancePage=lazy(()=>import("../features/company/CompanyCompliancePage"));
+const CompanySecurityExceptionsPage=lazy(()=>import("../features/company/CompanySecurityExceptionsPage"));
 const CompanySocAlertsPage=lazy(()=>import("../features/company/CompanySocAlertsPage"));
 const CompanyEventSourcesPage=lazy(()=>import("../features/company/CompanyEventSourcesPage"));
 const CompanySiemIntegrationsPage=lazy(()=>import("../features/company/CompanySiemIntegrationsPage"));
@@ -85,6 +86,7 @@ export default function App(){
   <Route path="company/soc-analytics" element={<CompanySocAnalyticsPage/>}/>
   <Route path="company/threat-hunting" element={<CompanyThreatHuntingPage/>}/>
   <Route path="company/compliance" element={<CompanyCompliancePage/>}/>
+  <Route path="company/security-exceptions" element={<CompanySecurityExceptionsPage/>}/>
   <Route path="company/alerts" element={<CompanySocAlertsPage/>}/>
   <Route path="company/event-sources" element={<CompanyEventSourcesPage/>}/>
   <Route path="company/siem-integrations" element={<CompanySiemIntegrationsPage/>}/>
