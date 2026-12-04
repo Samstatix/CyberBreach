@@ -8,7 +8,7 @@ describe("Phase 102 faction and ECHO system",()=>{
  it("keeps Rogue independent of Blue versus Red faction scoring",()=>{expect(sql).toContain("v_faction='rogue' then return");expect(sql).toContain("where c.faction in ('sentinel','phantom')");});
  it("awards a maximum 1.25x underdog contribution multiplier",()=>{expect(sql).toContain("least(1.25");expect(sql).toContain("faction_contributions");expect(sql).toContain("unique(user_id,event_type,reference_id)");});
  it("keeps faction contribution separate from raw Academy XP",()=>{expect(sql).toContain("xp_ledger_faction_contribution");expect(sql).toContain("get_faction_personal_leaderboard");expect(page).toContain("permanent academy xp is never reduced or multiplied");});
- it("provides four ECHO states and three named guardian guides",()=>{for(const f of ["neutral","sentinel","phantom","rogue"])expect(page).toContain("echo-"+f);for(const g of ["AEGIS","VEX","NULL"])expect(page).toContain(g);});
+ it("provides four ECHO states and three named guardian guides",()=>{for(const f of ["neutral","sentinel","phantom","rogue"])expect(page).toContain("echo-"+f);for(const g of ["aegis","vex","null"])expect(page).toContain(g);});
  it("applies the selected faction theme to the application shell",()=>{expect(shell).toContain("faction-shell-");expect(shell).toContain("get_faction_status");});
  it("restricts faction contribution and membership writes to trusted functions",()=>{expect(sql).toContain("revoke all on public.faction_seasons,public.faction_memberships,public.faction_contributions from anon,authenticated");expect(sql).toContain("grant execute on function public.choose_faction(text) to authenticated");});
 });
