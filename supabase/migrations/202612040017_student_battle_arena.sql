@@ -89,13 +89,13 @@ create policy student_battles_read_participants on public.student_battles for se
 );
 create policy student_battle_participants_read_self on public.student_battle_participants for select to authenticated using(user_id=auth.uid());
 create policy student_battle_sides_read_participants on public.student_battle_sides for select to authenticated using (
- exists(select 1 from public.student_battle_participants bp where bp.battle_id=battle_id and bp.side_id=id and bp.user_id=auth.uid())
+ exists(select 1 from public.student_battle_participants bp where bp.battle_id=public.student_battle_sides.battle_id and bp.side_id=public.student_battle_sides.id and bp.user_id=auth.uid())
 );
 create policy student_battle_challenges_read_participants on public.student_battle_challenges for select to authenticated using (
- exists(select 1 from public.student_battle_participants bp where bp.battle_id=battle_id and bp.user_id=auth.uid())
+ exists(select 1 from public.student_battle_participants bp where bp.battle_id=public.student_battle_challenges.battle_id and bp.user_id=auth.uid())
 );
 create policy student_battle_solves_read_participants on public.student_battle_solves for select to authenticated using (
- exists(select 1 from public.student_battle_participants bp where bp.battle_id=battle_id and bp.user_id=auth.uid())
+ exists(select 1 from public.student_battle_participants bp where bp.battle_id=public.student_battle_solves.battle_id and bp.user_id=auth.uid())
 );
 create policy student_battle_attempts_read_self on public.student_battle_attempts for select to authenticated using(user_id=auth.uid());
 
@@ -107,8 +107,8 @@ declare v_user uuid:=auth.uid();v_opponent uuid;v_own_team uuid;v_target_team uu
  v_side_one uuid;v_side_two uuid;v_name text;v_count integer;v_added integer;
 begin
  if v_user is null then raise exception 'Sign in to create a battle' using errcode='28000';end if;
- if p_mode not in ('duel','team_war') then raise exception 'Choose a duel or team war' using errcode='22023';end if;
- if p_duration_minutes not between 5 and 60 then raise exception 'Battle duration must be between 5 and 60 minutes' using errcode='22023';end if;
+ if p_mode is null or p_mode not in ('duel','team_war') then raise exception 'Choose a duel or team war' using errcode='22023';end if;
+ if coalesce(p_duration_minutes,15) not between 5 and 60 then raise exception 'Battle duration must be between 5 and 60 minutes' using errcode='22023';end if;
  if coalesce(array_length(p_challenge_slugs,1),0) not between 3 and 8 then raise exception 'Choose between 3 and 8 challenges' using errcode='22023';end if;
  if (select count(distinct x) from unnest(p_challenge_slugs) x)<>array_length(p_challenge_slugs,1) then raise exception 'Do not select a challenge twice' using errcode='22023';end if;
  select display_name into v_name from public.profiles where id=v_user;
@@ -124,7 +124,7 @@ begin
   if v_own_team is null then raise exception 'Only a team owner can start a team war' using errcode='42501';end if;
   select id into v_target_team from public.teams where slug=lower(trim(coalesce(p_opponent_team_slug,'')));
   if v_target_team is null or v_target_team=v_own_team then raise exception 'Opponent team not found or cannot challenge your own team' using errcode='22023';end if;
-  if (select count(*) from public.team_members where team_id in (v_own_team,v_target_team) group by team_id having count(*) between 2 and 8) is null then
+  if (select count(*) from (select team_id from public.team_members where team_id in (v_own_team,v_target_team) group by team_id having count(*) between 2 and 8) valid_teams)<>2 then
    raise exception 'Both teams must have between 2 and 8 members' using errcode='22023';
   end if;
   if exists(select 1 from public.student_battles where mode='team_war' and status in ('pending','active') and
@@ -176,7 +176,7 @@ begin
   if not exists(select 1 from public.teams where id=v_b.invited_team_id and owner_id=v_user) then raise exception 'Only the invited team owner can accept this war' using errcode='42501';end if;
   select count(*) into v_n from public.team_members where team_id in
    ((select participant_id from public.student_battle_sides where id=v_one),(select participant_id from public.student_battle_sides where id=v_two));
-  if v_n not between 4 and 16 then raise exception 'Both teams must have between 2 and 8 members' using errcode='22023';end if;
+  if (select count(*) from (select team_id from public.team_members where team_id in ((select participant_id from public.student_battle_sides where id=v_one),(select participant_id from public.student_battle_sides where id=v_two)) group by team_id having count(*) between 2 and 8) valid_teams)<>2 then raise exception 'Both teams must have between 2 and 8 members' using errcode='22023';end if;
   insert into public.student_battle_participants(battle_id,side_id,user_id,username_snapshot)
   select v_b.id,v_one,p.id,p.username from public.team_members tm join public.profiles p on p.id=tm.user_id
   where tm.team_id=(select participant_id from public.student_battle_sides where id=v_one)
