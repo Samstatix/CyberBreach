@@ -76,6 +76,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-99-enterprise-security-command-center
       - phase-98-security-exception-governance
       - phase-97-compliance-control-mapping
       - phase-96-threat-hunting-workbench
