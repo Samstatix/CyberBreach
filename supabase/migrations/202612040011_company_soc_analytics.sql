@@ -7,11 +7,9 @@ begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead','analyst','auditor') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
- select count(*) filter(where status not in ('resolved','false-positive')),count(*) filter(where severity='p1' and status not in ('resolved','false-positive')),
- count(*) filter(where received_at>=now()-interval '24 hours')
- into v_open,v_critical,v_events_24h from public.company_workspace_alerts a
- full join public.company_workspace_security_events e on false
- where (a.workspace_id=p_workspace_id or a.workspace_id is null);
+ select count(*) filter(where status not in ('resolved','false-positive')),count(*) filter(where severity='p1' and status not in ('resolved','false-positive'))
+ into v_open,v_critical from public.company_workspace_alerts where workspace_id=p_workspace_id;
+ select count(*) into v_events_24h from public.company_workspace_security_events where workspace_id=p_workspace_id and received_at>=now()-interval '24 hours';
  select count(*) into v_alerts_7d from public.company_workspace_alerts where workspace_id=p_workspace_id and created_at>=now()-interval '7 days';
  select round(avg(extract(epoch from (resolved_at-created_at))/60)::numeric,1) into v_mttc from public.company_workspace_alerts where workspace_id=p_workspace_id and resolved_at is not null;
  select coalesce(jsonb_agg(jsonb_build_object('severity',s.severity,'count',s.count) order by s.rank),'[]'::jsonb) into v_alerts
