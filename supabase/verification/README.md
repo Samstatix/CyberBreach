@@ -45,3 +45,8 @@ Run `020_company_soc_alert_management.sql` after applying migration `20261203000
 ## Phase 85 — Secure event ingestion
 
 Run `021_company_secure_event_ingestion.sql` after applying migration `202612040001_company_secure_event_ingestion.sql`. Confirm both tenant-scoped tables have RLS enabled and direct SELECT is unavailable to anon/authenticated roles. Confirm event-source administration RPCs are authenticated-only and the ingestion RPC is service-role-only.
+
+
+## Phase 86 — SIEM integration framework
+
+Run `022_company_siem_integration_framework.sql` after migration `202612040002_company_siem_integration_framework.sql`. Confirm integration profile RLS, browser privilege denial, governance-only management RPCs and service-role-only adapter lookup.
