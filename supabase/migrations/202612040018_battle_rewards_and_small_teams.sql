@@ -166,3 +166,31 @@ end;$$;
 
 comment on function public.finalize_student_battle(uuid) is
  'Finalizes a timed battle once and awards balanced XP: 25 to winners, 10 to participants on the losing side, and 15 for a draw.';
+
+-- Tactical hybrid UI data: show the learning domain/sector and each player's result XP.
+create or replace function public.get_student_battle_snapshot(p_battle_id uuid)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare v_user uuid:=auth.uid();v_b public.student_battles%rowtype;v_result jsonb;
+begin
+ if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
+ select * into v_b from public.student_battles where id=p_battle_id;
+ if not found then raise exception 'Battle not found' using errcode='P0002';end if;
+ if not (v_b.created_by=v_user or v_b.invited_user_id=v_user
+  or exists(select 1 from public.team_members where team_id=v_b.invited_team_id and user_id=v_user)
+  or exists(select 1 from public.student_battle_participants where battle_id=v_b.id and user_id=v_user)) then
+  raise exception 'You cannot view this battle' using errcode='42501';
+ end if;
+ if v_b.status='active' and v_b.ends_at<=now() then perform public.finalize_student_battle(v_b.id);select * into v_b from public.student_battles where id=v_b.id;end if;
+ select jsonb_build_object(
+  'battle_id',v_b.id,'mode',v_b.mode,'status',v_b.status,'created_at',v_b.created_at,'started_at',v_b.started_at,'ends_at',v_b.ends_at,'winner_side',v_b.winner_side,
+  'my_side',(select side_number from public.student_battle_participants bp join public.student_battle_sides s on s.id=bp.side_id where bp.battle_id=v_b.id and bp.user_id=v_user limit 1),
+  'my_xp_awarded',(select coalesce(points,0) from public.xp_ledger where user_id=v_user and event_type='battle_result' and reference_id=v_b.id),
+  'sides',(select coalesce(jsonb_agg(jsonb_build_object('side_number',s.side_number,'participant_type',s.participant_type,'display_name',s.display_name,'score',s.score,
+    'members',(select coalesce(jsonb_agg(jsonb_build_object('username',bp.username_snapshot) order by bp.username_snapshot),'[]'::jsonb) from public.student_battle_participants bp where bp.side_id=s.id)
+  ) order by s.side_number),'[]'::jsonb) from public.student_battle_sides s where s.battle_id=v_b.id),
+  'challenges',(select coalesce(jsonb_agg(jsonb_build_object('slug',bc.slug,'title',bc.title,'points',bc.points,'category',cat.name,'claimed_by_side',(select s.side_number from public.student_battle_solves s where s.battle_id=v_b.id and s.challenge_id=bc.challenge_id)) order by bc.points desc),'[]'::jsonb) from public.student_battle_challenges bc join public.challenges c on c.id=bc.challenge_id join public.challenge_categories cat on cat.id=c.category_id where bc.battle_id=v_b.id),
+  'solves',(select coalesce(jsonb_agg(jsonb_build_object('slug',bc.slug,'side_number',s.side_number,'points',s.points,'solved_at',s.solved_at) order by s.solved_at desc),'[]'::jsonb) from public.student_battle_solves s join public.student_battle_challenges bc on bc.challenge_id=s.challenge_id and bc.battle_id=s.battle_id where s.battle_id=v_b.id)
+ ) into v_result;
+ return v_result;
+end;$$;
+
