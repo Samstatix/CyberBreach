@@ -1,9 +1,10 @@
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Menu, Shield, Trophy, Users, UserRound, Building2, Swords, Orbit } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../features/auth/AuthProvider";
 import { usePlayerProgress } from "../../features/progression/progressionService";
 import CyroAssistant from "../cyro/CyroAssistant";
+import { supabase } from "../../lib/supabase";
 
 const links = [
   { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
@@ -22,9 +23,12 @@ export default function AppShell() {
   const [open, setOpen] = useState(false);
   const { user, loading } = useAuth();
   const { progress } = usePlayerProgress(user?.id);
+  const [faction,setFaction] = useState<"sentinel"|"phantom"|"rogue"|null>(null);
+  useEffect(()=>{let alive=true;if(!user||!supabase){setFaction(null);return;}supabase.rpc("get_faction_status").then(({data})=>{if(alive)setFaction((data as {membership?:{faction:"sentinel"|"phantom"|"rogue"}|null}|null)?.membership?.faction||null);});return()=>{alive=false;};},[user?.id]);
 
   return (
-    <div className="app-shell">
+    <div className={"app-shell faction-shell-"+(faction||"neutral")} style={{"--shell-accent":faction==="sentinel"?"#55A8FF":faction==="phantom"?"#FF667D":faction==="rogue"?"#B7A5FF":"#8FB8D9"} as React.CSSProperties}>
+      <style>{`.faction-shell-sentinel,.faction-shell-phantom,.faction-shell-rogue{--faction-shell-accent:var(--shell-accent)}.faction-shell-sentinel .brand-mark,.faction-shell-phantom .brand-mark,.faction-shell-rogue .brand-mark{color:var(--faction-shell-accent);box-shadow:0 0 18px color-mix(in srgb,var(--faction-shell-accent) 25%,transparent)}.faction-shell-sentinel .nav-link.active,.faction-shell-phantom .nav-link.active,.faction-shell-rogue .nav-link.active{border-left-color:var(--faction-shell-accent)}.faction-shell-sentinel .player-level-mark,.faction-shell-phantom .player-level-mark,.faction-shell-rogue .player-level-mark{border-color:var(--faction-shell-accent);color:var(--faction-shell-accent)}.faction-shell-sentinel .topbar,.faction-shell-phantom .topbar,.faction-shell-rogue .topbar{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--faction-shell-accent) 18%,transparent)}`}</style>
       <aside className={"sidebar " + (open ? "sidebar-open" : "")}>
         <div className="brand">
           <div className="brand-mark"><Shield size={21} /></div>
@@ -43,7 +47,7 @@ export default function AppShell() {
       <div className="main-column">
         <header className="topbar">
           <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation"><Menu size={20} /></button>
-          <div className="breadcrumb"><span>CYBERBREACH</span><b>/</b> SECURITY TECHNOLOGY</div>
+          <div className="breadcrumb"><span>CYBERBREACH</span><b>/</b> {faction ? faction.toUpperCase()+" PROTOCOL" : "SECURITY TECHNOLOGY"}</div>
           <div className="topbar-actions">
             <Link className="player-progress-link" to="/progression" aria-label={"Level " + progress.level + ", " + progress.rank + ", " + progress.totalXp + " XP"}>
               <span className="player-level-mark">LV {progress.level}</span>
