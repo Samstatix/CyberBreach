@@ -20,6 +20,11 @@ describe("account profile validation", () => {
     expect(isValidDisplayName("a".repeat(41))).toBe(false);
   });
 
+  it("trims display names through validation without accepting blank names", () => {
+    expect(isValidDisplayName("  Cyber Learner  ")).toBe(true);
+    expect(isValidDisplayName("  ")).toBe(false);
+  });
+
   it("limits profile bios to 160 characters", () => {
     expect(isValidBio("Learning cybersecurity")).toBe(true);
     expect(isValidBio("a".repeat(161))).toBe(false);

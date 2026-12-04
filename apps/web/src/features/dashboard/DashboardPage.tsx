@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useAuth } from "../auth/AuthProvider";
 import { supabase } from "../../lib/supabase";
+import { usePlayerProgress } from "../progression/progressionService";
 
 const areas = [
   { title: "Cyber Academy", desc: "Understand the idea first. Learn the tools and techniques one small step at a time.", tag: "LEARN", to: "/academy", icon: BookOpen },
@@ -24,6 +25,27 @@ const rogueTiles: Tile[] = [
   { eyebrow: "LEARN BY DOING", title: "Open a practice space", copy: "Experiment with guided simulations and safe, hands-on learning environments.", to: "/labs", icon: Layers3, action: "FIND A LAB" },
   { eyebrow: "FOLLOW CURIOSITY", title: "Explore the frontier", copy: "Investigate AI security, emerging ideas and the wider learner community.", to: "/research", icon: Sparkles, action: "EXPLORE RESEARCH" },
 ];
+
+function LearnerProgressCard({ userId }: { userId?: string }) {
+  const { progress, loading } = usePlayerProgress(userId);
+  return (
+    <section className="learner-progress-card" aria-label="Your learning progress">
+      <div className="learner-progress-heading">
+        <div><span className="eyebrow">YOUR OPERATOR PROFILE</span><h2>{userId ? "Your progress, in one place." : "Start your learning journey."}</h2></div>
+        <Link to={userId ? "/progression" : "/account"}>{userId ? "VIEW FULL PROFILE" : "CREATE FREE ACCOUNT"} <ArrowUpRight size={14}/></Link>
+      </div>
+      <div className="learner-progress-summary">
+        <div><strong>{loading ? "—" : progress.totalXp.toLocaleString()}</strong><span>TOTAL XP</span></div>
+        <div><strong>{loading ? "—" : progress.level}</strong><span>LEVEL</span></div>
+        <div><strong>{loading ? "—" : progress.lessonsCompleted}</strong><span>LESSONS</span></div>
+        <div><strong>{loading ? "—" : progress.challengesSolved}</strong><span>CTF SOLVES</span></div>
+      </div>
+      <div className="learner-progress-track" role="progressbar" aria-label="Progress to next level" aria-valuenow={loading ? 0 : Math.round(progress.levelProgress)} aria-valuemin={0} aria-valuemax={100}><span style={{ width: (loading ? 0 : progress.levelProgress) + "%" }}/></div>
+      <div className="learner-progress-foot"><span>{loading ? "SYNCING PROFILE…" : progress.rank.toUpperCase()}</span><span>{loading ? "" : progress.xpToNextLevel.toLocaleString() + " XP TO NEXT LEVEL"}</span></div>
+      {progress.syncWarning && <p className="learner-progress-warning">{progress.syncWarning}</p>}
+    </section>
+  );
+}
 
 function PhantomDashboard() {
   return <section className="faction-dashboard phantom-dashboard">
@@ -82,8 +104,8 @@ export default function DashboardPage() {
     });
     return () => { alive = false; };
   }, [user?.id]);
-  if (faction === "phantom") return <PhantomDashboard />;
-  if (faction === "rogue") return <RogueDashboard />;
+  if (faction === "phantom") return <><LearnerProgressCard userId={user?.id}/><PhantomDashboard /></>;
+  if (faction === "rogue") return <><LearnerProgressCard userId={user?.id}/><RogueDashboard /></>;
   return (
     <>
       <section className="hero">
@@ -95,6 +117,7 @@ export default function DashboardPage() {
         </div>
         <div className="hero-emblem"><div className="emblem-ring"><ShieldCheck size={58} strokeWidth={1.1} /></div><span>THINK · TEST · LEARN</span></div>
       </section>
+      <LearnerProgressCard userId={user?.id}/>
       <div className="section-heading"><div><span className="eyebrow">YOUR TRAINING ENVIRONMENT</span><h2>Choose your next move</h2></div><span className="section-note">01 / 05 PILLARS</span></div>
       <section className="area-grid">
         {areas.map(({ title, desc, tag, to, icon: Icon }) => (

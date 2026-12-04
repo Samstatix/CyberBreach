@@ -11,7 +11,7 @@ type AuthContextValue = {
   configured: boolean;
   passwordRecovery: boolean;
   signIn: (email: string, password: string) => Promise<string | null>;
-  signUp: (email: string, password: string, username: string) => Promise<SignUpResult>;
+  signUp: (email: string, password: string, username: string, displayName: string) => Promise<SignUpResult>;
   signOut: () => Promise<string | null>;
   requestPasswordReset: (email: string) => Promise<string | null>;
   updatePassword: (password: string) => Promise<string | null>;
@@ -55,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return error?.message ?? null;
   }
 
-  async function signUp(email: string, password: string, username: string): Promise<SignUpResult> {
+  async function signUp(email: string, password: string, username: string, displayName: string): Promise<SignUpResult> {
     if (!supabase) return {
       error: "Account services are not configured yet. Add the Supabase settings to your local environment.",
       confirmationRequired: false,
@@ -63,7 +63,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { username, display_name: username } },
+      options: {
+        data: { username, display_name: displayName },
+        emailRedirectTo: window.location.origin + "/account",
+      },
     });
     return { error: error?.message ?? null, confirmationRequired: !error && !data.session };
   }
