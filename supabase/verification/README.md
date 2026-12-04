@@ -50,3 +50,13 @@ Run `021_company_secure_event_ingestion.sql` after applying migration `202612040
 ## Phase 86 — SIEM integration framework
 
 Run `022_company_siem_integration_framework.sql` after migration `202612040002_company_siem_integration_framework.sql`. Confirm integration profile RLS, browser privilege denial, governance-only management RPCs and service-role-only adapter lookup.
+
+
+## Phase 87 — EDR integration framework
+
+Run `023_company_edr_integration_framework.sql` after migration `202612040003_company_edr_integration_framework.sql`. Confirm EDR profile RLS, browser privilege denial, governance-only profile management and service-role-only adapter lookup.
+
+
+## Phase 87 — EDR integration framework
+
+Run `023_company_edr_integration_framework.sql` after migration `202612040003_company_edr_integration_framework.sql`. Confirm EDR profile RLS, browser privilege denial, governance-only profile management and service-role-only adapter lookup.

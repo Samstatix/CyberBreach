@@ -76,6 +76,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-87-edr-integration-framework
       - phase-86-siem-integration-framework
       - phase-85-secure-event-ingestion
       - phase-62-networking-foundations-lab
@@ -137,9 +138,11 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Validate Supabase Edge Functions
-        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts
+        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts supabase/functions/edr-adapter/index.ts supabase/functions/edr-adapter/normalizers.ts
       - name: Test SIEM vendor normalizers
         run: deno test --no-check supabase/functions/siem-adapter/normalizers_test.ts
+      - name: Test EDR vendor normalizers
+        run: deno test --no-check supabase/functions/edr-adapter/normalizers_test.ts
 
       - name: Type-check the React application
         run: npm run typecheck

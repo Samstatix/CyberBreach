@@ -169,3 +169,12 @@ Future phases should add service delivery case management, client asset authoriz
 - The `siem-adapter` Edge Function reuses Phase 85 HMAC source credentials, verifies replay windows, performs bounded normalization and calls the existing service-role-only ingestion RPC.
 - Optional dotted-path mappings can override canonical event fields. Integration administration requires owner, admin or security lead roles.
 - This is a push integration framework; vendor API polling, vendor-side webhook provisioning and automatic detection/alert correlation are not included.
+
+
+## EDR integration framework (Phase 87)
+
+- `company_workspace_edr_integrations` stores tenant-scoped provider profiles linked to active EDR event sources with composite workspace foreign keys.
+- Defender, CrowdStrike, SentinelOne and Wazuh endpoint records are normalized into the Phase 85 canonical event store.
+- The `edr-adapter` Edge Function reuses HMAC credentials, replay protection, bounded payload normalization, idempotency and service-role-only ingestion.
+- Profile management is limited to workspace owner, admin and security lead roles; direct browser table access is revoked.
+- This phase adds secure push ingestion, not endpoint agent deployment or remote isolation/containment.
