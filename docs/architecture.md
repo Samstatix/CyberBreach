@@ -227,3 +227,11 @@ Future phases should add service delivery case management, client asset authoriz
 - Triggers synchronize intelligence to matching vulnerability findings and calculate an internal priority score while preserving the original CVSS score.
 - Management is governance-role-only; the intelligence table has RLS and no direct browser grants.
 - This phase supports curated intelligence records, not automatic external feed ingestion or scanning.
+
+
+## Attack surface management (Phase 94)
+
+- `company_workspace_attack_surface_exposures` stores tenant-scoped public exposure records with asset links, risk, ownership, evidence and review state.
+- Exposure upserts normalize identifiers and create a P1 SOC review alert for public-facing records scored 90 or higher.
+- Analysts can review and classify exposures; records have RLS and no direct browser grants.
+- The feature is a curated inventory, not a scanner or external-system probing tool.
