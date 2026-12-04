@@ -420,3 +420,8 @@ Company workspaces now have a consolidated security posture dashboard combining 
 ## Phase 100 — Unified CyberBreach Security Operations Platform
 
 The Company Control Plane now includes a unified read-only operations center bringing together incidents, SOC alerts, pending response approvals, policy exceptions, SIEM/EDR adapters, event-source freshness and normalized event intake. Response execution remains separately approval-controlled. Apply migration `202612040016_company_unified_security_operations.sql` and see [Phase 100 documentation](docs/phase-100-unified-security-operations-platform.md).
+
+
+## Phase 101 — Battle Arena and student tooling
+
+CyberBreach now has a battle-arena implementation plan built on its existing Supabase accounts, PostgreSQL profile database, progression ledger, opt-in individual/team leaderboards, community teams and competition events. The battle engine supports invited timed 1v1 duels and 2–8 member team wars, first-side challenge claims, server-verified flags, fixed roster snapshots, independent battle rankings and Supabase Realtime updates. Apply `202612040017_student_battle_arena.sql` and see [Phase 101 documentation](docs/phase-101-battle-arena-and-student-tools.md).
