@@ -14,6 +14,7 @@ const links = [
   { to: "/progression", label: "Progression", icon: Award },
   { to: "/battles", label: "Battle Arena", icon: Swords },
   { to: "/factions", label: "Factions", icon: Orbit },
+  { to: "/hq", label: "Faction HQ", icon: ShieldCheck },
   { to: "/community", label: "Community", icon: Users },
   { to: "/research", label: "AI Security Research", icon: BrainCircuit },
   { to: "/company", label: "Company Workspace", icon: Building2 },
