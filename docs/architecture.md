@@ -211,3 +211,11 @@ Future phases should add service delivery case management, client asset authoriz
 - Analysts can request a run when alert category and severity satisfy the playbook; requests enter a pending-approval queue.
 - Only owner, admin and security lead can create/enable playbooks. Tables are tenant-scoped, RLS-enabled and inaccessible through direct browser grants.
 - This phase does not execute response steps; approval and controlled execution are implemented separately.
+
+
+## SOAR approval and execution (Phase 92)
+
+- `company_workspace_playbook_run_events` stores the tenant-scoped approval and step execution audit trail.
+- A four-eyes rule prevents requesters from approving their own playbook runs; only owner, admin or security lead can review.
+- Only the independent approver can execute an approved immutable snapshot. Execution revalidates the allow-listed steps and applies internal alert assignment/status/note/incident actions transactionally.
+- No arbitrary code, shell, vendor API, webhook or endpoint isolation action is supported.
