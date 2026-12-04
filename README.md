@@ -390,3 +390,8 @@ The vulnerability register now supports workspace-curated CVE intelligence, EPSS
 ## Phase 94 — Attack Surface Management
 
 Company workspaces can maintain a curated inventory of external domains, IPs, URLs, cloud resources, services and certificates, link them to assets, track risk and review remediation. Critical public-facing exposures raise P1 SOC review alerts. This phase does not scan or probe systems. Apply migration `202612040010_company_attack_surface_management.sql` and see [Phase 94 documentation](docs/phase-94-attack-surface-management.md).
+
+
+## Phase 95 — SOC Analytics
+
+Company workspaces now have server-side SOC metrics for open and critical alerts, recent event volume, alert trends, source distribution, top assets and mean time to resolution. Apply migration `202612040011_company_soc_analytics.sql` and see [Phase 95 documentation](docs/phase-95-soc-analytics.md).
