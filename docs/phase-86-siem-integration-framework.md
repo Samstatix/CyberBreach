@@ -34,3 +34,19 @@ Adapters normalize source IDs, event type, severity, title, description, asset i
 
 ## Deployment
 Apply `202612040002_company_siem_integration_framework.sql`, deploy `siem-adapter`, then run `022_company_siem_integration_framework.sql` in staging.
+
+
+## Optional field mapping
+
+A profile can override canonical fields with dotted paths into the provider record. Example mapping JSON:
+
+```json
+{
+  "title": "event.message",
+  "assetTag": "host.name",
+  "externalId": "event.id",
+  "occurredAt": "@timestamp"
+}
+```
+
+Supported keys: `externalId`, `eventType`, `severity`, `title`, `description`, `assetTag`, and `occurredAt`. Paths are evaluated against each provider record, not against the batch wrapper. Unmatched paths leave the normalized default unchanged.
