@@ -278,3 +278,13 @@ Future phases should add service delivery case management, client asset authoriz
 - `get_company_workspace_operations_overview` consolidates incidents, alerts, SOAR approvals, security exceptions, event-source freshness, SIEM/EDR adapters and 24-hour normalized event intake.
 - The authenticated SECURITY DEFINER RPC enforces workspace membership and returns aggregate counts plus bounded high-priority queues.
 - The command center is read-only. SOAR approval/execution remains isolated behind the independent four-eyes workflow; source freshness is a receipt-time signal, not a health guarantee.
+
+
+## Student Battle Arena (Phase 101)
+
+- Supabase Auth and the existing `profiles` table remain the single student identity system; no duplicate account database is introduced.
+- Existing `xp_ledger`, `challenge_solves`, opt-in individual/team leaderboards and community teams are reused.
+- `student_battles`, `student_battle_sides`, `student_battle_participants`, `student_battle_challenges`, `student_battle_attempts` and `student_battle_solves` support invited 1v1 duels and 2–8 person team wars.
+- Battle challenges are claimed once per battle by the first side to submit a verified flag. Global CTF XP is awarded only for a student's first-ever solve; battle score is separate.
+- Team rosters are snapshotted on acceptance. Battle submissions are rate-limited and server-authoritative; public battle rankings respect existing individual/team visibility settings.
+- Supabase Realtime publishes battle state and solve updates. RPC snapshots remain the source of truth.
