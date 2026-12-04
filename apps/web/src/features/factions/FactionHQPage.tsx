@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight, BookOpen, BrainCircuit, Compass, Crosshair, Flag, FlaskConical, Radio, ScanEye, Shield, ShieldCheck, Swords, Trophy, Users } from "lucide-react";
+import { ArrowUpRight, BookOpen, BrainCircuit, Compass, Crosshair, Flag, FlaskConical, Radio, ScanEye, Shield, ShieldCheck, Swords, Trophy, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { usePlayerProgress } from "../progression/progressionService";
@@ -45,8 +45,6 @@ const configs: Record<Faction, FactionConfig> = {
   ],
  },
 };
-
-function SearchIcon({ size = 20 }: { size?: number }) { return <ScanEye size={size} />; }
 
 function formatNumber(value: number | string | null | undefined) {
  return Number(value ?? 0).toLocaleString();
@@ -96,10 +94,7 @@ export default function FactionHQPage() {
  if (!faction || !config) return <section className="section-page hq-page"><div className="eyebrow">CYBERBREACH / ECHO NETWORK</div><h1>Your path begins with a choice.</h1><p className="section-description">ECHO has not found an active faction identity for this season. Choose a path to unlock your dedicated headquarters.</p><div className="hq-empty"><Compass size={30}/><h2>Three paths. One network.</h2><p>Sentinel protects. Phantom tests with permission. Rogue explores independently. Your choice shapes your command centre, not your access to learning.</p><Link className="hq-action" to="/factions">CHOOSE YOUR PATH <ArrowUpRight size={15}/></Link></div></section>;
 
  const isWarFaction = faction !== "rogue";
- const ownFactionRow = status?.factions?.find((row) => row.faction === faction);
- const ownWarRank = warRanks.find((row) => row.faction === faction);
  const personalLeaders = learnerRanks.filter((row) => row.faction === faction);
- const otherName = faction === "sentinel" ? "PHANTOM" : "SENTINEL";
 
  return <section className={"section-page hq-page hq-"+faction} style={{ "--hq-accent": config.color, "--hq-accent-dark": config.accent } as React.CSSProperties}>
   <style>{hqStyles}</style>
