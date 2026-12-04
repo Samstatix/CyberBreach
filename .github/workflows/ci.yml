@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-85-secure-event-ingestion
       - phase-84-soc-alert-management
       - phase-83-vulnerability-remediation
       - phase-82-company-asset-inventory
@@ -133,7 +134,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Validate Supabase Edge Functions
-        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts
+        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts
 
       - name: Type-check the React application
         run: npm run typecheck

@@ -151,3 +151,12 @@ Future phases should add service delivery case management, client asset authoriz
 - Browser access uses authenticated SECURITY DEFINER RPCs only; direct table privileges are revoked and composite foreign keys preserve workspace boundaries.
 - Alert escalation creates a record in the existing incident workflow and links the alert to that incident.
 - Alert source labels may describe manual intake or future SIEM/EDR integration feeds; this phase does not collect telemetry, run agents or inspect network traffic.
+
+
+## Secure event ingestion (Phase 85)
+
+- `company_workspace_event_sources` stores tenant-scoped source metadata and SHA-256 API-key digests; raw credentials are returned only once during creation.
+- `company_workspace_security_events` stores normalised, idempotent events with bounded JSON payloads and composite same-workspace source foreign keys.
+- The `secure-event-ingest` Edge Function verifies HMAC-SHA256 signatures over timestamp-prefixed raw request bodies and rejects stale timestamps before calling the service-role-only ingestion RPC.
+- Source creation and revocation require owner, admin or security lead membership. Event data is not directly accessible through browser table grants.
+- The ingestion layer accepts events; it does not yet evaluate detection rules or create alerts. Those capabilities are planned for later phases.

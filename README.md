@@ -335,3 +335,8 @@ The Company Control Plane now supports tenant-scoped vulnerability findings link
 ## Phase 84 — SOC Alert Management
 
 The Company Control Plane now includes a tenant-scoped SOC alert queue. Analysts can record alerts with source, category, severity, detection rule, description and optional asset association; assign them, track triage status and retain event history. Confirmed alerts can be escalated into the existing incident-management workflow. Auditors are read-only. This phase does not collect endpoint telemetry or inspect network traffic. Apply migration `202612030003_company_soc_alert_management.sql` after Phase 83.
+
+
+## Phase 85 — Secure Event Ingestion
+
+Company workspaces can register trusted SIEM, EDR, cloud and other event sources. The `secure-event-ingest` Supabase Edge Function accepts timestamped HMAC-SHA256 signed JSON events, applies strict request and payload limits, rejects stale requests, and stores tenant-scoped, deduplicated events. API keys are shown once and stored as SHA-256 digests. Source administration is limited to owner, admin and security lead roles. Apply migration `202612040001_company_secure_event_ingestion.sql` and deploy the Edge Function before configuring upstream senders. See [Phase 85 documentation](docs/phase-85-secure-event-ingestion.md).

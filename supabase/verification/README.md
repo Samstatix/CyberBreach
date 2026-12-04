@@ -40,3 +40,8 @@ Run `019_company_vulnerability_remediation.sql` after applying migration `202612
 ## Phase 84 — SOC alert management
 
 Run `020_company_soc_alert_management.sql` after applying migration `202612030003_company_soc_alert_management.sql`. Confirm both tenant-scoped tables have RLS enabled and direct SELECT is unavailable to anon/authenticated roles. Confirm only authenticated users can execute the role-checked RPCs.
+
+
+## Phase 85 — Secure event ingestion
+
+Run `021_company_secure_event_ingestion.sql` after applying migration `202612040001_company_secure_event_ingestion.sql`. Confirm both tenant-scoped tables have RLS enabled and direct SELECT is unavailable to anon/authenticated roles. Confirm event-source administration RPCs are authenticated-only and the ingestion RPC is service-role-only.

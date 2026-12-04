@@ -49,6 +49,7 @@ const CompanyIncidentManagementPage=lazy(()=>import("../features/company/Company
 const CompanyAssetInventoryPage=lazy(()=>import("../features/company/CompanyAssetInventoryPage"));
 const CompanyVulnerabilityPage=lazy(()=>import("../features/company/CompanyVulnerabilityPage"));
 const CompanySocAlertsPage=lazy(()=>import("../features/company/CompanySocAlertsPage"));
+const CompanyEventSourcesPage=lazy(()=>import("../features/company/CompanyEventSourcesPage"));
 const AccountPage=lazy(()=>import("../features/auth/AccountPage"));
 const OperationsPage=lazy(()=>import("../features/operations/OperationsPage"));
 const CommunityPage=lazy(()=>import("../features/community/CommunityPage"));
@@ -69,6 +70,7 @@ export default function App(){
   <Route path="company/assets" element={<CompanyAssetInventoryPage/>}/>
   <Route path="company/vulnerabilities" element={<CompanyVulnerabilityPage/>}/>
   <Route path="company/alerts" element={<CompanySocAlertsPage/>}/>
+  <Route path="company/event-sources" element={<CompanyEventSourcesPage/>}/>
   <Route path="academy" element={<AcademyPage/>}/>
   <Route path="academy/starting-point" element={<LearningPathFinderPage/>}/>
   <Route path="academy/courses/:courseId" element={<AcademyCoursePage/>}/>
