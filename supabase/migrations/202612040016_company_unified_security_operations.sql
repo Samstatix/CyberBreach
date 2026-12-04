@@ -25,8 +25,9 @@ begin
  count(*) filter(where enabled and revoked_at is null and last_received_at<now()-interval '24 hours')::integer,
  count(*) filter(where enabled and revoked_at is null and last_received_at is null)::integer
  into v_sources_active,v_sources_recent,v_sources_stale,v_sources_never from public.company_workspace_event_sources where workspace_id=p_workspace_id;
- select (select count(*)::integer from public.company_workspace_siem_integrations where workspace_id=p_workspace_id and enabled),
-        (select count(*)::integer from public.company_workspace_edr_integrations where workspace_id=p_workspace_id and enabled)
+ select
+  (select count(*)::integer from public.company_workspace_siem_integrations i join public.company_workspace_event_sources s on s.workspace_id=i.workspace_id and s.id=i.source_id where i.workspace_id=p_workspace_id and i.enabled and s.enabled and s.revoked_at is null),
+  (select count(*)::integer from public.company_workspace_edr_integrations i join public.company_workspace_event_sources s on s.workspace_id=i.workspace_id and s.id=i.source_id where i.workspace_id=p_workspace_id and i.enabled and s.enabled and s.revoked_at is null)
  into v_siem_integrations,v_edr_integrations;
  select count(*)::integer into v_events24 from public.company_workspace_security_events where workspace_id=p_workspace_id and received_at>=now()-interval '24 hours';
 
