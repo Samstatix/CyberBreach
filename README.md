@@ -350,3 +350,8 @@ The Company Control Plane now supports push-based SIEM adapters for Splunk HEC, 
 ## Phase 87 — EDR Integration Framework
 
 The Company Control Plane now supports normalized push adapters for Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne and Wazuh endpoint alerts. The framework uses dedicated tenant-scoped EDR profiles and existing Phase 85 signed event sources. Apply migration `202612040003_company_edr_integration_framework.sql`, deploy `edr-adapter`, and see [Phase 87 documentation](docs/phase-87-edr-integration-framework.md). This does not install endpoint agents or perform remote response actions.
+
+
+## Phase 87 — EDR Integration Framework
+
+The Company Control Plane supports normalized push adapters for Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne and Wazuh endpoint alerts. Dedicated tenant-scoped EDR profiles reuse Phase 85 signed event sources. Apply migration `202612040003_company_edr_integration_framework.sql`, deploy `edr-adapter`, and see [Phase 87 documentation](docs/phase-87-edr-integration-framework.md). This does not install endpoint agents or perform remote response actions.
