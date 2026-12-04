@@ -1,33 +1,29 @@
-# Three faction interfaces
+# Phase 103 — Three faction interfaces and dashboards
 
-The existing CyberBreach dark operational interface is retained for **Sentinel**. The three paths share the same application routes, learning content, account, XP, and permission model; faction selection changes the visual interface, not access to learning features.
+## Interface principles
+Each faction has its own visual environment while sharing the same identity, authentication, curriculum, scoring services, labs, CTF, battles, community and permissions. A faction is a presentation and community identity, not an access-control boundary.
 
-## Sentinel — existing defensive command interface
-- Retains the established dark operational shell, left navigation, sticky top bar and dashboard composition.
-- Blue/cyan palette, precise information hierarchy and familiar operational-console styling.
-- Identity: intelligence, defence, forensics and resilience.
-- The original shell is intentionally the baseline rather than a new redesign.
+## Sentinel — established defensive command interface
+- Preserves the existing CyberBreach dashboard and dark blue/cyan operational shell.
+- Focuses on intelligence, defence, forensics, resilience and clear operational information hierarchy.
 
 ## Phantom — offensive operations console
-- Dark charcoal and deep burgundy base with signal red highlights.
-- Sharper, angular controls, compact uppercase navigation and higher-contrast active states.
-- Red-lit cards, command surfaces and tactical operations styling.
-- Identity: ethical offensive security, penetration testing, vulnerability research and adversary simulation.
+- Red and charcoal visual identity with angular surfaces, compact mission labels and a tactical radar motif.
+- Home dashboard includes authorised offensive-security training, recon, validation and battle entry points.
+- Safety note reinforces permission-based practice and responsible disclosure.
 
 ## Rogue — independent exploration workspace
-- Deep ink and violet palette.
-- Floating rounded navigation rail and softer, more open modular surfaces.
-- More spacious card treatment and a less militarized visual language.
-- Identity: independent learning, experimentation and self-directed mastery.
+- Violet visual identity with a softer, open workspace, orbit motif and modular exploration cards.
+- Home dashboard foregrounds self-directed learning, guided labs, AI security research and community discovery.
+- Independence does not remove access to teams, battles or community.
 
-## Shared platform behavior
-- The shell reads the signed-in user's current seasonal faction from the existing get_faction_status RPC.
-- The selected identity applies to the shared shell and all existing platform routes.
-- The same account, Academy, labs, CTF, battles, teams and progression remain available to all three factions.
-- ECHO and guardian art can be refined independently of these shell themes.
-- On mobile, all three interfaces preserve responsive navigation; Rogue's floating rail returns to a full-height drawer.
+## Shared behavior
+- AppShell obtains the signed-in user's faction through get_faction_status and applies the relevant shell identity.
+- DashboardPage uses the same membership status to choose the Sentinel (existing), Phantom or Rogue dashboard.
+- No fabricated player counts, progress statistics or live operation statuses are displayed.
+- Existing Sentinel dashboard markup remains unchanged.
+- Responsive breakpoints collapse mission/exploration cards and hero layouts for smaller screens.
 
-## Implementation
-- apps/web/src/components/layout/AppShell.tsx selects and renders the faction interface.
-- apps/web/src/features/factions/FactionCommandPage.tsx handles path selection and ECHO onboarding.
-- apps/web/src/features/factions/factionSystem.test.ts checks the three interface variants and their selection logic.
+## Validation
+- factionSystem.test.ts checks faction identity, seasonal contribution rules, shell themes and the three dashboard render paths.
+- TypeScript typecheck, application tests, dependency audit and production build run in GitHub Actions.
