@@ -360,3 +360,8 @@ The Company Control Plane supports normalized push adapters for Microsoft Defend
 ## Phase 88 — Detection Rules Engine
 
 New normalized events are evaluated against tenant-defined, allow-listed detection rules. Matching rules automatically create SOC alerts with event context and audit history. Rules support severity, event type, asset, title and description conditions. Apply migration `202612040004_company_detection_rules_engine.sql` and see [Phase 88 documentation](docs/phase-88-detection-rules-engine.md).
+
+
+## Phase 89 — Event Correlation Engine
+
+CyberBreach can correlate repeated events sharing an asset tag, event types, severities and bounded UTC time window. Configurable thresholds and distinct-source requirements generate one SOC alert per rule/asset/window. Apply migration `202612040005_company_event_correlation_engine.sql` and see [Phase 89 documentation](docs/phase-89-event-correlation-engine.md).
