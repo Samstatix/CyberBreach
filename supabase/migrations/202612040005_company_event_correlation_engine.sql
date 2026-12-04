@@ -87,7 +87,7 @@ end; $$;
 
 create or replace function public.evaluate_company_workspace_correlation_rules()
 returns trigger language plpgsql security definer set search_path=public,pg_temp as $$
-declare v_rule public.company_workspace_correlation_rules%rowtype;v_window timestamptz;v_count integer;v_sources integer;v_alert_id uuid;v_key text;v_source public.company_workspace_event_sources%rowtype;v_summary text;
+declare v_rule public.company_workspace_correlation_rules%rowtype;v_window timestamptz;v_count integer;v_sources integer;v_alert_id uuid;v_key text;v_source public.company_workspace_event_sources%rowtype;v_summary text;v_match_inserted boolean;
 begin
  if length(trim(new.asset_tag))=0 then return new;end if;
  select * into v_source from public.company_workspace_event_sources where id=new.source_id and workspace_id=new.workspace_id;
@@ -111,8 +111,9 @@ begin
   insert into public.company_workspace_correlation_matches(workspace_id,rule_id,asset_tag,window_start,alert_id,event_count,source_count)
   values(new.workspace_id,v_rule.id,new.asset_tag,v_window,v_alert_id,v_count,v_sources)
   on conflict(workspace_id,rule_id,asset_tag,window_start) do nothing;
-  if not found then delete from public.company_workspace_alert_events where workspace_id=new.workspace_id and alert_id=v_alert_id;delete from public.company_workspace_alerts where workspace_id=new.workspace_id and id=v_alert_id;end if;
-  if found then
+  v_match_inserted:=found;
+  if not v_match_inserted then delete from public.company_workspace_alert_events where workspace_id=new.workspace_id and alert_id=v_alert_id;delete from public.company_workspace_alerts where workspace_id=new.workspace_id and id=v_alert_id;end if;
+  if v_match_inserted then
    insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
    values(new.workspace_id,v_source.created_by,'correlation.alert_created','alert',v_alert_id::text,jsonb_build_object('rule_id',v_rule.id,'asset_tag',new.asset_tag,'event_count',v_count,'source_count',v_sources));
   end if;
