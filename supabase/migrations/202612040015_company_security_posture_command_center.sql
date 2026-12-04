@@ -29,7 +29,7 @@ begin
  select count(*)::integer into v_correlation from public.company_workspace_correlation_rules where workspace_id=p_workspace_id and enabled;
  select count(*)::integer into v_indicators from public.company_workspace_threat_indicators where workspace_id=p_workspace_id and enabled and (expires_at is null or expires_at>now());
  select count(*)::integer,count(*) filter(where status='implemented')::integer,count(*) filter(where status='partially-implemented')::integer
- into v_controls,v_implemented,v_partial from public.company_workspace_compliance_controls where workspace_id=p_workspace_id;
+ into v_controls,v_implemented,v_partial from public.company_workspace_compliance_controls where workspace_id=p_workspace_id and status<>'not-applicable';
  select count(*) filter(where status='pending_approval')::integer,count(*) filter(where status='approved' and expires_at>now())::integer
  into v_exceptions_pending,v_exceptions_approved from public.company_workspace_security_exceptions where workspace_id=p_workspace_id;
  v_control_pct:=case when v_controls=0 then null else round(100.0*v_implemented/v_controls,1) end;
