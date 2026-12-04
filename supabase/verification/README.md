@@ -90,3 +90,8 @@ Run `028_company_soar_approval_execution.sql` after migration `202612040008_comp
 ## Phase 93 — Vulnerability intelligence
 
 Run `029_company_vulnerability_intelligence.sql` after migration `202612040009_company_vulnerability_intelligence.sql`. Confirm CVE intelligence RLS, browser privilege denial, governance-only write RPCs and trigger-only CVE synchronization.
+
+
+## Phase 94 — Attack surface management
+
+Run `030_company_attack_surface_management.sql` after migration `202612040010_company_attack_surface_management.sql`. Confirm exposure RLS, browser privilege denial and role-checked tenant RPCs.
