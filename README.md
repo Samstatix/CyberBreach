@@ -345,3 +345,8 @@ Company workspaces can register trusted SIEM, EDR, cloud and other event sources
 ## Phase 86 — SIEM Integration Framework
 
 The Company Control Plane now supports push-based SIEM adapters for Splunk HEC, Microsoft Sentinel alert records, Elastic Security ECS documents and Wazuh alerts. Vendor payloads are normalized and forwarded into the Phase 85 tenant-scoped event store. Integration profiles are workspace-scoped and use existing Phase 85 HMAC credentials. Custom field paths can override canonical fields. This phase does not poll vendor APIs or automatically create SOC alerts. Apply migration `202612040002_company_siem_integration_framework.sql`, deploy `siem-adapter`, and see [Phase 86 documentation](docs/phase-86-siem-integration-framework.md).
+
+
+## Phase 87 — EDR Integration Framework
+
+The Company Control Plane now supports normalized push adapters for Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne and Wazuh endpoint alerts. The framework uses dedicated tenant-scoped EDR profiles and existing Phase 85 signed event sources. Apply migration `202612040003_company_edr_integration_framework.sql`, deploy `edr-adapter`, and see [Phase 87 documentation](docs/phase-87-edr-integration-framework.md). This does not install endpoint agents or perform remote response actions.
