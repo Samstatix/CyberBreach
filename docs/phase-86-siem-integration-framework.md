@@ -49,4 +49,4 @@ A profile can override canonical fields with dotted paths into the provider reco
 }
 ```
 
-Supported keys: `externalId`, `eventType`, `severity`, `title`, `description`, `assetTag`, and `occurredAt`. Paths are evaluated against each provider record, not against the batch wrapper. Unmatched paths leave the normalized default unchanged.
+Supported keys: `externalId`, `eventType`, `severity`, `title`, `description`, `assetTag`, and `occurredAt`. Paths are evaluated against each provider record, not against the batch wrapper. Use provider-specific paths such as Splunk `event.message`, Sentinel `properties.AlertDisplayName`, Elastic `_source.message` or Wazuh `alert.full_log`. Unmatched paths leave the normalized default unchanged. Numeric timestamps in seconds are converted to ISO timestamps.
