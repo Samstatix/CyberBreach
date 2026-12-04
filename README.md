@@ -410,3 +410,8 @@ Company workspaces can map controls to ISO 27001, NIST CSF, CIS Controls, SOC 2 
 ## Phase 98 — Security Exception Governance
 
 Company workspaces can request temporary policy exceptions with a justification, compensating controls, risk level and expiry of up to 180 days. A different governance user must approve or reject each request; approved exceptions can be revoked and expired requests are audited. This is a governance workflow, not an automatic policy bypass or compliance attestation. Apply migration `202612040014_company_security_exception_governance.sql` and see [Phase 98 documentation](docs/phase-98-security-exception-governance.md).
+
+
+## Phase 99 — Enterprise Security Command Center
+
+Company workspaces now have a consolidated security posture dashboard combining active assets, vulnerability backlog, overdue remediations, SOC alerts, normalized telemetry, detection coverage, threat indicators, compliance control coverage and security exceptions. A transparent directional index summarizes recorded data; it is not a certification or independent assessment. Apply migration `202612040015_company_security_posture_command_center.sql` and see [Phase 99 documentation](docs/phase-99-enterprise-security-command-center.md).

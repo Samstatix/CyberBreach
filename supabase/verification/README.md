@@ -115,3 +115,8 @@ Run `033_company_compliance_control_mapping.sql` after migration `202612040013_c
 ## Phase 98 — Security exception governance
 
 Run `034_company_security_exception_governance.sql` after migration `202612040014_company_security_exception_governance.sql`. Confirm RLS, direct browser privilege denial, authenticated RPC grants, four-eyes review and bounded expiry.
+
+
+## Phase 99 — Enterprise security command center
+
+Run `035_company_security_posture_command_center.sql` after migration `202612040015_company_security_posture_command_center.sql`. Confirm anonymous execution is denied and authenticated execution is granted; verify workspace membership checks and aggregate-only response.
