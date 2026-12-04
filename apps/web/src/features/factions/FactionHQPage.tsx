@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight, Award, BookOpen, BrainCircuit, Compass, Crosshair, Flag, FlaskConical, Radio, ScanEye, Shield, ShieldCheck, Swords, Target, Trophy, Users, Workflow } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, BrainCircuit, Compass, Crosshair, Flag, FlaskConical, Radio, ScanEye, Shield, ShieldCheck, Swords, Trophy, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { usePlayerProgress } from "../progression/progressionService";
