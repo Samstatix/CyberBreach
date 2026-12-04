@@ -271,3 +271,10 @@ Future phases should add service delivery case management, client asset authoriz
 - `get_company_workspace_security_posture` aggregates workspace assets, vulnerabilities, remediation, SOC alerts, normalized event intake, detection rules, threat indicators, compliance controls and security exceptions server-side.
 - The RPC validates authenticated workspace membership and returns aggregate metrics only; no direct table privileges are granted.
 - The directional posture index is a transparent internal heuristic and is explicitly not a security certification, penetration test or independent assurance result.
+
+
+## Unified security operations platform (Phase 100)
+
+- `get_company_workspace_operations_overview` consolidates incidents, alerts, SOAR approvals, security exceptions, event-source freshness, SIEM/EDR adapters and 24-hour normalized event intake.
+- The authenticated SECURITY DEFINER RPC enforces workspace membership and returns aggregate counts plus bounded high-priority queues.
+- The command center is read-only. SOAR approval/execution remains isolated behind the independent four-eyes workflow; source freshness is a receipt-time signal, not a health guarantee.
