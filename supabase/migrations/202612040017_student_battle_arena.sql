@@ -135,7 +135,7 @@ begin
  select count(*) into v_count from public.challenges where status='published' and slug=any(p_challenge_slugs);
  if v_count<>array_length(p_challenge_slugs,1) then raise exception 'One or more selected challenges are not published' using errcode='22023';end if;
  insert into public.student_battles(mode,created_by,invited_user_id,invited_team_id,duration_minutes)
- values(p_mode,v_user,v_opponent,v_target_team,p_duration_minutes) returning id into v_battle;
+ values(p_mode,v_user,v_opponent,v_target_team,coalesce(p_duration_minutes,15)) returning id into v_battle;
  if p_mode='duel' then
   insert into public.student_battle_sides(battle_id,side_number,participant_type,participant_id,display_name)
   values(v_battle,1,'individual',v_user,v_name) returning id into v_side_one;
@@ -252,7 +252,7 @@ end;$$;
 
 create or replace function public.get_my_student_battles(p_limit integer default 30)
 returns table(battle_id uuid,mode text,status text,created_at timestamptz,started_at timestamptz,ends_at timestamptz,
- side_one_name text,side_two_name text,side_one_score integer,side_two_score integer,my_side smallint,winner_side smallint)
+ side_one_name text,side_two_name text,side_one_score integer,side_two_score integer,my_side smallint,winner_side smallint,created_by uuid,can_respond boolean)
 language plpgsql security definer set search_path=public as $$
 declare v_user uuid:=auth.uid();v_id uuid;
 begin
@@ -263,7 +263,8 @@ begin
  end loop;
  return query
  select b.id,b.mode,b.status,b.created_at,b.started_at,b.ends_at,
-  s1.display_name,s2.display_name,s1.score,s2.score,bp.side_number,b.winner_side
+  s1.display_name,s2.display_name,s1.score,s2.score,bp.side_number,b.winner_side,b.created_by,
+  (b.invited_user_id=v_user or exists(select 1 from public.teams t where t.id=b.invited_team_id and t.owner_id=v_user))
  from public.student_battles b
  left join public.student_battle_sides s1 on s1.battle_id=b.id and s1.side_number=1
  left join public.student_battle_sides s2 on s2.battle_id=b.id and s2.side_number=2
@@ -326,6 +327,17 @@ language sql stable security definer set search_path=public as $$
  select row_number() over(order by wins desc,points desc,draws desc,battles desc)::integer,kind,display_name,username,wins,losses,draws,battles,points
  from combined order by wins desc,points desc,draws desc,battles desc limit least(greatest(coalesce(p_limit,25),1),100);
 $$;
+
+do $ begin
+ if exists(select 1 from pg_publication where pubname='supabase_realtime') then
+  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='student_battles') then
+   alter publication supabase_realtime add table public.student_battles;
+  end if;
+  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='student_battle_solves') then
+   alter publication supabase_realtime add table public.student_battle_solves;
+  end if;
+ end if;
+end $;
 
 revoke all on function public.create_student_battle(text,text,text,text[],integer) from public,anon;
 revoke all on function public.accept_student_battle(uuid) from public,anon;
