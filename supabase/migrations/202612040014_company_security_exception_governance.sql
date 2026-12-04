@@ -63,7 +63,7 @@ begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead','analyst','auditor') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
- update public.company_workspace_security_exceptions set status='expired',updated_at=now() where workspace_id=p_workspace_id and status='approved' and expires_at<=now();
+ with expired as (update public.company_workspace_security_exceptions set status='expired',updated_at=now() where workspace_id=p_workspace_id and status='approved' and expires_at<=now() returning id,exception_key) insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata) select p_workspace_id,v_user,'security_exception.expired','security_exception',id::text,jsonb_build_object('key',exception_key,'reason','expiry_reached') from expired;
  select coalesce(jsonb_agg(jsonb_build_object('id',id,'exception_key',exception_key,'title',title,'policy_reference',policy_reference,'justification',justification,'compensating_controls',compensating_controls,'risk_level',risk_level,'status',status,'requested_by',requested_by,'reviewed_by',reviewed_by,'reviewed_at',reviewed_at,'review_note',review_note,'expires_at',expires_at,'created_at',created_at) order by created_at desc),'[]'::jsonb) into v_result from public.company_workspace_security_exceptions where workspace_id=p_workspace_id;
  return v_result;
 end; $$;
