@@ -95,3 +95,8 @@ Run `029_company_vulnerability_intelligence.sql` after migration `202612040009_c
 ## Phase 94 — Attack surface management
 
 Run `030_company_attack_surface_management.sql` after migration `202612040010_company_attack_surface_management.sql`. Confirm exposure RLS, browser privilege denial and role-checked tenant RPCs.
+
+
+## Phase 95 — SOC analytics
+
+Run `031_company_soc_analytics.sql` after migration `202612040011_company_soc_analytics.sql`. Confirm anonymous execution is denied and authenticated execution remains workspace-role-checked.
