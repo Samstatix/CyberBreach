@@ -7,10 +7,10 @@ begin
  for v_step in select value from jsonb_array_elements(p_steps) loop
   if jsonb_typeof(v_step)<>'object' then return false;end if;
   v_action:=v_step->>'action';
-  if v_action not in ('assign_alert','set_alert_status','add_triage_note','create_incident') then return false;end if;
+  if coalesce(v_action,'') not in ('assign_alert','set_alert_status','add_triage_note','create_incident') then return false;end if;
   if exists(select 1 from jsonb_object_keys(v_step) k where k not in ('action','assignee_id','status','note')) then return false;end if;
   if v_action='assign_alert' and (coalesce(v_step->>'assignee_id','') !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$') then return false;end if;
-  if v_action='set_alert_status' and v_step->>'status' not in ('new','triage','investigating','contained','resolved','false-positive') then return false;end if;
+  if v_action='set_alert_status' and coalesce(v_step->>'status','') not in ('new','triage','investigating','contained','resolved','false-positive') then return false;end if;
   if v_action='add_triage_note' and length(trim(coalesce(v_step->>'note',''))) not between 3 and 1000 then return false;end if;
  end loop;
  return true;
@@ -67,6 +67,7 @@ begin
  if length(v_name) not between 3 and 120 or length(coalesce(p_description,''))>1000 then raise exception 'Invalid playbook name or description' using errcode='22023';end if;
  if p_category not in ('phishing','malware','suspicious-login','data-exfiltration','policy','endpoint','network','cloud','identity','other') or p_minimum_severity not in ('p1','p2','p3','p4') then raise exception 'Invalid playbook trigger category or severity' using errcode='22023';end if;
  if not public.is_valid_company_response_steps(p_steps) then raise exception 'Playbook contains invalid or unsupported response steps' using errcode='22023';end if;
+ if not coalesce(p_requires_approval,true) then raise exception 'Response playbooks must require approval' using errcode='22023';end if;
  if (select count(*) from public.company_workspace_response_playbooks where workspace_id=p_workspace_id)>=50 then raise exception 'Workspace playbook limit reached' using errcode='54000';end if;
  insert into public.company_workspace_response_playbooks(workspace_id,name,description,category,minimum_severity,steps,requires_approval,created_by)
  values(p_workspace_id,v_name,coalesce(p_description,''),p_category,p_minimum_severity,p_steps,coalesce(p_requires_approval,true),v_user) returning id into v_id;
