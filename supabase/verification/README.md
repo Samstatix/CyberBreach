@@ -60,3 +60,8 @@ Run `023_company_edr_integration_framework.sql` after migration `202612040003_co
 ## Phase 87 — EDR integration framework
 
 Run `023_company_edr_integration_framework.sql` after migration `202612040003_company_edr_integration_framework.sql`. Confirm EDR profile RLS, browser privilege denial, governance-only profile management and service-role-only adapter lookup.
+
+
+## Phase 88 — Detection rules engine
+
+Run `024_company_detection_rules_engine.sql` after migration `202612040004_company_detection_rules_engine.sql`. Confirm rules and match tables have RLS and no direct browser SELECT, management RPCs are role-checked, and the evaluator is trigger-only.
