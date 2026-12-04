@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useState} from "react";
 import type {FormEvent} from "react";
-import {ArrowLeft,ArrowRight,Clock3,Flag,RefreshCw,ShieldCheck,Swords,Trophy,Users,Zap,CheckCircle2,LockKeyhole} from "lucide-react";
+import {ArrowLeft,ArrowRight,Clock3,Flag,ShieldCheck,Swords,Users,Zap,CheckCircle2,LockKeyhole} from "lucide-react";
 import {Link} from "react-router-dom";
 import {useAuth} from "../auth/AuthProvider";
 import {supabase} from "../../lib/supabase";
@@ -24,11 +24,11 @@ export default function BattleArenaPage(){
  const loadSnapshot=useCallback(async(id:string)=>{if(!supabase||!id)return;const {data,error}=await supabase.rpc("get_student_battle_snapshot",{p_battle_id:id});if(error){setError(error.message);return;}setSnapshot(data as Snapshot);await loadBattles();},[loadBattles]);
  const loadRankings=useCallback(async()=>{if(!supabase)return;setRankLoading(true);const {data,error}=await supabase.rpc("get_student_battle_leaderboard",{p_mode:rankMode,p_limit:25});if(error)setError(error.message);else setRankings((data||[]) as Rank[]);setRankLoading(false);},[rankMode]);
  useEffect(()=>{void loadChallenges();},[loadChallenges]);useEffect(()=>{void loadBattles();},[loadBattles]);useEffect(()=>{void loadRankings();},[loadRankings]);
- useEffect(()=>{if(!snapshot?.battle_id||snapshot.status!=="active"||!supabase)return;const channel=supabase.channel("student-battle-"+snapshot.battle_id)
+ useEffect(()=>{const client=supabase;if(!snapshot?.battle_id||snapshot.status!=="active"||!client)return;const channel=client.channel("student-battle-"+snapshot.battle_id)
   .on("postgres_changes",{event:"*",schema:"public",table:"student_battle_solves",filter:"battle_id=eq."+snapshot.battle_id},()=>void loadSnapshot(snapshot.battle_id))
   .on("postgres_changes",{event:"UPDATE",schema:"public",table:"student_battles",filter:"id=eq."+snapshot.battle_id},()=>void loadSnapshot(snapshot.battle_id)).subscribe();
   const poll=window.setInterval(()=>void loadSnapshot(snapshot.battle_id),5000);
-  return()=>{window.clearInterval(poll);void supabase.removeChannel(channel);};
+  return()=>{window.clearInterval(poll);void client.removeChannel(channel);};
  },[snapshot?.battle_id,snapshot?.status,loadSnapshot]);
  useEffect(()=>{if(!snapshot?.ends_at||snapshot.status!=="active"){setRemaining("—");return;}const update=()=>setRemaining(timeLeft(snapshot.ends_at));update();const timer=window.setInterval(update,1000);return()=>window.clearInterval(timer);},[snapshot?.ends_at,snapshot?.status]);
  useEffect(()=>{if(snapshot?.challenges?.length)setActiveChallenge(snapshot.challenges.find(ch=>!ch.claimed_by_side)?.slug||snapshot.challenges[0].slug);},[snapshot?.battle_id]);
