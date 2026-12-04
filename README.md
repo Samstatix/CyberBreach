@@ -380,3 +380,8 @@ Company workspaces can create bounded response playbooks using an allow-list of 
 ## Phase 92 — SOAR Approval and Controlled Execution
 
 Response playbook requests now require independent governance approval. The approver alone can execute a revalidated snapshot of allow-listed internal SOC actions in one database transaction. All decisions and step results are auditable. No arbitrary scripts, shell commands or external endpoint actions are executed. Apply migration `202612040008_company_soar_approval_execution.sql` and see [Phase 92 documentation](docs/phase-92-soar-approval-execution.md).
+
+
+## Phase 93 — Vulnerability Intelligence
+
+The vulnerability register now supports workspace-curated CVE intelligence, EPSS scores, KEV flags and automatic risk-priority recalculation. The platform preserves the original CVSS score and calculates a separate explainable triage score. Apply migration `202612040009_company_vulnerability_intelligence.sql` and see [Phase 93 documentation](docs/phase-93-vulnerability-intelligence.md).

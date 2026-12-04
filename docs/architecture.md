@@ -219,3 +219,11 @@ Future phases should add service delivery case management, client asset authoriz
 - A four-eyes rule prevents requesters from approving their own playbook runs; only owner, admin or security lead can review.
 - Only the independent approver can execute an approved immutable snapshot. Execution revalidates the allow-listed steps and applies internal alert assignment/status/note/incident actions transactionally.
 - No arbitrary code, shell, vendor API, webhook or endpoint isolation action is supported.
+
+
+## Vulnerability intelligence (Phase 93)
+
+- `company_workspace_vulnerability_intel` stores workspace CVE metadata, EPSS, KEV status, exploitation flag, source and remediation guidance.
+- Triggers synchronize intelligence to matching vulnerability findings and calculate an internal priority score while preserving the original CVSS score.
+- Management is governance-role-only; the intelligence table has RLS and no direct browser grants.
+- This phase supports curated intelligence records, not automatic external feed ingestion or scanning.

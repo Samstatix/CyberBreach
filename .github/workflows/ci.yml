@@ -76,6 +76,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-93-vulnerability-intelligence
       - phase-92-soar-approval-execution
       - phase-91-soar-playbook-framework
       - phase-90-threat-intelligence-platform

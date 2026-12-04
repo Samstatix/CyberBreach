@@ -85,3 +85,8 @@ Run `027_company_soar_playbook_framework.sql` after migration `202612040007_comp
 ## Phase 92 — SOAR approval and controlled execution
 
 Run `028_company_soar_approval_execution.sql` after migration `202612040008_company_soar_approval_execution.sql`. Confirm run event RLS, browser privilege denial, and four-eyes approval plus approver-only execution RPC controls.
+
+
+## Phase 93 — Vulnerability intelligence
+
+Run `029_company_vulnerability_intelligence.sql` after migration `202612040009_company_vulnerability_intelligence.sql`. Confirm CVE intelligence RLS, browser privilege denial, governance-only write RPCs and trigger-only CVE synchronization.
