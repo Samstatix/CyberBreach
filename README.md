@@ -365,3 +365,8 @@ New normalized events are evaluated against tenant-defined, allow-listed detecti
 ## Phase 89 — Event Correlation Engine
 
 CyberBreach can correlate repeated events sharing an asset tag, event types, severities and bounded UTC time window. Configurable thresholds and distinct-source requirements generate one SOC alert per rule/asset/window. Apply migration `202612040005_company_event_correlation_engine.sql` and see [Phase 89 documentation](docs/phase-89-event-correlation-engine.md).
+
+
+## Phase 90 — Threat Intelligence Platform
+
+Company workspaces can curate IP, domain, URL, email and file-hash indicators. Newly ingested events are enriched using exact matches from supported, explicitly named IOC fields. High-risk, high-confidence matches create SOC alerts. Apply migration `202612040006_company_threat_intelligence.sql` and see [Phase 90 documentation](docs/phase-90-threat-intelligence-platform.md).
