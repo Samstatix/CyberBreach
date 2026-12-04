@@ -8,7 +8,7 @@ type Workspace={id:string;name:string;role:string};
 type Integration={id:string;source_id:string;provider:string;display_name:string;mapping_config:Record<string,string>;enabled:boolean;source_name:string;key_prefix:string;created_at:string};
 type Source={id:string;name:string;source_type:string;key_prefix:string;enabled:boolean};
 type Message={kind:"success"|"error";text:string};
-const providers=[{id:"crowdstrike",name:"CrowdStrike HEC",hint:"event, time, host, sourcetype"},{id:"sentinelone",name:"Microsoft SentinelOne",hint:"SecurityAlert / CommonSecurityLog records"},{id:"defender",name:"Microsoft Defender Security",hint:"ECS documents and hits.hits"},{id:"wazuh",name:"Wazuh",hint:"alert, agent, rule, data, full_log"}];
+const providers=[{id:"crowdstrike",name:"CrowdStrike Falcon",hint:"resources and detection records"},{id:"defender",name:"Microsoft Defender for Endpoint",hint:"alerts and device detail records"},{id:"sentinelone",name:"SentinelOne",hint:"threats and agent detection information"},{id:"wazuh",name:"Wazuh",hint:"endpoint alerts, agent and rule data"}];
 const canManage=(role:string)=>["owner","admin","security_lead"].includes(role);
 export default function CompanyEdrIntegrationsPage(){
  const {user,loading}=useAuth();const [workspaces,setWorkspaces]=useState<Workspace[]>([]);const [workspaceId,setWorkspaceId]=useState("");
