@@ -160,3 +160,12 @@ Future phases should add service delivery case management, client asset authoriz
 - The `secure-event-ingest` Edge Function verifies HMAC-SHA256 signatures over timestamp-prefixed raw request bodies and rejects stale timestamps before calling the service-role-only ingestion RPC.
 - Source creation and revocation require owner, admin or security lead membership. Event data is not directly accessible through browser table grants.
 - The ingestion layer accepts events; it does not yet evaluate detection rules or create alerts. Those capabilities are planned for later phases.
+
+
+## SIEM integration framework (Phase 86)
+
+- `company_workspace_siem_integrations` stores tenant-scoped provider profiles linked to active SIEM event sources through composite workspace foreign keys.
+- Splunk HEC, Microsoft Sentinel, Elastic ECS and Wazuh push payloads are normalized by provider-specific adapters into the Phase 85 canonical security-event schema.
+- The `siem-adapter` Edge Function reuses Phase 85 HMAC source credentials, verifies replay windows, performs bounded normalization and calls the existing service-role-only ingestion RPC.
+- Optional dotted-path mappings can override canonical event fields. Integration administration requires owner, admin or security lead roles.
+- This is a push integration framework; vendor API polling, vendor-side webhook provisioning and automatic detection/alert correlation are not included.

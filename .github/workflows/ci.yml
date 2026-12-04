@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-86-siem-integration-framework
       - phase-85-secure-event-ingestion
       - phase-84-soc-alert-management
       - phase-83-vulnerability-remediation
@@ -75,6 +76,8 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-86-siem-integration-framework
+      - phase-85-secure-event-ingestion
       - phase-62-networking-foundations-lab
       - phase-77-devsecops-supply-chain-security
       - phase-76-cloud-audit-trail-investigation
@@ -134,7 +137,9 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Validate Supabase Edge Functions
-        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts
+        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts
+      - name: Test SIEM vendor normalizers
+        run: deno test --no-check supabase/functions/siem-adapter/normalizers_test.ts
 
       - name: Type-check the React application
         run: npm run typecheck
