@@ -140,7 +140,7 @@ export default function AccountPage() {
   return (
     <section className="section-page account-page">
       <Link className="back-link" to="/"><ArrowLeft size={14}/> BACK TO OVERVIEW</Link>
-      <div className="eyebrow">COLLABCIRCLE / YOUR ACCOUNT</div>
+      <div className="eyebrow">CYBERBREACH / YOUR ACCOUNT</div>
       <h1>Your learning identity.</h1>
       <p className="section-description">Manage your account, profile visibility and learning identity. CyberBreach is free, and public learning content remains available without signing in.</p>
 
@@ -162,6 +162,7 @@ export default function AccountPage() {
           <div className="account-card-icon"><UserRound size={23}/></div>
           <span className="eyebrow">SIGNED IN</span><h2>Welcome back.</h2><p className="account-email">{user.email}</p>
           <div className="account-security-note"><ShieldCheck size={16}/><span>Your identity is managed by Supabase Auth. Challenge scores are recorded by trusted database functions, not by this browser.</span></div>
+          <Link className="secondary-button account-progress-link" to="/progression">VIEW MY LEARNING PROGRESS <CheckCircle2 size={15}/></Link>
 
           <form className="account-form account-profile-form" onSubmit={saveProfile}>
             <span className="eyebrow">PUBLIC PROFILE</span>
