@@ -65,3 +65,8 @@ Run `023_company_edr_integration_framework.sql` after migration `202612040003_co
 ## Phase 88 — Detection rules engine
 
 Run `024_company_detection_rules_engine.sql` after migration `202612040004_company_detection_rules_engine.sql`. Confirm rules and match tables have RLS and no direct browser SELECT, management RPCs are role-checked, and the evaluator is trigger-only.
+
+
+## Phase 89 — Event correlation engine
+
+Run `025_company_event_correlation_engine.sql` after migration `202612040005_company_event_correlation_engine.sql`. Confirm correlation rule and match tables have RLS and no direct browser SELECT, governance-only management RPCs and trigger-only evaluator.
