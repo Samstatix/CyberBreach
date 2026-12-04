@@ -235,3 +235,9 @@ Future phases should add service delivery case management, client asset authoriz
 - Exposure upserts normalize identifiers and create a P1 SOC review alert for public-facing records scored 90 or higher.
 - Analysts can review and classify exposures; records have RLS and no direct browser grants.
 - The feature is a curated inventory, not a scanner or external-system probing tool.
+
+
+## SOC analytics (Phase 95)
+
+- `get_company_workspace_soc_analytics` aggregates tenant-scoped alert and event metrics server-side, including bounded daily trends, source distribution, top assets and mean time to resolution.
+- Access is limited to authorized workspace roles through a SECURITY DEFINER RPC; no direct table grants are introduced.
