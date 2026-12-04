@@ -264,3 +264,10 @@ Future phases should add service delivery case management, client asset authoriz
 - Request, independent review, revoke and list operations are workspace-role-checked authenticated RPCs; direct browser table access is revoked.
 - A four-eyes control prevents the requester from approving their own exception. Approval/rejection/revocation and expiry transitions are recorded in the workspace audit trail.
 - Expiry is capped at 180 days. This workflow records governance decisions and does not automatically disable technical controls or certify compliance.
+
+
+## Enterprise security command center (Phase 99)
+
+- `get_company_workspace_security_posture` aggregates workspace assets, vulnerabilities, remediation, SOC alerts, normalized event intake, detection rules, threat indicators, compliance controls and security exceptions server-side.
+- The RPC validates authenticated workspace membership and returns aggregate metrics only; no direct table privileges are granted.
+- The directional posture index is a transparent internal heuristic and is explicitly not a security certification, penetration test or independent assurance result.
