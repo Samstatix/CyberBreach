@@ -395,3 +395,8 @@ Company workspaces can maintain a curated inventory of external domains, IPs, UR
 ## Phase 95 — SOC Analytics
 
 Company workspaces now have server-side SOC metrics for open and critical alerts, recent event volume, alert trends, source distribution, top assets and mean time to resolution. Apply migration `202612040011_company_soc_analytics.sql` and see [Phase 95 documentation](docs/phase-95-soc-analytics.md).
+
+
+## Phase 96 — Threat Hunting Workbench
+
+Analysts can search normalized security events by text, severity, exact event type, asset tag and bounded time range, with server-side workspace isolation and pagination. Apply migration `202612040012_company_threat_hunting_workbench.sql` and see [Phase 96 documentation](docs/phase-96-threat-hunting-workbench.md).
