@@ -375,3 +375,8 @@ Company workspaces can curate IP, domain, URL, email and file-hash indicators. N
 ## Phase 91 — SOAR Playbook Framework
 
 Company workspaces can create bounded response playbooks using an allow-list of internal SOC actions and request runs against matching alerts. Runs are snapshotted and queued for independent approval; no actions execute automatically in this phase. Apply migration `202612040007_company_soar_playbook_framework.sql` and see [Phase 91 documentation](docs/phase-91-soar-playbook-framework.md).
+
+
+## Phase 92 — SOAR Approval and Controlled Execution
+
+Response playbook requests now require independent governance approval. The approver alone can execute a revalidated snapshot of allow-listed internal SOC actions in one database transaction. All decisions and step results are auditable. No arbitrary scripts, shell commands or external endpoint actions are executed. Apply migration `202612040008_company_soar_approval_execution.sql` and see [Phase 92 documentation](docs/phase-92-soar-approval-execution.md).
