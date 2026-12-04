@@ -100,3 +100,8 @@ Run `030_company_attack_surface_management.sql` after migration `202612040010_co
 ## Phase 95 — SOC analytics
 
 Run `031_company_soc_analytics.sql` after migration `202612040011_company_soc_analytics.sql`. Confirm anonymous execution is denied and authenticated execution remains workspace-role-checked.
+
+
+## Phase 96 — Threat hunting workbench
+
+Run `032_company_threat_hunting_workbench.sql` after migration `202612040012_company_threat_hunting_workbench.sql`. Confirm anonymous execution is denied, authenticated execution is granted, and workspace role/pagination bounds are enforced.
