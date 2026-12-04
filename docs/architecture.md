@@ -256,3 +256,11 @@ Future phases should add service delivery case management, client asset authoriz
 - `company_workspace_compliance_assessments` retains every status transition, assessment note, evidence reference, actor and timestamp.
 - Governance roles manage assessments; analysts and auditors have read access. Tables use RLS and no direct browser grants.
 - The module is an evidence register and does not attest or certify compliance.
+
+
+## Security exception governance (Phase 98)
+
+- `company_workspace_security_exceptions` stores tenant-scoped temporary exceptions with a bounded expiry, policy reference, justification and compensating controls.
+- Request, independent review, revoke and list operations are workspace-role-checked authenticated RPCs; direct browser table access is revoked.
+- A four-eyes control prevents the requester from approving their own exception. Approval/rejection/revocation and expiry transitions are recorded in the workspace audit trail.
+- Expiry is capped at 180 days. This workflow records governance decisions and does not automatically disable technical controls or certify compliance.
