@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
       - phase-85-secure-event-ingestion
       - phase-84-soc-alert-management
