@@ -76,6 +76,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-97-compliance-control-mapping
       - phase-96-threat-hunting-workbench
       - phase-95-soc-analytics
       - phase-94-attack-surface-management

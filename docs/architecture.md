@@ -248,3 +248,11 @@ Future phases should add service delivery case management, client asset authoriz
 - `search_company_workspace_security_events` provides bounded, paginated event search over normalized records.
 - Searches are scoped to the authenticated workspace and allow-listed filters; the RPC enforces 90-day maximum ranges and 100-row maximum pages.
 - This is read-only event hunting; it does not execute endpoint or vendor-side hunts.
+
+
+## Compliance control mapping (Phase 97)
+
+- `company_workspace_compliance_controls` stores framework control mappings, owners, evidence references, status and review dates.
+- `company_workspace_compliance_assessments` retains every status transition, assessment note, evidence reference, actor and timestamp.
+- Governance roles manage assessments; analysts and auditors have read access. Tables use RLS and no direct browser grants.
+- The module is an evidence register and does not attest or certify compliance.

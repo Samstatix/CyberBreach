@@ -400,3 +400,8 @@ Company workspaces now have server-side SOC metrics for open and critical alerts
 ## Phase 96 — Threat Hunting Workbench
 
 Analysts can search normalized security events by text, severity, exact event type, asset tag and bounded time range, with server-side workspace isolation and pagination. Apply migration `202612040012_company_threat_hunting_workbench.sql` and see [Phase 96 documentation](docs/phase-96-threat-hunting-workbench.md).
+
+
+## Phase 97 — Compliance Control Mapping
+
+Company workspaces can map controls to ISO 27001, NIST CSF, CIS Controls, SOC 2 and PCI DSS, assign owners, attach evidence references and retain assessment history. This is a control register, not a compliance certification. Apply migration `202612040013_company_compliance_control_mapping.sql` and see [Phase 97 documentation](docs/phase-97-compliance-control-mapping.md).
