@@ -1,4 +1,5 @@
 -- CyberBreach Phase 92: four-eyes approval and constrained internal playbook execution.
+-- No external vendor calls, endpoint isolation, shell execution or arbitrary external actions are supported.
 create table if not exists public.company_workspace_playbook_run_events (
  id bigint generated always as identity primary key,
  workspace_id uuid not null references public.company_workspaces(id) on delete cascade,
