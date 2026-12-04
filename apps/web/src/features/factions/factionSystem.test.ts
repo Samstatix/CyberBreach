@@ -1,6 +1,6 @@
 import {describe,expect,it} from "vitest";import {readFileSync} from "node:fs";import {fileURLToPath} from "node:url";
 const sql=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612040019_faction_paths_and_echo.sql",import.meta.url)),"utf8").toLowerCase();
-const page=readFileSync(fileURLToPath(new URL("./FactionCommandPage.tsx",import.meta.url)),"utf8");
+const page=readFileSync(fileURLToPath(new URL("./FactionCommandPage.tsx",import.meta.url)),"utf8").toLowerCase();
 const shell=readFileSync(fileURLToPath(new URL("../../components/layout/AppShell.tsx",import.meta.url)),"utf8");
 describe("Phase 102 faction and ECHO system",()=>{
  it("supports Sentinel, Phantom and Rogue as the three paths",()=>{for(const f of ["sentinel","phantom","rogue"])expect(sql).toContain("'"+f+"'");for(const f of ["sentinel","phantom","rogue"])expect(page).toContain(f);});
