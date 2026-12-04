@@ -120,3 +120,8 @@ Run `034_company_security_exception_governance.sql` after migration `20261204001
 ## Phase 99 — Enterprise security command center
 
 Run `035_company_security_posture_command_center.sql` after migration `202612040015_company_security_posture_command_center.sql`. Confirm anonymous execution is denied and authenticated execution is granted; verify workspace membership checks and aggregate-only response.
+
+
+## Phase 100 — Unified Security Operations Platform
+
+Run `036_company_unified_security_operations.sql` after migration `202612040016_company_unified_security_operations.sql`. Confirm anonymous execution is denied, authenticated execution is granted and workspace membership checks and bounded queue results are enforced.
