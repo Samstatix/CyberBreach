@@ -79,7 +79,7 @@ begin
   'factions',(select coalesce(jsonb_agg(jsonb_build_object('faction',f.faction,'members',f.members,'score',f.score,'multiplier',f.multiplier) order by f.faction),'[]'::jsonb) from (
    select m.faction,count(distinct m.user_id)::integer members,coalesce(sum(c.awarded_points),0)::bigint score,
     case when count(distinct m.user_id)=0 then 1.00
-     else least(1.25,1.00+greatest(0, (select count(*) from public.faction_memberships allm where allm.season_id=v_season.id and allm.faction<>m.faction)-count(distinct m.user_id))::numeric/greatest(1,(select count(*) from public.faction_memberships allm where allm.season_id=v_season.id and allm.faction<>m.faction))*0.25) end multiplier
+     else least(1.25,1.00+greatest(0, (select count(*) from public.faction_memberships allm where allm.season_id=v_season.id and allm.faction in ('sentinel','phantom') and allm.faction<>m.faction)-count(distinct m.user_id))::numeric/greatest(1,(select count(*) from public.faction_memberships allm where allm.season_id=v_season.id and allm.faction<>m.faction))*0.25) end multiplier
    from public.faction_memberships m left join public.faction_contributions c on c.season_id=m.season_id and c.user_id=m.user_id
    where m.season_id=v_season.id group by m.faction
   ) f)
@@ -135,3 +135,24 @@ grant execute on function public.get_faction_status() to authenticated;
 grant execute on function public.get_faction_leaderboard(integer) to anon,authenticated;
 
 comment on table public.faction_contributions is 'Append-only seasonal faction contribution ledger; underdog multiplier is snapshotted per earning event and contributes to the member seasonal faction rank.';
+
+create or replace function public.get_faction_personal_leaderboard(p_limit integer default 50)
+returns table(position integer,username text,display_name text,faction text,base_points bigint,bonus_points bigint,seasonal_points bigint)
+language sql stable security definer set search_path=public as $$
+ with current_season as(select id from public.faction_seasons where status='active' and now()<ends_at order by season_number desc limit 1),
+ totals as(
+  select c.user_id,c.faction,sum(c.base_points)::bigint base_points,
+   sum(c.awarded_points-c.base_points)::bigint bonus_points,sum(c.awarded_points)::bigint seasonal_points
+  from public.faction_contributions c join current_season s on s.id=c.season_id
+  group by c.user_id,c.faction
+ )
+ select row_number() over(order by t.seasonal_points desc,t.base_points desc)::integer,
+  p.username,p.display_name,t.faction,t.base_points,t.bonus_points,t.seasonal_points
+ from totals t join public.profiles p on p.id=t.user_id
+ where p.show_on_leaderboard=true
+ order by t.seasonal_points desc,t.base_points desc
+ limit least(greatest(coalesce(p_limit,50),1),100);
+$$;
+revoke all on function public.get_faction_personal_leaderboard(integer) from public;
+grant execute on function public.get_faction_personal_leaderboard(integer) to anon,authenticated;
+comment on function public.get_faction_personal_leaderboard(integer) is 'Seasonal personal faction contribution rank, including underdog bonus points; separate from permanent raw learning XP.';
