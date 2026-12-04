@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-99-enterprise-security-command-center
       - phase-86-siem-integration-framework
       - phase-85-secure-event-ingestion
       - phase-84-soc-alert-management
