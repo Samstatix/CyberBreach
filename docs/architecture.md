@@ -178,3 +178,12 @@ Future phases should add service delivery case management, client asset authoriz
 - The `edr-adapter` Edge Function reuses HMAC credentials, replay protection, bounded payload normalization, idempotency and service-role-only ingestion.
 - Profile management is limited to workspace owner, admin and security lead roles; direct browser table access is revoked.
 - This phase adds secure push ingestion, not endpoint agent deployment or remote isolation/containment.
+
+
+## Detection rules engine (Phase 88)
+
+- `company_workspace_detection_rules` stores tenant-defined, bounded JSON condition sets; `company_workspace_detection_matches` records rule/event/alert relationships.
+- An after-insert trigger evaluates new canonical security events against enabled rules in the same workspace and automatically creates SOC alerts for matches.
+- The condition DSL is allow-listed and bounded; it does not execute SQL, regular expressions, scripts or arbitrary expressions.
+- Rule management uses authenticated governance-role RPCs. Rule and match tables have RLS and no direct browser grants.
+- This is deterministic single-event detection; cross-event correlation and automated response are separate capabilities.
