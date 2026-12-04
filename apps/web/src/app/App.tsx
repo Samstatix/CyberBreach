@@ -70,6 +70,7 @@ const CommunityPage=lazy(()=>import("../features/community/CommunityPage"));
 const CommunityEventsPage=lazy(()=>import("../features/community/CommunityEventsPage"));
 const ResearchPage=lazy(()=>import("../features/research/ResearchPage"));
 const ProgressionPage=lazy(()=>import("../features/progression/ProgressionPage"));
+const BattleArenaPage=lazy(()=>import("../features/battles/BattleArenaPage"));
 
 function PageLoading(){return <section className="section-page"><div className="eyebrow">CYBERBREACH</div><p>Loading this learning area…</p></section>;}
 
@@ -140,6 +141,7 @@ export default function App(){
   <Route path="labs/security-automation" element={<SecurityAutomationPage/>}/>
   <Route path="labs/workbench" element={<LabWorkbenchPage/>}/>
   <Route path="progression" element={<ProgressionPage/>}/>
+  <Route path="battles" element={<BattleArenaPage/>}/>
   <Route path="community" element={<CommunityPage/>}/>
   <Route path="community/events" element={<CommunityEventsPage/>}/>
   <Route path="research" element={<ResearchPage/>}/>
