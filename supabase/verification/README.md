@@ -75,3 +75,8 @@ Run `025_company_event_correlation_engine.sql` after migration `202612040005_com
 ## Phase 90 — Threat intelligence
 
 Run `026_company_threat_intelligence.sql` after migration `202612040006_company_threat_intelligence.sql`. Confirm indicator and match tables have RLS and no direct browser SELECT, management RPCs are role-checked, and enrichment is trigger-only.
+
+
+## Phase 91 — SOAR playbook framework
+
+Run `027_company_soar_playbook_framework.sql` after migration `202612040007_company_soar_playbook_framework.sql`. Confirm playbook and run tables have RLS and no direct browser SELECT, governance-only playbook management, and run requests remain pending approval.

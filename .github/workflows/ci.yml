@@ -76,6 +76,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-91-soar-playbook-framework
       - phase-90-threat-intelligence-platform
       - phase-89-event-correlation-engine
       - phase-88-detection-rules-engine

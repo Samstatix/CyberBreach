@@ -370,3 +370,8 @@ CyberBreach can correlate repeated events sharing an asset tag, event types, sev
 ## Phase 90 — Threat Intelligence Platform
 
 Company workspaces can curate IP, domain, URL, email and file-hash indicators. Newly ingested events are enriched using exact matches from supported, explicitly named IOC fields. High-risk, high-confidence matches create SOC alerts. Apply migration `202612040006_company_threat_intelligence.sql` and see [Phase 90 documentation](docs/phase-90-threat-intelligence-platform.md).
+
+
+## Phase 91 — SOAR Playbook Framework
+
+Company workspaces can create bounded response playbooks using an allow-list of internal SOC actions and request runs against matching alerts. Runs are snapshotted and queued for independent approval; no actions execute automatically in this phase. Apply migration `202612040007_company_soar_playbook_framework.sql` and see [Phase 91 documentation](docs/phase-91-soar-playbook-framework.md).
