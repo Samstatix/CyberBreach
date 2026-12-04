@@ -203,3 +203,11 @@ Future phases should add service delivery case management, client asset authoriz
 - An after-insert trigger extracts values only from an allow-list of named event fields, performs exact normalized matching in the same workspace and creates SOC alerts only above configured confidence/risk thresholds.
 - IOC management is governance-role-only; indicator and match tables have RLS and no direct browser grants.
 - Feed polling, remote lookups, sandboxing and actor attribution are not part of this phase.
+
+
+## SOAR playbook framework (Phase 91)
+
+- `company_workspace_response_playbooks` stores bounded, allow-listed internal response steps; `company_workspace_playbook_runs` stores immutable playbook snapshots linked to same-workspace alerts.
+- Analysts can request a run when alert category and severity satisfy the playbook; requests enter a pending-approval queue.
+- Only owner, admin and security lead can create/enable playbooks. Tables are tenant-scoped, RLS-enabled and inaccessible through direct browser grants.
+- This phase does not execute response steps; approval and controlled execution are implemented separately.
