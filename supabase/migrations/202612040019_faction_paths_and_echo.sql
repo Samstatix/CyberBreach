@@ -53,7 +53,7 @@ returns jsonb language plpgsql security definer set search_path=public as $$
 declare v_user uuid:=auth.uid();v_season public.faction_seasons%rowtype;v_existing public.faction_memberships%rowtype;v_counts jsonb;
 begin
  if v_user is null then raise exception 'Sign in to choose a path' using errcode='28000';end if;
- if p_faction not in ('sentinel','phantom','rogue') then raise exception 'Choose Sentinel, Phantom or Rogue' using errcode='22023';end if;
+ if p_faction is null or p_faction not in ('sentinel','phantom','rogue') then raise exception 'Choose Sentinel, Phantom or Rogue' using errcode='22023';end if;
  select * into v_season from public.faction_seasons where status='active' and now()<ends_at order by season_number desc limit 1;
  if not found then raise exception 'Faction enrollment is between seasons. Please return when the next season opens.' using errcode='P0001';end if;
  select * into v_existing from public.faction_memberships where season_id=v_season.id and user_id=v_user for update;
@@ -119,8 +119,8 @@ create trigger xp_ledger_faction_contribution after insert on public.xp_ledger f
 create or replace function public.get_faction_leaderboard(p_limit integer default 50)
 returns table(position integer,faction text,members bigint,base_score bigint,bonus_score bigint,total_score bigint)
 language sql stable security definer set search_path=public as $$
- with counts as(select faction,count(*)::bigint members from public.faction_memberships m join public.faction_seasons s on s.id=m.season_id where s.status='active' group by faction),
- scores as(select faction,coalesce(sum(base_points),0)::bigint base_score,coalesce(sum(awarded_points-base_points),0)::bigint bonus_score,coalesce(sum(awarded_points),0)::bigint total_score from public.faction_contributions c join public.faction_seasons s on s.id=c.season_id where s.status='active' group by faction),
+ with counts as(select faction,count(*)::bigint members from public.faction_memberships m join public.faction_seasons s on s.id=m.season_id where s.status='active' and s.ends_at>now() group by faction),
+ scores as(select faction,coalesce(sum(base_points),0)::bigint base_score,coalesce(sum(awarded_points-base_points),0)::bigint bonus_score,coalesce(sum(awarded_points),0)::bigint total_score from public.faction_contributions c join public.faction_seasons s on s.id=c.season_id where s.status='active' and s.ends_at>now() group by faction),
  combined as(select c.faction,c.members,coalesce(s.base_score,0) base_score,coalesce(s.bonus_score,0) bonus_score,coalesce(s.total_score,0) total_score from counts c left join scores s using(faction) where c.faction in ('sentinel','phantom'))
  select row_number() over(order by total_score desc)::integer,faction,members,base_score,bonus_score,total_score from combined order by total_score desc limit least(greatest(coalesce(p_limit,50),1),100);
 $$;
