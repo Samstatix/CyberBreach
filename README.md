@@ -405,3 +405,8 @@ Analysts can search normalized security events by text, severity, exact event ty
 ## Phase 97 — Compliance Control Mapping
 
 Company workspaces can map controls to ISO 27001, NIST CSF, CIS Controls, SOC 2 and PCI DSS, assign owners, attach evidence references and retain assessment history. This is a control register, not a compliance certification. Apply migration `202612040013_company_compliance_control_mapping.sql` and see [Phase 97 documentation](docs/phase-97-compliance-control-mapping.md).
+
+
+## Phase 98 — Security Exception Governance
+
+Company workspaces can request temporary policy exceptions with a justification, compensating controls, risk level and expiry of up to 180 days. A different governance user must approve or reject each request; approved exceptions can be revoked and expired requests are audited. This is a governance workflow, not an automatic policy bypass or compliance attestation. Apply migration `202612040014_company_security_exception_governance.sql` and see [Phase 98 documentation](docs/phase-98-security-exception-governance.md).
