@@ -20,7 +20,7 @@ const configs: Record<Faction, FactionConfig> = {
   operations: [
    { code: "S-01 / INCIDENT RESPONSE", title: "Incident response", description: "Triage a simulated incident, build a timeline and decide what should happen next.", to: "/labs/incident-response", label: "OPEN RESPONSE CENTRE", icon: ShieldCheck },
    { code: "S-02 / THREAT HUNTING", title: "Threat hunting", description: "Follow indicators, test hypotheses and investigate suspicious activity in controlled datasets.", to: "/labs/threat-hunting", label: "START HUNTING", icon: ScanEye },
-   { code: "S-03 / DIGITAL FORENSICS", title: "Digital forensics", description: "Examine fictional evidence and practise a defensible investigation workflow.", to: "/labs/digital-forensics", label: "EXAMINE EVIDENCE", icon: SearchIcon },
+   { code: "S-03 / DIGITAL FORENSICS", title: "Digital forensics", description: "Examine fictional evidence and practise a defensible investigation workflow.", to: "/labs/digital-forensics", label: "EXAMINE EVIDENCE", icon: ScanEye },
    { code: "S-04 / RESILIENCE", title: "Security foundations", description: "Build the network, operating-system and identity knowledge behind strong defence.", to: "/academy", label: "OPEN ACADEMY", icon: BookOpen },
   ],
  },
