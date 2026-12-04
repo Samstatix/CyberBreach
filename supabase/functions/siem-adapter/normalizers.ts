@@ -5,7 +5,7 @@ const str=(...values:unknown[]):string=>{for(const v of values)if(typeof v==="st
 const num=(v:unknown):number=>typeof v==="number"?v:Number(v);
 const severity=(v:unknown):NormalizedEvent["severity"]=>{const s=String(v??"").toLowerCase();if(["critical","fatal","p1","high","error"].includes(s)||num(v)>=12)return "p1";if(["p2","medium","moderate","warning"].includes(s)||num(v)>=8)return "p2";if(["p3","low"].includes(s)||num(v)>=4)return "p3";if(["p4","informational","info","notice"].includes(s)||num(v)>0)return "p4";return "informational";};
 const iso=(v:unknown):string=>{if(typeof v==="number"&&Number.isFinite(v))return new Date(v<1e12?v*1000:v).toISOString();const d=new Date(String(v??""));return Number.isFinite(d.getTime())?d.toISOString():new Date().toISOString();};
-const bounded=(v:unknown)=>{const value=obj(v);return JSON.parse(JSON.stringify(value)) as Record<string,unknown>;};
+const bounded=(v:unknown)=>{const value=obj(v);const serialized=JSON.stringify(value);if(new TextEncoder().encode(serialized).length<=11000)return JSON.parse(serialized) as Record<string,unknown>;return {truncated:true,original_bytes:new TextEncoder().encode(serialized).length,preview:serialized.slice(0,9000)};};
 function common(id:string,type:string,sev:unknown,title:string,description:string,asset:string,time:unknown,raw:Record<string,unknown>):NormalizedEvent{
  return {externalId:id.slice(0,160),eventType:(type||"security_event").slice(0,100),severity:severity(sev),title:(title||"Security event").slice(0,200),description:description.slice(0,3000),assetTag:asset.slice(0,100),occurredAt:iso(time),payload:bounded(raw)};
 }
