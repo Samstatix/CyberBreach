@@ -385,3 +385,8 @@ Response playbook requests now require independent governance approval. The appr
 ## Phase 93 — Vulnerability Intelligence
 
 The vulnerability register now supports workspace-curated CVE intelligence, EPSS scores, KEV flags and automatic risk-priority recalculation. The platform preserves the original CVSS score and calculates a separate explainable triage score. Apply migration `202612040009_company_vulnerability_intelligence.sql` and see [Phase 93 documentation](docs/phase-93-vulnerability-intelligence.md).
+
+
+## Phase 94 — Attack Surface Management
+
+Company workspaces can maintain a curated inventory of external domains, IPs, URLs, cloud resources, services and certificates, link them to assets, track risk and review remediation. Critical public-facing exposures raise P1 SOC review alerts. This phase does not scan or probe systems. Apply migration `202612040010_company_attack_surface_management.sql` and see [Phase 94 documentation](docs/phase-94-attack-surface-management.md).
