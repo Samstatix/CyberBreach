@@ -6,23 +6,22 @@ import {useAuth} from "../auth/AuthProvider";
 import {supabase} from "../../lib/supabase";
 type Workspace={id:string;name:string;role:string};
 type Integration={id:string;source_id:string;provider:string;display_name:string;mapping_config:Record<string,string>;enabled:boolean;source_name:string;key_prefix:string;created_at:string};
-type Source={id:string;name:string;source_type:string;key_prefix:string;enabled:boolean};
 type Message={kind:"success"|"error";text:string};
 const providers=[{id:"splunk",name:"Splunk HEC",hint:"event, time, host, sourcetype"},{id:"sentinel",name:"Microsoft Sentinel",hint:"SecurityAlert / CommonSecurityLog records"},{id:"elastic",name:"Elastic Security",hint:"ECS documents and hits.hits"},{id:"wazuh",name:"Wazuh",hint:"alert, agent, rule, data, full_log"}];
 const canManage=(role:string)=>["owner","admin","security_lead"].includes(role);
 export default function CompanySiemIntegrationsPage(){
  const {user,loading}=useAuth();const [workspaces,setWorkspaces]=useState<Workspace[]>([]);const [workspaceId,setWorkspaceId]=useState("");
- const [integrations,setIntegrations]=useState<Integration[]>([]);const [sources,setSources]=useState<Source[]>([]);
+ const [integrations,setIntegrations]=useState<Integration[]>([]);
  const [provider,setProvider]=useState("splunk");const [name,setName]=useState("Splunk Security");const [mappingText,setMappingText]=useState("{}");
  const [issuedKey,setIssuedKey]=useState("");const [busy,setBusy]=useState(false);const [message,setMessage]=useState<Message|null>(null);
  const workspace=workspaces.find(w=>w.id===workspaceId)||workspaces[0];
  const endpoint=(import.meta.env.VITE_SUPABASE_URL||"").replace(/\/$/,"")+"/functions/v1/siem-adapter";
  const loadWorkspaces=useCallback(async()=>{if(!supabase||!user)return;const {data,error}=await supabase.rpc("get_my_company_workspaces");if(error){setMessage({kind:"error",text:error.message});return;}const rows=(data||[]) as Workspace[];setWorkspaces(rows);setWorkspaceId(cur=>rows.some(w=>w.id===cur)?cur:rows[0]?.id||"");},[user]);
- const load=useCallback(async()=>{if(!supabase||!workspace)return;const [a,b]=await Promise.all([supabase.rpc("get_company_workspace_siem_integrations",{p_workspace_id:workspace.id}),supabase.rpc("get_company_workspace_event_sources",{p_workspace_id:workspace.id})]);if(a.error){setMessage({kind:"error",text:a.error.message});return;}if(b.error){setMessage({kind:"error",text:b.error.message});return;}setIntegrations((a.data||[]) as Integration[]);setSources(((b.data||[]) as Source[]).filter(s=>s.source_type==="siem"&&s.enabled));},[workspace]);
+ const load=useCallback(async()=>{if(!supabase||!workspace)return;const {data,error}=await supabase.rpc("get_company_workspace_siem_integrations",{p_workspace_id:workspace.id});if(error){setMessage({kind:"error",text:error.message});return;}setIntegrations((data||[]) as Integration[]);},[workspace]);
  useEffect(()=>{void loadWorkspaces();},[loadWorkspaces]);useEffect(()=>{void load();},[load]);
  async function create(e:FormEvent){e.preventDefault();if(!supabase||!workspace)return;let mapping:Record<string,string>;try{mapping=JSON.parse(mappingText);if(!mapping||Array.isArray(mapping)||typeof mapping!=="object"||Object.values(mapping).some(v=>typeof v!=="string"))throw new Error("Mapping must be a JSON object containing string paths.");}catch(err){setMessage({kind:"error",text:err instanceof Error?err.message:"Invalid mapping JSON"});return;}
  setBusy(true);setMessage(null);setIssuedKey("");const {data:sourceData,error:sourceError}=await supabase.rpc("create_company_workspace_event_source",{p_workspace_id:workspace.id,p_name:name.trim(),p_source_type:"siem"});if(sourceError){setBusy(false);setMessage({kind:"error",text:sourceError.message});return;}
- const {data,error}=await supabase.rpc("create_company_workspace_siem_integration",{p_workspace_id:workspace.id,p_source_id:sourceData.id,p_provider:provider,p_display_name:name.trim(),p_mapping_config:mapping});setBusy(false);
+ const {error}=await supabase.rpc("create_company_workspace_siem_integration",{p_workspace_id:workspace.id,p_source_id:sourceData.id,p_provider:provider,p_display_name:name.trim(),p_mapping_config:mapping});setBusy(false);
  if(error){setIssuedKey(sourceData.api_key||"");setMessage({kind:"error",text:"The SIEM source was created, but its adapter profile failed: "+error.message+". The displayed key belongs to that source; you can retry profile setup or revoke it."});await load();return;}
  setIssuedKey(sourceData.api_key||"");setMessage({kind:"success",text:"SIEM integration created. Copy its API key now; it cannot be displayed again."});await load();}
  async function disable(id:string){if(!supabase||!workspace)return;setBusy(true);const {error}=await supabase.rpc("disable_company_workspace_siem_integration",{p_workspace_id:workspace.id,p_integration_id:id});setBusy(false);if(error){setMessage({kind:"error",text:error.message});return;}setMessage({kind:"success",text:"SIEM adapter disabled. Revoke its event source as well to invalidate its API key."});await load();}
