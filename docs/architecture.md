@@ -187,3 +187,11 @@ Future phases should add service delivery case management, client asset authoriz
 - The condition DSL is allow-listed and bounded; it does not execute SQL, regular expressions, scripts or arbitrary expressions.
 - Rule management uses authenticated governance-role RPCs. Rule and match tables have RLS and no direct browser grants.
 - This is deterministic single-event detection; cross-event correlation and automated response are separate capabilities.
+
+
+## Event correlation engine (Phase 89)
+
+- Tenant-scoped correlation rules define event types, severity filters, minimum event count, fixed UTC time window and minimum distinct source count.
+- New events trigger same-workspace, same-asset correlation. A unique rule/asset/window key ensures one alert per correlated bucket.
+- Correlation matches retain the alert, event threshold and source-diversity evidence. Management is governance-role-only and tables have RLS with no direct browser grants.
+- This is bounded fixed-window correlation, not a sliding-window stream processor or graph analytics engine.
