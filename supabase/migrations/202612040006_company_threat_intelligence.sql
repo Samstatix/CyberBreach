@@ -29,7 +29,7 @@ create table if not exists public.company_workspace_threat_matches (
  matched_at timestamptz not null default now(),
  unique(workspace_id,indicator_id,event_id),
  foreign key(workspace_id,indicator_id) references public.company_workspace_threat_indicators(workspace_id,id) on delete cascade,
- foreign key(workspace_id,alert_id) references public.company_workspace_alerts(workspace_id,id) on delete set null
+ foreign key(workspace_id,alert_id) references public.company_workspace_alerts(workspace_id,id)
 );
 create index if not exists company_workspace_threat_matches_recent_idx on public.company_workspace_threat_matches(workspace_id,matched_at desc);
 alter table public.company_workspace_threat_indicators enable row level security;
