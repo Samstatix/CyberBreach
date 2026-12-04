@@ -110,3 +110,8 @@ Run `032_company_threat_hunting_workbench.sql` after migration `202612040012_com
 ## Phase 97 — Compliance control mapping
 
 Run `033_company_compliance_control_mapping.sql` after migration `202612040013_company_compliance_control_mapping.sql`. Confirm control and assessment RLS, browser privilege denial and governance-only write RPCs.
+
+
+## Phase 98 — Security exception governance
+
+Run `034_company_security_exception_governance.sql` after migration `202612040014_company_security_exception_governance.sql`. Confirm RLS, direct browser privilege denial, authenticated RPC grants, four-eyes review and bounded expiry.
