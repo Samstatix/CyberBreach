@@ -18,7 +18,7 @@ revoke all on public.company_workspace_attack_surface_exposures from public,anon
 create or replace function public.upsert_company_workspace_attack_surface_exposure(
  p_workspace_id uuid,p_asset_id uuid,p_exposure_type text,p_exposure_value text,p_service_name text,p_port integer,p_public_facing boolean,p_risk_score integer,p_discovery_source text,p_evidence_reference text,p_notes text,p_owner_id uuid default null
 ) returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
-declare v_user uuid:=auth.uid();v_role text;v_value text:=trim(coalesce(p_exposure_value,''));v_norm text;v_id uuid;
+declare v_user uuid:=auth.uid();v_role text;v_value text:=trim(coalesce(p_exposure_value,''));v_norm text;v_id uuid;v_inserted boolean;v_previous integer;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
@@ -29,6 +29,7 @@ begin
  if p_asset_id is not null and not exists(select 1 from public.company_workspace_assets where workspace_id=p_workspace_id and id=p_asset_id) then raise exception 'Asset does not belong to this workspace' using errcode='22023';end if;
  if p_owner_id is not null and not exists(select 1 from public.company_workspace_members where workspace_id=p_workspace_id and user_id=p_owner_id) then raise exception 'Exposure owner must be a current workspace member' using errcode='22023';end if;
  v_norm:=lower(rtrim(v_value,'.'));
+ select risk_score into v_previous from public.company_workspace_attack_surface_exposures where workspace_id=p_workspace_id and exposure_type=p_exposure_type and normalized_value=v_norm;
  if p_exposure_type='url' and v_norm !~ '^https?://' then raise exception 'URL exposures must use HTTP or HTTPS' using errcode='22023';end if;
  if p_exposure_type='ip' then begin perform v_value::inet;exception when others then raise exception 'Invalid IP address' using errcode='22023';end;end if;
  if p_exposure_type='domain' and (v_norm like '%/%' or v_norm like '% %' or position('.' in v_norm)=0) then raise exception 'Invalid domain name' using errcode='22023';end if;
@@ -64,7 +65,7 @@ begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead','analyst') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
- if p_status not in ('open','reviewing','accepted','remediated','false-positive') or length(trim(coalesce(p_note,''))) not between 3 and 1000 then raise exception 'Invalid exposure status or review note' using errcode='22023';end if;
+ if coalesce(p_status,'') not in ('open','reviewing','accepted','remediated','false-positive') or length(trim(coalesce(p_note,''))) not between 3 and 1000 then raise exception 'Invalid exposure status or review note' using errcode='22023';end if;
  update public.company_workspace_attack_surface_exposures set status=p_status,notes=left(coalesce(notes,'')||E'\n'||trim(p_note),2000),reviewed_by=v_user,reviewed_at=now(),updated_at=now() where workspace_id=p_workspace_id and id=p_exposure_id;
  get diagnostics v_rows=row_count;if v_rows=0 then raise exception 'Exposure not found in this workspace' using errcode='P0002';end if;
  insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata) values(p_workspace_id,v_user,'attack_surface.exposure_reviewed','attack_surface_exposure',p_exposure_id::text,jsonb_build_object('status',p_status,'note',p_note));
