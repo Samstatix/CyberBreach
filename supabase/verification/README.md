@@ -105,3 +105,8 @@ Run `031_company_soc_analytics.sql` after migration `202612040011_company_soc_an
 ## Phase 96 — Threat hunting workbench
 
 Run `032_company_threat_hunting_workbench.sql` after migration `202612040012_company_threat_hunting_workbench.sql`. Confirm anonymous execution is denied, authenticated execution is granted, and workspace role/pagination bounds are enforced.
+
+
+## Phase 97 — Compliance control mapping
+
+Run `033_company_compliance_control_mapping.sql` after migration `202612040013_company_compliance_control_mapping.sql`. Confirm control and assessment RLS, browser privilege denial and governance-only write RPCs.
