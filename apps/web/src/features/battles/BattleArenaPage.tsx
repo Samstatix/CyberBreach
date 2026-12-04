@@ -32,13 +32,14 @@ export default function BattleArenaPage(){
  },[snapshot?.battle_id,snapshot?.status,loadSnapshot]);
  useEffect(()=>{if(!snapshot?.ends_at||snapshot.status!=="active"){setRemaining("—");return;}const update=()=>setRemaining(timeLeft(snapshot.ends_at));update();const timer=window.setInterval(update,1000);return()=>window.clearInterval(timer);},[snapshot?.ends_at,snapshot?.status]);
  useEffect(()=>{if(snapshot?.challenges?.length)setActiveChallenge(snapshot.challenges.find(ch=>!ch.claimed_by_side)?.slug||snapshot.challenges[0].slug);},[snapshot?.battle_id]);
+ useEffect(()=>{if(snapshot?.status==="completed")void loadRankings();},[snapshot?.status,loadRankings]);
  const selectedCount=selectedChallenges.length;
  
  async function createBattle(e:FormEvent){e.preventDefault();if(!supabase||!user)return;if(selectedCount<3||selectedCount>8){setError("Select between 3 and 8 challenges.");return;}setBusy(true);setError("");setNotice("");
   const {data,error}=await supabase.rpc("create_student_battle",{p_mode:mode,p_opponent_username:mode==="duel"?opponent.trim():null,p_opponent_team_slug:mode==="team_war"?opponent.trim():null,p_challenge_slugs:selectedChallenges,p_duration_minutes:duration});
   setBusy(false);if(error){setError(error.message);return;}const id=String(data);setNotice("Battle invitation sent. The match begins when your opponent accepts.");setOpponent("");setSelectedChallenges([]);await loadBattles();await loadSnapshot(id);
  }
- async function respond(id:string,accept:boolean){if(!supabase)return;setBusy(true);setError("");setNotice("");const {error}=await supabase.rpc(accept?"accept_student_battle":"decline_student_battle",{p_battle_id:id});setBusy(false);if(error){setError(error.message);return;}setNotice(accept?"Battle accepted. The clock is running!":"Battle invitation declined.");await loadBattles();if(accept)await loadSnapshot(id);}
+ async function respond(id:string,accept:boolean){if(!supabase)return;setBusy(true);setError("");setNotice("");const {error}=await supabase.rpc(accept?"accept_student_battle":"decline_student_battle",{p_battle_id:id});setBusy(false);if(error){setError(error.message);return;}setNotice(accept?"Battle accepted. The clock is running!":"Battle invitation declined.");await loadBattles();await loadSnapshot(id);}
  async function submitFlag(e:FormEvent){e.preventDefault();if(!supabase||!snapshot||!activeChallenge)return;setBusy(true);setError("");setNotice("");const {data,error}=await supabase.rpc("submit_student_battle_flag",{p_battle_id:snapshot.battle_id,p_challenge_slug:activeChallenge,p_flag:flag.trim()});setBusy(false);if(error){setError(error.message);return;}const result=firstRow(data as Record<string,unknown>[]|Record<string,unknown>|null);setFlag("");setNotice(String(result?.message||"Submission checked."));await loadSnapshot(snapshot.battle_id);await loadRankings();}
  const completed=snapshot?.status==="completed";const mySide=snapshot?.my_side;
  if(authLoading)return <section className="section-page"><p>Checking your account…</p></section>;
