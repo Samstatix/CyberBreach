@@ -55,6 +55,7 @@ const CompanyEdrIntegrationsPage=lazy(()=>import("../features/company/CompanyEdr
 const CompanyDetectionRulesPage=lazy(()=>import("../features/company/CompanyDetectionRulesPage"));
 const CompanyCorrelationRulesPage=lazy(()=>import("../features/company/CompanyCorrelationRulesPage"));
 const CompanyThreatIntelligencePage=lazy(()=>import("../features/company/CompanyThreatIntelligencePage"));
+const CompanyResponsePlaybooksPage=lazy(()=>import("../features/company/CompanyResponsePlaybooksPage"));
 const AccountPage=lazy(()=>import("../features/auth/AccountPage"));
 const OperationsPage=lazy(()=>import("../features/operations/OperationsPage"));
 const CommunityPage=lazy(()=>import("../features/community/CommunityPage"));
@@ -81,6 +82,7 @@ export default function App(){
   <Route path="company/detection-rules" element={<CompanyDetectionRulesPage/>}/>
   <Route path="company/correlation-rules" element={<CompanyCorrelationRulesPage/>}/>
   <Route path="company/threat-intelligence" element={<CompanyThreatIntelligencePage/>}/>
+  <Route path="company/response-playbooks" element={<CompanyResponsePlaybooksPage/>}/>
   <Route path="academy" element={<AcademyPage/>}/>
   <Route path="academy/starting-point" element={<LearningPathFinderPage/>}/>
   <Route path="academy/courses/:courseId" element={<AcademyCoursePage/>}/>
