@@ -76,6 +76,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-87-edr-integration-framework
       - phase-86-siem-integration-framework
       - phase-85-secure-event-ingestion
       - phase-62-networking-foundations-lab
