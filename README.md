@@ -425,3 +425,8 @@ The Company Control Plane now includes a unified read-only operations center bri
 ## Phase 101 — Battle Arena and student tooling
 
 CyberBreach now has a battle-arena implementation plan built on its existing Supabase accounts, PostgreSQL profile database, progression ledger, opt-in individual/team leaderboards, community teams and competition events. The battle engine supports invited timed 1v1 duels and 2–4 member team wars, first-side challenge claims, server-verified flags, fixed roster snapshots, independent battle rankings and Supabase Realtime updates. Apply `202612040017_student_battle_arena.sql` followed by `202612040018_battle_rewards_and_small_teams.sql` and see [Phase 101 documentation](docs/phase-101-battle-arena-and-student-tools.md).
+
+
+## Phase 102 — Faction Paths and ECHO
+
+CyberBreach adds three seasonal paths: Sentinel (Blue), Phantom (Red) and Rogue (Independent). The ECHO command interface has neutral and faction-specific visual states, with three guardian guides: AEGIS, VEX and NULL. The app shell adopts the selected faction accent. Four-week seasons include a 72-hour opening path-change window, an append-only faction contribution ledger, up to 1.25x underdog credit, and a personal seasonal faction leaderboard. Underdog credit affects faction contribution and seasonal faction rank only; permanent raw Academy XP is unchanged. Rogue learners retain full platform access but do not contribute to the Blue-vs-Red war. See [Phase 102 documentation](docs/phase-102-faction-paths-and-echo.md).
