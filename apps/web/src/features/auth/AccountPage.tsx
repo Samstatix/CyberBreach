@@ -56,7 +56,9 @@ export default function AccountPage() {
         const error = await signIn(email.trim(), password);
         if (error) setStatus({ kind: "error", text: error });
       } else {
-        const result = await signUp(email.trim(), password, username.trim());
+        if (!isValidUsername(username)) { setStatus({ kind: "error", text: "Username must be 3–24 lowercase letters, numbers or underscores." }); return; }
+        if (!isValidDisplayName(displayName)) { setStatus({ kind: "error", text: "Display name must be between 2 and 40 characters." }); return; }
+        const result = await signUp(email.trim(), password, username.trim(), displayName.trim());
         if (result.error) setStatus({ kind: "error", text: result.error });
         else if (result.confirmationRequired) setStatus({ kind: "success", text: "Account created. Check your email to confirm the address before signing in." });
         else setStatus({ kind: "success", text: "Your account is ready. Welcome to CyberBreach." });
@@ -203,6 +205,7 @@ export default function AccountPage() {
             </>
           ) : (
             <form className="account-form" onSubmit={handleSubmit}>
+              {mode === "sign-up" && <label>Display name<input value={displayName} onChange={(event) => setDisplayName(event.target.value)} minLength={2} maxLength={40} placeholder="Your name" required autoComplete="name"/></label>}
               {mode === "sign-up" && <label>Username<input value={username} onChange={(event) => setUsername(normalizeUsername(event.target.value))} minLength={3} maxLength={24} pattern="[a-z0-9_]{3,24}" placeholder="your_handle" required autoComplete="username"/><small>3–24 characters. Lowercase letters, numbers and underscores.</small></label>}
               <label>Email address<input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" required autoComplete="email"/></label>
               <label>Password<input type="password" value={password} onChange={(event) => setPassword(event.target.value)} minLength={10} maxLength={128} placeholder="At least 10 characters" required autoComplete={mode === "sign-in" ? "current-password" : "new-password"}/>{mode === "sign-up" && <small>Use a unique password. Never reuse your email password.</small>}</label>
