@@ -70,3 +70,8 @@ Run `024_company_detection_rules_engine.sql` after migration `202612040004_compa
 ## Phase 89 — Event correlation engine
 
 Run `025_company_event_correlation_engine.sql` after migration `202612040005_company_event_correlation_engine.sql`. Confirm correlation rule and match tables have RLS and no direct browser SELECT, governance-only management RPCs and trigger-only evaluator.
+
+
+## Phase 90 — Threat intelligence
+
+Run `026_company_threat_intelligence.sql` after migration `202612040006_company_threat_intelligence.sql`. Confirm indicator and match tables have RLS and no direct browser SELECT, management RPCs are role-checked, and enrichment is trigger-only.
