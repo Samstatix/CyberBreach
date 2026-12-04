@@ -415,3 +415,8 @@ Company workspaces can request temporary policy exceptions with a justification,
 ## Phase 99 — Enterprise Security Command Center
 
 Company workspaces now have a consolidated security posture dashboard combining active assets, vulnerability backlog, overdue remediations, SOC alerts, normalized telemetry, detection coverage, threat indicators, compliance control coverage and security exceptions. A transparent directional index summarizes recorded data; it is not a certification or independent assessment. Apply migration `202612040015_company_security_posture_command_center.sql` and see [Phase 99 documentation](docs/phase-99-enterprise-security-command-center.md).
+
+
+## Phase 100 — Unified CyberBreach Security Operations Platform
+
+The Company Control Plane now includes a unified read-only operations center bringing together incidents, SOC alerts, pending response approvals, policy exceptions, SIEM/EDR adapters, event-source freshness and normalized event intake. Response execution remains separately approval-controlled. Apply migration `202612040016_company_unified_security_operations.sql` and see [Phase 100 documentation](docs/phase-100-unified-security-operations-platform.md).
