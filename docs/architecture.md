@@ -241,3 +241,10 @@ Future phases should add service delivery case management, client asset authoriz
 
 - `get_company_workspace_soc_analytics` aggregates tenant-scoped alert and event metrics server-side, including bounded daily trends, source distribution, top assets and mean time to resolution.
 - Access is limited to authorized workspace roles through a SECURITY DEFINER RPC; no direct table grants are introduced.
+
+
+## Threat hunting workbench (Phase 96)
+
+- `search_company_workspace_security_events` provides bounded, paginated event search over normalized records.
+- Searches are scoped to the authenticated workspace and allow-listed filters; the RPC enforces 90-day maximum ranges and 100-row maximum pages.
+- This is read-only event hunting; it does not execute endpoint or vendor-side hunts.
