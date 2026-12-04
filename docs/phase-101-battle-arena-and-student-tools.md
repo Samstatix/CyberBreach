@@ -20,7 +20,9 @@ Students use the existing `/account` page. A successful Supabase Auth sign-up au
 - **Team war:** a team owner challenges another team by its slug. The invited team owner accepts.
 - **Battle duration:** 5–60 minutes.
 - **Challenge set:** 3–8 published challenges selected at invitation time.
-- **Team size:** 2–8 students on each side.
+- **Team size:** 2–4 students on each side. This small-team limit is enforced by the database when a war is issued and again when it is accepted.
+
+- **Hybrid game loop:** real cybersecurity CTF flags decide tactical sector captures; category labels make the missions feel like objectives in a strategy battle rather than a plain quiz.
 
 ### Match lifecycle
 `pending` → `active` → `completed`
@@ -33,6 +35,8 @@ An invited student or invited team owner can accept or decline. Acceptance snaps
 - Flags are verified on the server against private challenge hashes.
 - Submissions are rate-limited. Plaintext flags are never stored.
 - Battle points and win/loss records are separate from Academy XP and the global CTF leaderboard.
+- On finalization, every participant receives 10 learning XP for a loss, 15 XP for a draw, or 25 XP for a win. The reward is written once per student per battle to the existing XP ledger.
+- Battle wins unlock platform achievements: First Victory, Battle Veteran (five wins), and Team Operative (three completed team wars).
 - A student receives normal global CTF XP only if it is their first-ever solve of that challenge.
 
 ### Rankings and privacy
@@ -59,10 +63,11 @@ H5P is free/open-source when self-hosted; the managed H5P.com service is separat
 
 1. Ensure Phase 100 and earlier migrations are merged and applied.
 2. Apply `202612040017_student_battle_arena.sql`.
-3. Deploy the frontend route `/battles`.
-4. Run `037_student_battle_arena.sql` in staging.
-5. Test duel invitation, accept/decline, flag submission, expiry, tie, team roster snapshot and leaderboard opt-in with two test accounts and two test teams.
-6. Validate Realtime subscriptions under the project's actual plan limits.
+3. Apply `202612040018_battle_rewards_and_small_teams.sql`.
+4. Deploy the frontend route `/battles`.
+5. Run `037_student_battle_arena.sql` in staging.
+6. Test duel invitation, accept/decline, flag submission, expiry, tie, 2–4 member team roster snapshot, balanced XP rewards, battle badges and leaderboard opt-in with test accounts and teams.
+7. Validate Realtime subscriptions under the project's actual plan limits.
 
 ## Known MVP boundaries
 
