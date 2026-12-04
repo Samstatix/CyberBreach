@@ -355,3 +355,8 @@ The Company Control Plane now supports normalized push adapters for Microsoft De
 ## Phase 87 — EDR Integration Framework
 
 The Company Control Plane supports normalized push adapters for Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne and Wazuh endpoint alerts. Dedicated tenant-scoped EDR profiles reuse Phase 85 signed event sources. Apply migration `202612040003_company_edr_integration_framework.sql`, deploy `edr-adapter`, and see [Phase 87 documentation](docs/phase-87-edr-integration-framework.md). This does not install endpoint agents or perform remote response actions.
+
+
+## Phase 88 — Detection Rules Engine
+
+New normalized events are evaluated against tenant-defined, allow-listed detection rules. Matching rules automatically create SOC alerts with event context and audit history. Rules support severity, event type, asset, title and description conditions. Apply migration `202612040004_company_detection_rules_engine.sql` and see [Phase 88 documentation](docs/phase-88-detection-rules-engine.md).
