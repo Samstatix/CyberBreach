@@ -320,3 +320,113 @@ The Company Control Plane adds a persistent evidence register for policies, proc
 ## Phase 81 — Tenant-Scoped Incident Management
 
 The Company Control Plane adds persistent incident cases with P1–P4 severity, lifecycle status, analyst timelines and links to evidence records in the same workspace. Authenticated role-checked RPCs enforce tenant membership, auditors have read-only access, and case actions are written to the workspace audit log. This is manual case management, not live SIEM/EDR ingestion. Apply migration 202612020003 after the Phase 79 and 80 migrations.
+
+
+## Phase 82 — Tenant-Scoped Enterprise Asset Inventory
+
+The Company Control Plane adds a manually maintained asset inventory covering endpoints, servers, network, cloud, applications, databases, identities, mobile, IoT and third-party services. Records include environment, criticality, data classification, owner and lifecycle status. Assets can link to risks, evidence and incident cases in the same workspace. The feature uses tenant-scoped RLS, authenticated role-checked RPCs, composite same-workspace foreign keys and audit events. It does not perform scanning or automatic discovery. Apply migration `202612030001_company_asset_inventory.sql` after the Phase 81 incident-management migration.
+
+
+## Phase 83 — Vulnerability & Remediation Management
+
+The Company Control Plane now supports tenant-scoped vulnerability findings linked to registered assets, including CVE identifiers, CVSS scores, severity, technical notes, ownership and target dates. Remediation tasks can be assigned, tracked and verified with a required verification note. Finding and remediation changes produce activity and workspace audit events. Auditor read-only access and role-checked authenticated RPCs protect the records. This is a manually curated findings workflow; it does not scan or probe assets. Apply migration `202612030002_company_vulnerability_remediation.sql` after Phase 82.
+
+
+## Phase 84 — SOC Alert Management
+
+The Company Control Plane now includes a tenant-scoped SOC alert queue. Analysts can record alerts with source, category, severity, detection rule, description and optional asset association; assign them, track triage status and retain event history. Confirmed alerts can be escalated into the existing incident-management workflow. Auditors are read-only. This phase does not collect endpoint telemetry or inspect network traffic. Apply migration `202612030003_company_soc_alert_management.sql` after Phase 83.
+
+
+## Phase 85 — Secure Event Ingestion
+
+Company workspaces can register trusted SIEM, EDR, cloud and other event sources. The `secure-event-ingest` Supabase Edge Function accepts timestamped HMAC-SHA256 signed JSON events, applies strict request and payload limits, rejects stale requests, and stores tenant-scoped, deduplicated events. API keys are shown once and stored as SHA-256 digests. Source administration is limited to owner, admin and security lead roles. Apply migration `202612040001_company_secure_event_ingestion.sql` and deploy the Edge Function before configuring upstream senders. See [Phase 85 documentation](docs/phase-85-secure-event-ingestion.md).
+
+
+## Phase 86 — SIEM Integration Framework
+
+The Company Control Plane now supports push-based SIEM adapters for Splunk HEC, Microsoft Sentinel alert records, Elastic Security ECS documents and Wazuh alerts. Vendor payloads are normalized and forwarded into the Phase 85 tenant-scoped event store. Integration profiles are workspace-scoped and use existing Phase 85 HMAC credentials. Custom field paths can override canonical fields. This phase does not poll vendor APIs or automatically create SOC alerts. Apply migration `202612040002_company_siem_integration_framework.sql`, deploy `siem-adapter`, and see [Phase 86 documentation](docs/phase-86-siem-integration-framework.md).
+
+
+## Phase 87 — EDR Integration Framework
+
+The Company Control Plane now supports normalized push adapters for Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne and Wazuh endpoint alerts. The framework uses dedicated tenant-scoped EDR profiles and existing Phase 85 signed event sources. Apply migration `202612040003_company_edr_integration_framework.sql`, deploy `edr-adapter`, and see [Phase 87 documentation](docs/phase-87-edr-integration-framework.md). This does not install endpoint agents or perform remote response actions.
+
+
+## Phase 87 — EDR Integration Framework
+
+The Company Control Plane supports normalized push adapters for Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne and Wazuh endpoint alerts. Dedicated tenant-scoped EDR profiles reuse Phase 85 signed event sources. Apply migration `202612040003_company_edr_integration_framework.sql`, deploy `edr-adapter`, and see [Phase 87 documentation](docs/phase-87-edr-integration-framework.md). This does not install endpoint agents or perform remote response actions.
+
+
+## Phase 88 — Detection Rules Engine
+
+New normalized events are evaluated against tenant-defined, allow-listed detection rules. Matching rules automatically create SOC alerts with event context and audit history. Rules support severity, event type, asset, title and description conditions. Apply migration `202612040004_company_detection_rules_engine.sql` and see [Phase 88 documentation](docs/phase-88-detection-rules-engine.md).
+
+
+## Phase 89 — Event Correlation Engine
+
+CyberBreach can correlate repeated events sharing an asset tag, event types, severities and bounded UTC time window. Configurable thresholds and distinct-source requirements generate one SOC alert per rule/asset/window. Apply migration `202612040005_company_event_correlation_engine.sql` and see [Phase 89 documentation](docs/phase-89-event-correlation-engine.md).
+
+
+## Phase 90 — Threat Intelligence Platform
+
+Company workspaces can curate IP, domain, URL, email and file-hash indicators. Newly ingested events are enriched using exact matches from supported, explicitly named IOC fields. High-risk, high-confidence matches create SOC alerts. Apply migration `202612040006_company_threat_intelligence.sql` and see [Phase 90 documentation](docs/phase-90-threat-intelligence-platform.md).
+
+
+## Phase 91 — SOAR Playbook Framework
+
+Company workspaces can create bounded response playbooks using an allow-list of internal SOC actions and request runs against matching alerts. Runs are snapshotted and queued for independent approval; no actions execute automatically in this phase. Apply migration `202612040007_company_soar_playbook_framework.sql` and see [Phase 91 documentation](docs/phase-91-soar-playbook-framework.md).
+
+
+## Phase 92 — SOAR Approval and Controlled Execution
+
+Response playbook requests now require independent governance approval. The approver alone can execute a revalidated snapshot of allow-listed internal SOC actions in one database transaction. All decisions and step results are auditable. No arbitrary scripts, shell commands or external endpoint actions are executed. Apply migration `202612040008_company_soar_approval_execution.sql` and see [Phase 92 documentation](docs/phase-92-soar-approval-execution.md).
+
+
+## Phase 93 — Vulnerability Intelligence
+
+The vulnerability register now supports workspace-curated CVE intelligence, EPSS scores, KEV flags and automatic risk-priority recalculation. The platform preserves the original CVSS score and calculates a separate explainable triage score. Apply migration `202612040009_company_vulnerability_intelligence.sql` and see [Phase 93 documentation](docs/phase-93-vulnerability-intelligence.md).
+
+
+## Phase 94 — Attack Surface Management
+
+Company workspaces can maintain a curated inventory of external domains, IPs, URLs, cloud resources, services and certificates, link them to assets, track risk and review remediation. Critical public-facing exposures raise P1 SOC review alerts. This phase does not scan or probe systems. Apply migration `202612040010_company_attack_surface_management.sql` and see [Phase 94 documentation](docs/phase-94-attack-surface-management.md).
+
+
+## Phase 95 — SOC Analytics
+
+Company workspaces now have server-side SOC metrics for open and critical alerts, recent event volume, alert trends, source distribution, top assets and mean time to resolution. Apply migration `202612040011_company_soc_analytics.sql` and see [Phase 95 documentation](docs/phase-95-soc-analytics.md).
+
+
+## Phase 96 — Threat Hunting Workbench
+
+Analysts can search normalized security events by text, severity, exact event type, asset tag and bounded time range, with server-side workspace isolation and pagination. Apply migration `202612040012_company_threat_hunting_workbench.sql` and see [Phase 96 documentation](docs/phase-96-threat-hunting-workbench.md).
+
+
+## Phase 97 — Compliance Control Mapping
+
+Company workspaces can map controls to ISO 27001, NIST CSF, CIS Controls, SOC 2 and PCI DSS, assign owners, attach evidence references and retain assessment history. This is a control register, not a compliance certification. Apply migration `202612040013_company_compliance_control_mapping.sql` and see [Phase 97 documentation](docs/phase-97-compliance-control-mapping.md).
+
+
+## Phase 98 — Security Exception Governance
+
+Company workspaces can request temporary policy exceptions with a justification, compensating controls, risk level and expiry of up to 180 days. A different governance user must approve or reject each request; approved exceptions can be revoked and expired requests are audited. This is a governance workflow, not an automatic policy bypass or compliance attestation. Apply migration `202612040014_company_security_exception_governance.sql` and see [Phase 98 documentation](docs/phase-98-security-exception-governance.md).
+
+
+## Phase 99 — Enterprise Security Command Center
+
+Company workspaces now have a consolidated security posture dashboard combining active assets, vulnerability backlog, overdue remediations, SOC alerts, normalized telemetry, detection coverage, threat indicators, compliance control coverage and security exceptions. A transparent directional index summarizes recorded data; it is not a certification or independent assessment. Apply migration `202612040015_company_security_posture_command_center.sql` and see [Phase 99 documentation](docs/phase-99-enterprise-security-command-center.md).
+
+
+## Phase 100 — Unified CyberBreach Security Operations Platform
+
+The Company Control Plane now includes a unified read-only operations center bringing together incidents, SOC alerts, pending response approvals, policy exceptions, SIEM/EDR adapters, event-source freshness and normalized event intake. Response execution remains separately approval-controlled. Apply migration `202612040016_company_unified_security_operations.sql` and see [Phase 100 documentation](docs/phase-100-unified-security-operations-platform.md).
+
+
+## Phase 101 — Battle Arena and student tooling
+
+CyberBreach now has a battle-arena implementation plan built on its existing Supabase accounts, PostgreSQL profile database, progression ledger, opt-in individual/team leaderboards, community teams and competition events. The battle engine supports invited timed 1v1 duels and 2–4 member team wars, first-side challenge claims, server-verified flags, fixed roster snapshots, independent battle rankings and Supabase Realtime updates. Apply `202612040017_student_battle_arena.sql` followed by `202612040018_battle_rewards_and_small_teams.sql` and see [Phase 101 documentation](docs/phase-101-battle-arena-and-student-tools.md).
+
+
+## Phase 102 — Faction Paths and ECHO
+
+CyberBreach adds three seasonal paths: Sentinel (Blue), Phantom (Red) and Rogue (Independent). The ECHO command interface has neutral and faction-specific visual states, with three guardian guides: AEGIS, VEX and NULL. The app shell adopts the selected faction accent. Four-week seasons include a 72-hour opening path-change window, an append-only faction contribution ledger, up to 1.25x underdog credit, and a personal seasonal faction leaderboard. Underdog credit affects faction contribution and seasonal faction rank only; permanent raw Academy XP is unchanged. Rogue learners retain full platform access but do not contribute to the Blue-vs-Red war. See [Phase 102 documentation](docs/phase-102-faction-paths-and-echo.md).

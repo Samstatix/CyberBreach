@@ -5,6 +5,13 @@ on:
   push:
     branches:
       - main
+      - phase-101-battle-arena-and-student-tools
+      - phase-100-unified-security-operations-platform
+      - phase-86-siem-integration-framework
+      - phase-85-secure-event-ingestion
+      - phase-84-soc-alert-management
+      - phase-83-vulnerability-remediation
+      - phase-82-company-asset-inventory
       - phase-81-company-incident-management
       - phase-80-company-evidence-register
       - phase-79-company-risk-register
@@ -71,6 +78,23 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-101-battle-arena-and-student-tools
+      - phase-100-unified-security-operations-platform
+      - phase-99-enterprise-security-command-center
+      - phase-98-security-exception-governance
+      - phase-97-compliance-control-mapping
+      - phase-96-threat-hunting-workbench
+      - phase-95-soc-analytics
+      - phase-94-attack-surface-management
+      - phase-93-vulnerability-intelligence
+      - phase-92-soar-approval-execution
+      - phase-91-soar-playbook-framework
+      - phase-90-threat-intelligence-platform
+      - phase-89-event-correlation-engine
+      - phase-88-detection-rules-engine
+      - phase-87-edr-integration-framework
+      - phase-86-siem-integration-framework
+      - phase-85-secure-event-ingestion
       - phase-62-networking-foundations-lab
       - phase-77-devsecops-supply-chain-security
       - phase-76-cloud-audit-trail-investigation
@@ -130,7 +154,11 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Validate Supabase Edge Functions
-        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts
+        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts supabase/functions/edr-adapter/index.ts supabase/functions/edr-adapter/normalizers.ts
+      - name: Test SIEM vendor normalizers
+        run: deno test --no-check supabase/functions/siem-adapter/normalizers_test.ts
+      - name: Test EDR vendor normalizers
+        run: deno test --no-check supabase/functions/edr-adapter/normalizers_test.ts
 
       - name: Type-check the React application
         run: npm run typecheck

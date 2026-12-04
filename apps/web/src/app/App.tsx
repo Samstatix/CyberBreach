@@ -46,12 +46,32 @@ const CompanyWorkspacePage=lazy(()=>import("../features/company/CompanyWorkspace
 const CompanyRiskRegisterPage=lazy(()=>import("../features/company/CompanyRiskRegisterPage"));
 const CompanyEvidenceRegisterPage=lazy(()=>import("../features/company/CompanyEvidenceRegisterPage"));
 const CompanyIncidentManagementPage=lazy(()=>import("../features/company/CompanyIncidentManagementPage"));
+const CompanyAssetInventoryPage=lazy(()=>import("../features/company/CompanyAssetInventoryPage"));
+const CompanyVulnerabilityPage=lazy(()=>import("../features/company/CompanyVulnerabilityPage"));
+const CompanyVulnerabilityIntelPage=lazy(()=>import("../features/company/CompanyVulnerabilityIntelPage"));
+const CompanyAttackSurfacePage=lazy(()=>import("../features/company/CompanyAttackSurfacePage"));
+const CompanySocAnalyticsPage=lazy(()=>import("../features/company/CompanySocAnalyticsPage"));
+const CompanyThreatHuntingPage=lazy(()=>import("../features/company/CompanyThreatHuntingPage"));
+const CompanyCompliancePage=lazy(()=>import("../features/company/CompanyCompliancePage"));
+const CompanySecurityExceptionsPage=lazy(()=>import("../features/company/CompanySecurityExceptionsPage"));
+const CompanySecurityPosturePage=lazy(()=>import("../features/company/CompanySecurityPosturePage"));
+const CompanyOperationsCommandCenterPage=lazy(()=>import("../features/company/CompanyOperationsCommandCenterPage"));
+const CompanySocAlertsPage=lazy(()=>import("../features/company/CompanySocAlertsPage"));
+const CompanyEventSourcesPage=lazy(()=>import("../features/company/CompanyEventSourcesPage"));
+const CompanySiemIntegrationsPage=lazy(()=>import("../features/company/CompanySiemIntegrationsPage"));
+const CompanyEdrIntegrationsPage=lazy(()=>import("../features/company/CompanyEdrIntegrationsPage"));
+const CompanyDetectionRulesPage=lazy(()=>import("../features/company/CompanyDetectionRulesPage"));
+const CompanyCorrelationRulesPage=lazy(()=>import("../features/company/CompanyCorrelationRulesPage"));
+const CompanyThreatIntelligencePage=lazy(()=>import("../features/company/CompanyThreatIntelligencePage"));
+const CompanyResponsePlaybooksPage=lazy(()=>import("../features/company/CompanyResponsePlaybooksPage"));
 const AccountPage=lazy(()=>import("../features/auth/AccountPage"));
 const OperationsPage=lazy(()=>import("../features/operations/OperationsPage"));
 const CommunityPage=lazy(()=>import("../features/community/CommunityPage"));
 const CommunityEventsPage=lazy(()=>import("../features/community/CommunityEventsPage"));
 const ResearchPage=lazy(()=>import("../features/research/ResearchPage"));
 const ProgressionPage=lazy(()=>import("../features/progression/ProgressionPage"));
+const BattleArenaPage=lazy(()=>import("../features/battles/BattleArenaPage"));
+const FactionCommandPage=lazy(()=>import("../features/factions/FactionCommandPage"));
 
 function PageLoading(){return <section className="section-page"><div className="eyebrow">CYBERBREACH</div><p>Loading this learning area…</p></section>;}
 
@@ -63,6 +83,24 @@ export default function App(){
   <Route path="company/risks" element={<CompanyRiskRegisterPage/>}/>
   <Route path="company/evidence" element={<CompanyEvidenceRegisterPage/>}/>
   <Route path="company/incidents" element={<CompanyIncidentManagementPage/>}/>
+  <Route path="company/assets" element={<CompanyAssetInventoryPage/>}/>
+  <Route path="company/vulnerabilities" element={<CompanyVulnerabilityPage/>}/>
+  <Route path="company/vulnerability-intelligence" element={<CompanyVulnerabilityIntelPage/>}/>
+  <Route path="company/attack-surface" element={<CompanyAttackSurfacePage/>}/>
+  <Route path="company/soc-analytics" element={<CompanySocAnalyticsPage/>}/>
+  <Route path="company/threat-hunting" element={<CompanyThreatHuntingPage/>}/>
+  <Route path="company/compliance" element={<CompanyCompliancePage/>}/>
+  <Route path="company/security-exceptions" element={<CompanySecurityExceptionsPage/>}/>
+  <Route path="company/security-posture" element={<CompanySecurityPosturePage/>}/>
+  <Route path="company/operations-center" element={<CompanyOperationsCommandCenterPage/>}/>
+  <Route path="company/alerts" element={<CompanySocAlertsPage/>}/>
+  <Route path="company/event-sources" element={<CompanyEventSourcesPage/>}/>
+  <Route path="company/siem-integrations" element={<CompanySiemIntegrationsPage/>}/>
+  <Route path="company/edr-integrations" element={<CompanyEdrIntegrationsPage/>}/>
+  <Route path="company/detection-rules" element={<CompanyDetectionRulesPage/>}/>
+  <Route path="company/correlation-rules" element={<CompanyCorrelationRulesPage/>}/>
+  <Route path="company/threat-intelligence" element={<CompanyThreatIntelligencePage/>}/>
+  <Route path="company/response-playbooks" element={<CompanyResponsePlaybooksPage/>}/>
   <Route path="academy" element={<AcademyPage/>}/>
   <Route path="academy/starting-point" element={<LearningPathFinderPage/>}/>
   <Route path="academy/courses/:courseId" element={<AcademyCoursePage/>}/>
@@ -104,6 +142,8 @@ export default function App(){
   <Route path="labs/security-automation" element={<SecurityAutomationPage/>}/>
   <Route path="labs/workbench" element={<LabWorkbenchPage/>}/>
   <Route path="progression" element={<ProgressionPage/>}/>
+  <Route path="battles" element={<BattleArenaPage/>}/>
+  <Route path="factions" element={<FactionCommandPage/>}/>
   <Route path="community" element={<CommunityPage/>}/>
   <Route path="community/events" element={<CommunityEventsPage/>}/>
   <Route path="research" element={<ResearchPage/>}/>
