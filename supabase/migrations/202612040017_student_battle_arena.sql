@@ -263,12 +263,13 @@ begin
  end loop;
  return query
  select b.id,b.mode,b.status,b.created_at,b.started_at,b.ends_at,
-  s1.display_name,s2.display_name,s1.score,s2.score,bp.side_number,b.winner_side,b.created_by,
+  s1.display_name,s2.display_name,s1.score,s2.score,my_side.side_number,b.winner_side,b.created_by,
   (b.invited_user_id=v_user or exists(select 1 from public.teams t where t.id=b.invited_team_id and t.owner_id=v_user))
  from public.student_battles b
  left join public.student_battle_sides s1 on s1.battle_id=b.id and s1.side_number=1
  left join public.student_battle_sides s2 on s2.battle_id=b.id and s2.side_number=2
  left join public.student_battle_participants bp on bp.battle_id=b.id and bp.user_id=v_user
+ left join public.student_battle_sides my_side on my_side.id=bp.side_id
  where b.created_by=v_user or b.invited_user_id=v_user
   or exists(select 1 from public.team_members tm where tm.team_id=b.invited_team_id and tm.user_id=v_user)
   or bp.user_id=v_user
