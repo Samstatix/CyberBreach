@@ -72,6 +72,7 @@ const ResearchPage=lazy(()=>import("../features/research/ResearchPage"));
 const ProgressionPage=lazy(()=>import("../features/progression/ProgressionPage"));
 const BattleArenaPage=lazy(()=>import("../features/battles/BattleArenaPage"));
 const FactionCommandPage=lazy(()=>import("../features/factions/FactionCommandPage"));
+const FactionHQPage=lazy(()=>import("../features/factions/FactionHQPage"));
 
 function PageLoading(){return <section className="section-page"><div className="eyebrow">CYBERBREACH</div><p>Loading this learning area…</p></section>;}
 
@@ -144,6 +145,7 @@ export default function App(){
   <Route path="progression" element={<ProgressionPage/>}/>
   <Route path="battles" element={<BattleArenaPage/>}/>
   <Route path="factions" element={<FactionCommandPage/>}/>
+  <Route path="hq" element={<FactionHQPage/>}/>
   <Route path="community" element={<CommunityPage/>}/>
   <Route path="community/events" element={<CommunityEventsPage/>}/>
   <Route path="research" element={<ResearchPage/>}/>
