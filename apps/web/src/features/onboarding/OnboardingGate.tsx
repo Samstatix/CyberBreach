@@ -40,7 +40,7 @@ const transmission = [
   cyberBreachWorld.learnerPromise,
   "Your Guardian will offer a perspective and a direction. I will remain here as your neutral guide.",
   "So, Operator... which philosophy feels closest to yours?",
-].join("\\n\\n");
+].join("\n\n");
 
 export default function OnboardingGate({ children }: { children: ReactNode }) {
   const { user } = useAuth();
