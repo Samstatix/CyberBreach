@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Check, Compass, Crosshair, Orbit, ShieldCheck, SkipForward, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Crosshair, Orbit, ShieldCheck, SkipForward, Sparkles } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
 import { supabase } from "../../lib/supabase";
 import CyroOrb from "../../components/cyro/CyroOrb";
@@ -65,27 +65,32 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!user) { setGate("complete"); return; }
-    if (!supabase) { setLoadError("Account services are unavailable. Please refresh and try again."); setGate("error"); return; }
+    const client = supabase;
+    if (!client) { setLoadError("Account services are unavailable. Please refresh and try again."); setGate("error"); return; }
     let active = true;
     setGate("checking");
-    supabase.rpc("get_my_onboarding_state").then(({ data, error }) => {
-      if (!active) return;
-      if (error) {
-        setLoadError(error.message);
+    const loadOnboardingState = async () => {
+      try {
+        const { data, error } = await client.rpc("get_my_onboarding_state");
+        if (!active) return;
+        if (error) {
+          setLoadError(error.message);
+          setGate("error");
+          return;
+        }
+        const state = data as OnboardingState | null;
+        if (state && state.onboarding_version >= 1 && state.onboarding_completed_at) {
+          setGate("complete");
+        } else {
+          setGate("required");
+        }
+      } catch (error: unknown) {
+        if (!active) return;
+        setLoadError(error instanceof Error ? error.message : "Could not load your onboarding status.");
         setGate("error");
-        return;
       }
-      const state = data as OnboardingState | null;
-      if (state?.onboarding_version >= 1 && state.onboarding_completed_at) {
-        setGate("complete");
-      } else {
-        setGate("required");
-      }
-    }).catch((error: unknown) => {
-      if (!active) return;
-      setLoadError(error instanceof Error ? error.message : "Could not load your onboarding status.");
-      setGate("error");
-    });
+    };
+    void loadOnboardingState();
     return () => { active = false; };
   }, [user?.id, retryCount]);
 

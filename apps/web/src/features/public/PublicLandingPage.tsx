@@ -159,7 +159,7 @@ export default function PublicLandingPage() {
           <Reveal><p>Three philosophies shape the CyberBreach universe. Discover the approach that feels right for you. Your choice guides your experience — it never limits what you can learn.</p></Reveal>
         </div>
         <div className="cb-guardian-grid">
-          {guardians.map((guardian, index) => (
+          {guardians.map((guardian) => (
             <Reveal key={guardian.id} className={"cb-guardian-wrap cb-" + guardian.id}>
               <article className="cb-guardian-card">
                 <div className="cb-guardian-card-top"><span>{guardian.number} / {guardian.faction}</span><span className="cb-guardian-status">AVAILABLE</span></div>
