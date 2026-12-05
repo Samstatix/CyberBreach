@@ -1,10 +1,11 @@
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Menu, Shield, Trophy, Users, UserRound, Building2, Swords, Orbit, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../features/auth/AuthProvider";
 import { usePlayerProgress } from "../../features/progression/progressionService";
 import CyroAssistant from "../cyro/CyroAssistant";
 import { supabase } from "../../lib/supabase";
+import PublicLandingPage from "../../features/marketing/PublicLandingPage";
 
 const links = [
   { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
@@ -22,6 +23,7 @@ const links = [
 
 export default function AppShell() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
   const { user, loading } = useAuth();
   const { progress } = usePlayerProgress(user?.id);
   const [faction,setFaction] = useState<"sentinel"|"phantom"|"rogue"|null>(null);
