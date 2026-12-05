@@ -127,3 +127,26 @@
 .webapi-method-flow strong{font:10px var(--font-mono);color:var(--accent-bright)}
 .webapi-method-flow p{margin:6px 0 0;color:var(--text-1);font-size:10px;line-height:1.65}
 .webapi-finding-note{padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1);font-size:10px;line-height:1.65;color:var(--text-1)}
+
+/* Multi-checkpoint investigation rooms */
+.mission-stage-panel{margin:16px 0;padding:15px;border:1px solid var(--border);border-radius:8px;background:linear-gradient(145deg,rgba(20,39,55,.82),rgba(8,17,27,.92))}
+.mission-stage-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mission-stage-heading>span:last-child{color:var(--text-2);font:8px var(--font-mono);letter-spacing:1px}
+.mission-stage-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.mission-stage-track button{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1);color:var(--text-2);text-align:left;cursor:pointer;transition:border-color .18s,background .18s}
+.mission-stage-track button:disabled{opacity:.48;cursor:not-allowed}
+.mission-stage-track button.active{border-color:var(--accent);background:rgba(54,185,237,.11);color:var(--text-0)}
+.mission-stage-track button.complete{border-color:rgba(74,190,137,.45);color:var(--success)}
+.mission-stage-track button>span{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid currentColor;border-radius:50%;font:9px var(--font-mono)}
+.mission-stage-track button small{min-width:0;font-size:9px;line-height:1.4}
+.mission-stage-title{margin:9px 0 12px;color:var(--text-0);font-size:15px}
+.mission-stage-actions{align-items:center;flex-wrap:wrap}
+.mission-stage-actions .web-status-ok{display:inline-flex;align-items:center;gap:6px;font:9px var(--font-mono)}
+.mission-stage-track button:focus-visible,.mission-stage-actions button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+@media(max-width:620px){
+ .mission-stage-track{grid-template-columns:1fr}
+ .mission-stage-track button{min-height:42px}
+ .mission-stage-heading{align-items:flex-start}
+ .mission-stage-actions{display:flex}
+ .mission-stage-actions button{flex:1}
+}
