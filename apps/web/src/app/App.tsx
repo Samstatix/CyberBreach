@@ -1,6 +1,11 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppShell from "../components/layout/AppShell";
+import { useAuth } from "../features/auth/AuthProvider";
+import PublicLandingPage from "../features/public/PublicLandingPage";
+import OnboardingGate from "../features/onboarding/OnboardingGate";
+
+function PublicEntry(){const {user,loading}=useAuth();if(loading)return <div className="cb-onboarding cb-onboarding-loading"><p>CONNECTING TO CYBERBREACH...</p></div>;return user?<Navigate to="/dashboard" replace/>:<PublicLandingPage/>;}
 
 const DashboardPage=lazy(()=>import("../features/dashboard/DashboardPage"));
 const CTFArenaPage=lazy(()=>import("../features/ctf/CTFArenaPage"));
@@ -77,8 +82,10 @@ const FactionHQPage=lazy(()=>import("../features/factions/FactionHQPage"));
 function PageLoading(){return <section className="section-page"><div className="eyebrow">CYBERBREACH</div><p>Loading this learning area…</p></section>;}
 
 export default function App(){
- return <Suspense fallback={<PageLoading/>}><Routes><Route element={<AppShell/>}>
-  <Route index element={<DashboardPage/>}/>
+ return <Suspense fallback={<PageLoading/>}><Routes>
+  <Route index element={<PublicEntry/>}/>
+  <Route element={<OnboardingGate><AppShell/></OnboardingGate>}>
+  <Route path="dashboard" element={<DashboardPage/>}/>
   <Route path="account" element={<AccountPage/>}/>
   <Route path="company" element={<CompanyWorkspacePage/>}/>
   <Route path="company/risks" element={<CompanyRiskRegisterPage/>}/>

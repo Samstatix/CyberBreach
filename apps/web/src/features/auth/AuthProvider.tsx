@@ -65,7 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password,
       options: {
         data: { username, display_name: displayName },
-        emailRedirectTo: window.location.origin + "/account",
+        emailRedirectTo: window.location.origin + "/account?mode=sign-up",
       },
     });
     return { error: error?.message ?? null, confirmationRequired: !error && !data.session };
