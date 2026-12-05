@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronRight, CircleLock, Clock3, Crosshair, Lightbulb, RotateCcw, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
-import { Link, useSearchParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, CircleLock, Clock3, Crosshair, Lightbulb, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { campaignCatalog, findCampaign } from "./campaignCatalog";
 import { loadCampaignProgress, submitCampaignDecision } from "./campaignProgress";
@@ -136,6 +136,7 @@ export default function CampaignHubPage() {
       <p>Step into longer investigations, follow the evidence and make decisions that shape each operation. Three original campaigns. Three different perspectives. One shared world.</p>
       <div className="campaign-safety"><ShieldCheck size={17}/> All campaigns use fictional organisations, synthetic evidence and offline simulations. No real systems are accessed.</div>
     </div>
+    {loading && <p className="campaign-feedback">Loading your saved campaign progress...</p>}
     {syncWarning && <div className="campaign-feedback" role="status">{syncWarning}</div>}
     <div className="campaign-grid">{campaignCatalog.map((item) => {
       const done = item.chapters.filter((chapter) => completed.includes(chapter.id)).length;
