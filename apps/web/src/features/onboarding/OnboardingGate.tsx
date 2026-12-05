@@ -26,21 +26,24 @@ const guardians = guardianOrder.map((guardian) => ({
   icon: guardianIcons[guardian.id],
 }));
 
-const transmission = [
-  "Greetings, Operator.",
-  "I am CYRO, the neutral intelligence guide for CyberBreach. I will show you this world, but I will not choose a side for you.",
-  `${cyberBreachWorld.protocol.name} once gave the connected world a shared framework of rules and safeguards.`,
-  cyberBreachWorld.breach.summary,
-  cyberBreachWorld.cloudfall.summary,
-  "Three factions emerged with different answers to what should happen next.",
-  "Sentinel protects the Protocol. Many Sentinels believe the Phantoms helped cause The Breach.",
-  "Phantom distrusts restrictions that go unquestioned. Its members investigate what happened and challenge the official account through authorised testing.",
-  "Rogue follows curiosity toward Cloudfall. Its members want to understand unfamiliar technology, not claim power over it.",
-  cyberBreachWorld.conflict,
-  cyberBreachWorld.learnerPromise,
-  "Your Guardian will offer a perspective and a direction. I will remain here as your neutral guide.",
-  "So, Operator... which philosophy feels closest to yours?",
-].join("\n\n");
+const transmissions = [
+  {
+    title: "I AM CYRO.",
+    body: "I am CYRO, your neutral guide to CyberBreach. I can explain this world, help you learn and point you towards your next step. I will never choose what you should believe.",
+  },
+  {
+    title: "THE PROTOCOL.",
+    body: "The Protocol was a shared framework of rules and safeguards. It helped keep the connected digital world coordinated and trusted.",
+  },
+  {
+    title: "THE BREACH.",
+    body: "Then The Breach fractured that world. Systems and identities were compromised. In its aftermath, Cloudfall appeared — an unknown domain shaped by technology no faction fully understands.",
+  },
+  {
+    title: "THREE ANSWERS.",
+    body: "Sentinel protects the Protocol. Phantom questions its rules and investigates what happened. Rogue follows curiosity into Cloudfall. Their conflict is ideological, and none has the complete truth. Your Guardian shapes your guidance, never your access: every learning area remains open.",
+  },
+] as const;
 
 export default function OnboardingGate({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -48,6 +51,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [stage, setStage] = useState<Stage>("boot");
   const [selected, setSelected] = useState<Faction | null>(null);
   const [visibleChars, setVisibleChars] = useState(0);
+  const [transmissionIndex, setTransmissionIndex] = useState(0);
   const [loadError, setLoadError] = useState("");
   const [saveError, setSaveError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -87,31 +91,44 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (gate !== "required" || stage !== "boot") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setStage("transmission"), reduced ? 120 : 2850);
+    const timer = window.setTimeout(() => setStage("transmission"), reduced ? 80 : 1850);
     return () => window.clearTimeout(timer);
   }, [gate, stage]);
 
   useEffect(() => {
     if (gate !== "required" || stage !== "transmission") return;
+    const current = transmissions[transmissionIndex];
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setVisibleChars(current.body.length);
+      return;
+    }
     let cursor = 0;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timer = window.setInterval(() => {
-      cursor = Math.min(transmission.length, cursor + (reduced ? 18 : 2));
+      cursor = Math.min(current.body.length, cursor + 3);
       setVisibleChars(cursor);
-      if (cursor >= transmission.length) window.clearInterval(timer);
-    }, reduced ? 12 : 18);
+      if (cursor >= current.body.length) window.clearInterval(timer);
+    }, 18);
     return () => window.clearInterval(timer);
-  }, [gate, stage]);
+  }, [gate, stage, transmissionIndex]);
 
-  useEffect(() => {
-    if (gate !== "required" || stage !== "arrival") return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setGate("complete"), reduced ? 100 : 8000);
-    return () => window.clearTimeout(timer);
-  }, [gate, stage]);
+  const currentTransmission = transmissions[transmissionIndex];
+  const isTransmissionComplete = visibleChars >= currentTransmission.body.length;
 
-  const isTransmissionComplete = visibleChars >= transmission.length;
+  function advanceTransmission() {
+    if (!isTransmissionComplete) {
+      setVisibleChars(currentTransmission.body.length);
+      return;
+    }
+    if (transmissionIndex < transmissions.length - 1) {
+      setVisibleChars(0);
+      setTransmissionIndex((index) => index + 1);
+      return;
+    }
+    setStage("selection");
+  }
   const selectedGuardian = useMemo(() => guardians.find((guardian) => guardian.id === selected) ?? null, [selected]);
+  const onboardingStep = stage === "boot" || stage === "transmission" ? "01 / ORIENTATION" : stage === "selection" ? "02 / GUARDIAN" : "03 / CONFIRMATION";
 
   async function confirmPath() {
     if (!selected || !supabase || saving) return;
@@ -150,7 +167,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       <div className="cb-onboarding-grid" aria-hidden="true" />
       <div className="cb-onboarding-vignette" aria-hidden="true" />
       <div className="cb-onboarding-noise" aria-hidden="true" />
-      <div className="cb-onboarding-topline"><span><i /> CYBERBREACH / SECURE CHANNEL</span><span>OPERATOR ONBOARDING <b>01—03</b></span></div>
+      <div className="cb-onboarding-topline"><span><i /> CYBERBREACH / SECURE CHANNEL</span><span>OPERATOR ONBOARDING <b>{onboardingStep}</b></span></div>
 
       {stage === "boot" && (
         <section className="cb-boot-screen" aria-live="polite">
@@ -173,12 +190,13 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
           <div className="cb-transmission-visual"><CyroOrb className="cb-transmission-orb" /><span>INCOMING TRANSMISSION</span></div>
           <div className="cb-transmission-copy">
             <span className="cb-onboarding-kicker">CYRO / PERSONAL GUIDE / CHANNEL 001</span>
-            <h1>WELCOME, <em>OPERATOR.</em></h1>
-            <div className="cb-transmission-text"><p>{transmission.slice(0, visibleChars)}<span className="cb-type-cursor" /></p></div>
-            <div className="cb-transmission-progress"><span style={{ width: (visibleChars / transmission.length * 100) + "%" }} /></div>
+            <h1>{currentTransmission.title}</h1>
+            <div className="cb-transmission-text"><p>{currentTransmission.body.slice(0, visibleChars)}{!isTransmissionComplete && <span className="cb-type-cursor" />}</p></div>
+            <div className="cb-transmission-meta"><span>TRANSMISSION 0{transmissionIndex + 1} / 0{transmissions.length}</span><span>{Math.round((transmissionIndex + visibleChars / currentTransmission.body.length) / transmissions.length * 100)}% RECEIVED</span></div>
+            <div className="cb-transmission-progress"><span style={{ width: ((transmissionIndex + visibleChars / currentTransmission.body.length) / transmissions.length * 100) + "%" }} /></div>
             <div className="cb-transmission-controls">
               <button className="cb-onboarding-skip" onClick={() => setStage("selection")}><SkipForward size={13} /> SKIP TO GUARDIANS</button>
-              <button className="cb-onboarding-button" onClick={() => setStage("selection")} disabled={!isTransmissionComplete}>CONTINUE <ArrowRight size={15} /></button>
+              <button className="cb-onboarding-button" onClick={advanceTransmission}>{!isTransmissionComplete ? "REVEAL MESSAGE" : transmissionIndex === transmissions.length - 1 ? "MEET THE GUARDIANS" : "CONTINUE"} <ArrowRight size={15} /></button>
             </div>
           </div>
         </section>
@@ -188,8 +206,8 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         <section className="cb-selection-screen">
           <div className="cb-selection-intro">
             <span className="cb-onboarding-kicker">CYRO / PATH DISCOVERY / 02—03</span>
-            <h1>THREE GUARDIANS.<br /><em>ONE DECISION.</em></h1>
-            <p>Each Guardian represents a different way to approach cybersecurity. Choose the philosophy that feels closest to yours. You can still explore every learning area.</p>
+            <h1>CHOOSE YOUR<br /><em>GUIDE.</em></h1>
+            <p>Each Guardian offers a different perspective on the world you have just entered. Choose the philosophy that feels closest to yours. This shapes your story and guidance — never which subjects you can learn.</p>
           </div>
           <div className="cb-onboarding-guardian-grid">
             {guardians.map((guardian, index) => {
@@ -202,6 +220,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
                   <strong className="cb-onboarding-guardian-name">{guardian.name}</strong>
                   <span className="cb-onboarding-guardian-motto">{guardian.motto}</span>
                   <p>{guardian.copy}</p>
+                  <small className="cb-onboarding-philosophy">{guardian.philosophy}</small>
                   <small>{guardian.detail}</small>
                   <span className="cb-onboarding-guardian-footer">CHOOSE {guardian.faction} <ArrowRight size={14} /></span>
                 </button>
@@ -220,8 +239,8 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
           <button className="cb-onboarding-back" onClick={() => setStage("selection")}><ArrowLeft size={14} /> BACK TO GUARDIANS</button>
           <div className="cb-confirmation-aura" />
           <div className="cb-confirmation-emblem"><selectedGuardian.icon size={58} strokeWidth={1.1} /></div>
-          <span className="cb-onboarding-kicker">PATH CONFIRMATION / {selectedGuardian.faction}</span>
-          <h1>STAND WITH<br /><em>{selectedGuardian.name}.</em></h1>
+          <span className="cb-onboarding-kicker">PERSONAL PATH / {selectedGuardian.faction}</span>
+          <h1>CHOOSE YOUR<br /><em>PERSPECTIVE.</em></h1>
           <p className="cb-confirmation-quote">“{selectedGuardian.philosophy}”</p>
           <p className="cb-confirmation-message">{selectedGuardian.name} acknowledges your decision. Your personal workspace will be configured around the {selectedGuardian.faction.toLowerCase()} philosophy. Every learning area remains open to you.</p>
           {saveError && <p className="cb-onboarding-save-error" role="alert">{saveError}</p>}
