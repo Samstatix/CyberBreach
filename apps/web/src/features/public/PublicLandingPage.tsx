@@ -1,8 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Crosshair, Flag,
-  FlaskConical, Github, Orbit, ShieldCheck, Sparkles, Terminal, Users,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Crosshair, Flag,
+  FlaskConical, Github, Menu, Orbit, ShieldCheck, Sparkles, Terminal, Users, X,
 } from "lucide-react";
 import CyroOrb from "../../components/cyro/CyroOrb";
 import { cyberBreachWorld, guardianOrder } from "../story/cyberBreachLore";
@@ -18,11 +18,52 @@ const pillars = [
 
 const guardians = guardianOrder;
 
+type CyroBriefing = "platform" | "breach" | "beginner";
+
+const cyroBriefings: { id: CyroBriefing; question: string; response: string; label: string }[] = [
+  {
+    id: "platform",
+    question: "What can I do inside CyberBreach?",
+    label: "THE PLATFORM",
+    response: "Learn the foundations in Cyber Academy, test your reasoning in the CTF Arena, practise in guided cyber labs, and work through investigation and incident-response scenarios. You can start with no experience and build at your own pace.",
+  },
+  {
+    id: "breach",
+    question: "What happened to the network?",
+    label: "THE BREACH",
+    response: "The Protocol once kept the connected world coordinated and trusted. Then The Breach fractured it. Systems and identities were compromised, and Cloudfall appeared in the aftermath. Sentinel, Phantom and Rogue each have a different explanation for what should happen next. None has the complete truth.",
+  },
+  {
+    id: "beginner",
+    question: "Can I start if I know nothing about cybersecurity?",
+    label: "YOUR FIRST STEP",
+    response: "Yes. You do not need to arrive with technical experience. Start with the basics, ask questions, follow guided lessons and practise in controlled environments. Your Guardian can shape the guidance you receive, but every learning area stays open to you.",
+  },
+];
+
 function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={"cb-reveal " + className}>{children}</div>;
 }
 
 export default function PublicLandingPage() {
+  const [cyroOpen, setCyroOpen] = useState(false);
+  const [cyroBriefing, setCyroBriefing] = useState<CyroBriefing | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!cyroOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setCyroOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [cyroOpen]);
+
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".cb-reveal"));
     if (!("IntersectionObserver" in window)) {
@@ -49,16 +90,17 @@ export default function PublicLandingPage() {
           <span className="cb-brand-mark"><ShieldCheck size={20} /></span>
           <span><strong>CYBERBREACH</strong><small>THINK · TEST · LEARN</small></span>
         </Link>
-        <nav className="cb-nav-links" aria-label="Public navigation">
-          <a href="#platform">PLATFORM</a>
-          <a href="#world">THE WORLD</a>
-          <a href="#cyro">CYRO</a>
-          <a href="#guardians">GUARDIANS</a>
-          <a href="#about">ABOUT</a>
+        <nav className={"cb-nav-links" + (mobileMenuOpen ? " is-open" : "")} aria-label="Public navigation">
+          <a href="#platform" onClick={() => setMobileMenuOpen(false)}>PLATFORM</a>
+          <a href="#world" onClick={() => setMobileMenuOpen(false)}>THE WORLD</a>
+          <a href="#cyro" onClick={() => setMobileMenuOpen(false)}>CYRO</a>
+          <a href="#guardians" onClick={() => setMobileMenuOpen(false)}>GUARDIANS</a>
+          <a href="#about" onClick={() => setMobileMenuOpen(false)}>ABOUT</a>
         </nav>
         <div className="cb-nav-actions">
           <Link to="/account?mode=sign-in" className="cb-login">LOG IN</Link>
           <Link to="/account?mode=sign-up" className="cb-nav-cta">CREATE ACCOUNT <ArrowUpRight size={14} /></Link>
+          <button type="button" className="cb-mobile-menu" aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"} aria-expanded={mobileMenuOpen} aria-controls="cb-mobile-navigation" onClick={() => setMobileMenuOpen((open) => !open)}>{mobileMenuOpen ? <X size={19} /> : <Menu size={19} />}</button>
         </div>
       </header>
 
@@ -68,15 +110,15 @@ export default function PublicLandingPage() {
         </div>
         <div className="cb-hero-scan" aria-hidden="true" />
         <div className="cb-hero-copy">
-          <div className="cb-eyebrow"><span className="cb-live-dot" /> CYBERSECURITY LEARNING, BUILT FOR THE CURIOUS</div>
-          <h1>THE DIGITAL WORLD<br />IS YOUR <em>PLAYGROUND.</em></h1>
-          <p className="cb-hero-lede">Learn cybersecurity. Put your skills to the test.</p>
-          <p className="cb-hero-description">Explore the systems behind our connected world. Learn how to protect them, investigate weaknesses and build the skills to make a difference.</p>
+          <div className="cb-eyebrow"><span className="cb-live-dot" /> INCOMING SIGNAL / CYBERBREACH NETWORK</div>
+          <h1>THE PROTOCOL<br />IS <em>GONE.</em><br />THE NETWORK<br />IS NOT.</h1>
+          <p className="cb-hero-lede">A cybersecurity learning world built around discovery.</p>
+          <p className="cb-hero-description">The Breach changed the digital world. Learn how it works, practise how to protect it, and discover what lies beyond the known network.</p>
           <div className="cb-hero-actions">
-            <Link to="/account?mode=sign-up" className="cb-button cb-button-primary">START YOUR JOURNEY <ArrowRight size={16} /></Link>
-            <a href="#platform" className="cb-button cb-button-ghost">EXPLORE THE PLATFORM <ArrowDown size={15} /></a>
+            <button type="button" className="cb-button cb-button-primary" onClick={() => { setCyroBriefing(null); setCyroOpen(true); }}>ESTABLISH CONNECTION <ArrowRight size={16} /></button>
+            <a href="#world" className="cb-button cb-button-ghost">DISCOVER THE WORLD <ArrowDown size={15} /></a>
           </div>
-          <div className="cb-hero-proof"><span><i /> FREE TO JOIN</span><span><i /> LEARN AT YOUR PACE</span><span><i /> PRACTISE WITH PERMISSION</span></div>
+          <div className="cb-hero-proof"><span><i /> FREE TO JOIN</span><span><i /> BEGINNER FRIENDLY</span><span><i /> PRACTISE WITH PERMISSION</span></div>
         </div>
         <div className="cb-hero-visual">
           <div className="cb-visual-orbit orbit-one" />
@@ -84,11 +126,11 @@ export default function PublicLandingPage() {
           <div className="cb-visual-cross cross-one" />
           <div className="cb-visual-cross cross-two" />
           <CyroOrb className="cb-hero-cyro" />
-          <div className="cb-floating-label label-left"><span>01 / INTELLIGENCE</span><strong>ONLINE</strong></div>
-          <div className="cb-floating-label label-right"><span>CYRO CORE</span><strong>STABLE <i /></strong></div>
-          <div className="cb-visual-coordinate">23°48' N&nbsp;&nbsp; 90°24' E<br />CB / NETWORK NODE 001</div>
+          <div className="cb-floating-label label-left"><span>NETWORK STATUS</span><strong>FRAGMENTED</strong></div>
+          <div className="cb-floating-label label-right"><span>CYRO CORE</span><strong>ONLINE <i /></strong></div>
+          <div className="cb-visual-coordinate">SIGNAL 001<br />ORIGIN / UNKNOWN</div>
         </div>
-        <div className="cb-hero-bottom"><span>SCROLL TO EXPLORE</span><span>EST. IN THE AFTERMATH OF THE BREACH</span><span>CB / 001</span></div>
+        <div className="cb-hero-bottom"><span>SCROLL TO EXPLORE</span><span>THE BREACH / YEAR UNKNOWN</span><span>CB / 001</span></div>
       </section>
 
       <section className="cb-manifesto" id="about">
@@ -147,7 +189,7 @@ export default function PublicLandingPage() {
           <p className="cb-cyro-lede">A guide through the unknown.</p>
           <p>CYRO is the neutral intelligence guide for CyberBreach. It explains the world, helps you learn and supports your next step without choosing a faction or deciding which belief is true.</p>
           <div className="cb-cyro-status"><span className="cb-live-dot" /> CYRO INTELLIGENCE / READY</div>
-          <Link to="/account?mode=sign-up" className="cb-text-link">MEET YOUR GUIDE <ArrowUpRight size={15} /></Link>
+          <button type="button" className="cb-text-link cb-text-button" onClick={() => { setCyroBriefing(null); setCyroOpen(true); }}>OPEN A CHANNEL WITH CYRO <ArrowUpRight size={15} /></button>
         </Reveal>
       </section>
 
@@ -196,6 +238,41 @@ export default function PublicLandingPage() {
         <div className="cb-final-glow" />
         <Reveal><span className="cb-section-kicker">YOUR NEXT CHAPTER STARTS HERE</span><h2>THE DIGITAL WORLD<br />IS WAITING FOR <em>YOU.</em></h2><p>Build your understanding. Challenge your assumptions. Discover your path.</p><Link to="/account?mode=sign-up" className="cb-button cb-button-primary">CREATE YOUR FREE ACCOUNT <ArrowRight size={16} /></Link></Reveal>
       </section>
+
+      {cyroOpen && (
+        <div className="cb-contact-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCyroOpen(false); }}>
+          <section className="cb-contact-panel" role="dialog" aria-modal="true" aria-labelledby="cb-contact-title" aria-describedby="cb-contact-description">
+            <button type="button" className="cb-contact-close" onClick={() => setCyroOpen(false)} aria-label="Close CYRO connection"><X size={18} /></button>
+            <div className="cb-contact-topline"><span><i /> PUBLIC CHANNEL / 001</span><span>NO ACCOUNT REQUIRED</span></div>
+            <div className="cb-contact-main">
+              <div className="cb-contact-orb"><CyroOrb className="cb-contact-cyro" /></div>
+              <div className="cb-contact-copy">
+                <span className="cb-section-kicker">CYRO / FIRST CONTACT</span>
+                <h2 id="cb-contact-title">{cyroBriefing ? "I'M LISTENING." : "SIGNAL RECEIVED."}</h2>
+                <p id="cb-contact-description">{cyroBriefing ? "You asked. Here is what I can tell you." : "Hello, curious mind. I am CYRO — your neutral guide to CyberBreach. I can explain this world, show you what you can learn, or help you find your first step. Where should we begin?"}</p>
+                {cyroBriefing ? (
+                  <div className="cb-contact-response" aria-live="polite">
+                    <span>{cyroBriefings.find((item) => item.id === cyroBriefing)?.label} / CYRO RESPONSE</span>
+                    <p>{cyroBriefings.find((item) => item.id === cyroBriefing)?.response}</p>
+                    <button type="button" className="cb-contact-back" onClick={() => setCyroBriefing(null)}><ArrowLeft size={14} /> ASK ANOTHER QUESTION</button>
+                  </div>
+                ) : (
+                  <div className="cb-contact-questions">
+                    {cyroBriefings.map((item) => (
+                      <button type="button" key={item.id} onClick={() => setCyroBriefing(item.id)}><span>{item.question}</span><ArrowRight size={15} /></button>
+                    ))}
+                  </div>
+                )}
+                <div className="cb-contact-actions">
+                  <Link to="/account?mode=sign-up" className="cb-button cb-button-primary" onClick={() => setCyroOpen(false)}>ENTER CYBERBREACH <ArrowRight size={15} /></Link>
+                  <button type="button" className="cb-contact-dismiss" onClick={() => setCyroOpen(false)}>I'LL EXPLORE A LITTLE MORE</button>
+                </div>
+              </div>
+            </div>
+            <div className="cb-contact-footer"><span>CYRO IS NEUTRAL / THE CHOICE IS YOURS</span><span>CYBERBREACH NETWORK</span></div>
+          </section>
+        </div>
+      )}
 
       <footer className="cb-footer">
         <Link to="/" className="cb-brand"><span className="cb-brand-mark"><ShieldCheck size={19} /></span><span><strong>CYBERBREACH</strong><small>THINK · TEST · LEARN</small></span></Link>
