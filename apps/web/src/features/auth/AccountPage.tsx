@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowLeft, CheckCircle2, KeyRound, LogIn, LogOut, ShieldCheck, Trash2, UserRound, Users } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthProvider";
 import { supabase } from "../../lib/supabase";
 import { isValidBio, isValidDisplayName, isValidUsername, normalizeUsername } from "./accountValidation";
@@ -14,7 +14,7 @@ export default function AccountPage() {
     user, loading, configured, passwordRecovery, signIn, signUp, signOut,
     requestPasswordReset, updatePassword, deleteAccount,
   } = useAuth();
-  const [mode, setMode] = useState<AccountMode>("sign-in");
+  const [mode, setMode] = useState<AccountMode>(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -54,14 +54,14 @@ export default function AccountPage() {
     try {
       if (mode === "sign-in") {
         const error = await signIn(email.trim(), password);
-        if (error) setStatus({ kind: "error", text: error });
+        if (error) setStatus({ kind: "error", text: error });\n        else navigate("/", { replace: true });
       } else {
         if (!isValidUsername(username)) { setStatus({ kind: "error", text: "Username must be 3–24 lowercase letters, numbers or underscores." }); return; }
         if (!isValidDisplayName(displayName)) { setStatus({ kind: "error", text: "Display name must be between 2 and 40 characters." }); return; }
         const result = await signUp(email.trim(), password, username.trim(), displayName.trim());
         if (result.error) setStatus({ kind: "error", text: result.error });
         else if (result.confirmationRequired) setStatus({ kind: "success", text: "Account created. Check your email to confirm the address before signing in." });
-        else setStatus({ kind: "success", text: "Your account is ready. Welcome to CyberBreach." });
+        else { setStatus({ kind: "success", text: "Your account is ready. Welcome to CyberBreach." }); navigate("/", { replace: true }); }
       }
     } finally { setBusy(false); }
   }
