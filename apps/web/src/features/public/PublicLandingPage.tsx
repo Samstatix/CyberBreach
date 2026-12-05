@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Crosshair, Flag,
@@ -49,13 +49,35 @@ export default function PublicLandingPage() {
   const [cyroOpen, setCyroOpen] = useState(false);
   const [cyroBriefing, setCyroBriefing] = useState<CyroBriefing | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const contactPanelRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!cyroOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    const panel = contactPanelRef.current;
+    panel?.querySelector<HTMLElement>("button, a[href]")?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setCyroOpen(false);
+      if (event.key === "Escape") {
+        setCyroOpen(false);
+        return;
+      }
+      if (event.key !== "Tab" || !panel) return;
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>('a[href],button:not([disabled])'));
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
@@ -241,7 +263,7 @@ export default function PublicLandingPage() {
 
       {cyroOpen && (
         <div className="cb-contact-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCyroOpen(false); }}>
-          <section className="cb-contact-panel" role="dialog" aria-modal="true" aria-labelledby="cb-contact-title" aria-describedby="cb-contact-description">
+          <section ref={contactPanelRef} tabIndex={-1} className="cb-contact-panel" role="dialog" aria-modal="true" aria-labelledby="cb-contact-title" aria-describedby="cb-contact-description">
             <button type="button" className="cb-contact-close" onClick={() => setCyroOpen(false)} aria-label="Close CYRO connection"><X size={18} /></button>
             <div className="cb-contact-topline"><span><i /> PUBLIC CHANNEL / 001</span><span>NO ACCOUNT REQUIRED</span></div>
             <div className="cb-contact-main">
