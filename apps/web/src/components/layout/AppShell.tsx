@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Menu, Shield, Trophy, Users, UserRound, Building2, Swords, Orbit, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../features/auth/AuthProvider";
@@ -22,6 +22,7 @@ const links = [
 
 export default function AppShell() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
   const { user, loading } = useAuth();
   const { progress } = usePlayerProgress(user?.id);
   const [faction,setFaction] = useState<"sentinel"|"phantom"|"rogue"|null>(null);
@@ -66,7 +67,7 @@ export default function AppShell() {
             <Link className="account-link" to="/account"><UserRound size={15}/><span>{loading ? "CHECKING…" : user ? "MY ACCOUNT" : "SIGN IN"}</span></Link>
           </div>
         </header>
-        <main className="page-content"><Outlet /></main>
+        <main className="page-content"><div className="cb-route-scene" key={location.pathname} data-route={location.pathname}><Outlet /></div></main>
         <footer className="site-footer">CYBERBREACH <span>·</span> LEARN WITH PURPOSE. PRACTICE WITH PERMISSION.</footer>
         {user && <CyroAssistant />}
       </div>
