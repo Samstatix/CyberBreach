@@ -26,6 +26,22 @@ Guardians are path mentors inside the shared CyberBreach platform, not separate 
 ## Learner promise
 A selected path changes narrative identity and guidance only. It never restricts curriculum access. Every learner can use every Academy subject, lesson, lab, CTF category, competition and research area.
 
+## Public first contact
+Before account creation, visitors can open a public CYRO channel from the landing-page hero. This short, scripted briefing answers three introductory questions: what the platform offers, what happened to the network, and whether a beginner can start. It requires no account and does not pretend to be a live AI conversation. Visitors can close it, continue exploring or enter the sign-up flow.
+
+The landing page uses a story-led hero, responsive navigation and clear routes into the platform, world history, CYRO and the Guardians. The public hero communicates both the fictional setting and the real cybersecurity-learning purpose.
+
+## First-run transmission
+After successful sign-up and authentication, the onboarding gate verifies the current user before rendering the dashboard. This prevents a new account from briefly seeing the workspace before onboarding begins.
+
+CYRO's orientation is delivered as four short, progressive transmissions:
+1. CYRO's neutral role.
+2. The Protocol.
+3. The Breach and Cloudfall.
+4. The three faction perspectives and the open-learning promise.
+
+The learner can reveal a message immediately, continue through the sequence or skip to Guardian discovery. The sequence respects reduced-motion settings. After path confirmation, the learner reads a Guardian-specific welcome and first objective, then explicitly chooses when to enter the workspace. No automatic timeout advances past the welcome.
+
 ## First-run experience
 1. **Arrival:** initialize the secure channel and CYRO visual identity.
 2. **CYRO transmission:** introduce the Protocol, The Breach and Cloudfall, then explain the three ideological perspectives.
