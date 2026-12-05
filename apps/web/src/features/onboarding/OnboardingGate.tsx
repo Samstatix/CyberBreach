@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Crosshair, Orbit, ShieldCheck, SkipForwar
 import { useAuth } from "../auth/AuthProvider";
 import { supabase } from "../../lib/supabase";
 import CyroOrb from "../../components/cyro/CyroOrb";
-import { cyberBreachWorld, guardianOrder } from "../story/cyberBreachLore";
+import { guardianOrder } from "../story/cyberBreachLore";
 
 type Faction = "sentinel" | "phantom" | "rogue";
 type Stage = "boot" | "transmission" | "selection" | "confirmation" | "arrival";
