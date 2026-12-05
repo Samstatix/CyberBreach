@@ -5,6 +5,7 @@ import {
   FlaskConical, Github, Orbit, ShieldCheck, Sparkles, Terminal, Users,
 } from "lucide-react";
 import CyroOrb from "../../components/cyro/CyroOrb";
+import { cyberBreachWorld, guardianOrder } from "../story/cyberBreachLore";
 
 const pillars = [
   { number: "01", title: "Cyber Academy", copy: "Build strong foundations with structured lessons, clear explanations and guided learning paths.", icon: BookOpen, tag: "LEARN" },
@@ -15,23 +16,7 @@ const pillars = [
   { number: "06", title: "AI Security Research", copy: "Explore prompt injection, agent security and the evolving frontier of digital safety.", icon: Terminal, tag: "DISCOVER" },
 ];
 
-const guardians = [
-  {
-    id: "sentinel", number: "01", faction: "SENTINEL", name: "AEGIS", title: "THE SHIELDBEARER",
-    motto: "PROTECT WHAT MATTERS.", copy: "Defend systems. Read the evidence. Build resilience.",
-    detail: "For disciplined minds drawn to defensive security, threat hunting, incident response and digital forensics.",
-  },
-  {
-    id: "phantom", number: "02", faction: "PHANTOM", name: "VEX", title: "THE INFILTRATOR",
-    motto: "QUESTION WHAT EXISTS.", copy: "Challenge assumptions. Find weaknesses. Prove it safely.",
-    detail: "For curious minds interested in ethical hacking, authorised testing, vulnerability research and CTF challenges.",
-  },
-  {
-    id: "rogue", number: "03", faction: "ROGUE", name: "NOVA", title: "THE WAYFINDER",
-    motto: "EXPLORE THE UNKNOWN.", copy: "Follow curiosity. Cross disciplines. Find your own route.",
-    detail: "For independent thinkers who want to explore AI security, emerging technologies and their own learning paths.",
-  },
-];
+const guardians = guardianOrder;
 
 function Reveal({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={"cb-reveal " + className}>{children}</div>;
@@ -66,6 +51,7 @@ export default function PublicLandingPage() {
         </Link>
         <nav className="cb-nav-links" aria-label="Public navigation">
           <a href="#platform">PLATFORM</a>
+          <a href="#world">THE WORLD</a>
           <a href="#cyro">CYRO</a>
           <a href="#guardians">GUARDIANS</a>
           <a href="#about">ABOUT</a>
@@ -114,9 +100,21 @@ export default function PublicLandingPage() {
         <div className="cb-manifesto-side"><span className="cb-manifesto-line" /><span>LEARN THE SYSTEM.<br />UNDERSTAND THE RISK.<br /><b>MAKE A DIFFERENCE.</b></span></div>
       </section>
 
+      <section className="cb-manifesto cb-world-section" id="world">
+        <Reveal className="cb-manifesto-inner">
+          <span className="cb-section-kicker">02 / THE WORLD</span>
+          <h2>THE PROTOCOL FRACTURED.<br /><em>CLOUDFALL REMAINED.</em></h2>
+          <p>{cyberBreachWorld.protocol.summary}</p>
+          <p>{cyberBreachWorld.breach.summary}</p>
+          <p>{cyberBreachWorld.cloudfall.summary}</p>
+          <p>{cyberBreachWorld.conflict}</p>
+        </Reveal>
+        <div className="cb-manifesto-side"><span className="cb-manifesto-line" /><span>THE PROTOCOL / ORDER.<br />THE BREACH / FRACTURE.<br /><b>CLOUDFALL / UNKNOWN.</b></span></div>
+      </section>
+
       <section className="cb-platform-section" id="platform">
         <div className="cb-section-heading">
-          <Reveal><span className="cb-section-kicker">02 / YOUR TRAINING ENVIRONMENT</span><h2>ONE PLATFORM.<br /><em>ENDLESS POSSIBILITIES.</em></h2></Reveal>
+          <Reveal><span className="cb-section-kicker">03 / YOUR TRAINING ENVIRONMENT</span><h2>ONE PLATFORM.<br /><em>ENDLESS POSSIBILITIES.</em></h2></Reveal>
           <Reveal><p>From your first security concept to advanced practical challenges, every part of CyberBreach is designed to help you learn by understanding and doing.</p></Reveal>
         </div>
         <div className="cb-pillar-grid">
@@ -144,10 +142,10 @@ export default function PublicLandingPage() {
           <span className="cb-cyro-coordinate">AI GUIDE / INSTANCE 001</span>
         </div>
         <Reveal className="cb-cyro-copy">
-          <span className="cb-section-kicker">03 / YOUR COMPANION</span>
+          <span className="cb-section-kicker">04 / YOUR COMPANION</span>
           <h2>MEET <em>CYRO.</em></h2>
           <p className="cb-cyro-lede">A guide through the unknown.</p>
-          <p>Cybersecurity can feel overwhelming when you are starting out. CYRO helps you navigate the platform, understand difficult ideas and find a useful next step.</p>
+          <p>CYRO is the neutral intelligence guide for CyberBreach. It explains the world, helps you learn and supports your next step without choosing a faction or deciding which belief is true.</p>
           <div className="cb-cyro-status"><span className="cb-live-dot" /> CYRO INTELLIGENCE / READY</div>
           <Link to="/account?mode=sign-up" className="cb-text-link">MEET YOUR GUIDE <ArrowUpRight size={15} /></Link>
         </Reveal>
@@ -155,8 +153,8 @@ export default function PublicLandingPage() {
 
       <section className="cb-guardians-section" id="guardians">
         <div className="cb-section-heading cb-guardian-heading">
-          <Reveal><span className="cb-section-kicker">04 / THE THREE PATHS</span><h2>THREE GUARDIANS.<br /><em>ONE DECISION.</em></h2></Reveal>
-          <Reveal><p>Three philosophies shape the CyberBreach universe. Discover the approach that feels right for you. Your choice guides your experience — it never limits what you can learn.</p></Reveal>
+          <Reveal><span className="cb-section-kicker">05 / THE THREE PATHS</span><h2>THREE GUARDIANS.<br /><em>ONE DECISION.</em></h2></Reveal>
+          <Reveal><p>Three philosophies offer different answers to the same history. Choose the perspective that feels right for you. Your path shapes your story and guidance, never your access: every learning area remains open.</p></Reveal>
         </div>
         <div className="cb-guardian-grid">
           {guardians.map((guardian) => (
@@ -180,7 +178,7 @@ export default function PublicLandingPage() {
       </section>
 
       <section className="cb-how-section">
-        <Reveal><span className="cb-section-kicker">05 / HOW IT WORKS</span><h2>YOUR JOURNEY STARTS<br /><em>WITH ONE CHOICE.</em></h2></Reveal>
+        <Reveal><span className="cb-section-kicker">06 / HOW IT WORKS</span><h2>YOUR JOURNEY STARTS<br /><em>WITH ONE CHOICE.</em></h2></Reveal>
         <div className="cb-steps">
           <Reveal className="cb-step"><span>01</span><div><h3>CREATE YOUR ACCOUNT</h3><p>Join for free and create your learning identity.</p></div><ArrowRight size={18} /></Reveal>
           <Reveal className="cb-step"><span>02</span><div><h3>MEET THE GUARDIANS</h3><p>Choose a philosophy that inspires your journey.</p></div><ArrowRight size={18} /></Reveal>
