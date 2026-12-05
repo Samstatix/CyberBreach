@@ -139,13 +139,18 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
     if (!selected || !supabase || saving) return;
     setSaving(true);
     setSaveError("");
-    const { error } = await supabase.rpc("complete_my_onboarding", { p_preferred_path: selected });
-    setSaving(false);
-    if (error) {
-      setSaveError(error.message);
-      return;
+    try {
+      const { error } = await supabase.rpc("complete_my_onboarding", { p_preferred_path: selected });
+      if (error) {
+        setSaveError(error.message);
+        return;
+      }
+      setStage("arrival");
+    } catch (error: unknown) {
+      setSaveError(error instanceof Error ? error.message : "Your path could not be saved. Please try again.");
+    } finally {
+      setSaving(false);
     }
-    setStage("arrival");
   }
 
   if (!user || gate === "complete") return <>{children}</>;
@@ -186,7 +191,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
             <p><i /> CYRO CORE SYNCHRONIZED <b>OK</b></p>
             <p className="boot-pending"><i /> PREPARING YOUR FIRST TRANSMISSION <b>...</b></p>
           </div>
-          <button className="cb-onboarding-skip" onClick={() => setStage("selection")}><SkipForward size={13} /> SKIP INTRODUCTION</button>
+          <button className="cb-onboarding-skip" onClick={() => setStage("selection")}><SkipForward size={13} /> SKIP TO GUARDIANS</button>
         </section>
       )}
 
