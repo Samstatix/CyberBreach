@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Crosshair, Orbit, ShieldCheck, SkipForwar
 import { useAuth } from "../auth/AuthProvider";
 import { supabase } from "../../lib/supabase";
 import CyroOrb from "../../components/cyro/CyroOrb";
+import { cyberBreachWorld, guardianOrder } from "../story/cyberBreachLore";
 
 type Faction = "sentinel" | "phantom" | "rogue";
 type Stage = "boot" | "transmission" | "selection" | "confirmation" | "arrival";
@@ -14,43 +15,32 @@ type OnboardingState = {
   onboarding_completed_at: string | null;
 };
 
-const guardians = [
-  {
-    id: "sentinel" as const, name: "AEGIS", faction: "SENTINEL", title: "THE SHIELDBEARER",
-    motto: "PROTECT WHAT MATTERS.", description: "Defend systems. Read the evidence. Build resilience.",
-    detail: "For disciplined minds drawn to defensive security, threat hunting, incident response and digital forensics.",
-    quote: "If you believe strength is measured by what you protect, stand with Sentinel.",
-    color: "#55A8FF", icon: ShieldCheck,
-  },
-  {
-    id: "phantom" as const, name: "VEX", faction: "PHANTOM", title: "THE INFILTRATOR",
-    motto: "QUESTION WHAT EXISTS.", description: "Challenge assumptions. Find weaknesses. Prove it safely.",
-    detail: "For curious minds interested in ethical hacking, authorised testing, vulnerability research and CTF challenges.",
-    quote: "If you dare to question what others blindly trust, walk with Phantom.",
-    color: "#FF667D", icon: Crosshair,
-  },
-  {
-    id: "rogue" as const, name: "NOVA", faction: "ROGUE", title: "THE WAYFINDER",
-    motto: "EXPLORE THE UNKNOWN.", description: "Follow curiosity. Cross disciplines. Find your own route.",
-    detail: "For independent thinkers who want to explore AI security, emerging technologies and their own learning paths.",
-    quote: "If curiosity takes you beyond the known, find your path with Rogue.",
-    color: "#B7A5FF", icon: Orbit,
-  },
-];
+const guardianIcons = {
+  sentinel: ShieldCheck,
+  phantom: Crosshair,
+  rogue: Orbit,
+};
+
+const guardians = guardianOrder.map((guardian) => ({
+  ...guardian,
+  icon: guardianIcons[guardian.id],
+}));
 
 const transmission = [
   "Greetings, Operator.",
-  "I am CYRO. I will be your guide throughout this journey.",
-  "The digital world connects almost everything around us. People, businesses and entire nations depend on systems that must remain secure.",
-  "But every system has weaknesses. Every connection creates possibilities. And every overlooked vulnerability can become an opportunity for someone with the wrong intentions.",
-  "In our world, an event known as The Breach exposed the consequences of treating security as an afterthought.",
-  "Trust was questioned. Systems were compromised. The need for a different approach became impossible to ignore.",
-  "From the aftermath emerged three Guardians. Three different philosophies. Three approaches to the same challenge.",
-  "AEGIS believes in protection. VEX believes in questioning everything. NOVA believes in exploring beyond the known.",
-  "They represent different ways of understanding cybersecurity. But none of them can decide your future for you.",
-  "Here, you will learn, experiment, solve challenges and develop your understanding of the digital world. I will be here whenever you need guidance.",
-  "So, Operator... are you ready to discover your path?",
-].join("\n\n");
+  "I am CYRO, the neutral intelligence guide for CyberBreach. I will show you this world, but I will not choose a side for you.",
+  `${cyberBreachWorld.protocol.name} once gave the connected world a shared framework of rules and safeguards.`,
+  cyberBreachWorld.breach.summary,
+  cyberBreachWorld.cloudfall.summary,
+  "Three factions emerged with different answers to what should happen next.",
+  "Sentinel protects the Protocol. Many Sentinels believe the Phantoms helped cause The Breach.",
+  "Phantom distrusts restrictions that go unquestioned. Its members investigate what happened and challenge the official account through authorised testing.",
+  "Rogue follows curiosity toward Cloudfall. Its members want to understand unfamiliar technology, not claim power over it.",
+  cyberBreachWorld.conflict,
+  cyberBreachWorld.learnerPromise,
+  "Your Guardian will offer a perspective and a direction. I will remain here as your neutral guide.",
+  "So, Operator... which philosophy feels closest to yours?",
+].join("\\n\\n");
 
 export default function OnboardingGate({ children }: { children: ReactNode }) {
   const { user } = useAuth();
@@ -116,7 +106,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (gate !== "required" || stage !== "arrival") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setGate("complete"), reduced ? 100 : 2450);
+    const timer = window.setTimeout(() => setGate("complete"), reduced ? 100 : 8000);
     return () => window.clearTimeout(timer);
   }, [gate, stage]);
 
@@ -211,7 +201,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
                   <span className="cb-onboarding-guardian-title">{guardian.title}</span>
                   <strong className="cb-onboarding-guardian-name">{guardian.name}</strong>
                   <span className="cb-onboarding-guardian-motto">{guardian.motto}</span>
-                  <p>{guardian.description}</p>
+                  <p>{guardian.copy}</p>
                   <small>{guardian.detail}</small>
                   <span className="cb-onboarding-guardian-footer">CHOOSE {guardian.faction} <ArrowRight size={14} /></span>
                 </button>
@@ -232,7 +222,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
           <div className="cb-confirmation-emblem"><selectedGuardian.icon size={58} strokeWidth={1.1} /></div>
           <span className="cb-onboarding-kicker">PATH CONFIRMATION / {selectedGuardian.faction}</span>
           <h1>STAND WITH<br /><em>{selectedGuardian.name}.</em></h1>
-          <p className="cb-confirmation-quote">“{selectedGuardian.quote}”</p>
+          <p className="cb-confirmation-quote">“{selectedGuardian.philosophy}”</p>
           <p className="cb-confirmation-message">{selectedGuardian.name} acknowledges your decision. Your personal workspace will be configured around the {selectedGuardian.faction.toLowerCase()} philosophy. Every learning area remains open to you.</p>
           {saveError && <p className="cb-onboarding-save-error" role="alert">{saveError}</p>}
           <button className="cb-onboarding-button cb-confirm-button" onClick={() => void confirmPath()} disabled={saving}>{saving ? "SYNCHRONIZING IDENTITY..." : "CONFIRM MY PATH"} <ArrowRight size={16} /></button>
@@ -245,8 +235,10 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
           <div className="cb-arrival-emblem"><selectedGuardian.icon size={62} strokeWidth={1.1} /></div>
           <span className="cb-onboarding-kicker">IDENTITY ESTABLISHED / PERSONAL WORKSPACE READY</span>
           <h1>WELCOME TO<br /><em>{selectedGuardian.faction}.</em></h1>
-          <p>{selectedGuardian.name}: “Your journey begins now, Operator.”</p>
-          <div className="cb-arrival-loading"><span /> CONFIGURING YOUR ENVIRONMENT</div>
+          <p className="cb-arrival-welcome">{selectedGuardian.name}: “{selectedGuardian.welcome}”</p>
+          <div className="cb-arrival-objective"><strong>YOUR FIRST OBJECTIVE</strong><span>{selectedGuardian.objective}</span></div>
+          <p className="cb-arrival-note">CYRO remains your neutral guide. Your Guardian helps shape the journey, while every learning area stays open.</p>
+          <button className="cb-onboarding-button" onClick={() => setGate("complete")}>ENTER YOUR WORKSPACE <ArrowRight size={16} /></button>
         </section>
       )}
 
