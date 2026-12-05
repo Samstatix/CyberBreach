@@ -17,11 +17,16 @@ CyberBreach is developed independently in this personal repository. It is design
 - **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
 - **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
 - **Competitions** — register for scheduled individual or team CTF events and compete using verified challenge solves.
-- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.\n- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
+- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.
+- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
 
 CyberBreach is intended for a broad audience, from people with no prior cybersecurity experience to experienced learners. Learning content and challenges are designed to be free, without paid challenge advantages or premium-only learning tiers.
 
-## Story campaigns (Phase 106)\n\nCyberBreach includes three evidence-led, multi-chapter story campaigns: Signal in the Noise, The Glass Protocol and Cloudfall. Learners review fictional evidence, submit decisions, receive CYRO-style debriefs and save chapter progress with server-verified personal XP. The Campaign Hub is available at `/campaigns`. Correct-choice hashes are stored separately from the browser catalogue; see [`docs/phase-106-story-campaigns.md`](docs/phase-106-story-campaigns.md) for deployment and private answer provisioning.\n\n## Browser-only learner experience
+## Story campaigns (Phase 106)
+
+CyberBreach includes three evidence-led, multi-chapter story campaigns: Signal in the Noise, The Glass Protocol and Cloudfall. Learners review fictional evidence, submit decisions, receive CYRO-style debriefs and save chapter progress with server-verified personal XP. The Campaign Hub is available at `/campaigns`. Correct-choice hashes are stored separately from the browser catalogue; see [`docs/phase-106-story-campaigns.md`](docs/phase-106-story-campaigns.md) for deployment and private answer provisioning.
+
+## Browser-only learner experience
 
 The deployed product is a web application:
 
@@ -82,7 +87,11 @@ npm run build
 
 The production build is generated in `apps/web/dist`. The build also emits `apps/web/dist/cyberbreach.integration.css` for optional embedding in an external host application.
 
-## Release readiness\n\nBefore production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.\n\n## Deploy as a browser website on Vercel
+## Release readiness
+
+Before production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.
+
+## Deploy as a browser website on Vercel
 
 The repository includes a `vercel.json` configuration for deploying the active Vite application from the repository root.
 
