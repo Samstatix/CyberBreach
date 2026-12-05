@@ -433,4 +433,4 @@ CyberBreach has three seasonal identities: Sentinel (Blue), Phantom (Red) and Ro
 
 ## Phase 103 — CYRO, The Breach and Guardian onboarding
 
-The public experience and first-run onboarding introduce the Protocol, The Breach and Cloudfall, then present the three Guardian philosophies. CYRO remains neutral and available platform-wide; the selected Guardian provides path-specific guidance and a first objective. Faction choice changes narrative identity and guidance, never curriculum access. See [Phase 103 documentation](docs/phase-103-cyro-guardian-story.md).
+The public landing page introduces the story and offers a no-account CYRO briefing before sign-up. New learners receive four short, skippable transmissions, discover the three Guardian philosophies and explicitly enter their personalised workspace. CYRO remains neutral and available platform-wide; the selected Guardian provides path-specific guidance and a first objective. Faction choice changes narrative identity and guidance, never curriculum access. See [Phase 103 documentation](docs/phase-103-cyro-guardian-story.md).
