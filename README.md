@@ -21,7 +21,7 @@ CyberBreach is developed independently in this personal repository. It is design
 
 CyberBreach is intended for a broad audience, from people with no prior cybersecurity experience to experienced learners. Learning content and challenges are designed to be free, without paid challenge advantages or premium-only learning tiers.
 
-## Browser-only learner experience
+## Story campaigns (Phase 106)\n\nCyberBreach includes three evidence-led, multi-chapter story campaigns: Signal in the Noise, The Glass Protocol and Cloudfall. Learners review fictional evidence, submit decisions, receive CYRO-style debriefs and save chapter progress with server-verified personal XP. The Campaign Hub is available at `/campaigns`. Correct-choice hashes are stored separately from the browser catalogue; see [`docs/phase-106-story-campaigns.md`](docs/phase-106-story-campaigns.md) for deployment and private answer provisioning.\n\n## Browser-only learner experience
 
 The deployed product is a web application:
 
