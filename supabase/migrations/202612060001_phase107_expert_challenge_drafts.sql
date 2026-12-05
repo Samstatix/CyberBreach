@@ -154,7 +154,7 @@ String cross-reference:
   "input rejected" -> validate_input
 
 Task:
-Which relocated symbol is called immediately before the export routine and should be inspected to verify input validation?
+Identify the relocated symbol called immediately before the export routine and report its relocation offset. Join the symbol and offset with an underscore.
 
 Safety boundary:
 Static metadata and call-flow notes only. No binary is distributed, executed or modified.$content$,
@@ -165,7 +165,7 @@ Static metadata and call-flow notes only. No binary is distributed, executed or 
   jsonb_build_array(
     'The relocation table names the symbol associated with each call site.',
     'The call at 0x11A4 occurs before the policy branch and the export call at 0x11C0.',
-    'Read the symbol attached to relocation offset 0x11A4.'
+    'Report both the symbol attached to relocation offset 0x11A4 and that exact offset.'
   )
 from public.challenge_categories as category
 where category.slug = 'reverse-engineering'
@@ -199,12 +199,17 @@ Build metadata:
 Runtime profile:
   ASLR = enabled
 
+Stack layout from the static frame report:
+  local buffer = 64 bytes
+  saved RBP = 8 bytes
+  saved RIP follows saved RBP
+
 Code review note:
-  fixed-size local buffer receives a length-controlled copy
+  a length-controlled copy can exceed the local buffer
   no explicit bounds check is present
 
 Task:
-Which missing mitigation is designed to detect certain stack overwrites before a function returns?
+Calculate the byte offset from the start of the buffer to saved RIP, then name the missing compiler mitigation that detects a stack overwrite before return. Join the offset and mitigation with an underscore.
 
 Safety boundary:
 Defensive build-metadata review only. No payload, executable or exploitation procedure is provided.$content$,
@@ -213,9 +218,9 @@ Defensive build-metadata review only. No payload, executable or exploitation pro
   array['Stack frames and local buffers','Compiler hardening','PIE, NX, RELRO and ASLR','Memory-safety principles']::text[],
   'draft',
   jsonb_build_array(
-    'PIE, NX, RELRO and ASLR are already listed as enabled.',
-    'The missing protection is associated with compiler stack protection.',
-    'Name the guard value checked before a protected function returns.'
+    'Add the 64-byte buffer and the 8-byte saved RBP to find where saved RIP begins.',
+    'The build profile shows stack protector is disabled; the other listed mitigations do not replace that guard.',
+    'Join the calculated offset and the name stack_canary with an underscore.'
   )
 from public.challenge_categories as category
 where category.slug = 'binary-exploitation'
@@ -290,17 +295,17 @@ A fictional open-source project is checking whether several mirrors contain the 
 Evidence:
 Official release note:
   version = 5.2.0
-  artifact_sha256 = 9f31c7a4b2e8065d...c119
+  artifact_sha256 = 9f31c7a4b2e8065d1a47c8b0d4e29f63c1a0b8d7e5f4a2c6d9e1b3f7a8c0d2e4
   publisher_signature = verified
 
 Signed tag record:
   tag = v5.2.0
-  target_sha256 = 9f31c7a4b2e8065d...c119
+  target_sha256 = 9f31c7a4b2e8065d1a47c8b0d4e29f63c1a0b8d7e5f4a2c6d9e1b3f7a8c0d2e4
   signature = valid
 
 Mirror A:
   label = stable
-  artifact_sha256 = 9f31c7a4b2e8065d...c119
+  artifact_sha256 = 9f31c7a4b2e8065d1a47c8b0d4e29f63c1a0b8d7e5f4a2c6d9e1b3f7a8c0d2e4
 
 Mirror B:
   label = stable
