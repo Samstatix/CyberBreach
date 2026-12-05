@@ -90,6 +90,8 @@ async function api(path, options = {}) {
 const challenges = requireArray(source.challenges, "challenges");
 const operations = requireArray(source.operationsMissions, "operationsMissions");
 const labs = requireArray(source.labTasks, "labTasks");
+const campaignSteps = source.campaignSteps ?? [];
+if (!Array.isArray(campaignSteps)) throw new Error("campaignSteps must be an array when supplied.");
 
 const [publishedChallenges, activeMissions, activeLabs] = await Promise.all([
   api("challenges?select=id,slug&status=eq.published"),
@@ -180,3 +182,13 @@ console.log(
   "Private content loaded successfully: " + challenges.length + " CTF challenges, " +
   operations.length + " Operations missions and " + labs.length + " browser-lab tasks.",
 );
+
+
+for (const entry of campaignSteps) {
+  const stepId = requireText(entry.stepId, "campaign step id", 120);
+  const choiceId = requireText(entry.correctChoiceId, "correct campaign choice for " + stepId, 72);
+  await api("rpc/set_private_campaign_step_answer", {
+    method: "POST",
+    body: { p_step_id: stepId, p_choice_id: choiceId },
+  });
+}
