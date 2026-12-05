@@ -48,6 +48,7 @@ const transmissions = [
 export default function OnboardingGate({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const [gate, setGate] = useState<GateStatus>("checking");
+  const [verifiedUserId, setVerifiedUserId] = useState<string | null>(null);
   const [stage, setStage] = useState<Stage>("boot");
   const [selected, setSelected] = useState<Faction | null>(null);
   const [visibleChars, setVisibleChars] = useState(0);
@@ -58,10 +59,16 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
   const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
-    if (!user) { setGate("complete"); return; }
+    if (!user) { setVerifiedUserId(null); setGate("complete"); return; }
     const client = supabase;
-    if (!client) { setLoadError("Account services are unavailable. Please refresh and try again."); setGate("error"); return; }
+    if (!client) {
+      setLoadError("Account services are unavailable. Please refresh and try again.");
+      setVerifiedUserId(user.id);
+      setGate("error");
+      return;
+    }
     let active = true;
+    setVerifiedUserId(null);
     setGate("checking");
     const loadOnboardingState = async () => {
       try {
@@ -69,10 +76,12 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
         if (!active) return;
         if (error) {
           setLoadError(error.message);
+          setVerifiedUserId(user.id);
           setGate("error");
           return;
         }
         const state = data as OnboardingState | null;
+        setVerifiedUserId(user.id);
         if (state && state.onboarding_version >= 1 && state.onboarding_completed_at) {
           setGate("complete");
         } else {
@@ -81,6 +90,7 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       } catch (error: unknown) {
         if (!active) return;
         setLoadError(error instanceof Error ? error.message : "Could not load your onboarding status.");
+        setVerifiedUserId(user.id);
         setGate("error");
       }
     };
@@ -153,9 +163,10 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
     }
   }
 
-  if (!user || gate === "complete") return <>{children}</>;
+  if (!user) return <>{children}</>;
+  if (gate === "complete" && verifiedUserId === user.id) return <>{children}</>;
 
-  if (gate === "checking") {
+  if (gate === "checking" || verifiedUserId !== user.id) {
     return <div className="cb-onboarding cb-onboarding-loading"><div className="cb-onboarding-grid" /><CyroOrb /><p>VERIFYING OPERATOR IDENTITY...</p></div>;
   }
 
