@@ -103,11 +103,16 @@ export default function OnboardingGate({ children }: { children: ReactNode }) {
       setVisibleChars(current.body.length);
       return;
     }
-    let cursor = 0;
     const timer = window.setInterval(() => {
-      cursor = Math.min(current.body.length, cursor + 3);
-      setVisibleChars(cursor);
-      if (cursor >= current.body.length) window.clearInterval(timer);
+      setVisibleChars((visible) => {
+        if (visible >= current.body.length) {
+          window.clearInterval(timer);
+          return visible;
+        }
+        const nextVisible = Math.min(current.body.length, visible + 3);
+        if (nextVisible >= current.body.length) window.clearInterval(timer);
+        return nextVisible;
+      });
     }, 18);
     return () => window.clearInterval(timer);
   }, [gate, stage, transmissionIndex]);
