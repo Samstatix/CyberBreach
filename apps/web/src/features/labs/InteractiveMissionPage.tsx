@@ -124,7 +124,7 @@ export default function InteractiveMissionPage() {
         <div className="workbench-learning compact"><strong>Room briefing</strong><p>{mission.brief}</p></div>
         <div className="mission-stage-panel">
           <div className="mission-stage-heading"><span className="eyebrow">ROOM CHECKPOINTS</span><span>{completedStages} / {stages.length} VERIFIED</span></div>
-          <div className="mission-stage-track" role="group" aria-label="Room checkpoints" style={{ gridTemplateColumns: `repeat(${Math.min(stages.length, 3)}, minmax(0, 1fr))` }}>
+          <div className={`mission-stage-track stages-${stages.length}`} role="group" aria-label="Room checkpoints">
             {stages.map((item, index) => {
               const isStageComplete = checked[activeId]?.[index] === true && checkMissionAnswer(item, answers[activeId]?.[index] ?? "");
               return (
