@@ -15,6 +15,17 @@
 - Every new prompt uses fictional evidence and includes a reproducible answer derivation, private walkthrough, defensive notes and reflection prompt.
 - Challenge metadata is published through the migration; private answer material is never committed. Administrators must create an ignored private-content file with fresh unique flags and complete walkthroughs before loading the new challenge answers.
 
+## Phase 107 — Multi-stage rooms and expert challenge drafts
+
+- The Interactive Mission Room contains twelve guided investigations: six foundation rooms and six advanced rooms.
+- Each advanced room has three sequential checkpoints. A checkpoint includes synthetic evidence, a task, three progressive hints, a verified explanation and a defensive/professional takeaway.
+- Learners must verify a checkpoint before advancing. Switching rooms preserves answers and hints for the current browser session.
+- Room exercises are practice-only. They do not award XP or competitive CTF points and do not contact real targets.
+- Six additional expert CTF prompts are held as drafts, one per agreed category. Drafts are hidden from category counts and direct challenge routes.
+- Draft metadata may be committed; flags, hashes and walkthroughs must never be committed.
+- Promote a draft only after creating a fresh high-entropy flag, private reproducible walkthrough and defensive notes, then independently solving and testing the complete authenticated submission/reveal flow.
+- Keep the administrator-only private-content loader's exact published-challenge ID check intact. Drafts must not be added to the private-content file until they are promoted to published.
+
 ## Challenge difficulty
 - **Medium:** applies one core concept with a clear evidence trail.
 - **Hard:** combines multiple concepts or requires the learner to adapt a technique.

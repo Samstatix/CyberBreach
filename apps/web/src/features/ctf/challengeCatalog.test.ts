@@ -1,15 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { challengeCatalog, getChallengesForCategory } from "./challengeCatalog";
+import {
+  challengeCatalog, findChallenge, getChallengeCounts, getChallengesForCategory,
+  getPublishedChallenges,
+} from "./challengeCatalog";
 
 const categories = ["web-exploitation", "cryptography", "reverse-engineering", "binary-exploitation", "forensics", "osint-misc"] as const;
 
 describe("CyberBreach CTF catalogue", () => {
-  it("contains five original challenges in each agreed category", () => {
+  it("keeps thirty published challenges across the six agreed disciplines", () => {
     for (const category of categories) expect(getChallengesForCategory(category)).toHaveLength(5);
-    expect(challengeCatalog).toHaveLength(30);
+    expect(getPublishedChallenges()).toHaveLength(30);
+    expect(getChallengeCounts()).toEqual({ total: 30, medium: 12, hard: 12, expert: 6 });
   });
 
-  it("covers medium, hard and expert reasoning in every category", () => {
+  it("covers medium, hard and expert reasoning in every published category", () => {
     for (const category of categories) {
       expect(new Set(getChallengesForCategory(category).map((challenge) => challenge.difficulty))).toEqual(new Set(["medium", "hard", "expert"]));
     }
@@ -26,6 +30,20 @@ describe("CyberBreach CTF catalogue", () => {
       expect(challenge).not.toHaveProperty("flag");
       expect(challenge).not.toHaveProperty("walkthrough");
       expect(challenge).not.toHaveProperty("flagHash");
+    }
+  });
+
+  it("keeps six new expert challenges in draft until private answers are provisioned", () => {
+    const drafts = challengeCatalog.filter((challenge) => challenge.status === "draft");
+    expect(drafts).toHaveLength(6);
+    expect(new Set(drafts.map((challenge) => challenge.category))).toEqual(new Set(categories));
+    for (const draft of drafts) {
+      expect(draft.difficulty).toBe("expert");
+      expect(draft.points).toBe(500);
+      expect(draft.hints).toHaveLength(3);
+      expect(draft.status).toBe("draft");
+      expect(getChallengesForCategory(draft.category)).not.toContain(draft);
+      expect(findChallenge(draft.slug)).toBeUndefined();
     }
   });
 });

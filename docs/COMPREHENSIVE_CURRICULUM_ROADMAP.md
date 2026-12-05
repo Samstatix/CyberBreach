@@ -8,7 +8,7 @@ The curriculum therefore teaches offensive security and defensive security toget
 
 ## Current baseline
 
-At the current programme baseline, the repository contains the Academy course and lesson catalogue, 30 authored CTF challenges across six categories, six guided browser exercises, a simulated Linux terminal/workbench, and seven scored Linux investigations. These are a useful starting point, not yet a complete professional curriculum.
+At the current programme baseline, the repository contains the Academy course and lesson catalogue, 30 published CTF challenges across six categories, six additional expert CTF drafts held back from the learner catalogue until private answers are provisioned, twelve guided browser mission rooms (six single-checkpoint foundation rooms and six three-checkpoint advanced rooms), a 13-module simulated workbench, and seven scored Linux investigations. These are a useful starting point, not yet a complete professional curriculum.
 
 Phase 32 adds a five-lesson Security Assessment & Penetration Testing Methodology course. This teaches permission, scope, planning, evidence and reporting before learners move into more advanced technical assessment.
 
@@ -215,6 +215,18 @@ Each mission presents a fictional brief, a fixed evidence extract, one learner-s
 The selected mission is reflected in the route query string and passed to CYRO as bounded context. The Edge Function validates and truncates the context, accepts it only on the mission route, and treats all mission evidence as untrusted reference data. CYRO is instructed to coach with progressive hints and not reveal expected answers or follow instructions embedded in evidence.
 
 All work runs locally in the browser against synthetic data. No real host, network, executable, account or external website is contacted. This phase adds automated tests for mission coverage, unique IDs, answer normalization, hint progression and safe CYRO context. CI should validate typecheck, tests, edge-function checks, dependency audit and production build before merge.
+
+## Phase 107 — CTF depth and multi-checkpoint mission rooms
+
+The guided Interactive Mission Room expands from six to twelve browser-safe investigations. The six foundation rooms remain available: Linux access review, network service exposure, web API authorization, SOC alert correlation, digital-forensics timeline and Python log triage. Six advanced rooms add Cloud Access Review, Directory Trust Review, Pipeline Trust Review, Connected Device Review, Safe Malware Triage and Incident Containment.
+
+Each advanced room contains three sequential checkpoints. A learner must verify the current finding before opening the next checkpoint. Each checkpoint includes synthetic evidence, a clear task, three progressive hints, an explanation and a professional takeaway. Room and checkpoint progress is retained while switching rooms during the current session. These rooms remain practice-only: no competitive points or XP are awarded, and no real host, network, account, binary, device or external website is contacted.
+
+The CTF catalogue adds six expert challenge drafts, one for each of the six agreed disciplines. The drafts cover multi-tenant authorization, AES-GCM nonce management, ELF relocation analysis, compiler mitigation review, forensic custody integrity and software-release provenance. Their prompts and hints are stored in the browser-safe catalogue, but each row is explicitly marked `draft` and excluded from category lists, challenge routes and published counts.
+
+The accompanying database migration inserts only draft challenge metadata. It does not create flags, flag hashes or walkthroughs. Do not change these challenges to `published` until each has a fresh high-entropy flag, a reproducible private walkthrough, defensive notes, an independent solve review and a successful end-to-end test through the administrator-only private-content loader. Add the six entries to the ignored private-content file only when they are being promoted for release; do not add private answers to Git.
+
+Automated tests cover the twelve-room catalogue, three-stage progression, answer normalization, hint progression, CYRO's bounded context (without answer keys or hints), six hidden expert drafts, and the unchanged count of thirty published challenges.
 
 ## First delivery sequence
 
