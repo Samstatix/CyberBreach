@@ -133,7 +133,7 @@ export default function PublicLandingPage() {
         <div className="cb-hero-scan" aria-hidden="true" />
         <div className="cb-hero-copy">
           <div className="cb-eyebrow"><span className="cb-live-dot" /> INCOMING SIGNAL / CYBERBREACH NETWORK</div>
-          <h1>THE PROTOCOL<br />IS <em>GONE.</em><br />THE NETWORK<br />IS NOT.</h1>
+          <h1>THE PROTOCOL<br />HAS <em>FRACTURED.</em><br />THE NETWORK<br />IS NOT.</h1>
           <p className="cb-hero-lede">A cybersecurity learning world built around discovery.</p>
           <p className="cb-hero-description">The Breach changed the digital world. Learn how it works, practise how to protect it, and discover what lies beyond the known network.</p>
           <div className="cb-hero-actions">
@@ -152,7 +152,7 @@ export default function PublicLandingPage() {
           <div className="cb-floating-label label-right"><span>CYRO CORE</span><strong>ONLINE <i /></strong></div>
           <div className="cb-visual-coordinate">SIGNAL 001<br />ORIGIN / UNKNOWN</div>
         </div>
-        <div className="cb-hero-bottom"><span>SCROLL TO EXPLORE</span><span>THE BREACH / YEAR UNKNOWN</span><span>CB / 001</span></div>
+        <div className="cb-hero-bottom"><span>SCROLL TO EXPLORE</span><span>AFTERMATH / SIGNAL 001</span><span>CB / 001</span></div>
       </section>
 
       <section className="cb-manifesto" id="about">
