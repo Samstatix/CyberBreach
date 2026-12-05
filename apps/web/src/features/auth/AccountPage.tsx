@@ -28,6 +28,8 @@ export default function AccountPage() {
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileBusy, setProfileBusy] = useState(false);
 
+  useEffect(() => { const requestedMode = new URLSearchParams(window.location.search).get("mode"); if (requestedMode === "sign-up" || requestedMode === "sign-in") setMode(requestedMode); }, []);
+
   useEffect(() => {
     let active = true;
     async function loadProfile() {

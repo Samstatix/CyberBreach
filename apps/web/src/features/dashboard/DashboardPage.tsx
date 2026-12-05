@@ -97,11 +97,7 @@ export default function DashboardPage() {
   useEffect(() => {
     let alive = true;
     if (!user || !supabase) { setFaction(null); return; }
-    supabase.rpc("get_faction_status").then(({ data }) => {
-      if (!alive) return;
-      const membership = (data as { membership?: { faction: Faction } | null } | null)?.membership;
-      setFaction(membership?.faction || null);
-    });
+    supabase.rpc("get_my_onboarding_state").then(({data,error})=>{if(!alive)return;const preferred=!error?(data as {preferred_path?:Faction|null}|null)?.preferred_path:null;if(preferred){setFaction(preferred);return;}supabase.rpc("get_faction_status").then(({data:status})=>{if(!alive)return;const membership=(status as {membership?:{faction:Faction}|null}|null)?.membership;setFaction(membership?.faction||null);});});
     return () => { alive = false; };
   }, [user?.id]);
   if (faction === "phantom") return <><LearnerProgressCard userId={user?.id}/><PhantomDashboard /></>;
