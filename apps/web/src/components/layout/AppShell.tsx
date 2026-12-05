@@ -31,6 +31,8 @@ export default function AppShell() {
   const FactionIcon = faction === "phantom" ? Swords : faction === "rogue" ? Orbit : Shield;
   useEffect(()=>{let alive=true;if(!user||!supabase){setFaction(null);return;}supabase.rpc("get_faction_status").then(({data})=>{if(alive)setFaction((data as {membership?:{faction:"sentinel"|"phantom"|"rogue"}|null}|null)?.membership?.faction||null);});return()=>{alive=false;};},[user?.id]);
 
+  if (!loading && !user && location.pathname === "/") return <PublicLandingPage />;
+
   return (
     <div className={"app-shell faction-shell-"+(faction||"neutral")} style={{"--shell-accent":factionTheme.accent,"--accent":factionTheme.accent,"--accent-bright":factionTheme.bright,"--accent-dim":factionTheme.dim} as React.CSSProperties}>
       <style>{`.faction-shell-sentinel,.faction-shell-phantom,.faction-shell-rogue{--faction-shell-accent:var(--shell-accent)}.faction-shell-sentinel .brand-mark,.faction-shell-phantom .brand-mark,.faction-shell-rogue .brand-mark{color:var(--faction-shell-accent);box-shadow:0 0 18px color-mix(in srgb,var(--faction-shell-accent) 25%,transparent)}.faction-shell-sentinel .nav-link.active,.faction-shell-phantom .nav-link.active,.faction-shell-rogue .nav-link.active{border-left-color:var(--faction-shell-accent)}.faction-shell-sentinel .player-level-mark,.faction-shell-phantom .player-level-mark,.faction-shell-rogue .player-level-mark{border-color:var(--faction-shell-accent);color:var(--faction-shell-accent)}.faction-shell-sentinel .topbar,.faction-shell-phantom .topbar,.faction-shell-rogue .topbar{box-shadow:inset 0 -1px 0 color-mix(in srgb,var(--faction-shell-accent) 18%,transparent)}
