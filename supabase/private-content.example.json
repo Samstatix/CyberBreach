@@ -284,5 +284,6 @@
       "taskId": "linux-web-failed-logins",
       "answer": "198.51.100.23"
     }
-  ]
+  ],
+  "campaignSteps": []
 }
