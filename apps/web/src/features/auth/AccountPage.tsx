@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowLeft, CheckCircle2, KeyRound, LogIn, LogOut, ShieldCheck, Trash2, UserRound, Users } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthProvider";
 import { supabase } from "../../lib/supabase";
 import { isValidBio, isValidDisplayName, isValidUsername, normalizeUsername } from "./accountValidation";
@@ -14,7 +14,9 @@ export default function AccountPage() {
     user, loading, configured, passwordRecovery, signIn, signUp, signOut,
     requestPasswordReset, updatePassword, deleteAccount,
   } = useAuth();
+  const navigate = useNavigate();
   const [mode, setMode] = useState<AccountMode>("sign-in");
+  const [authEntryMode, setAuthEntryMode] = useState<AccountMode | null>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -28,7 +30,17 @@ export default function AccountPage() {
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileBusy, setProfileBusy] = useState(false);
 
-  useEffect(() => { const requestedMode = new URLSearchParams(window.location.search).get("mode"); if (requestedMode === "sign-up" || requestedMode === "sign-in") setMode(requestedMode); }, []);
+  useEffect(() => {
+    const requestedMode = new URLSearchParams(window.location.search).get("mode");
+    if (requestedMode === "sign-up" || requestedMode === "sign-in") {
+      setMode(requestedMode);
+      setAuthEntryMode(requestedMode);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (user && authEntryMode) navigate("/dashboard", { replace: true });
+  }, [user?.id, authEntryMode, navigate]);
 
   useEffect(() => {
     let active = true;
