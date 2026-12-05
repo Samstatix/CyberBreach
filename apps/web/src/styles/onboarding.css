@@ -38,3 +38,8 @@
 .cb-arrival-note{position:relative;z-index:1;max-width:560px;margin:4px 0 14px}
 .cb-arrival-screen>.cb-onboarding-button{position:relative;z-index:1;min-width:220px}
 @media(max-width:680px){.cb-arrival-objective{padding:13px 14px}.cb-arrival-welcome{font-size:14px}}
+
+.cb-transmission-copy h1{margin:16px 0 22px;font-size:clamp(34px,4.6vw,58px);letter-spacing:-.045em}
+.cb-transmission-meta{display:flex;justify-content:space-between;gap:10px;margin-top:15px;color:#6f91a6;font:8px "DM Mono",monospace;letter-spacing:1.1px}
+.cb-onboarding-philosophy{display:block;margin-top:5px!important;color:var(--ob-accent)!important}
+@media(max-width:680px){.cb-transmission-meta{font-size:7px}.cb-transmission-copy h1{font-size:34px}}
