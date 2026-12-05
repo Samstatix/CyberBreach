@@ -48,7 +48,7 @@ export const guardianProfiles = {
     motto: "QUESTION WHAT EXISTS.",
     copy: "Challenge assumptions. Examine the evidence. Test with permission.",
     detail:
-      "Phantoms distrust restrictions that go unquestioned. They investigate the causes of The Breach and challenge the Sentinel account. Their aim is understanding through authorised testing, not destruction.",
+      "Phantoms distrust restrictions that go unquestioned. They investigate the causes of The Breach and challenge the Sentinel account. Phantom is not a villain: its aim is understanding through authorised testing, not destruction.",
     philosophy: "Trust must be earned. Systems should withstand scrutiny.",
     welcome:
       "Do not accept an answer just because it is official. Ask what the evidence can prove—and test only with permission.",
