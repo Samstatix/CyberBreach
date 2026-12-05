@@ -90,7 +90,7 @@ export default function PublicLandingPage() {
           <span className="cb-brand-mark"><ShieldCheck size={20} /></span>
           <span><strong>CYBERBREACH</strong><small>THINK · TEST · LEARN</small></span>
         </Link>
-        <nav className={"cb-nav-links" + (mobileMenuOpen ? " is-open" : "")} aria-label="Public navigation">
+        <nav id="cb-mobile-navigation" className={"cb-nav-links" + (mobileMenuOpen ? " is-open" : "")} aria-label="Public navigation">
           <a href="#platform" onClick={() => setMobileMenuOpen(false)}>PLATFORM</a>
           <a href="#world" onClick={() => setMobileMenuOpen(false)}>THE WORLD</a>
           <a href="#cyro" onClick={() => setMobileMenuOpen(false)}>CYRO</a>
