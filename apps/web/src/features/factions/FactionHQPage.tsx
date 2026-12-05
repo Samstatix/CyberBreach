@@ -87,22 +87,22 @@ export default function FactionHQPage() {
   return { sentinel, phantom, totalMembers, totalScore, sentinelShare: totalScore ? Math.round((sentinel?.score ?? 0) / totalScore * 100) : 50 };
  }, [status]);
 
- if (loading) return <section className="section-page"><div className="eyebrow">CYBERBREACH / FACTION HQ</div><h1>Synchronizing command centre…</h1><p className="section-description">ECHO is checking your identity and loading the current season.</p></section>;
+ if (loading) return <section className="section-page"><div className="eyebrow">CYBERBREACH / FACTION HQ</div><h1>Synchronizing command centre…</h1><p className="section-description">CYRO is checking your identity and loading the current season.</p></section>;
 
  if (!user) return <section className="section-page hq-page"><div className="eyebrow">CYBERBREACH / FACTION HQ</div><h1>Choose your place in the network.</h1><p className="section-description">Sign in to enter your faction headquarters, review seasonal standings and coordinate with your team.</p><div className="hq-empty"><Shield size={30}/><h2>Your command centre is waiting.</h2><p>Create a free account or sign in, then choose Sentinel, Phantom or Rogue.</p><Link className="hq-action" to="/account">SIGN IN / CREATE ACCOUNT <ArrowUpRight size={15}/></Link></div></section>;
 
- if (!faction || !config) return <section className="section-page hq-page"><div className="eyebrow">CYBERBREACH / ECHO NETWORK</div><h1>Your path begins with a choice.</h1><p className="section-description">ECHO has not found an active faction identity for this season. Choose a path to unlock your dedicated headquarters.</p><div className="hq-empty"><Compass size={30}/><h2>Three paths. One network.</h2><p>Sentinel protects. Phantom tests with permission. Rogue explores independently. Your choice shapes your command centre, not your access to learning.</p><Link className="hq-action" to="/factions">CHOOSE YOUR PATH <ArrowUpRight size={15}/></Link></div></section>;
+ if (!faction || !config) return <section className="section-page hq-page"><div className="eyebrow">CYBERBREACH / CYRO NETWORK</div><h1>Your personal path is already set.</h1><p className="section-description">CYRO has not found an active seasonal competition membership. Your saved personal learning path remains in place. This optional membership unlocks the seasonal headquarters; it does not change which subjects you can study.</p><div className="hq-empty"><Compass size={30}/><h2>Three identities. One open curriculum.</h2><p>Sentinel protects. Phantom tests with permission. Rogue explores independently. Your seasonal membership shapes this command centre, not your personal learning path or access to learning.</p><Link className="hq-action" to="/factions">CHOOSE SEASONAL MEMBERSHIP <ArrowUpRight size={15}/></Link></div></section>;
 
  const isWarFaction = faction !== "rogue";
  const personalLeaders = learnerRanks.filter((row) => row.faction === faction);
 
  return <section className={"section-page hq-page hq-"+faction} style={{ "--hq-accent": config.color, "--hq-accent-dark": config.accent } as React.CSSProperties}>
   <style>{hqStyles}</style>
-  <div className="hq-topline"><div className="eyebrow"><span className="hq-live-dot"/> {config.role} / ECHO LINK ESTABLISHED</div><Link to="/factions" className="hq-switch">FACTION INTELLIGENCE <ArrowUpRight size={13}/></Link></div>
+  <div className="hq-topline"><div className="eyebrow"><span className="hq-live-dot"/> {config.role} / CYRO LINK ESTABLISHED</div><Link to="/factions" className="hq-switch">FACTION INTELLIGENCE <ArrowUpRight size={13}/></Link></div>
   <header className="hq-hero">
    <div className="hq-hero-copy"><div className="hq-kicker">SEASON {status?.season?.number ?? "—"} / {config.guardian} GUIDANCE</div><h1>{config.name}<br/><em>HEADQUARTERS.</em></h1><p className="hq-motto">{config.motto}</p><p className="hq-intro">{config.intro}</p><div className="hq-hero-actions"><Link to="/battles" className="hq-action">BATTLE ARENA <Swords size={15}/></Link><Link to="/community" className="hq-quiet-action">TEAM WORKSPACE <Users size={15}/></Link></div></div>
    <div className="hq-emblem" aria-hidden="true"><div className="hq-emblem-orbit orbit-one"/><div className="hq-emblem-orbit orbit-two"/><div className="hq-emblem-core">{faction === "sentinel" ? <ShieldCheck size={54}/> : faction === "phantom" ? <Crosshair size={54}/> : <Compass size={54}/>}</div><span>{config.guardian} / ACTIVE</span></div>
-   <div className="hq-hero-footer"><span>CYBERBREACH INTELLIGENCE / ECHO</span><span>{config.name} PROTOCOL</span></div>
+   <div className="hq-hero-footer"><span>CYBERBREACH INTELLIGENCE / CYRO</span><span>{config.name} PROTOCOL</span></div>
   </header>
 
   {error && <div className="hq-error" role="status">{error} <button type="button" onClick={() => void load()}>RETRY</button></div>}
