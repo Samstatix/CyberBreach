@@ -1,78 +1,182 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleHelp, RotateCcw, ShieldCheck } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
-import { checkMissionAnswer, getMissionHint, practicalMissions, type PracticalMissionId } from "./interactiveMissions";
+import {
+  checkMissionAnswer, getMissionHint, getMissionStages, practicalMissions,
+  type PracticalMissionId,
+} from "./interactiveMissions";
+
+type MissionAnswers = Partial<Record<PracticalMissionId, string[]>>;
+type MissionHints = Partial<Record<PracticalMissionId, number[]>>;
+type MissionChecks = Partial<Record<PracticalMissionId, boolean[]>>;
+type MissionStages = Partial<Record<PracticalMissionId, number>>;
 
 export default function InteractiveMissionPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const requestedId = searchParams.get("mission");
-  const activeId: PracticalMissionId = practicalMissions.some((item) => item.id === requestedId) ? requestedId as PracticalMissionId : "linux";
-  const [answers, setAnswers] = useState<Partial<Record<PracticalMissionId,string>>>({});
-  const [hintLevels, setHintLevels] = useState<Partial<Record<PracticalMissionId,number>>>({});
-  const [checked, setChecked] = useState<Partial<Record<PracticalMissionId,boolean>>>({});
+  const activeId: PracticalMissionId = practicalMissions.some((item) => item.id === requestedId)
+    ? requestedId as PracticalMissionId
+    : "linux";
+  const [answers, setAnswers] = useState<MissionAnswers>({});
+  const [hintLevels, setHintLevels] = useState<MissionHints>({});
+  const [checked, setChecked] = useState<MissionChecks>({});
+  const [stageIndexes, setStageIndexes] = useState<MissionStages>({});
+
   const mission = practicalMissions.find((item) => item.id === activeId)!;
-  const isCorrect = checked[activeId] === true && checkMissionAnswer(mission, answers[activeId] ?? "");
-  const completedCount = practicalMissions.filter((item) => checked[item.id] && checkMissionAnswer(item, answers[item.id] ?? "")).length;
-  const hintLevel = hintLevels[activeId] ?? 0;
+  const stages = getMissionStages(mission);
+  const stageIndex = Math.min(stageIndexes[activeId] ?? 0, stages.length - 1);
+  const stage = stages[stageIndex];
+  const answer = answers[activeId]?.[stageIndex] ?? "";
+  const stageChecked = checked[activeId]?.[stageIndex] === true;
+  const isCorrect = stageChecked && checkMissionAnswer(stage, answer);
+  const completedStages = stages.filter((item, index) =>
+    checked[activeId]?.[index] === true && checkMissionAnswer(item, answers[activeId]?.[index] ?? "")
+  ).length;
+  const roomCompleted = completedStages === stages.length;
+  const hintLevel = hintLevels[activeId]?.[stageIndex] ?? 0;
+  const completedRooms = practicalMissions.filter((item) => {
+    const roomStages = getMissionStages(item);
+    return roomStages.every((roomStage, index) =>
+      checked[item.id]?.[index] === true && checkMissionAnswer(roomStage, answers[item.id]?.[index] ?? "")
+    );
+  }).length;
 
   function chooseMission(id: PracticalMissionId) {
     setSearchParams({ mission: id });
   }
-  function resetMission() {
-    setAnswers((current) => ({...current,[activeId]:""}));
-    setChecked((current) => ({...current,[activeId]:false}));
-    setHintLevels((current) => ({...current,[activeId]:0}));
+
+  function chooseStage(index: number) {
+    if (index <= completedStages && index >= 0 && index < stages.length) {
+      setStageIndexes((current) => ({ ...current, [activeId]: index }));
+    }
   }
 
-  return <section className="section-page labs-page">
-    <Link className="back-link" to="/labs"><ArrowLeft size={14}/> BACK TO CYBER LABS</Link>
-    <div className="eyebrow">PRACTICE / INTERACTIVE MISSIONS</div>
-    <h1>Work the evidence. Make the call.</h1>
-    <p className="section-description">Six short, guided investigations across Linux, networking, web security, SOC operations, forensics and Python. Every case uses fictional evidence and runs locally in your browser.</p>
-    <div className="workbench-safety-note"><ShieldCheck size={17}/><span>Training simulation only. No real host, network, account, binary or external website is contacted. Completion here is practice feedback, not a certification or competitive CTF score.</span></div>
-    <div className="course-progress-panel">
-      <div className="course-progress-copy"><div><strong>Mission progress</strong><span>{completedCount} of {practicalMissions.length} investigations completed</span></div><strong>{Math.round(completedCount/practicalMissions.length*100)}%</strong></div>
-      <div className="course-progress-track"><span style={{width:(completedCount/practicalMissions.length*100)+"%"}}/></div>
-    </div>
-    <div className="web-security-tool-tabs" role="tablist" aria-label="Practical mission disciplines">
-      {practicalMissions.map((item,index)=><button type="button" key={item.id} role="tab" aria-selected={activeId===item.id} className={activeId===item.id?"selected":""} onClick={()=>chooseMission(item.id)}>{String(index+1).padStart(2,"0")} · {item.discipline}</button>)}
-    </div>
-    <div className="workbench-module">
-      <div className="workbench-module-heading"><span className="eyebrow">{mission.level} / {mission.discipline}</span><h2>{mission.title}</h2><p>{mission.objective}</p></div>
-      <div className="workbench-learning compact"><strong>Mission brief</strong><p>{mission.brief}</p></div>
-      <div className="workbench-grid">
-        <div className="workbench-result-card">
-          <span className="eyebrow">{mission.evidenceTitle}</span>
-          <pre className="web-security-code">{mission.evidence.join("\n")}</pre>
-          <p className="workbench-hint">Evidence is fictional and fixed for this exercise. Read all entries before submitting your finding.</p>
+  function updateAnswer(value: string) {
+    setAnswers((current) => {
+      const next = [...(current[activeId] ?? [])];
+      next[stageIndex] = value;
+      return { ...current, [activeId]: next };
+    });
+    setChecked((current) => {
+      const next = [...(current[activeId] ?? [])];
+      next[stageIndex] = false;
+      return { ...current, [activeId]: next };
+    });
+  }
+
+  function revealHint() {
+    setHintLevels((current) => {
+      const next = [...(current[activeId] ?? [])];
+      next[stageIndex] = Math.min(3, (next[stageIndex] ?? 0) + 1);
+      return { ...current, [activeId]: next };
+    });
+  }
+
+  function checkFinding() {
+    setChecked((current) => {
+      const next = [...(current[activeId] ?? [])];
+      next[stageIndex] = true;
+      return { ...current, [activeId]: next };
+    });
+  }
+
+  function advanceStage() {
+    if (isCorrect && stageIndex < stages.length - 1) {
+      setStageIndexes((current) => ({ ...current, [activeId]: stageIndex + 1 }));
+    }
+  }
+
+  function resetMission() {
+    setAnswers((current) => ({ ...current, [activeId]: [] }));
+    setChecked((current) => ({ ...current, [activeId]: [] }));
+    setHintLevels((current) => ({ ...current, [activeId]: [] }));
+    setStageIndexes((current) => ({ ...current, [activeId]: 0 }));
+  }
+
+  const missionIndex = practicalMissions.findIndex((item) => item.id === activeId);
+  const previousMission = practicalMissions[(missionIndex + practicalMissions.length - 1) % practicalMissions.length];
+  const nextMission = practicalMissions[(missionIndex + 1) % practicalMissions.length];
+
+  return (
+    <section className="section-page labs-page">
+      <Link className="back-link" to="/labs"><ArrowLeft size={14}/> BACK TO CYBER LABS</Link>
+      <div className="eyebrow">PRACTICE / INTERACTIVE MISSION ROOMS</div>
+      <h1>Investigate the evidence. Complete the room.</h1>
+      <p className="section-description">Twelve guided rooms across Linux, networking, web security, SOC operations, forensics, Python, cloud, identity, DevSecOps, connected devices, malware triage and incident response. Six advanced rooms contain three linked checkpoints each.</p>
+      <div className="workbench-safety-note"><ShieldCheck size={17}/><span>Training simulation only. Every record is fictional and fixed in the browser. No real host, network, account, binary or external website is contacted. Room completion is practice feedback, not a certification or competitive CTF score.</span></div>
+      <div className="course-progress-panel">
+        <div className="course-progress-copy"><div><strong>Room progress</strong><span>{completedRooms} of {practicalMissions.length} investigations completed</span></div><strong>{Math.round(completedRooms / practicalMissions.length * 100)}%</strong></div>
+        <div className="course-progress-track"><span style={{ width: (completedRooms / practicalMissions.length * 100) + "%" }}/></div>
+      </div>
+      <div className="web-security-tool-tabs" role="tablist" aria-label="Practical mission disciplines">
+        {practicalMissions.map((item, index) => (
+          <button type="button" key={item.id} role="tab" aria-selected={activeId === item.id} className={activeId === item.id ? "selected" : ""} onClick={() => chooseMission(item.id)}>
+            {String(index + 1).padStart(2, "0")} · {item.discipline}
+          </button>
+        ))}
+      </div>
+      <div className="workbench-module">
+        <div className="workbench-module-heading">
+          <span className="eyebrow">{mission.level} / {mission.discipline} / {stages.length} CHECKPOINT{stages.length === 1 ? "" : "S"}</span>
+          <h2>{mission.title}</h2>
+          <p>{mission.objective}</p>
         </div>
-        <div className="workbench-control-card">
-          <span className="eyebrow">YOUR INVESTIGATION</span>
-          <label className="guided-exercise-question" htmlFor="mission-answer">{mission.task}</label>
-          <div className="guided-exercise-answer-row">
-            <input id="mission-answer" value={answers[activeId] ?? ""} onChange={(event)=>{setAnswers(current=>({...current,[activeId]:event.target.value}));setChecked(current=>({...current,[activeId]:false}));}} placeholder="Enter your finding..." disabled={isCorrect}/>
-            <button type="button" onClick={()=>setChecked(current=>({...current,[activeId]:true}))} disabled={!(answers[activeId] ?? "").trim() || isCorrect}>CHECK FINDING</button>
+        <div className="workbench-learning compact"><strong>Room briefing</strong><p>{mission.brief}</p></div>
+        <div className="mission-stage-panel">
+          <div className="mission-stage-heading"><span className="eyebrow">ROOM CHECKPOINTS</span><span>{completedStages} / {stages.length} VERIFIED</span></div>
+          <div className="mission-stage-track" role="group" aria-label="Room checkpoints">
+            {stages.map((item, index) => {
+              const isStageComplete = checked[activeId]?.[index] === true && checkMissionAnswer(item, answers[activeId]?.[index] ?? "");
+              return (
+                <button type="button" key={item.id} className={stageIndex === index ? "active" : isStageComplete ? "complete" : ""} aria-current={stageIndex === index ? "step" : undefined} disabled={index > completedStages} onClick={() => chooseStage(index)}>
+                  <span>{isStageComplete ? <CheckCircle2 size={14}/> : String(index + 1).padStart(2, "0")}</span>
+                  <small>{item.title}</small>
+                </button>
+              );
+            })}
           </div>
-          {checked[activeId] && <div className={isCorrect?"guided-exercise-feedback correct":"guided-exercise-feedback"} role="status">
-            <strong>{isCorrect?"Finding verified":"Not quite — inspect the evidence again"}</strong>
-            <p>{isCorrect?mission.explanation:"Your answer does not match the expected finding. Re-read the evidence, use a hint if needed, and try again."}</p>
-            {isCorrect && <p><strong>Professional takeaway:</strong> {mission.takeaway}</p>}
-          </div>}
-          {!isCorrect && <div className="guided-exercise-hints">
-            <button type="button" onClick={()=>setHintLevels(current=>({...current,[activeId]:Math.min(3,hintLevel+1)}))} disabled={hintLevel>=3}><CircleHelp size={14}/>{hintLevel===0?"GET FIRST HINT":"REVEAL NEXT HINT"}</button>
-            {hintLevel>0 && <p><strong>Hint {hintLevel} / 3:</strong> {getMissionHint(mission,hintLevel-1)}</p>}
-          </div>}
-          <div className="guided-exercise-answer-row">
-            <button type="button" className="secondary-button" onClick={resetMission}><RotateCcw size={14}/> RESET MISSION</button>
-            {isCorrect && <span className="web-status-ok"><CheckCircle2 size={15}/> PRACTICE COMPLETE</span>}
+          <div className="course-progress-track"><span style={{ width: (completedStages / stages.length * 100) + "%" }}/></div>
+        </div>
+        <div className="workbench-grid">
+          <div className="workbench-result-card">
+            <span className="eyebrow">{stage.evidenceTitle}</span>
+            <h3 className="mission-stage-title">{stage.title}</h3>
+            <pre className="web-security-code">{stage.evidence.join("\n")}</pre>
+            <p className="workbench-hint">Evidence is fictional and fixed for this checkpoint. Read every entry before submitting your finding.</p>
           </div>
+          <div className="workbench-control-card">
+            <span className="eyebrow">CHECKPOINT {String(stageIndex + 1).padStart(2, "0")} / {String(stages.length).padStart(2, "0")}</span>
+            <label className="guided-exercise-question" htmlFor="mission-answer">{stage.task}</label>
+            <div className="guided-exercise-answer-row">
+              <input id="mission-answer" value={answer} onChange={(event) => updateAnswer(event.target.value)} placeholder="Enter your finding..." disabled={isCorrect}/>
+              <button type="button" onClick={checkFinding} disabled={!answer.trim() || isCorrect}>CHECK FINDING</button>
+            </div>
+            {stageChecked && (
+              <div className={isCorrect ? "guided-exercise-feedback correct" : "guided-exercise-feedback"} role="status">
+                <strong>{isCorrect ? "Checkpoint verified" : "Not quite — inspect the evidence again"}</strong>
+                <p>{isCorrect ? stage.explanation : "Your answer does not match the expected finding. Re-read the evidence, use a hint if needed, and try again."}</p>
+                {isCorrect && <p><strong>Professional takeaway:</strong> {stage.takeaway}</p>}
+              </div>
+            )}
+            {!isCorrect && (
+              <div className="guided-exercise-hints">
+                <button type="button" onClick={revealHint} disabled={hintLevel >= 3}><CircleHelp size={14}/>{hintLevel === 0 ? "GET FIRST HINT" : "REVEAL NEXT HINT"}</button>
+                {hintLevel > 0 && <p><strong>Hint {hintLevel} / 3:</strong> {getMissionHint(stage, hintLevel - 1)}</p>}
+              </div>
+            )}
+            <div className="guided-exercise-answer-row mission-stage-actions">
+              <button type="button" className="secondary-button" onClick={resetMission}><RotateCcw size={14}/> RESET ROOM</button>
+              {isCorrect && stageIndex < stages.length - 1 && <button type="button" onClick={advanceStage}>NEXT CHECKPOINT <ArrowRight size={14}/></button>}
+              {roomCompleted && <span className="web-status-ok"><CheckCircle2 size={15}/> ROOM COMPLETE</span>}
+            </div>
+          </div>
+        </div>
+        <div className="workbench-learning"><strong>Professional debrief</strong><p>Explain why your finding is supported by the evidence, what the evidence cannot prove, and which safe next action would reduce risk. A correct checkpoint is a learning milestone, not proof of professional mastery.</p></div>
+        <div className="guided-exercise-answer-row">
+          <button type="button" className="secondary-button" onClick={() => chooseMission(previousMission.id)}>PREVIOUS ROOM</button>
+          <button type="button" onClick={() => chooseMission(nextMission.id)}>NEXT ROOM <ArrowRight size={14}/></button>
         </div>
       </div>
-      <div className="workbench-learning"><strong>How to use this mission</strong><p>Explain your reasoning to yourself before checking the answer. A correct result is a useful checkpoint, but professional competence also requires explaining the evidence, limitations and safe next action.</p></div>
-      <div className="guided-exercise-answer-row">
-        <button type="button" className="secondary-button" onClick={()=>chooseMission(practicalMissions[(practicalMissions.findIndex(item=>item.id===activeId)+practicalMissions.length-1)%practicalMissions.length].id)}>PREVIOUS MISSION</button>
-        <button type="button" onClick={()=>chooseMission(practicalMissions[(practicalMissions.findIndex(item=>item.id===activeId)+1)%practicalMissions.length].id)}>NEXT MISSION <ArrowRight size={14}/></button>
-      </div>
-    </div>
-  </section>;
+    </section>
+  );
 }
