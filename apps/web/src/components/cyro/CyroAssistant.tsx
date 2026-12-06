@@ -159,10 +159,10 @@ export default function CyroAssistant() {
         {user && <>
           <div className="cyro-preferences"><label>Teaching level<select aria-label="CYRO teaching level" value={teachingLevel} disabled={!preferencesReady || preferencesSaving} onChange={(event) => void savePreferences(event.target.value as TeachingLevel, preferredLanguage)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label><label>Language<select aria-label="CYRO preferred language" value={preferredLanguage} disabled={!preferencesReady || preferencesSaving} onChange={(event) => void savePreferences(teachingLevel, event.target.value as PreferredLanguage)}><option value="auto">Auto detect</option><option value="en">English</option><option value="bn">বাংলা</option></select></label></div>
           <section className="cyro-page-guide" aria-label="CYRO suggestions for the current area">
-            <div className="cyro-page-guide-heading"><div><span>CURRENT AREA</span><strong>{pageGuide.label}</strong></div><button type="button" className="cyro-skill-check" onClick={startDiagnostic}>SKILL CHECK</button></div>
+            <div className="cyro-page-guide-heading"><div><span>CURRENT AREA</span><strong>{pageGuide.label}</strong></div><button type="button" className="cyro-skill-check" disabled={busy} onClick={startDiagnostic}>SKILL CHECK</button></div>
             <p>{pageGuide.detail}</p>
             <div className="cyro-page-actions" role="group" aria-label="Suggested questions for this page">
-              {pageGuide.actions.map((action) => <button type="button" key={action.label} aria-pressed={activeMode === action.mode} onClick={() => runQuickAction(action)}>{action.label}</button>)}
+              {pageGuide.actions.map((action) => <button type="button" key={action.label} disabled={busy} onClick={() => runQuickAction(action)}>{action.label}</button>)}
             </div>
           </section>
           {activeMode === "hint" && <div className="cyro-hint-progress" aria-live="polite">HINT PROGRESSION · {hintLevel || 1} / 3 · Each hint reveals a little more</div>}
