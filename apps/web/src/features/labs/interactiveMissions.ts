@@ -79,7 +79,7 @@ export function getPracticalLabContext(id: string | null, stageIndex = 0): Pract
   return {
     title: mission.title,
     discipline: mission.discipline,
-    objective: stage.objective,
+    objective: mission.objective,
     brief: mission.brief,
     evidenceTitle: stage.evidenceTitle,
     evidence: stage.evidence,
