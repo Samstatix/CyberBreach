@@ -1,12 +1,27 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { practicalMissions } from "../features/labs/interactiveMissions";
 import {
   getCompletedInteractiveMissionIds, markInteractiveMissionComplete, resetInteractiveMissionProgress,
 } from "./interactiveMissionProgress";
 
+const storage = new Map<string, string>();
+const browserWindow = {
+  localStorage: {
+    getItem: (key: string) => storage.get(key) ?? null,
+    setItem: (key: string, value: string) => { storage.set(key, value); },
+    removeItem: (key: string) => { storage.delete(key); },
+  },
+  dispatchEvent: () => true,
+} as unknown as Window;
+
 describe("guided practice room progress", () => {
   beforeEach(() => {
-    window.localStorage.clear();
+    storage.clear();
+    vi.stubGlobal("window", browserWindow);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
   });
 
   it("starts with no completed rooms", () => {
@@ -21,9 +36,9 @@ describe("guided practice room progress", () => {
   });
 
   it("ignores unknown or malformed values from browser storage", () => {
-    window.localStorage.setItem("cyberbreach.practice-missions.completed.v1", JSON.stringify(["cloud", "not-a-room", 42]));
+    storage.set("cyberbreach.practice-missions.completed.v1", JSON.stringify(["cloud", "not-a-room", 42]));
     expect(getCompletedInteractiveMissionIds()).toEqual(["cloud"]);
-    window.localStorage.setItem("cyberbreach.practice-missions.completed.v1", "{broken");
+    storage.set("cyberbreach.practice-missions.completed.v1", "{broken");
     expect(getCompletedInteractiveMissionIds()).toEqual([]);
   });
 
@@ -32,7 +47,7 @@ describe("guided practice room progress", () => {
     markInteractiveMissionComplete("identity");
     expect(resetInteractiveMissionProgress("cloud")).toEqual(["identity"]);
     expect(resetInteractiveMissionProgress("identity")).toEqual([]);
-    expect(window.localStorage.getItem("cyberbreach.practice-missions.completed.v1")).toBeNull();
+    expect(storage.get("cyberbreach.practice-missions.completed.v1")).toBeUndefined();
   });
 
   it("keeps every stored identifier within the current mission catalogue", () => {
