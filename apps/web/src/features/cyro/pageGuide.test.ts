@@ -1,0 +1,68 @@
+import { describe, expect, it } from "vitest";
+import { academyCourses } from "../academy/academyContent";
+import { challengeCatalog, getPublishedChallenges } from "../ctf/challengeCatalog";
+import { getMissionStages, practicalMissions } from "../labs/interactiveMissions";
+import { professionalMissions } from "../labs/professionalMissionEngine";
+import { getCyroPageGuide } from "./pageGuide";
+
+describe("CYRO contextual page guides", () => {
+  it("recognises an Academy lesson and offers lesson-specific teaching actions", () => {
+    const course = academyCourses.find((item) => item.lessons.length > 0)!;
+    const lesson = course.lessons[0];
+    const guide = getCyroPageGuide("/academy/lessons/" + lesson.id);
+
+    expect(guide.label).toBe("ACADEMY LESSON");
+    expect(guide.detail).toContain(lesson.title);
+    expect(guide.actions.map((item) => item.mode)).toContain("quiz");
+    expect(guide.actions).toHaveLength(3);
+  });
+
+  it("recognises a published CTF challenge but sends only safe public metadata", () => {
+    const challenge = getPublishedChallenges()[0];
+    const guide = getCyroPageGuide("/ctf/challenge/" + challenge.slug);
+
+    expect(guide.label).toBe("CTF CHALLENGE");
+    expect(guide.challengeContext?.title).toBe(challenge.title);
+    expect(guide.challengeContext).toMatchObject({
+      category: challenge.category,
+      difficulty: challenge.difficulty,
+      summary: challenge.summary,
+    });
+    expect(guide.challengeContext).not.toHaveProperty("artifact");
+    expect(guide.challengeContext).not.toHaveProperty("task");
+    expect(guide.challengeContext).not.toHaveProperty("hints");
+    expect(guide.actions.some((item) => item.mode === "hint")).toBe(true);
+    expect(guide.actions.every((item) => /do not solve|without revealing|do not reveal/i.test(item.prompt) || item.mode !== "hint")).toBe(true);
+  });
+
+  it("does not expose draft CTF challenges through the contextual guide", () => {
+    const draft = challengeCatalog.find((item) => item.status === "draft");
+    expect(draft).toBeTruthy();
+    const guide = getCyroPageGuide("/ctf/challenge/" + draft!.slug);
+    expect(guide.challengeContext).toBeUndefined();
+  });
+
+  it("uses the active guided-practice stage from the route query", () => {
+    const mission = practicalMissions[0];
+    const stages = getMissionStages(mission);
+    const guide = getCyroPageGuide("/labs/missions", "?mission=" + mission.id + "&stage=1");
+
+    expect(guide.label).toBe("GUIDED PRACTICE ROOM");
+    expect(guide.detail).toContain("Stage " + (stages.length > 1 ? "2" : "1"));
+    expect(guide.actions).toHaveLength(3);
+  });
+
+  it("recognises a professional mission and the selected stage", () => {
+    const mission = professionalMissions[0];
+    const guide = getCyroPageGuide("/labs/professional-missions", "?case=" + mission.id + "&stage=0");
+    expect(guide.label).toBe("PROFESSIONAL MISSION");
+    expect(guide.detail).toContain(mission.title);
+    expect(guide.actions).toHaveLength(3);
+  });
+
+  it("provides a useful fallback for an unknown route", () => {
+    const guide = getCyroPageGuide("/not-a-real-page");
+    expect(guide.label).toBe("CYBERBREACH");
+    expect(guide.actions.length).toBeGreaterThan(0);
+  });
+});
