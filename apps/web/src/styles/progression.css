@@ -90,7 +90,7 @@
 .learner-progress-card{margin:22px 0;padding:18px 20px;border:1px solid rgba(54,185,237,.2);border-radius:var(--radius-lg);background:radial-gradient(ellipse at 92% 0,rgba(54,185,237,.1),transparent 45%),var(--surface-1)}
 .learner-progress-heading{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .learner-progress-heading h2{margin:6px 0 0;font-size:17px}
-.learner-progress-heading>a{display:flex;align-items:center;gap:6px;color:var(--accent);font:9px var(--font-mono);letter-spacing:.7px}
+.learner-progress-actions{display:flex;align-items:center;justify-content:flex-end;gap:15px;flex-wrap:wrap}.learner-progress-actions>a{display:flex;align-items:center;gap:6px;color:var(--accent);font:8px var(--font-mono);letter-spacing:.7px;white-space:nowrap}.learner-progress-actions>a:first-child{color:var(--accent-bright)}
 .learner-progress-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0}
 .learner-progress-summary>div{display:grid;gap:4px}
 .learner-progress-summary strong{font:22px var(--font-mono);color:var(--accent);font-variant-numeric:tabular-nums}
@@ -99,7 +99,7 @@
 .learner-progress-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#167aa6,#64d0fa);transition:width .3s ease}
 .learner-progress-foot{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
 .learner-progress-warning{margin:10px 0 0;color:var(--warning);font-size:10px}
-@media(max-width:600px){.learner-progress-card{padding:15px}.learner-progress-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.learner-progress-heading{align-items:flex-start;flex-direction:column}.learner-progress-foot{font-size:7px}}
+@media(max-width:600px){.learner-progress-card{padding:15px}.learner-progress-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.learner-progress-heading{align-items:flex-start;flex-direction:column}.learner-progress-actions{justify-content:flex-start;gap:12px}.learner-progress-foot{font-size:7px}}
 
 .skill-tree-node:has(svg[data-lucide="flask-conical"]){border-left:2px solid rgba(54,185,237,.25)}
 
