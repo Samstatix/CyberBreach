@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { academyCourses } from "../academy/academyContent";
 import { challengeCatalog, getPublishedChallenges } from "../ctf/challengeCatalog";
-import { getMissionStages, practicalMissions } from "../labs/interactiveMissions";
+import { getMissionStages, getPracticalLabContext, practicalMissions } from "../labs/interactiveMissions";
 import { professionalMissions } from "../labs/professionalMissionEngine";
 import { getCyroPageGuide } from "./pageGuide";
 
@@ -50,6 +50,8 @@ describe("CYRO contextual page guides", () => {
     expect(guide.label).toBe("GUIDED PRACTICE ROOM");
     expect(guide.detail).toContain("Stage " + (stages.length > 1 ? "2" : "1"));
     expect(guide.actions).toHaveLength(3);
+    const activeStage = stages[Math.min(1, stages.length - 1)];
+    expect(getPracticalLabContext(mission.id, 1)?.task).toBe(activeStage.task);
   });
 
   it("recognises a professional mission and the selected stage", () => {
