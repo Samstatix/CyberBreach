@@ -183,7 +183,7 @@ export default function CyroAssistant() {
         </form>}
         <footer className="cyro-footer">CYRO can make mistakes. Never run commands or test systems unless you understand the risks and have permission.</footer>
       </section>}
-      <button type="button" className={"cyro-launcher" + (open ? " is-open" : "")} onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls="cyro-panel" aria-label={open ? "Minimize CYRO assistant" : "Open CYRO assistant"}>
+      <button type="button" className={"cyro-launcher" + (open ? " is-open" : "")} onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls={open ? "cyro-panel" : undefined} aria-label={open ? "Minimize CYRO assistant" : "Open CYRO assistant"}>
         {open ? <ChevronDown size={20}/> : !logoFailed ? <img className="cyro-launcher-logo" src="/cyro-logo.png" alt="" onError={() => setLogoFailed(true)} /> : <MessageCircle size={21}/>}<span>{open ? "MINIMIZE" : "ASK CYRO"}</span>
       </button>
     </div>
