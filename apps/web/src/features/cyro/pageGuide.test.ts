@@ -62,6 +62,11 @@ describe("CYRO contextual page guides", () => {
     expect(guide.actions).toHaveLength(3);
   });
 
+  it("offers useful starting actions on the CTF and Labs landing pages", () => {
+    expect(getCyroPageGuide("/ctf").label).toBe("CTF ARENA");
+    expect(getCyroPageGuide("/labs").label).toBe("CYBER LABS");
+  });
+
   it("provides a useful fallback for an unknown route", () => {
     const guide = getCyroPageGuide("/not-a-real-page");
     expect(guide.label).toBe("CYBERBREACH");
