@@ -451,3 +451,8 @@ Visitors can open CYRO and read the welcome message without signing in. Starting
 
 CYRO's floating panel now adapts its optional quick actions to the current Academy lesson, course, published CTF challenge or category, guided practice stage, professional mission, lab, Operations, Progression, Research, Community or dashboard. Published CTF context is limited to validated public metadata; flags, challenge answers, artifacts and hint text are not sent through the new context object. The companion voice is more natural and consistent, with better continuity inside the current conversation and improved repeated-confusion detection. Suggestions remain user-triggered; there are no unsolicited messages or activity monitoring. See [Phase 110 documentation](docs/phase-110-cyro-contextual-mentor.md).
 
+
+
+## Phase 111 — Guardian-aware CYRO
+
+CYRO now uses the learner's saved personal path to offer an optional AEGIS, VEX or NULL learning lens while remaining the neutral central guide. The assistant distinguishes the personal onboarding path from optional seasonal competition membership and adds dedicated guidance for Factions, Faction HQ and the Battle Arena. The server derives the path from the authenticated onboarding RPC rather than trusting a browser-supplied faction. No database migration is added. The updated `cyro-assistant` Edge Function must be deployed separately for server-side path grounding to take effect. See [Phase 111 documentation](docs/phase-111-guardian-aware-cyro.md).

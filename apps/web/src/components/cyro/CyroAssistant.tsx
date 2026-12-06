@@ -9,6 +9,7 @@ import { getProfessionalMissionContext } from "../../features/labs/professionalM
 import { diagnosticQuestions, scoreDiagnostic } from "../../features/cyro/diagnosticAssessment";
 import { buildRemediationSuggestions } from "../../features/cyro/remediationPlanner";
 import { getCyroPageGuide } from "../../features/cyro/pageGuide";
+import type { CyberBreachFactionId } from "../../features/story/cyberBreachLore";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 type TeachingMode = "explain" | "hint" | "quiz" | "next-step";
@@ -18,7 +19,6 @@ type PreferredLanguage = "auto" | "en" | "bn";
 
 export default function CyroAssistant() {
   const location = useLocation();
-  const pageGuide = getCyroPageGuide(location.pathname, location.search);
   const { user, loading: authLoading, configured } = useAuth();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -30,6 +30,7 @@ export default function CyroAssistant() {
   const [hintLevel, setHintLevel] = useState(0);
   const [teachingLevel, setTeachingLevel] = useState<TeachingLevel>("beginner");
   const [preferredLanguage, setPreferredLanguage] = useState<PreferredLanguage>("auto");
+  const [preferredPath, setPreferredPath] = useState<CyberBreachFactionId | null>(null);
   const [preferencesReady, setPreferencesReady] = useState(false);
   const [preferencesSaving, setPreferencesSaving] = useState(false);
   const [diagnosticAnswers, setDiagnosticAnswers] = useState<Record<string, string>>({});
@@ -41,6 +42,7 @@ export default function CyroAssistant() {
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const previousUserIdRef = useRef<string | null>(null);
+  const pageGuide = getCyroPageGuide(location.pathname, location.search, preferredPath);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy, open]);
   useEffect(() => { if (open && user) inputRef.current?.focus(); }, [open, user?.id]);
@@ -59,6 +61,26 @@ export default function CyroAssistant() {
       previousUserIdRef.current = user?.id ?? null;
     }
   }, [user?.id]);
+
+  useEffect(() => {
+    let active = true;
+    async function loadPreferredPath() {
+      if (authLoading) { setPreferredPath(null); return; }
+      if (!user || !supabase) { setPreferredPath(null); return; }
+      setPreferredPath(null);
+      try {
+        const { data, error: pathError } = await supabase.rpc("get_my_onboarding_state");
+        if (!active) return;
+        if (pathError) { setPreferredPath(null); return; }
+        const path = (data as { preferred_path?: unknown } | null)?.preferred_path;
+        setPreferredPath(path === "sentinel" || path === "phantom" || path === "rogue" ? path : null);
+      } catch {
+        if (active) setPreferredPath(null);
+      }
+    }
+    void loadPreferredPath();
+    return () => { active = false; };
+  }, [authLoading, user?.id]);
 
   useEffect(() => {
     let active = true;
@@ -161,6 +183,7 @@ export default function CyroAssistant() {
           <section className="cyro-page-guide" aria-label="CYRO suggestions for the current area">
             <div className="cyro-page-guide-heading"><div><span>CURRENT AREA</span><strong>{pageGuide.label}</strong></div><button type="button" className="cyro-skill-check" disabled={busy} onClick={startDiagnostic}>SKILL CHECK</button></div>
             <p>{pageGuide.detail}</p>
+            {pageGuide.guardianContext && <div className="cyro-guardian-lens"><span>YOUR PERSONAL PATH</span><strong>{pageGuide.guardianContext.name} · {pageGuide.guardianContext.title}</strong><small>{pageGuide.guardianContext.motto}</small></div>}
             <div className="cyro-page-actions" role="group" aria-label="Suggested questions for this page">
               {pageGuide.actions.map((action) => <button type="button" key={action.label} disabled={busy} onClick={() => runQuickAction(action)}>{action.label}</button>)}
             </div>

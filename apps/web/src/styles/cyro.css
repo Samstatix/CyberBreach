@@ -177,3 +177,32 @@
   .cyro-page-actions button{transition:none}
 }
 
+
+/* Phase 111 — optional personal Guardian lens inside neutral CYRO guidance */
+.cyro-guardian-lens{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px 9px;
+  margin-top:9px;
+  padding:8px 10px;
+  border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));
+  border-radius:7px;
+  background:color-mix(in srgb,var(--accent) 6%,#0b1520);
+}
+.cyro-guardian-lens span{
+  color:var(--text-2);
+  font:7px var(--font-mono);
+  letter-spacing:1px;
+}
+.cyro-guardian-lens strong{
+  color:var(--accent-bright);
+  font:8px var(--font-mono);
+  letter-spacing:.45px;
+}
+.cyro-guardian-lens small{
+  flex-basis:100%;
+  color:var(--text-1);
+  font:8px var(--font-ui);
+  line-height:1.45;
+}

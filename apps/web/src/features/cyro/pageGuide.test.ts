@@ -67,6 +67,36 @@ describe("CYRO contextual page guides", () => {
     expect(getCyroPageGuide("/labs").label).toBe("CYBER LABS");
   });
 
+  it("uses the saved personal path for an optional Guardian lens without changing access", () => {
+    const guardians = [
+      { path: "sentinel" as const, name: "AEGIS" },
+      { path: "phantom" as const, name: "VEX" },
+      { path: "rogue" as const, name: "NULL" },
+    ];
+
+    for (const guardian of guardians) {
+      const guide = getCyroPageGuide("/factions", "", guardian.path);
+      expect(guide.label).toBe("PATH & GUARDIANS");
+      expect(guide.guardianContext).toMatchObject({ path: guardian.path, name: guardian.name });
+      expect(guide.actions.some((item) => item.label === "Use " + guardian.name + "'s lens")).toBe(true);
+    }
+
+    const rogueOnCtf = getCyroPageGuide("/ctf", "", "rogue");
+    expect(rogueOnCtf.label).toBe("CTF ARENA");
+    expect(rogueOnCtf.guardianContext?.name).toBe("NULL");
+  });
+
+  it("does not infer a Guardian from seasonal membership when no personal path is supplied", () => {
+    const guide = getCyroPageGuide("/factions");
+    expect(guide.guardianContext).toBeUndefined();
+    expect(guide.actions).toHaveLength(3);
+  });
+
+  it("provides specific guidance for headquarters and the Battle Arena", () => {
+    expect(getCyroPageGuide("/hq").label).toBe("FACTION HEADQUARTERS");
+    expect(getCyroPageGuide("/battles").label).toBe("BATTLE ARENA");
+  });
+
   it("provides a useful fallback for an unknown route", () => {
     const guide = getCyroPageGuide("/not-a-real-page");
     expect(guide.label).toBe("CYBERBREACH");
