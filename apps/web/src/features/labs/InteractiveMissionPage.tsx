@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { getCompletedInteractiveMissionIds, markInteractiveMissionComplete, resetInteractiveMissionProgress } from "../../lib/interactiveMissionProgress";
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleHelp, RotateCcw, ShieldCheck } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -21,6 +22,7 @@ export default function InteractiveMissionPage() {
   const [hintLevels, setHintLevels] = useState<MissionHints>({});
   const [checked, setChecked] = useState<MissionChecks>({});
   const [stageIndexes, setStageIndexes] = useState<MissionStages>({});
+  const [savedCompletedMissionIds, setSavedCompletedMissionIds] = useState<PracticalMissionId[]>(() => getCompletedInteractiveMissionIds());
 
   const mission = practicalMissions.find((item) => item.id === activeId)!;
   const stages = getMissionStages(mission);
@@ -29,17 +31,13 @@ export default function InteractiveMissionPage() {
   const answer = answers[activeId]?.[stageIndex] ?? "";
   const stageChecked = checked[activeId]?.[stageIndex] === true;
   const isCorrect = stageChecked && checkMissionAnswer(stage, answer);
-  const completedStages = stages.filter((item, index) =>
+  const roomPreviouslyCompleted = savedCompletedMissionIds.includes(activeId);
+  const completedStages = roomPreviouslyCompleted ? stages.length : stages.filter((item, index) =>
     checked[activeId]?.[index] === true && checkMissionAnswer(item, answers[activeId]?.[index] ?? "")
   ).length;
   const roomCompleted = completedStages === stages.length;
   const hintLevel = hintLevels[activeId]?.[stageIndex] ?? 0;
-  const completedRooms = practicalMissions.filter((item) => {
-    const roomStages = getMissionStages(item);
-    return roomStages.every((roomStage, index) =>
-      checked[item.id]?.[index] === true && checkMissionAnswer(roomStage, answers[item.id]?.[index] ?? "")
-    );
-  }).length;
+  const completedRooms = savedCompletedMissionIds.length;
 
   function chooseMission(id: PracticalMissionId) {
     setSearchParams({ mission: id });
@@ -73,11 +71,18 @@ export default function InteractiveMissionPage() {
   }
 
   function checkFinding() {
+    const correct = checkMissionAnswer(stage, answer);
+    const earlierStagesVerified = stages.slice(0, stageIndex).every((item, index) =>
+      checked[activeId]?.[index] === true && checkMissionAnswer(item, answers[activeId]?.[index] ?? "")
+    );
     setChecked((current) => {
       const next = [...(current[activeId] ?? [])];
       next[stageIndex] = true;
       return { ...current, [activeId]: next };
     });
+    if (correct && earlierStagesVerified && stageIndex === stages.length - 1) {
+      setSavedCompletedMissionIds(markInteractiveMissionComplete(activeId));
+    }
   }
 
   function advanceStage() {
@@ -91,6 +96,7 @@ export default function InteractiveMissionPage() {
     setChecked((current) => ({ ...current, [activeId]: [] }));
     setHintLevels((current) => ({ ...current, [activeId]: [] }));
     setStageIndexes((current) => ({ ...current, [activeId]: 0 }));
+    setSavedCompletedMissionIds(resetInteractiveMissionProgress(activeId));
   }
 
   const missionIndex = practicalMissions.findIndex((item) => item.id === activeId);
@@ -124,6 +130,7 @@ export default function InteractiveMissionPage() {
         <div className="workbench-learning compact"><strong>Room briefing</strong><p>{mission.brief}</p></div>
         <div className="mission-stage-panel">
           <div className="mission-stage-heading"><span className="eyebrow">ROOM CHECKPOINTS</span><span>{completedStages} / {stages.length} VERIFIED</span></div>
+          {roomPreviouslyCompleted && <p className="mission-local-completion"><CheckCircle2 size={13}/> Previously completed · saved in this browser · no XP awarded</p>}
           <div className={`mission-stage-track stages-${stages.length}`} role="group" aria-label="Room checkpoints">
             {stages.map((item, index) => {
               const isStageComplete = checked[activeId]?.[index] === true && checkMissionAnswer(item, answers[activeId]?.[index] ?? "");
