@@ -37,7 +37,7 @@
 
 /* Phase 109 — persistent floating CYRO companion */
 .cyro-widget{
-  z-index:1200;
+  z-index:80;
   right:clamp(12px,2vw,24px);
   bottom:clamp(12px,2vw,22px);
 }
