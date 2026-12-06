@@ -19,7 +19,7 @@ export default function ProgressionPage() {
     <section className="section-page progression-page">
       <div className="eyebrow">PLAYER DEVELOPMENT / PROGRESSION</div>
       <h1>Build your operator profile.</h1>
-      <p className="section-description">Every lesson, verified challenge and incident-response mission moves your skills forward. Follow your learning paths, earn achievements and grow through the ranks.</p>
+      <p className="section-description">Every lesson, guided practice room, verified challenge and incident-response mission moves your skills forward. Follow your learning paths, track your progress and grow through the ranks.</p>
 
       <article className="progression-hero">
         <div className="progression-identity">
