@@ -447,3 +447,7 @@ CYRO is now mounted persistently inside the platform shell instead of being hidd
 
 Visitors can open CYRO and read the welcome message without signing in. Starting a personal AI conversation and saving teaching preferences still require an authenticated CyberBreach account, matching the existing Supabase Edge Function authentication and per-user rate limits. Signed-out visitors receive a clear sign-in link rather than a broken composer. Conversation messages are not written to local storage, and switching accounts clears the in-memory conversation. See [Phase 109 documentation](docs/phase-109-cyro-floating-companion.md).
 
+## Phase 110 — CYRO contextual mentor
+
+CYRO's floating panel now adapts its optional quick actions to the current Academy lesson, course, published CTF challenge or category, guided practice stage, professional mission, lab, Operations, Progression, Research, Community or dashboard. Published CTF context is limited to validated public metadata; flags, challenge answers, artifacts and hint text are not sent through the new context object. The companion voice is more natural and consistent, with better continuity inside the current conversation and improved repeated-confusion detection. Suggestions remain user-triggered; there are no unsolicited messages or activity monitoring. See [Phase 110 documentation](docs/phase-110-cyro-contextual-mentor.md).
+
