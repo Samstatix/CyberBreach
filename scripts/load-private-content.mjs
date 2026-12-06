@@ -90,8 +90,7 @@ async function api(path, options = {}) {
 const challenges = requireArray(source.challenges, "challenges");
 const operations = requireArray(source.operationsMissions, "operationsMissions");
 const labs = requireArray(source.labTasks, "labTasks");
-const campaignSteps = source.campaignSteps ?? [];
-if (!Array.isArray(campaignSteps)) throw new Error("campaignSteps must be an array when supplied.");
+const campaignSteps = requireArray(source.campaignSteps, "campaignSteps");
 
 // Keep this allow-list aligned with the public campaign catalogue. It contains
 // every available choice ID, never the correct choice for any chapter.
@@ -107,18 +106,16 @@ const campaignChoiceIds = {
   "cloudfall-03-response": ["cloudfall-03-a", "cloudfall-03-b", "cloudfall-03-c"],
 };
 
-if (campaignSteps.length > 0) {
-  assertExactIds(
-    Object.keys(campaignChoiceIds),
-    campaignSteps.map((entry) => requireText(entry?.stepId, "campaign step id", 120)),
-    "Campaign answer content",
-  );
-  for (const entry of campaignSteps) {
-    const stepId = requireText(entry?.stepId, "campaign step id", 120);
-    const choiceId = requireText(entry?.correctChoiceId, "correct campaign choice for " + stepId, 72);
-    if (!campaignChoiceIds[stepId]?.includes(choiceId)) {
-      throw new Error("The configured campaign choice is not available for step " + stepId + ".");
-    }
+assertExactIds(
+  Object.keys(campaignChoiceIds),
+  campaignSteps.map((entry) => requireText(entry?.stepId, "campaign step id", 120)),
+  "Campaign answer content",
+);
+for (const entry of campaignSteps) {
+  const stepId = requireText(entry?.stepId, "campaign step id", 120);
+  const choiceId = requireText(entry?.correctChoiceId, "correct campaign choice for " + stepId, 72);
+  if (!campaignChoiceIds[stepId]?.includes(choiceId)) {
+    throw new Error("The configured campaign choice is not available for step " + stepId + ".");
   }
 }
 
