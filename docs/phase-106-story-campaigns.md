@@ -18,11 +18,11 @@ Introduce multi-chapter, evidence-led learning campaigns that connect the existi
 - Guest users can preview campaign content but must sign in to submit decisions and synchronize progress.
 
 ## Deployment
-1. Apply `supabase/migrations/202612060001_story_campaign_system.sql`.
-2. Add the nine `campaignSteps` answer entries to the ignored local `supabase/private-content.json` file. Use the choice IDs from the authored campaign catalogue; do not add them to the tracked example file.
+1. Apply `supabase/migrations/202612070001_story_campaign_system.sql`.
+2. Add exactly nine `campaignSteps` answer entries to the ignored local `supabase/private-content.json` file, one for each chapter. The tracked example file shows the required shape with placeholders. Use only a valid choice ID from that chapter; the private-content loader rejects missing, duplicate, unknown or invalid step/choice IDs. Never commit the real private file or its correct-choice values.
 3. Run `npm run private:load` in a trusted administrator shell with `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. The loader sends each choice to the service-role-only `set_private_campaign_step_answer` RPC, which stores only a bcrypt hash.
 4. Run `npm run security:scan`, `npm run typecheck`, `npm test` and `npm run build`.
-5. Verify all nine secret rows exist in staging and test chapter unlock, incorrect/correct decisions, duplicate submission, rate limiting and account isolation.
+5. Verify all nine secret rows exist in staging and test chapter unlock, incorrect/correct decisions, retry after an incorrect choice, duplicate submission, rate limiting and account isolation. Do not enable campaign submissions in production until all nine answers have been provisioned.
 
 ## Boundaries
 All three campaigns are offline fictional exercises. The Glass Protocol does not send HTTP requests or target real websites. Cloudfall does not connect to a cloud provider. Signal in the Noise does not contact identities, endpoints or IP addresses. Campaign completion is a learning record, not a professional certification or evidence of real-world system compromise.
