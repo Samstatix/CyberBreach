@@ -265,6 +265,18 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/chronicle") {
+    return {
+      label: "THE LIVING STORY ARCHIVE",
+      detail: "Story fragments open from your recorded Academy, CTF and hands-on progress. The shared record stays separate from each faction's interpretation.",
+      actions: [
+        action("Explain the archive", "Explain the unlocked CyberBreach story fragments. Separate established shared events from Sentinel, Phantom and Rogue interpretations. Do not invent activities or claim that any faction caused The Breach."),
+        action("What can I unlock next?", "Using only the learner progress available to you, identify the next story fragment's requirements and suggest one safe learning activity that could help meet them.", "next-step"),
+        action("Compare the three perspectives", "Compare how AEGIS, VEX and NULL might interpret the current CyberBreach story without declaring one faction correct or guilty."),
+      ],
+    };
+  }
+
   if (path === "/progression") {
     return {
       label: "LEARNING PROGRESSION",
