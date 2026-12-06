@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import AppShell from "../components/layout/AppShell";
+import CyroAssistant from "../components/cyro/CyroAssistant";
 import { useAuth } from "../features/auth/AuthProvider";
 import PublicLandingPage from "../features/public/PublicLandingPage";
 import OnboardingGate from "../features/onboarding/OnboardingGate";
@@ -82,7 +83,7 @@ const FactionHQPage=lazy(()=>import("../features/factions/FactionHQPage"));
 function PageLoading(){return <section className="section-page"><div className="eyebrow">CYBERBREACH</div><p>Loading this learning area…</p></section>;}
 
 export default function App(){
- return <Suspense fallback={<PageLoading/>}><Routes>
+ return <><Suspense fallback={<PageLoading/>}><Routes>
   <Route index element={<PublicEntry/>}/>
   <Route element={<OnboardingGate><AppShell/></OnboardingGate>}>
   <Route path="dashboard" element={<DashboardPage/>}/>
@@ -157,5 +158,5 @@ export default function App(){
   <Route path="community/events" element={<CommunityEventsPage/>}/>
   <Route path="research" element={<ResearchPage/>}/>
   <Route path="*" element={<Navigate to="/" replace/>}/>
- </Route></Routes></Suspense>;
+ </Route></Routes></Suspense><CyroAssistant /></>;
 }

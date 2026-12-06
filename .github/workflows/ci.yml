@@ -78,6 +78,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-107-challenge-and-room-expansion
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-99-enterprise-security-command-center

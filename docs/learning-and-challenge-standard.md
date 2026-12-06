@@ -15,6 +15,26 @@
 - Every new prompt uses fictional evidence and includes a reproducible answer derivation, private walkthrough, defensive notes and reflection prompt.
 - Challenge metadata is published through the migration; private answer material is never committed. Administrators must create an ignored private-content file with fresh unique flags and complete walkthroughs before loading the new challenge answers.
 
+## Phase 107 — Multi-stage rooms and expert challenge drafts
+
+- The Interactive Mission Room contains twelve guided investigations: six foundation rooms and six advanced rooms.
+- Each advanced room has three sequential checkpoints. A checkpoint includes synthetic evidence, a task, three progressive hints, a verified explanation and a defensive/professional takeaway.
+- Learners must verify a checkpoint before advancing. Switching rooms preserves answers and hints for the current browser session.
+- Room exercises are practice-only. They do not award XP or competitive CTF points and do not contact real targets.
+- Six additional expert CTF prompts are held as drafts, one per agreed category. Drafts are hidden from category counts and direct challenge routes.
+- Draft metadata may be committed; flags, hashes and walkthroughs must never be committed.
+- Promote a draft only after creating a fresh high-entropy flag, private reproducible walkthrough and defensive notes, then independently solving and testing the complete authenticated submission/reveal flow.
+- Keep the administrator-only private-content loader's exact published-challenge ID check intact. Drafts must not be added to the private-content file until they are promoted to published.
+
+## Phase 108 — Connected learning pathways
+
+- A recommended path should connect a relevant Academy course sequence, a goal-matched guided practice room and one or more related published CTF categories.
+- Academy completion is read from the existing lesson-progress service; challenge completion is read from the existing verified progression service.
+- Guided room completion is a local browser practice milestone only. It must not award XP, competitive points or imply a server-verified assessment.
+- The recommended CTF shortcut is shown as ready only after the recommended course sequence and practice room are complete. This is a learning recommendation, not a restriction on the main CTF Arena.
+- Keep local practice progress separate from Academy XP, scored lab tasks, Operations missions and competitive CTF solves.
+- The operator skill tree must include all twelve guided practice rooms and must use the published challenge catalogue only. Draft challenges must not appear in learner-facing progression.
+
 ## Challenge difficulty
 - **Medium:** applies one core concept with a clear evidence trail.
 - **Hard:** combines multiple concepts or requires the learner to adapt a technique.

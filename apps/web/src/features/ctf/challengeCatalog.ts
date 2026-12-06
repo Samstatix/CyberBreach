@@ -9,6 +9,7 @@ export type Challenge = {
   difficulty: ChallengeDifficulty; points: number; estimatedMinutes: number;
   summary: string; objective: string; scenario: string; artifact: string; task: string;
   prerequisites: string[]; hints: string[]; safety: string; tags: string[];
+  status?: "published" | "draft";
 };
 
 export const challengeCatalog: Challenge[] = [
@@ -911,23 +912,142 @@ export const challengeCatalog: Challenge[] = [
         "metadata-correlation",
         "artifact-identity"
       ],
+    },
+    {
+      "id": "10700001-1070-4070-8070-000000000001",
+      "slug": "web-tenant-boundary-review",
+      "category": "web-exploitation",
+      "title": "The Tenant Boundary",
+      "difficulty": "expert",
+      "points": 500,
+      "estimatedMinutes": 100,
+      "summary": "Reconstruct a multi-tenant authorization decision from a fictional report-export trace.",
+      "objective": "Identify the missing server-side ownership comparison between a verified principal and a loaded record.",
+      "scenario": "A fictional reporting service is undergoing a tenant-isolation review. The supplied trace contains synthetic organization IDs and a static handler summary. No endpoint or customer record exists.",
+      "artifact": "Verified context:\n  subject = analyst-7\n  tenant = org-17\n  role = analyst\n\nRequest:\n  GET /orgs/org-17/reports/R-441\n\nLoaded record:\n  report_id = R-441\n  owner_tenant = org-22\n  classification = restricted\n\nHandler trace:\n  1. verify token signature\n  2. compare token tenant with path tenant\n  3. load report by ID\n  4. serialize report\n  5. no comparison between token tenant and loaded record owner\n\nReview fragments:\n  03 -> server_side\n  01 -> verified_principal\n  02 -> record_tenant",
+      "task": "Order review fragments 01–03 and join them with underscores. Submit the missing control principle inside CB{...}.",
+      "prerequisites": ["HTTP request and response structure", "JWT claims and tenant identity", "Object-level authorization", "Trust boundaries"],
+      "hints": ["The path tenant matches the verified token, but that is not the final ownership check.", "Compare the verified tenant with the owner_tenant on the record that was actually loaded.", "The three fragments describe the principal, the record and where the check must happen."],
+      "safety": "Static fictional handler trace only. No real tenant, account, endpoint or data is accessed.",
+      "tags": ["multi-tenant", "idor", "object-authorization", "trust-boundary"],
+      "status": "draft"
+    },
+    {
+      "id": "10700001-1070-4070-8070-000000000002",
+      "slug": "crypto-nonce-ledger",
+      "category": "cryptography",
+      "title": "The Nonce Ledger",
+      "difficulty": "expert",
+      "points": 500,
+      "estimatedMinutes": 105,
+      "summary": "Correlate encryption metadata and assess the impact of nonce reuse under one authenticated-encryption key.",
+      "objective": "Identify the repeated nonce relationship and state the required key-handling response.",
+      "scenario": "A fictional telemetry archive is being reviewed after two encrypted records were generated with the same key identifier. The exercise provides metadata only; no real key or protected message is involved.",
+      "artifact": "Cipher suite = AES-256-GCM\nKey ID = K-17\n\nRecord A:\n  message = M-014\n  nonce = 7c91a4e2d0338b10\n  AAD = device=04\n\nRecord B:\n  message = M-015\n  nonce = 91b3c6d8e2054f77\n  AAD = device=05\n\nRecord C:\n  message = M-019\n  nonce = 7c91a4e2d0338b10\n  AAD = device=09\n\nReview fragments:\n  03 -> key_rotation_required\n  01 -> same_key\n  02 -> repeated_nonce",
+      "task": "Compare the key ID and nonce values, then order fragments 01–03 and join them with underscores inside CB{...}.",
+      "prerequisites": ["Authenticated encryption", "Nonce and IV requirements", "Key identifiers", "Integrity and confidentiality"],
+      "hints": ["Compare nonce values only after confirming the key identifier is the same.", "Records A and C share both the key ID and the nonce; different AAD does not make nonce reuse safe.", "The fragments state the relationship and the required key response in order."],
+      "safety": "Synthetic encryption metadata only. No key, real ciphertext or live cryptographic service is supplied.",
+      "tags": ["aes-gcm", "nonce-reuse", "key-management", "authenticated-encryption"],
+      "status": "draft"
+    },
+    {
+      "id": "10700001-1070-4070-8070-000000000003",
+      "slug": "reverse-relocation-trace",
+      "category": "reverse-engineering",
+      "title": "The Relocation Trace",
+      "difficulty": "expert",
+      "points": 500,
+      "estimatedMinutes": 105,
+      "summary": "Interpret a fictional ELF relocation and call-flow extract to identify the validation routine before a sensitive export.",
+      "objective": "Correlate a relocation entry with the symbol table and surrounding control-flow notes.",
+      "scenario": "A fictional Linux utility is being reviewed after an unexpected report export. The evidence is a static ELF metadata extract and annotated call-flow summary. No executable is supplied or run.",
+      "artifact": "ELF class = ELF64\nArchitecture = x86-64\nSection = .rela.text\n\nRelocation entries:\n  offset 0x11A4  type R_X86_64_PLT32  symbol validate_input\n  offset 0x11C0  type R_X86_64_PLT32  symbol export_report\n\nCall-flow note:\n  parse_request -> call at 0x11A4 -> policy branch -> call at 0x11C0\n\nSymbol table:\n  validate_input  value=0x1180  size=0x54\n  export_report   value=0x1240  size=0x90\n\nString cross-reference:\n  'input rejected' -> validate_input",
+      "task": "Identify the relocated symbol called immediately before the export routine and report its relocation offset. Join the symbol and offset with an underscore.",
+      "prerequisites": ["ELF sections and symbols", "Relocation entries", "Static call-flow analysis", "Program control flow"],
+      "hints": ["The relocation table names the symbol associated with each call site.", "The call at 0x11A4 occurs before the policy branch and the export call at 0x11C0.", "Report both the symbol attached to relocation offset 0x11A4 and that exact offset."],
+      "safety": "Static metadata and call-flow notes only. No binary is distributed, executed or modified.",
+      "tags": ["elf", "relocations", "symbol-table", "static-analysis"],
+      "status": "draft"
+    },
+    {
+      "id": "10700001-1070-4070-8070-000000000004",
+      "slug": "pwn-mitigation-audit",
+      "category": "binary-exploitation",
+      "title": "The Mitigation Audit",
+      "difficulty": "expert",
+      "points": 500,
+      "estimatedMinutes": 100,
+      "summary": "Evaluate a fictional binary's mitigation profile and identify the missing stack-overwrite detection layer.",
+      "objective": "Distinguish enabled exploit mitigations from the absent guard relevant to an unchecked stack copy.",
+      "scenario": "A software assurance team supplied compiler and loader metadata for a fictional 64-bit application. The challenge is a defensive build review, not an exploit-development task.",
+      "artifact": "Binary = report-parser (ELF64)\n\nBuild metadata:\n  PIE = enabled\n  NX = enabled\n  RELRO = full\n  stack protector = disabled\n\nRuntime profile:\n  ASLR = enabled\n\nStack layout from the static frame report:\n  local buffer = 64 bytes\n  saved RBP = 8 bytes\n  saved RIP follows saved RBP\n\nCode review note:\n  a length-controlled copy can exceed the local buffer\n  no explicit bounds check is present",
+      "task": "Calculate the byte offset from the start of the buffer to saved RIP, then name the missing compiler mitigation that detects a stack overwrite before return. Join the offset and mitigation with an underscore.",
+      "prerequisites": ["Stack frames and local buffers", "Compiler hardening", "PIE, NX, RELRO and ASLR", "Memory-safety principles"],
+      "hints": ["Add the 64-byte buffer and the 8-byte saved RBP to find where saved RIP begins.", "The build profile shows stack protector is disabled; the other listed mitigations do not replace that guard.", "Join the calculated offset and the name stack_canary with an underscore."],
+      "safety": "Defensive build-metadata review only. No payload, executable or exploitation procedure is provided.",
+      "tags": ["memory-safety", "stack-protector", "compiler-hardening", "mitigations"],
+      "status": "draft"
+    },
+    {
+      "id": "10700001-1070-4070-8070-000000000005",
+      "slug": "forensics-evidence-ledger",
+      "category": "forensics",
+      "title": "The Evidence Ledger",
+      "difficulty": "expert",
+      "points": 500,
+      "estimatedMinutes": 100,
+      "summary": "Compare evidence hashes across a fictional custody trail and identify the first integrity discrepancy.",
+      "objective": "Locate the earliest custody record whose digest no longer matches the original acquisition manifest.",
+      "scenario": "A fictional incident-response team received an evidence package for independent review. The supplied custody ledger uses synthetic filenames, operators and SHA-256 values.",
+      "artifact": "Original acquisition manifest:\n  artifact = auth.log\n  sha256 = a4c19f02...77d1\n\nCustody records:\n  08:10 collection_manifest  sha256=a4c19f02...77d1\n  08:12 acquisition_receipt  sha256=a4c19f02...77d1\n  08:19 transfer_receipt     sha256=b83d10aa...4c20\n  08:24 analyst_working_copy sha256=b83d10aa...4c20\n\nReview fragments:\n  03 -> document_and_investigate\n  01 -> transfer_receipt\n  02 -> first_digest_mismatch",
+      "task": "Identify the first custody stage with a digest mismatch, then order fragments 01–03 and join them with underscores inside CB{...}.",
+      "prerequisites": ["SHA-256 integrity checks", "Evidence acquisition", "Chain of custody", "Forensic documentation"],
+      "hints": ["Use the original acquisition manifest as the comparison baseline.", "The collection and acquisition records match; compare the next custody record.", "The first mismatch occurs at the transfer receipt, before the analyst working copy."],
+      "safety": "Fictional evidence ledger only. No real user files, devices or forensic images are involved.",
+      "tags": ["digital-forensics", "chain-of-custody", "sha256", "evidence-integrity"],
+      "status": "draft"
+    },
+    {
+      "id": "10700001-1070-4070-8070-000000000006",
+      "slug": "osint-mirror-provenance",
+      "category": "osint-misc",
+      "title": "The Mirror Provenance",
+      "difficulty": "expert",
+      "points": 500,
+      "estimatedMinutes": 95,
+      "summary": "Corroborate fictional software release metadata and distinguish authoritative provenance from mirror repetition.",
+      "objective": "Identify the artifact digest independently supported by the signed release record and official release note.",
+      "scenario": "A fictional open-source project is checking whether several mirrors contain the same release artifact. The exercise concerns software provenance only, not personal identity or private accounts.",
+      "artifact": "Official release note:\n  version = 5.2.0\n  artifact_sha256 = 9f31c7a4b2e8065d1a47c8b0d4e29f63c1a0b8d7e5f4a2c6d9e1b3f7a8c0d2e4\n  publisher_signature = verified\n\nSigned tag record:\n  tag = v5.2.0\n  target_sha256 = 9f31c7a4b2e8065d1a47c8b0d4e29f63c1a0b8d7e5f4a2c6d9e1b3f7a8c0d2e4\n  signature = valid\n\nMirror A:\n  label = stable\n  artifact_sha256 = 9f31c7a4b2e8065d1a47c8b0d4e29f63c1a0b8d7e5f4a2c6d9e1b3f7a8c0d2e4\n\nMirror B:\n  label = stable\n  artifact_sha256 = 4c20a8e1d77f903b...81aa\n\nArchive index:\n  display_name = stable-release\n  digest = not recorded",
+      "task": "Which artifact digest is corroborated by both authoritative records? Submit the visible digest value exactly as shown.",
+      "prerequisites": ["Source hierarchy", "Digital signatures", "Cryptographic hashes", "Software supply-chain provenance"],
+      "hints": ["A mirror label is not proof of authenticity, even when two mirrors agree.", "Use the official release note and the independently signed tag record.", "Both authoritative records show the digest beginning 9f31c7a4b2e8065d."],
+      "safety": "All project names and release records are fictional. No real person, repository or private account is investigated.",
+      "tags": ["osint", "software-provenance", "digital-signatures", "artifact-verification"],
+      "status": "draft"
     }
   ] satisfies Challenge[]),
 ];
 
+export function getPublishedChallenges(): Challenge[] {
+  return challengeCatalog.filter((challenge) => challenge.status !== "draft");
+}
+
 export function findChallenge(slug: string | undefined): Challenge | undefined {
-  return challengeCatalog.find((challenge) => challenge.slug === slug);
+  return getPublishedChallenges().find((challenge) => challenge.slug === slug);
 }
 
 export function getChallengesForCategory(category: string): Challenge[] {
-  return challengeCatalog.filter((challenge) => challenge.category === category);
+  return getPublishedChallenges().filter((challenge) => challenge.category === category);
 }
 
 export function getChallengeCounts() {
+  const published = getPublishedChallenges();
   return {
-    total: challengeCatalog.length,
-    medium: challengeCatalog.filter((challenge) => challenge.difficulty === "medium").length,
-    hard: challengeCatalog.filter((challenge) => challenge.difficulty === "hard").length,
-    expert: challengeCatalog.filter((challenge) => challenge.difficulty === "expert").length,
+    total: published.length,
+    medium: published.filter((challenge) => challenge.difficulty === "medium").length,
+    hard: published.filter((challenge) => challenge.difficulty === "hard").length,
+    expert: published.filter((challenge) => challenge.difficulty === "expert").length,
   };
 }

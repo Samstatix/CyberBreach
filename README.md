@@ -233,7 +233,7 @@ The Academy now includes six additional professional courses and eighteen origin
 
 ## Phase 49 — Interactive Practical Labs
 
-Cyber Labs now includes a browser-based Interactive Mission Room with six evidence-driven exercises covering Linux permissions, networking, web API authorization, SOC event correlation, forensic timelines and Python log triage. Each mission provides fictional evidence, three progressive hints, feedback and a professional takeaway. The selected mission can be shared in the route query string, allowing CYRO to receive bounded mission context and coach without being given the answer key. The missions are practice-only and do not award XP or competitive CTF points.
+Cyber Labs includes a browser-based Interactive Mission Room with twelve evidence-driven investigations. Six foundation rooms cover Linux permissions, networking, web API authorization, SOC event correlation, forensic timelines and Python log triage. Six advanced rooms add cloud IAM, Active Directory, DevSecOps supply chain, connected devices, safe malware triage and incident response; each advanced room has three sequential checkpoints with fictional evidence, progressive hints, verified explanations and professional takeaways. The selected room can be shared in the route query string, allowing CYRO to receive bounded mission context without answer keys or hints. These rooms are practice-only and do not award XP or competitive CTF points. Six additional expert CTF prompts are held as unpublished drafts until private answers and walkthroughs are provisioned. See [Phase 107 documentation](docs/phase-107-challenge-and-room-expansion.md) for the room inventory and private-answer release gate.
 
 
 ## Phase 50 — Professional Mission Engine
@@ -434,3 +434,20 @@ CyberBreach has three seasonal identities: Sentinel (Blue), Phantom (Red) and Ro
 ## Phase 103 — CYRO, The Breach and Guardian onboarding
 
 The public landing page introduces the story and offers a no-account CYRO briefing before sign-up. New learners receive four short, skippable transmissions, discover the three Guardian philosophies and explicitly enter their personalised workspace. CYRO remains neutral and available platform-wide; the selected Guardian provides path-specific guidance and a first objective. Faction choice changes narrative identity and guidance, never curriculum access. See [Phase 103 documentation](docs/phase-103-cyro-guardian-story.md).
+
+## Phase 108 — Connected learning pathways
+
+The Academy Learning Path Finder now connects a goal-specific course sequence to a recommended guided practice room and related published CTF categories. Learners can see how many recommended lessons they have completed, apply the concepts in a browser-based investigation and unlock the recommended CTF shortcuts after completing the learning sequence and practice room. The main CTF Arena remains independently accessible.
+
+Guided practice-room completion is saved in the current browser only. It is a learning milestone, not a server-verified assessment; it does not award XP or competitive points and does not sync across devices. Academy lesson completion and CTF solves continue to use their existing verification and account-progress rules. The operator profile includes practice-room progress, and the skill tree includes all twelve rooms while excluding unpublished CTF drafts. See [Phase 108 documentation](docs/phase-108-learning-pathways.md).
+
+## Phase 109 — Floating CYRO companion
+
+CYRO is now mounted persistently inside the platform shell instead of being hidden from signed-out visitors. A floating launcher remains available across the public landing page, Academy, CTF Arena, Cyber Labs, dashboard and other routes. It opens an in-page conversation panel with minimize and expand controls; the current conversation remains in memory while the panel is minimized and while the learner navigates within the app shell. Escape also minimizes the panel.
+
+Visitors can open CYRO and read the welcome message without signing in. Starting a personal AI conversation and saving teaching preferences still require an authenticated CyberBreach account, matching the existing Supabase Edge Function authentication and per-user rate limits. Signed-out visitors receive a clear sign-in link rather than a broken composer. Conversation messages are not written to local storage, and switching accounts clears the in-memory conversation. See [Phase 109 documentation](docs/phase-109-cyro-floating-companion.md).
+
+## Phase 110 — CYRO contextual mentor
+
+CYRO's floating panel now adapts its optional quick actions to the current Academy lesson, course, published CTF challenge or category, guided practice stage, professional mission, lab, Operations, Progression, Research, Community or dashboard. Published CTF context is limited to validated public metadata; flags, challenge answers, artifacts and hint text are not sent through the new context object. The companion voice is more natural and consistent, with better continuity inside the current conversation and improved repeated-confusion detection. Suggestions remain user-triggered; there are no unsolicited messages or activity monitoring. See [Phase 110 documentation](docs/phase-110-cyro-contextual-mentor.md).
+
