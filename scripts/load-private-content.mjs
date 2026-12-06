@@ -93,6 +93,35 @@ const labs = requireArray(source.labTasks, "labTasks");
 const campaignSteps = source.campaignSteps ?? [];
 if (!Array.isArray(campaignSteps)) throw new Error("campaignSteps must be an array when supplied.");
 
+// Keep this allow-list aligned with the public campaign catalogue. It contains
+// every available choice ID, never the correct choice for any chapter.
+const campaignChoiceIds = {
+  "signal-01-triage": ["signal-01-a", "signal-01-b", "signal-01-c"],
+  "signal-02-correlate": ["signal-02-a", "signal-02-b", "signal-02-c"],
+  "signal-03-contain": ["signal-03-a", "signal-03-b", "signal-03-c"],
+  "glass-01-scope": ["glass-01-a", "glass-01-b", "glass-01-c"],
+  "glass-02-authorisation": ["glass-02-a", "glass-02-b", "glass-02-c"],
+  "glass-03-report": ["glass-03-a", "glass-03-b", "glass-03-c"],
+  "cloudfall-01-access": ["cloudfall-01-a", "cloudfall-01-b", "cloudfall-01-c"],
+  "cloudfall-02-audit": ["cloudfall-02-a", "cloudfall-02-b", "cloudfall-02-c"],
+  "cloudfall-03-response": ["cloudfall-03-a", "cloudfall-03-b", "cloudfall-03-c"],
+};
+
+if (campaignSteps.length > 0) {
+  assertExactIds(
+    Object.keys(campaignChoiceIds),
+    campaignSteps.map((entry) => requireText(entry?.stepId, "campaign step id", 120)),
+    "Campaign answer content",
+  );
+  for (const entry of campaignSteps) {
+    const stepId = requireText(entry?.stepId, "campaign step id", 120);
+    const choiceId = requireText(entry?.correctChoiceId, "correct campaign choice for " + stepId, 72);
+    if (!campaignChoiceIds[stepId]?.includes(choiceId)) {
+      throw new Error("The configured campaign choice is not available for step " + stepId + ".");
+    }
+  }
+}
+
 const [publishedChallenges, activeMissions, activeLabs] = await Promise.all([
   api("challenges?select=id,slug&status=eq.published"),
   api("operations_mission_catalog?select=mission_id&is_active=eq.true"),
@@ -178,12 +207,6 @@ for (const entry of labs) {
   });
 }
 
-console.log(
-  "Private content loaded successfully: " + challenges.length + " CTF challenges, " +
-  operations.length + " Operations missions and " + labs.length + " browser-lab tasks.",
-);
-
-
 for (const entry of campaignSteps) {
   const stepId = requireText(entry.stepId, "campaign step id", 120);
   const choiceId = requireText(entry.correctChoiceId, "correct campaign choice for " + stepId, 72);
@@ -192,3 +215,9 @@ for (const entry of campaignSteps) {
     body: { p_step_id: stepId, p_choice_id: choiceId },
   });
 }
+
+console.log(
+  "Private content loaded successfully: " + challenges.length + " CTF challenges, " +
+  operations.length + " Operations missions, " + labs.length + " browser-lab tasks and " +
+  campaignSteps.length + " campaign steps.",
+);
