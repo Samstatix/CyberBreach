@@ -434,3 +434,10 @@ CyberBreach has three seasonal identities: Sentinel (Blue), Phantom (Red) and Ro
 ## Phase 103 — CYRO, The Breach and Guardian onboarding
 
 The public landing page introduces the story and offers a no-account CYRO briefing before sign-up. New learners receive four short, skippable transmissions, discover the three Guardian philosophies and explicitly enter their personalised workspace. CYRO remains neutral and available platform-wide; the selected Guardian provides path-specific guidance and a first objective. Faction choice changes narrative identity and guidance, never curriculum access. See [Phase 103 documentation](docs/phase-103-cyro-guardian-story.md).
+
+## Phase 108 — Connected learning pathways
+
+The Academy Learning Path Finder now connects a goal-specific course sequence to a recommended guided practice room and related published CTF categories. Learners can see how many recommended lessons they have completed, apply the concepts in a browser-based investigation and unlock the recommended CTF shortcuts after completing the learning sequence and practice room. The main CTF Arena remains independently accessible.
+
+Guided practice-room completion is saved in the current browser only. It is a learning milestone, not a server-verified assessment; it does not award XP or competitive points and does not sync across devices. Academy lesson completion and CTF solves continue to use their existing verification and account-progress rules. The operator profile includes practice-room progress, and the skill tree includes all twelve rooms while excluding unpublished CTF drafts. See [Phase 108 documentation](docs/phase-108-learning-pathways.md).
+
