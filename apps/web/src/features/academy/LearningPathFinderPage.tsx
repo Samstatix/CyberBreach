@@ -60,7 +60,7 @@ export default function LearningPathFinderPage(){
     <div className="pathway-bridge-heading"><span className="eyebrow">STEP 03 / TEST YOUR SKILLS</span><span className={challengeUnlocked?"pathway-state complete":"pathway-state"}>{challengeUnlocked?"UNLOCKED":"LOCKED IN THIS PLAN"}</span></div>
     <p className="pathway-bridge-intro">Your recommended CTF categories are shown below. Complete the recommended Academy lessons and practice room to unlock these shortcuts in this learning plan. The CTF Arena itself remains available from the main navigation.</p>
     <div className="pathway-challenge-grid">{plan.challengeCategories.map(category=>{
-     const solvedCount=getChallengesForCategory(category.slug).filter(challenge=>progress.solvedChallengeSlugs.includes(challenge.slug)).length;
+     const solvedCount=Math.min(category.publishedChallengeCount,getChallengesForCategory(category.slug).filter(challenge=>progress.solvedChallengeSlugs.includes(challenge.slug)).length);
      return <article className={`pathway-challenge-card ${challengeUnlocked?"ready":"locked"}`} key={category.slug}>
       <div className="pathway-challenge-icon">{challengeUnlocked?<Flag size={18}/>:<LockKeyhole size={18}/>}</div>
       <small>{category.publishedChallengeCount} PUBLISHED CHALLENGES</small>
