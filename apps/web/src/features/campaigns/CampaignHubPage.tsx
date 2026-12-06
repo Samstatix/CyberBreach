@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, ChevronRight, CircleLock, Clock3, Crosshair, Lightbulb, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronRight, Clock3, Crosshair, Lightbulb, Lock, ShieldCheck, Sparkles, Target, Trophy } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { campaignCatalog, findCampaign } from "./campaignCatalog";
@@ -63,7 +63,7 @@ export default function CampaignHubPage() {
     setFeedback("");
     try {
       const result = await submitCampaignDecision(user.id, activeChapter.id, choice);
-      setSubmitted(true);
+      setSubmitted(result.correct);
       setCorrect(result.correct);
       setFeedback(result.message);
       if (result.correct) {
@@ -171,7 +171,7 @@ export default function CampaignHubPage() {
         return <button type="button" key={chapter.id} className="campaign-chapter-row" disabled={!canOpen} onClick={()=>openChapter(chapter.id)}>
           <span className="campaign-chapter-number">{done?<CheckCircle2 size={17}/>:String(index+1).padStart(2,"0")}</span>
           <span className="campaign-chapter-copy"><strong>{chapter.title}</strong><small>{chapter.objective}</small></span>
-          {done?<CheckCircle2 size={16}/>:canOpen?<ChevronRight size={17}/>:<CircleLock size={16}/>}
+          {done?<CheckCircle2 size={16}/>:canOpen?<ChevronRight size={17}/>:<Lock size={16}/>}
         </button>;
       })}</div>
     </> : !unlocked ? <div className="campaign-panel"><h2>Chapter locked</h2><p>Complete the previous chapter to unlock this investigation.</p></div> : <>
@@ -180,8 +180,8 @@ export default function CampaignHubPage() {
       <div className="campaign-panel"><h2>CYRO / MISSION BRIEFING</h2><p>{activeChapter.briefing}</p></div>
       <div className="campaign-evidence"><div className="campaign-kicker">{activeChapter.evidenceTitle}</div><pre>{activeChapter.evidence.join("\n")}</pre></div>
       <div className="campaign-panel"><div className="campaign-kicker">DECISION POINT</div><h2>{activeChapter.question}</h2>
-        {activeChapter.choices.map((item,index)=><button type="button" className={"campaign-choice"+(choice===item.id?" selected":"")} key={item.id} disabled={activeComplete||submitted} onClick={()=>setChoice(item.id)}><span className="campaign-choice-mark">{String.fromCharCode(65+index)}</span><span>{item.label}</span></button>)}
-        {!activeComplete && !submitted && <button type="button" className="campaign-hint" onClick={()=>setShowHint(!showHint)}><Lightbulb size={14}/> {showHint?"HIDE HINT":"REQUEST CYRO HINT"}</button>}
+        {activeChapter.choices.map((item,index)=><button type="button" className={"campaign-choice"+(choice===item.id?" selected":"")} key={item.id} disabled={activeComplete||submitted} aria-pressed={choice===item.id} onClick={()=>{setChoice(item.id);setFeedback("");}}><span className="campaign-choice-mark">{String.fromCharCode(65+index)}</span><span>{item.label}</span></button>)}
+        {!activeComplete && !submitted && <button type="button" className="campaign-hint" aria-expanded={showHint} onClick={()=>setShowHint(!showHint)}><Lightbulb size={14}/> {showHint?"HIDE HINT":"REQUEST CYRO HINT"}</button>}
         {showHint && <div className="campaign-feedback">{activeChapter.hint}</div>}
         {!activeComplete && <button type="button" className="campaign-action" disabled={!choice||busy} onClick={()=>void submit()}>{busy?"SUBMITTING...":user?"SUBMIT DECISION":"SIGN IN TO SUBMIT"} <ArrowRight size={14}/></button>}
         {feedback && <div className="campaign-feedback" role="status">{feedback}</div>}
