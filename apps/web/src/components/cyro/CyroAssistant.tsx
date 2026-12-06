@@ -8,26 +8,17 @@ import { getPracticalLabContext } from "../../features/labs/interactiveMissions"
 import { getProfessionalMissionContext } from "../../features/labs/professionalMissionEngine";
 import { diagnosticQuestions, scoreDiagnostic } from "../../features/cyro/diagnosticAssessment";
 import { buildRemediationSuggestions } from "../../features/cyro/remediationPlanner";
+import { getCyroPageGuide } from "../../features/cyro/pageGuide";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 type TeachingMode = "explain" | "hint" | "quiz" | "next-step";
 type TeachingLevel = "beginner" | "intermediate" | "advanced";
 type PreferredLanguage = "auto" | "en" | "bn";
-const teachingActions: Array<{ mode: TeachingMode; label: string; prompt: string }> = [
-  { mode: "explain", label: "Explain simply", prompt: "Explain the topic on this page in simple beginner-friendly language with one everyday analogy." },
-  { mode: "hint", label: "Give me a hint", prompt: "Give one progressive hint for the exercise. Do not reveal the answer, flag, or full solution. Ask me to try the next step." },
-  { mode: "quiz", label: "Quiz me", prompt: "Ask one short question about this topic and wait for my answer before explaining." },
-  { mode: "next-step", label: "What next?", prompt: "Using my verified completed Academy lessons and the available curriculum, recommend the best next lesson. Do not assume that completion proves mastery or that an uncompleted lesson is a weakness." },
-];
 
-const starters = [
-  "I'm completely new to cybersecurity. Where should I start?",
-  "Explain this page in very simple words.",
-  "Give me a small example and a quick quiz.",
-];
 
 export default function CyroAssistant() {
   const location = useLocation();
+  const pageGuide = getCyroPageGuide(location.pathname, location.search);
   const { user, loading: authLoading, configured } = useAuth();
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -45,7 +36,7 @@ export default function CyroAssistant() {
   const [diagnosticIndex, setDiagnosticIndex] = useState(0);
   const [diagnosticActive, setDiagnosticActive] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: "assistant", content: "Hey! I'm CYRO, your CyberBreach learning companion. No question is too basic. Tell me what you're learning, and I'll break it into small, clear steps." },
+    { role: "assistant", content: "Hey, I'm CYRO. I'm here to help you make sense of what's in front of you, one step at a time. Pick a suggestion or ask me anything." },
   ]);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -62,7 +53,7 @@ export default function CyroAssistant() {
   useEffect(() => {
     if (previousUserIdRef.current !== user?.id) {
       if (previousUserIdRef.current !== null) {
-        setMessages([{ role: "assistant", content: "Hey! I'm CYRO, your CyberBreach learning companion. No question is too basic. Tell me what you're learning, and I'll break it into small, clear steps." }]);
+        setMessages([{ role: "assistant", content: "Hey, I'm CYRO. I'm here to help you make sense of what's in front of you, one step at a time. Pick a suggestion or ask me anything." }]);
         setInput(""); setError(""); setDiagnosticActive(false); setDiagnosticAnswers({});
       }
       previousUserIdRef.current = user?.id ?? null;
@@ -104,6 +95,13 @@ export default function CyroAssistant() {
     } finally { setPreferencesSaving(false); }
   }
 
+  function runQuickAction(action: { mode: TeachingMode; prompt: string }) {
+    const nextHint = action.mode === "hint" ? Math.min(hintLevel + 1, 3) : 0;
+    setHintLevel(nextHint);
+    setActiveMode(action.mode);
+    void sendMessage(action.prompt, action.mode, nextHint);
+  }
+
   function startDiagnostic() { setDiagnosticAnswers({}); setDiagnosticIndex(0); setDiagnosticActive(true); }
 
   function submitDiagnosticAnswer(optionId: string) {
@@ -134,9 +132,9 @@ export default function CyroAssistant() {
       const lessonContext = lessonMatch ? getCyroLessonContext(lessonMatch[1]) : undefined;
       const missionId = new URLSearchParams(location.search).get("mission");
       const stageIndex = Number(new URLSearchParams(location.search).get("stage") ?? 0);
-      const practicalLabContext = location.pathname === "/labs/missions" ? getPracticalLabContext(missionId) : location.pathname === "/labs/professional-missions" ? getProfessionalMissionContext(new URLSearchParams(location.search).get("case"), stageIndex) : undefined;
+      const practicalLabContext = location.pathname === "/labs/missions" ? getPracticalLabContext(missionId, stageIndex) : location.pathname === "/labs/professional-missions" ? getProfessionalMissionContext(new URLSearchParams(location.search).get("case"), stageIndex) : undefined;
       const { data, error: invokeError } = await supabase.functions.invoke("cyro-assistant", {
-        body: { messages: next.slice(-12), page: location.pathname, mode, hintLevel: requestedHintLevel, lessonContext, practicalLabContext },
+        body: { messages: next.slice(-12), page: location.pathname, mode, hintLevel: requestedHintLevel, lessonContext, practicalLabContext, challengeContext: pageGuide.challengeContext },
       });
       if (invokeError) throw invokeError;
       if (typeof data?.reply !== "string" || !data.reply.trim()) throw new Error("CYRO did not return an answer. Please try again.");
@@ -160,8 +158,14 @@ export default function CyroAssistant() {
         <div className="cyro-trust"><ShieldCheck size={13}/> {user ? "Beginner-friendly guidance · Safe learning only" : "PUBLIC PREVIEW · SIGN IN TO START A PERSONAL CHAT"}</div>
         {user && <>
           <div className="cyro-preferences"><label>Teaching level<select aria-label="CYRO teaching level" value={teachingLevel} disabled={!preferencesReady || preferencesSaving} onChange={(event) => void savePreferences(event.target.value as TeachingLevel, preferredLanguage)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label><label>Language<select aria-label="CYRO preferred language" value={preferredLanguage} disabled={!preferencesReady || preferencesSaving} onChange={(event) => void savePreferences(teachingLevel, event.target.value as PreferredLanguage)}><option value="auto">Auto detect</option><option value="en">English</option><option value="bn">বাংলা</option></select></label></div>
+          <section className="cyro-page-guide" aria-label="CYRO suggestions for the current area">
+            <div className="cyro-page-guide-heading"><div><span>CURRENT AREA</span><strong>{pageGuide.label}</strong></div><button type="button" className="cyro-skill-check" onClick={startDiagnostic}>SKILL CHECK</button></div>
+            <p>{pageGuide.detail}</p>
+            <div className="cyro-page-actions" role="group" aria-label="Suggested questions for this page">
+              {pageGuide.actions.map((action) => <button type="button" key={action.label} aria-pressed={activeMode === action.mode} onClick={() => runQuickAction(action)}>{action.label}</button>)}
+            </div>
+          </section>
           {activeMode === "hint" && <div className="cyro-hint-progress" aria-live="polite">HINT PROGRESSION · {hintLevel || 1} / 3 · Each hint reveals a little more</div>}
-          <div className="cyro-actions" role="group" aria-label="CYRO teaching tools"><button type="button" onClick={startDiagnostic}>6-domain skill check</button>{teachingActions.map((action) => <button type="button" key={action.mode} aria-pressed={activeMode === action.mode} className={activeMode === action.mode ? "active" : ""} onClick={() => { const nextHint = action.mode === "hint" ? Math.min(hintLevel + 1, 3) : 0; setHintLevel(nextHint); setActiveMode(action.mode); const prompt = action.mode === "hint" ? `Give me hint level ${nextHint} of 3 for the exercise on this page. Do not reveal the answer.` : action.prompt; void sendMessage(prompt, action.mode, nextHint); }}>{action.label}</button>)}</div>
         </>}
         {user && diagnosticActive && <section className="cyro-diagnostic" aria-label="Cybersecurity self-check"><div className="cyro-diagnostic-heading"><strong>Quick skill check</strong><span>{diagnosticIndex + 1} / {diagnosticQuestions.length}</span></div><p>{diagnosticQuestions[diagnosticIndex].prompt}</p><div className="cyro-diagnostic-options">{diagnosticQuestions[diagnosticIndex].options.map((option) => <button type="button" key={option.id} onClick={() => submitDiagnosticAnswer(option.id)}>{option.label}</button>)}</div><button type="button" className="cyro-diagnostic-cancel" onClick={() => setDiagnosticActive(false)}>Close self-check</button></section> }
         <div className="cyro-messages" aria-live="polite">
@@ -171,7 +175,6 @@ export default function CyroAssistant() {
           {busy && <div className="cyro-message assistant"><span>CYRO</span><p className="cyro-thinking">Thinking through it…</p></div>}
           <div ref={endRef}/>
         </div>
-        {user && messages.length === 1 && <div className="cyro-starters">{starters.map((starter) => <button type="button" key={starter} onClick={() => void sendMessage(starter)}>{starter}</button>)}</div>}
         {error && <p className="cyro-error" role="alert">{error}</p>}
         {authLoading && <div className="cyro-guest-gate"><p>Checking your CyberBreach session…</p></div>}
         {!authLoading && !user && configured && <div className="cyro-guest-gate"><p>I'm here whenever you're ready. Sign in to start a personal conversation, ask questions about your current lesson and keep your learning preferences connected to your account.</p><Link to="/account?mode=sign-in" className="cyro-sign-in-link">SIGN IN TO TALK WITH CYRO <MessageCircle size={14}/></Link></div>}
