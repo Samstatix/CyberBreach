@@ -443,7 +443,7 @@ Guided practice-room completion is saved in the current browser only. It is a le
 
 ## Phase 109 — Floating CYRO companion
 
-CYRO is now mounted persistently inside the platform shell instead of being hidden from signed-out visitors. A floating launcher remains available across the Academy, CTF Arena, Cyber Labs, dashboard and other workspace routes. It opens an in-page conversation panel with minimize and expand controls; the current conversation remains in memory while the panel is minimized and while the learner navigates within the app shell. Escape also minimizes the panel.
+CYRO is now mounted persistently inside the platform shell instead of being hidden from signed-out visitors. A floating launcher remains available across the public landing page, Academy, CTF Arena, Cyber Labs, dashboard and other routes. It opens an in-page conversation panel with minimize and expand controls; the current conversation remains in memory while the panel is minimized and while the learner navigates within the app shell. Escape also minimizes the panel.
 
 Visitors can open CYRO and read the welcome message without signing in. Starting a personal AI conversation and saving teaching preferences still require an authenticated CyberBreach account, matching the existing Supabase Edge Function authentication and per-user rate limits. Signed-out visitors receive a clear sign-in link rather than a broken composer. Conversation messages are not written to local storage, and switching accounts clears the in-memory conversation. See [Phase 109 documentation](docs/phase-109-cyro-floating-companion.md).
 
