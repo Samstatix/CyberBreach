@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getCompletedLessonIds } from "../../lib/academyProgress";
 import { getGuestCompletedOperationIds } from "../../lib/operationsProgress";
 import { getGuestCompletedLabTaskIds } from "../../lib/labTaskProgress";
+import { getCompletedInteractiveMissionIds } from "../../lib/interactiveMissionProgress";
 import { PROGRESSION_UPDATED_EVENT } from "../../lib/progressionEvents";
 import { supabase } from "../../lib/supabase";
 import { achievementCatalog } from "./achievementCatalog";
@@ -26,10 +27,12 @@ export type PlayerProgress = {
   lessonsCompleted: number;
   challengesSolved: number;
   missionsCompleted: number;
+  practiceRoomsCompleted: number;
   labTasksCompleted: number;
   completedLessonIds: string[];
   solvedChallengeSlugs: string[];
   completedMissionIds: string[];
+  completedInteractiveMissionIds: string[];
   completedLabTaskIds: string[];
   achievements: PlayerAchievement[];
   synced: boolean;
@@ -62,6 +65,7 @@ function guestAchievements(lessonCount: number, missionCount: number, labTaskCou
 export function getGuestProgress(userId?: string): PlayerProgress {
   const completedLessonIds = getCompletedLessonIds(userId);
   const completedMissionIds = getGuestCompletedOperationIds();
+  const completedInteractiveMissionIds = getCompletedInteractiveMissionIds();
   const completedLabTaskIds = getGuestCompletedLabTaskIds();
   const totalXp = completedLessonIds.length * 25 + completedMissionIds.length * 100 + completedLabTaskIds.length * 50;
   const level = getLevelProgress(totalXp);
@@ -77,10 +81,12 @@ export function getGuestProgress(userId?: string): PlayerProgress {
     lessonsCompleted: completedLessonIds.length,
     challengesSolved: 0,
     missionsCompleted: completedMissionIds.length,
+    practiceRoomsCompleted: completedInteractiveMissionIds.length,
     labTasksCompleted: completedLabTaskIds.length,
     completedLessonIds,
     solvedChallengeSlugs: [],
     completedMissionIds,
+    completedInteractiveMissionIds,
     completedLabTaskIds,
     achievements: guestAchievements(completedLessonIds.length, completedMissionIds.length, completedLabTaskIds.length),
     synced: false,
@@ -114,10 +120,12 @@ function normalizeServerProgress(value: unknown): PlayerProgress | null {
     lessonsCompleted: Number(raw.lessons_completed ?? 0),
     challengesSolved: Number(raw.challenges_solved ?? 0),
     missionsCompleted: Number(raw.missions_completed ?? 0),
+    practiceRoomsCompleted: getCompletedInteractiveMissionIds().length,
     labTasksCompleted: Number(raw.lab_tasks_completed ?? 0),
     completedLessonIds: stringArray(raw.completed_lesson_ids),
     solvedChallengeSlugs: stringArray(raw.solved_challenge_slugs),
     completedMissionIds: stringArray(raw.completed_mission_ids),
+    completedInteractiveMissionIds: getCompletedInteractiveMissionIds(),
     completedLabTaskIds: stringArray(raw.completed_lab_task_ids),
     achievements,
     synced: true,
