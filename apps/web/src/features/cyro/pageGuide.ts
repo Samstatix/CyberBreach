@@ -1,0 +1,244 @@
+import { findCourse, findLesson } from "../academy/academyContent";
+import { findChallenge } from "../ctf/challengeCatalog";
+import { getMissionStages, practicalMissions } from "../labs/interactiveMissions";
+import { findProfessionalMission } from "../labs/professionalMissionEngine";
+
+export type CyroTeachingMode = "explain" | "hint" | "quiz" | "next-step";
+export type CyroQuickAction = { label: string; prompt: string; mode: CyroTeachingMode };
+export type CyroChallengeContext = {
+  title: string;
+  category: string;
+  difficulty: string;
+  summary: string;
+  objective: string;
+  prerequisites: string[];
+  tags: string[];
+};
+export type CyroPageGuide = {
+  label: string;
+  detail: string;
+  actions: CyroQuickAction[];
+  challengeContext?: CyroChallengeContext;
+};
+
+const action = (label: string, prompt: string, mode: CyroTeachingMode = "explain"): CyroQuickAction => ({ label, prompt, mode });
+const titleCase = (value: string) => value.split("-").filter(Boolean).map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join(" ");
+const defaultGuide = (): CyroPageGuide => ({
+  label: "CYBERBREACH",
+  detail: "Pick a topic, ask a question, or tell me what you are trying to learn. We can work through it one step at a time.",
+  actions: [
+    action("Help me get started", "Help me choose a beginner-friendly starting point in CyberBreach.", "next-step"),
+    action("Explain a concept", "Ask me which cybersecurity concept I want explained, then teach it simply."),
+    action("Quiz me", "Ask me one beginner-friendly cybersecurity question and wait for my answer.", "quiz"),
+  ],
+});
+
+export function getCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
+  const path = pathname || "/";
+  const params = new URLSearchParams(search);
+
+  const lessonMatch = path.match(/^\/academy\/lessons\/([a-z0-9-]+)$/);
+  if (lessonMatch) {
+    const found = findLesson(lessonMatch[1]);
+    if (found) {
+      const course = found.course;
+      const lesson = found.lesson;
+      return {
+        label: "ACADEMY LESSON",
+        detail: course.title + " · " + lesson.title,
+        actions: [
+          action("Explain this lesson", "Walk me through \"" + lesson.title + "\" in simple steps. Start with the main idea and use one everyday example."),
+          action("Check my understanding", "Quiz me on \"" + lesson.title + "\". Ask one question and wait for my answer.", "quiz"),
+          action("Connect the concepts", "Show me how the key ideas in \"" + lesson.title + "\" connect to a practical defensive cybersecurity example."),
+        ],
+      };
+    }
+  }
+
+  const courseMatch = path.match(/^\/academy\/courses\/([a-z0-9-]+)$/);
+  if (courseMatch) {
+    const course = findCourse(courseMatch[1]);
+    if (course) {
+      return {
+        label: "ACADEMY COURSE",
+        detail: course.title + " · " + course.lessons.length + " lessons",
+        actions: [
+          action("Explain this course", "Give me a simple overview of \"" + course.title + "\" and what I will learn."),
+          action("Choose my next lesson", "Help me choose a sensible starting lesson in \"" + course.title + "\" based on a beginner's learning sequence.", "next-step"),
+          action("Quiz me", "Ask me one introductory question about \"" + course.title + "\" and wait for my answer.", "quiz"),
+        ],
+      };
+    }
+  }
+
+  const challengeMatch = path.match(/^\/ctf\/challenge\/([a-z0-9-]+)$/);
+  if (challengeMatch) {
+    const challenge = findChallenge(challengeMatch[1]);
+    if (challenge) {
+      const category = titleCase(challenge.category);
+      return {
+        label: "CTF CHALLENGE",
+        detail: challenge.title + " · " + category + " · " + challenge.difficulty.toUpperCase(),
+        challengeContext: {
+          title: challenge.title,
+          category: challenge.category,
+          difficulty: challenge.difficulty,
+          summary: challenge.summary,
+          objective: challenge.objective,
+          prerequisites: challenge.prerequisites.slice(0, 6),
+          tags: challenge.tags.slice(0, 8),
+        },
+        actions: [
+          action("Break down the brief", "Help me understand the objective of \"" + challenge.title + "\" and what I should look for first. Do not solve it or reveal the flag."),
+          action("Give me a hint", "Give me one progressive hint for \"" + challenge.title + "\". Help me reason from the evidence without revealing the flag, final answer or full solution.", "hint"),
+          action("Review prerequisites", "Teach me the prerequisite concepts for \"" + challenge.title + "\" before I continue. Use simple examples."),
+        ],
+      };
+    }
+  }
+
+  const categoryMatch = path.match(/^\/ctf\/([a-z0-9-]+)$/);
+  if (categoryMatch) {
+    const category = titleCase(categoryMatch[1]);
+    return {
+      label: "CTF ARENA",
+      detail: category + " challenges · Learn the method before chasing the answer.",
+      actions: [
+        action("Approach this category", "Teach me a safe, beginner-friendly method for approaching " + category + " CTF challenges."),
+        action("Explain the fundamentals", "What fundamentals should I understand before attempting " + category + " challenges?"),
+        action("Quiz me", "Ask me one short question about " + category + " and wait for my answer.", "quiz"),
+      ],
+    };
+  }
+
+  if (path === "/labs/missions") {
+    const mission = practicalMissions.find((item) => item.id === params.get("mission"));
+    if (mission) {
+      const stages = getMissionStages(mission);
+      const stageIndex = Math.max(0, Math.min(stages.length - 1, Math.trunc(Number(params.get("stage") ?? 0)) || 0));
+      const stage = stages[stageIndex];
+      return {
+        label: "GUIDED PRACTICE ROOM",
+        detail: mission.title + " · " + mission.discipline + " · Stage " + (stageIndex + 1) + " of " + stages.length,
+        actions: [
+          action("Explain this stage", "Explain the goal of \"" + stage.title + "\" in \"" + mission.title + "\" and what evidence I should examine first."),
+          action("Guide my next step", "Help me decide on one safe next step for \"" + stage.title + "\". Do not give away the expected answer.", "next-step"),
+          action("Check my reasoning", "Ask me one question that checks my understanding of the current stage in \"" + mission.title + "\".", "quiz"),
+        ],
+      };
+    }
+    return {
+      label: "GUIDED PRACTICE ROOMS",
+      detail: "Work through a controlled simulation. I can explain the evidence, the task and the defensive lesson.",
+      actions: [
+        action("Choose a practice room", "Help me choose a beginner-friendly guided practice room.", "next-step"),
+        action("Explain the simulation", "Explain how to approach a browser-based cybersecurity simulation safely."),
+        action("Quiz me", "Ask me one question about safe lab practice and wait for my answer.", "quiz"),
+      ],
+    };
+  }
+
+  if (path === "/labs/professional-missions") {
+    const mission = findProfessionalMission(params.get("case"));
+    if (mission) {
+      const stageIndex = Math.max(0, Math.min(mission.stages.length - 1, Math.trunc(Number(params.get("stage") ?? 0)) || 0));
+      const stage = mission.stages[stageIndex];
+      return {
+        label: "PROFESSIONAL MISSION",
+        detail: mission.title + " · " + stage.title + " · Stage " + (stageIndex + 1) + " of " + mission.stages.length,
+        actions: [
+          action("Understand the decision", "Help me understand the decision in \"" + stage.title + "\" and the evidence that matters most."),
+          action("Compare the options", "Help me compare the available approaches for \"" + stage.title + "\" without choosing for me."),
+          action("Review the discipline", "Explain the professional security workflow behind \"" + mission.title + "\" in simple steps."),
+        ],
+      };
+    }
+  }
+
+  if (path.startsWith("/labs/")) {
+    const labName = titleCase(path.split("/").filter(Boolean).at(-1) ?? "Cyber Labs");
+    return {
+      label: "CYBER LAB",
+      detail: labName + " · A controlled learning environment",
+      actions: [
+        action("Explain this lab", "Explain the core ideas behind " + labName + " in simple language."),
+        action("What should I observe?", "Tell me what kinds of outputs or evidence matter when learning " + labName + ". Do not claim to inspect my screen."),
+        action("Plan my next step", "Suggest one safe, beginner-friendly next step for learning " + labName + ".", "next-step"),
+      ],
+    };
+  }
+
+  if (path.startsWith("/academy")) {
+    return {
+      label: "CYBER ACADEMY",
+      detail: "Build knowledge in order, from foundations to practical security skills.",
+      actions: [
+        action("Find a starting point", "Help me choose a beginner-friendly Academy starting point.", "next-step"),
+        action("Explain a topic", "Ask me which Academy topic I want explained, then teach it simply."),
+        action("Quiz me", "Ask me one foundational cybersecurity question and wait for my answer.", "quiz"),
+      ],
+    };
+  }
+
+  if (path === "/operations" || path.startsWith("/operations/")) {
+    return {
+      label: "SECURITY OPERATIONS",
+      detail: "Separate evidence from assumptions and work through a defensible response.",
+      actions: [
+        action("Triage the situation", "Walk me through a safe defensive alert-triage process, one step at a time."),
+        action("Explain the evidence", "Help me distinguish observed evidence, assumptions and unanswered questions."),
+        action("Plan a response", "Help me outline a proportionate defensive response and explain the trade-offs.", "next-step"),
+      ],
+    };
+  }
+
+  if (path === "/progression") {
+    return {
+      label: "LEARNING PROGRESSION",
+      detail: "Use verified completed lessons to plan a next step. Completion alone does not prove mastery.",
+      actions: [
+        action("Plan my next step", "Based on my verified completed Academy lessons, suggest one achievable next step.", "next-step"),
+        action("Review a foundation", "Help me choose one foundational topic to revise."),
+        action("Quiz me", "Ask me one question to check my understanding before recommending a harder topic.", "quiz"),
+      ],
+    };
+  }
+
+  if (path.startsWith("/research")) {
+    return {
+      label: "AI SECURITY RESEARCH",
+      detail: "Explore AI security, model behaviour and safe evaluation.",
+      actions: [
+        action("Explain an AI risk", "Explain one important AI security risk with a simple example."),
+        action("Plan a safe test", "Help me design a controlled, authorized AI security evaluation.", "next-step"),
+        action("Quiz me", "Ask me one question about AI security and wait for my answer.", "quiz"),
+      ],
+    };
+  }
+
+  if (path.startsWith("/community")) {
+    return {
+      label: "COMMUNITY",
+      detail: "Learn together while protecting privacy and practising responsible disclosure.",
+      actions: [
+        action("Community guidelines", "Explain how to share cybersecurity findings responsibly."),
+        action("Prepare a write-up", "Help me structure a clear, privacy-safe learning write-up."),
+        action("Quiz me", "Ask me one question about responsible disclosure and wait for my answer.", "quiz"),
+      ],
+    };
+  }
+
+  if (path === "/dashboard") {
+    return {
+      label: "YOUR DASHBOARD",
+      detail: "Turn your current learning activity into one manageable next step.",
+      actions: [
+        action("Plan my next step", "Help me choose one achievable next learning step using only verified progress.", "next-step"),
+        action("Explain my options", "Explain the main CyberBreach learning areas and what each is for."),
+        action("Quiz me", "Ask me one short cybersecurity question and wait for my answer.", "quiz"),
+      ],
+    };
+  }
+
+  return defaultGuide();
+}
