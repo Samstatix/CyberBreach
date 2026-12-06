@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { academyCourses, findLesson } from "../academy/academyContent";
-import { challengeCatalog } from "../ctf/challengeCatalog";
+import { getPublishedChallenges } from "../ctf/challengeCatalog";
 import { achievementCatalog } from "./achievementCatalog";
 import { skillTrees } from "./skillTrees";
 
@@ -19,7 +19,7 @@ describe("CyberBreach progression catalogue integrity", () => {
   it("maps every published CTF challenge into exactly one specialization tree", () => {
     const challengeIds = nodes.filter((node) => node.kind === "challenge").map((node) => node.reference);
     expect(new Set(challengeIds).size).toBe(challengeIds.length);
-    expect(new Set(challengeIds)).toEqual(new Set(challengeCatalog.map((challenge) => challenge.slug)));
+    expect(new Set(challengeIds)).toEqual(new Set(getPublishedChallenges().map((challenge) => challenge.slug)));
   });
 
   it("keeps all Operations missions and Linux lab tasks represented", () => {
@@ -37,7 +37,7 @@ describe("CyberBreach progression catalogue integrity", () => {
   it("uses unique achievement slugs and unique skill-tree identifiers", () => {
     expect(new Set(achievementCatalog.map((achievement) => achievement.slug)).size).toBe(achievementCatalog.length);
     expect(new Set(skillTrees.map((tree) => tree.id)).size).toBe(skillTrees.length);
-    expect(skillTrees).toHaveLength(18);
+    expect(skillTrees).toHaveLength(19);
     expect(skillTrees.find((tree) => tree.id === "reverse-engineering")?.nodes.filter((node) => node.kind === "lesson")).toHaveLength(5);
     for (const treeId of ["binary-exploitation", "osint"]) {
       expect(skillTrees.find((tree) => tree.id === treeId)?.nodes.filter((node) => node.kind === "lesson")).toHaveLength(2);
