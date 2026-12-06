@@ -115,6 +115,7 @@ export function getCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     const mission = practicalMissions.find((item) => item.id === params.get("mission"));
     if (mission) {
       const stages = getMissionStages(mission);
+      if (stages.length === 0) return defaultGuide();
       const stageIndex = Math.max(0, Math.min(stages.length - 1, Math.trunc(Number(params.get("stage") ?? 0)) || 0));
       const stage = stages[stageIndex];
       return {
@@ -141,6 +142,7 @@ export function getCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
   if (path === "/labs/professional-missions") {
     const mission = findProfessionalMission(params.get("case"));
     if (mission) {
+      if (mission.stages.length === 0) return defaultGuide();
       const stageIndex = Math.max(0, Math.min(mission.stages.length - 1, Math.trunc(Number(params.get("stage") ?? 0)) || 0));
       const stage = mission.stages[stageIndex];
       return {
