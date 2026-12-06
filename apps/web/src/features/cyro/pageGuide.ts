@@ -157,6 +157,30 @@ export function getCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     }
   }
 
+  if (path === "/ctf") {
+    return {
+      label: "CTF ARENA",
+      detail: "Choose a challenge category, practise a method and use hints to build your reasoning.",
+      actions: [
+        action("Choose a category", "Help me choose a beginner-friendly CTF category based on the concepts I know.", "next-step"),
+        action("Explain CTF basics", "Explain what a CTF challenge is and how to approach one responsibly."),
+        action("Quiz me", "Ask me one beginner-friendly CTF fundamentals question and wait for my answer.", "quiz"),
+      ],
+    };
+  }
+
+  if (path === "/labs") {
+    return {
+      label: "CYBER LABS",
+      detail: "Practise with controlled simulations and learn what the evidence means.",
+      actions: [
+        action("Choose a lab", "Help me choose a beginner-friendly CyberBreach lab based on my current experience.", "next-step"),
+        action("Explain lab safety", "Explain how to learn from a browser-based cybersecurity simulation safely."),
+        action("Quiz me", "Ask me one question about practical cybersecurity fundamentals and wait for my answer.", "quiz"),
+      ],
+    };
+  }
+
   if (path.startsWith("/labs/")) {
     const labName = titleCase(path.split("/").filter(Boolean).at(-1) ?? "Cyber Labs");
     return {
