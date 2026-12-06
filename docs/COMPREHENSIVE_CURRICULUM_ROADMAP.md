@@ -228,6 +228,22 @@ The accompanying database migration inserts only draft challenge metadata. It do
 
 Automated tests cover the twelve-room catalogue, three-stage progression, answer normalization, hint progression, CYRO's bounded context (without answer keys or hints), six hidden expert drafts, and the unchanged count of thirty published challenges.
 
+## Phase 108 — Connected learning pathways and practice progression
+
+The existing Learning Path Finder now recommends a three-stage sequence instead of returning only a list of Academy courses:
+
+1. **Learn:** complete the goal-specific Academy course sequence. The path view calculates completion from the existing lesson-progress service.
+2. **Apply:** open one goal-matched guided investigation room. All twelve rooms are represented in a dedicated operator skill-tree path. Correct completion of the final checkpoint records a local practice milestone.
+3. **Validate:** the recommended CTF category shortcuts become available in the Learning Path Finder after the recommended Academy lessons and practice room are complete. The main CTF Arena remains accessible independently; this is guided sequencing, not an authorization barrier.
+
+Goal mappings connect defensive learning to incident response and forensics, web learning to API authorization and web exploitation, ethical testing to web assessment and related CTF disciplines, investigation to forensics and OSINT, and engineering to DevSecOps supply-chain review with reverse-engineering and cryptography challenges.
+
+Guided practice-room completion is stored in browser local storage only. It is not a server-verified assessment, does not synchronize across devices and awards no XP or competitive points. Academy lesson completion and CTF solves retain their existing server-authoritative behavior. This distinction is visible in the pathway and operator-profile interfaces.
+
+The operator profile adds a practice-room milestone count and a Guided Practice Rooms skill tree. Challenge nodes in all skill trees now use the published CTF catalogue only, so expert drafts cannot leak into learner progression before release.
+
+Tests validate every goal-to-room and goal-to-category mapping, local practice progress validation and reset behavior, the twelve practice nodes, the published-only CTF node set, and the unchanged XP/CTF scoring boundaries.
+
 ## First delivery sequence
 
 1. Expand the foundation: computer systems, networking, Linux/Windows and programming.
