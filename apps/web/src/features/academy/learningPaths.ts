@@ -1,4 +1,6 @@
 import { academyCourses, findCourse, type AcademyCourse } from "./academyContent";
+import { getChallengesForCategory, type ChallengeCategory } from "../ctf/challengeCatalog";
+import { practicalMissions, type PracticalMissionId } from "../labs/interactiveMissions";
 
 export type LearningExperience = "new" | "some" | "experienced";
 export type LearningGoal = "defense" | "web" | "offensive" | "investigation" | "engineering";
@@ -21,6 +23,19 @@ const goalCourseIds:Record<LearningGoal,string[]> = {
  engineering:["cryptography-foundations","reverse-engineering-foundations","binary-exploitation-foundations","reverse-engineering-research","ai-security-foundations","professional-capstone"],
 };
 
+export type RecommendedPracticeRoom = {
+ id: PracticalMissionId;
+ title: string;
+ discipline: string;
+ objective: string;
+};
+
+export type RecommendedChallengeCategory = {
+ slug: ChallengeCategory;
+ title: string;
+ publishedChallengeCount: number;
+};
+
 export type RecommendedLearningPlan = {
  title:string;
  summary:string;
@@ -29,11 +44,30 @@ export type RecommendedLearningPlan = {
  totalLessons:number;
  totalMinutes:number;
  estimatedWeeks:number;
+ practiceRoom: RecommendedPracticeRoom;
+ challengeCategories: RecommendedChallengeCategory[];
 };
 
 function resolveCourses(ids:string[]):AcademyCourse[]{
  return ids.map(id=>findCourse(id)).filter((course):course is AcademyCourse=>Boolean(course));
 }
+
+const practiceByGoal: Record<LearningGoal, { missionId: PracticalMissionId; categories: ChallengeCategory[] }> = {
+ defense: { missionId: "incident-response", categories: ["forensics"] },
+ web: { missionId: "web", categories: ["web-exploitation"] },
+ offensive: { missionId: "web", categories: ["web-exploitation", "binary-exploitation"] },
+ investigation: { missionId: "forensics", categories: ["forensics", "osint-misc"] },
+ engineering: { missionId: "supply-chain", categories: ["reverse-engineering", "cryptography"] },
+};
+
+const challengeCategoryTitles: Record<ChallengeCategory, string> = {
+ "web-exploitation": "Web Exploitation",
+ cryptography: "Cryptography",
+ "reverse-engineering": "Reverse Engineering",
+ "binary-exploitation": "Binary Exploitation",
+ forensics: "Digital Forensics",
+ "osint-misc": "OSINT & Misc",
+};
 
 export function buildLearningPlan(goal:LearningGoal,experience:LearningExperience,weeklyTime:WeeklyTime):RecommendedLearningPlan{
  const ids=experience==="new"?[...foundationIds,...goalCourseIds[goal]]:goalCourseIds[goal];
@@ -50,7 +84,21 @@ export function buildLearningPlan(goal:LearningGoal,experience:LearningExperienc
   :experience==="some"
    ?"Build on what you already know, then follow a focused sequence for your chosen area. Revisit the optional foundations if a topic feels unfamiliar."
    :"Move into the specialist sequence. Use the optional foundation courses to refresh any areas where you want more confidence.";
- return {title,summary,courses,optionalFoundations,totalLessons,totalMinutes,estimatedWeeks};
+ const recommendation = practiceByGoal[goal];
+ const mission = practicalMissions.find((item) => item.id === recommendation.missionId);
+ if (!mission) throw new Error("A recommended practice room is missing from the mission catalogue.");
+ const practiceRoom = {
+  id: mission.id,
+  title: mission.title,
+  discipline: mission.discipline,
+  objective: mission.objective,
+ };
+ const challengeCategories = recommendation.categories.map((slug) => ({
+  slug,
+  title: challengeCategoryTitles[slug],
+  publishedChallengeCount: getChallengesForCategory(slug).length,
+ }));
+ return {title,summary,courses,optionalFoundations,totalLessons,totalMinutes,estimatedWeeks,practiceRoom,challengeCategories};
 }
 
 export function getLearningCourseCount():number{return academyCourses.length;}
