@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { practicalMissions } from "../features/labs/interactiveMissions";
+import { getGuestProgress } from "../features/progression/progressionService";
 import {
   getCompletedInteractiveMissionIds, markInteractiveMissionComplete, resetInteractiveMissionProgress,
 } from "./interactiveMissionProgress";
@@ -53,5 +54,14 @@ describe("guided practice room progress", () => {
   it("keeps every stored identifier within the current mission catalogue", () => {
     const completed = markInteractiveMissionComplete("incident-response");
     expect(completed.every((id) => practicalMissions.some((mission) => mission.id === id))).toBe(true);
+  });
+
+  it("tracks practice milestones without awarding XP", () => {
+    const before = getGuestProgress();
+    markInteractiveMissionComplete("cloud");
+    const after = getGuestProgress();
+    expect(after.practiceRoomsCompleted).toBe(1);
+    expect(after.completedInteractiveMissionIds).toEqual(["cloud"]);
+    expect(after.totalXp).toBe(before.totalXp);
   });
 });
