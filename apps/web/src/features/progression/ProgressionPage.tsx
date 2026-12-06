@@ -95,7 +95,7 @@ export default function ProgressionPage() {
 
       <div className="progression-footer-note">
         <Sparkles size={17}/>
-        <div><strong>Progress is earned, not purchased.</strong><p>Academy XP is personal progression. Competitive leaderboard points come only from verified first-time CTF solves. Hints never reduce challenge points.</p></div>
+        <div><strong>Progress is earned, not purchased.</strong><p>Academy lessons and verified operations contribute personal XP. Guided practice-room completions are saved in this browser for pathway tracking only and do not award XP. Competitive leaderboard points come only from verified first-time CTF solves; hints never reduce challenge points.</p></div>
       </div>
       {!user && <p className="progression-account-cta"><Link to="/account">Create a free account</Link> to keep your progress when you change browsers or devices.</p>}
       {loading && <span className="progression-loading">Refreshing your operator profile…</span>}
