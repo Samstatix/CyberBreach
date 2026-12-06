@@ -285,5 +285,42 @@
       "answer": "198.51.100.23"
     }
   ],
-  "campaignSteps": []
+  "campaignSteps": [
+    {
+      "stepId": "signal-01-triage",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    },
+    {
+      "stepId": "signal-02-correlate",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    },
+    {
+      "stepId": "signal-03-contain",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    },
+    {
+      "stepId": "glass-01-scope",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    },
+    {
+      "stepId": "glass-02-authorisation",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    },
+    {
+      "stepId": "glass-03-report",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    },
+    {
+      "stepId": "cloudfall-01-access",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    },
+    {
+      "stepId": "cloudfall-02-audit",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    },
+    {
+      "stepId": "cloudfall-03-response",
+      "correctChoiceId": "REPLACE_ME_WITH_THE_CORRECT_CHOICE_ID"
+    }
+  ]
 }
