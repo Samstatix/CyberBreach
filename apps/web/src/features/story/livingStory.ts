@@ -1,5 +1,5 @@
 import type { PlayerProgress } from "../progression/progressionService";
-import { guardianProfiles, type CyberBreachFactionId } from "./cyberBreachLore";
+import { cyberBreachWorld, guardianProfiles, type CyberBreachFactionId } from "./cyberBreachLore";
 
 export type StoryMetricKey = "lessonsCompleted" | "challengesSolved" | "handsOnActivities";
 
@@ -61,7 +61,7 @@ const chapterDefinitions: ChapterDefinition[] = [
     title: "The Protocol",
     subtitle: "A world built on shared rules",
     teaser: "Before the fracture, a connected world relied on a shared framework.",
-    sharedRecord: "The Protocol gave people and systems a common way to coordinate identity, access and trust. It was built to protect a shared digital world, but no framework can remove every risk or answer every question.",
+    sharedRecord: cyberBreachWorld.protocol.summary + " It was built to protect a shared digital world, but no framework can remove every risk or answer every question.",
     neutralReading: "The Protocol is the starting point, not the final answer. Understanding what it protected—and what it could not—requires evidence.",
     guardianReadings: {
       sentinel: "AEGIS sees a shared framework as something worth protecting because stability and resilience protect people.",
@@ -125,7 +125,7 @@ const chapterDefinitions: ChapterDefinition[] = [
     title: "Three Angles, One Pattern",
     subtitle: "Learning, reasoning and practice connect",
     teaser: "Different kinds of work begin to point toward a shared pattern.",
-    sharedRecord: "Your record now includes Academy learning, a solved challenge and hands-on activity. The pattern is stronger because it comes from different kinds of work, but the cause of The Breach remains unresolved.",
+    sharedRecord: "Your record now includes Academy learning, a solved challenge and hands-on activity. The pattern is stronger because it comes from different kinds of work, but the cause of The Breach remains unresolved. " + cyberBreachWorld.conflict,
     neutralReading: "Cross-checking matters. Independent sources can strengthen a hypothesis, expose a gap or show that the first explanation was incomplete.",
     guardianReadings: {
       sentinel: "AEGIS sees a reason to strengthen safeguards while the investigation continues.",
@@ -145,7 +145,7 @@ const chapterDefinitions: ChapterDefinition[] = [
     title: "Coordinates Beyond the Protocol",
     subtitle: "The signal points toward Cloudfall",
     teaser: "A deeper pattern appears beyond the boundaries everyone thought they understood.",
-    sharedRecord: "With several lessons, challenges and practical activities behind you, the archive reveals a recurring signal beyond the familiar boundaries of the Protocol. The signal points toward Cloudfall, the unknown domain that appeared after The Breach. Its nature—and its connection to the fracture—remain open questions.",
+    sharedRecord: "With several lessons, challenges and practical activities behind you, the archive reveals a recurring signal beyond the familiar boundaries of the Protocol. " + cyberBreachWorld.cloudfall.summary + " Its nature—and its connection to the fracture—remain open questions.",
     neutralReading: "Cloudfall is not a prize to claim or a threat to assume. It is an unknown to investigate carefully, without turning uncertainty into certainty.",
     guardianReadings: {
       sentinel: "AEGIS wants to understand the risks before the unknown can affect the wider network.",
