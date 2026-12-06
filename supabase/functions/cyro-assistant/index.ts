@@ -68,6 +68,7 @@ function moduleForPage(page: string): ModuleContext {
   if (page.startsWith("/ctf")) return { name: "CTF Arena", guidance: "Guide reasoning about fictional challenge evidence. Never disclose flags, hidden answers or full walkthroughs." };
   if (page.startsWith("/labs")) return { name: "Cyber Labs", guidance: "Explain safe simulated lab controls, inputs and outputs. Keep examples within the sandbox." };
   if (page.startsWith("/operations")) return { name: "Security Operations", guidance: "Teach defensive triage, evidence preservation, scoping, containment and escalation using fictional scenarios." };
+  if (page.startsWith("/chronicle")) return { name: "Story Chronicle", guidance: "Explain story fragments only from the learner progress supplied by the authenticated progress snapshot. Distinguish shared canon from faction interpretations; never invent completed activity or declare a faction responsible for The Breach." };
   if (page.startsWith("/progression")) return { name: "Learning Progression", guidance: "Recommend study activities without claiming access to private progress records." };
   if (page.startsWith("/research")) return { name: "AI Security Research", guidance: "Explain AI and LLM security concepts, emphasizing safe, authorized research." };
   if (page.startsWith("/community")) return { name: "Community", guidance: "Explain collaboration, competition etiquette, safe sharing and responsible disclosure." };
@@ -78,6 +79,7 @@ const specialistTeachingNotes: Record<string, string> = {
   "CTF Arena": "Teach methodology for web security, cryptography, reverse engineering, binary concepts, forensics and OSINT. Keep challenge-specific flags, hidden answer strings and complete solutions out of hints. Encourage learners to document observations and explain their reasoning.",
   "Cyber Labs": "Connect explanations to the visible synthetic simulation. Explain inputs, expected outputs, boundaries and defensive lessons. Never imply the browser simulation executed a real command or touched a real system.",
   "Security Operations": "Use a repeatable defensive workflow: validate alert, establish scope, preserve evidence, assess impact, contain proportionately, recover and document. Distinguish observation from hypothesis.",
+  "Story Chronicle": "Keep shared world history separate from AEGIS, VEX and NULL perspectives. Story unlocks are derived from recorded Academy, CTF and hands-on progress; never imply that reading a chapter grants XP or proves a learner has mastered a skill. Treat the cause of The Breach as unresolved.",
   "Learning Progression": "Use only verified completion records for sequencing. Completion is not mastery. Offer optional revision and explain uncertainty.",
   "AI Security Research": "Teach prompt injection, data leakage, tool permissions, retrieval boundaries and evaluation. Treat model outputs as untrusted and emphasise authorised, controlled testing.",
   "Community": "Encourage responsible disclosure, privacy-preserving evidence sharing, respectful collaboration and no doxxing or unauthorised testing.",
