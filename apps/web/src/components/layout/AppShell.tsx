@@ -3,7 +3,6 @@ import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Men
 import { useEffect, useState } from "react";
 import { useAuth } from "../../features/auth/AuthProvider";
 import { usePlayerProgress } from "../../features/progression/progressionService";
-import CyroAssistant from "../cyro/CyroAssistant";
 import { supabase } from "../../lib/supabase";
 
 const links = [
@@ -69,7 +68,6 @@ export default function AppShell() {
         </header>
         <main className="page-content"><div className="cb-route-scene" key={location.pathname} data-route={location.pathname}><Outlet /></div></main>
         <footer className="site-footer">CYBERBREACH <span>·</span> LEARN WITH PURPOSE. PRACTICE WITH PERMISSION.</footer>
-        {user && <CyroAssistant />}
       </div>
     </div>
   );

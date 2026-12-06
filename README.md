@@ -441,3 +441,13 @@ The Academy Learning Path Finder now connects a goal-specific course sequence to
 
 Guided practice-room completion is saved in the current browser only. It is a learning milestone, not a server-verified assessment; it does not award XP or competitive points and does not sync across devices. Academy lesson completion and CTF solves continue to use their existing verification and account-progress rules. The operator profile includes practice-room progress, and the skill tree includes all twelve rooms while excluding unpublished CTF drafts. See [Phase 108 documentation](docs/phase-108-learning-pathways.md).
 
+## Phase 109 — Floating CYRO companion
+
+CYRO is now mounted persistently inside the platform shell instead of being hidden from signed-out visitors. A floating launcher remains available across the public landing page, Academy, CTF Arena, Cyber Labs, dashboard and other routes. It opens an in-page conversation panel with minimize and expand controls; the current conversation remains in memory while the panel is minimized and while the learner navigates within the app shell. Escape also minimizes the panel.
+
+Visitors can open CYRO and read the welcome message without signing in. Starting a personal AI conversation and saving teaching preferences still require an authenticated CyberBreach account, matching the existing Supabase Edge Function authentication and per-user rate limits. Signed-out visitors receive a clear sign-in link rather than a broken composer. Conversation messages are not written to local storage, and switching accounts clears the in-memory conversation. See [Phase 109 documentation](docs/phase-109-cyro-floating-companion.md).
+
+## Phase 110 — CYRO contextual mentor
+
+CYRO's floating panel now adapts its optional quick actions to the current Academy lesson, course, published CTF challenge or category, guided practice stage, professional mission, lab, Operations, Progression, Research, Community or dashboard. Published CTF context is limited to validated public metadata; flags, challenge answers, artifacts and hint text are not sent through the new context object. The companion voice is more natural and consistent, with better continuity inside the current conversation and improved repeated-confusion detection. Suggestions remain user-triggered; there are no unsolicited messages or activity monitoring. See [Phase 110 documentation](docs/phase-110-cyro-contextual-mentor.md).
+
