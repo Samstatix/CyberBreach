@@ -1,9 +1,9 @@
-import { challengeCatalog } from "../ctf/challengeCatalog";
+import { getPublishedChallenges } from "../ctf/challengeCatalog";
 
 export type SkillNode = {
   id: string;
   title: string;
-  kind: "lesson" | "challenge" | "mission" | "lab";
+  kind: "lesson" | "challenge" | "mission" | "lab" | "practice";
   reference: string;
 };
 
@@ -42,8 +42,17 @@ function labTasks(items: Array<[string, string]>): SkillNode[] {
   }));
 }
 
+function practiceRooms(items: Array<[string, string]>): SkillNode[] {
+  return items.map(([reference, title]) => ({
+    id: "practice:" + reference,
+    title,
+    kind: "practice",
+    reference,
+  }));
+}
+
 function challenges(category: string): SkillNode[] {
-  return challengeCatalog
+  return getPublishedChallenges()
     .filter((challenge) => challenge.category === category)
     .map((challenge) => ({
       id: "challenge:" + challenge.slug,
@@ -280,5 +289,25 @@ export const skillTrees: SkillTree[] = [
         ["capstone-investigation-evidence", "Investigate and preserve evidence"],
         ["capstone-professional-report", "Deliver the professional report"],
       ]),
-    },
+    },,
+  {
+    id: "guided-practice",
+    title: "Guided Practice Rooms",
+    description: "Apply Academy concepts through safe, fictional investigations before attempting independent CTF challenges.",
+    accent: "HANDS-ON PRACTICE",
+    nodes: practiceRooms([
+      ["linux", "Linux Access Review"],
+      ["network", "Network Service Exposure"],
+      ["web", "Web API Authorization"],
+      ["soc", "SOC Alert Correlation"],
+      ["forensics", "Digital Forensics Timeline"],
+      ["python", "Python Log Triage"],
+      ["cloud", "Cloud Access Review"],
+      ["identity", "Directory Trust Review"],
+      ["supply-chain", "Pipeline Trust Review"],
+      ["wireless-iot", "Connected Device Review"],
+      ["malware", "Safe Malware Triage"],
+      ["incident-response", "Incident Containment"],
+    ]),
+  }
   ];
