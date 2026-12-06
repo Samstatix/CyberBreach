@@ -289,7 +289,7 @@ export const skillTrees: SkillTree[] = [
         ["capstone-investigation-evidence", "Investigate and preserve evidence"],
         ["capstone-professional-report", "Deliver the professional report"],
       ]),
-    },,
+    },
   {
     id: "guided-practice",
     title: "Guided Practice Rooms",
