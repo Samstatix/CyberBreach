@@ -25,7 +25,7 @@ export default function ProgressionPage() {
         <div className="progression-identity">
           <span className="progression-rank"><ShieldCheck size={14}/> {progress.rank.toUpperCase()}</span>
           <h2>Level {progress.level}</h2>
-          <p>{user ? "Your account progress is synchronized through CyberBreach." : "Guest progress is saved in this browser. Create a free account to synchronize it."}</p>
+          <p>{user ? "Your Academy, verified challenge and Operations progress is synchronized through CyberBreach. Guided practice-room completions are saved in this browser." : "Guest progress is saved in this browser. Create a free account to synchronize it."}</p>
         </div>
         <div className="progression-xp-total"><strong>{progress.totalXp.toLocaleString()}</strong><span>TOTAL XP</span></div>
         <div className="progression-level-track" role="progressbar" aria-valuenow={Math.round(progress.levelProgress)} aria-valuemin={0} aria-valuemax={100}>
