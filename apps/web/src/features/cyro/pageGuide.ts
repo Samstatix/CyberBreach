@@ -2,6 +2,7 @@ import { findCourse, findLesson } from "../academy/academyContent";
 import { findChallenge } from "../ctf/challengeCatalog";
 import { getMissionStages, practicalMissions } from "../labs/interactiveMissions";
 import { findProfessionalMission } from "../labs/professionalMissionEngine";
+import { guardianProfiles, type CyberBreachFactionId } from "../story/cyberBreachLore";
 
 export type CyroTeachingMode = "explain" | "hint" | "quiz" | "next-step";
 export type CyroQuickAction = { label: string; prompt: string; mode: CyroTeachingMode };
@@ -14,11 +15,21 @@ export type CyroChallengeContext = {
   prerequisites: string[];
   tags: string[];
 };
+export type CyroGuardianContext = {
+  path: CyberBreachFactionId;
+  faction: string;
+  name: string;
+  title: string;
+  motto: string;
+  philosophy: string;
+  objective: string;
+};
 export type CyroPageGuide = {
   label: string;
   detail: string;
   actions: CyroQuickAction[];
   challengeContext?: CyroChallengeContext;
+  guardianContext?: CyroGuardianContext;
 };
 
 const action = (label: string, prompt: string, mode: CyroTeachingMode = "explain"): CyroQuickAction => ({ label, prompt, mode });
@@ -33,7 +44,7 @@ const defaultGuide = (): CyroPageGuide => ({
   ],
 });
 
-export function getCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
+function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
   const path = pathname || "/";
   const params = new URLSearchParams(search);
 
@@ -206,6 +217,42 @@ export function getCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/factions") {
+    return {
+      label: "PATH & GUARDIANS",
+      detail: "Your personal path shapes your story and guidance only. Seasonal competition membership is separate, and every learning area stays open.",
+      actions: [
+        action("Compare the three perspectives", "Compare Sentinel, Phantom and Rogue perspectives on The Breach. Separate established events from faction beliefs, and do not portray any path as inherently right or wrong."),
+        action("Explain my personal path", "Explain how a personal learning path and its Guardian can shape examples and motivation without restricting my curriculum access."),
+        action("Personal path vs season membership", "Explain the difference between my saved personal learning path and optional seasonal competition membership."),
+      ],
+    };
+  }
+
+  if (path === "/hq") {
+    return {
+      label: "FACTION HEADQUARTERS",
+      detail: "Use your headquarters to orient your next learning objective. A Guardian is a path mentor, not a separate AI agent or an access gate.",
+      actions: [
+        action("Plan my next objective", "Help me choose one safe, achievable learning objective using my verified progress and personal path as an optional lens.", "next-step"),
+        action("Understand my headquarters", "Explain how the faction headquarters, CYRO and the three Guardians fit together without treating them as separate AI agents."),
+        action("Compare the paths", "Compare Sentinel, Phantom and Rogue philosophies while preserving the open-curriculum promise."),
+      ],
+    };
+  }
+
+  if (path === "/battles") {
+    return {
+      label: "BATTLE ARENA",
+      detail: "Prepare with your team, understand the rules and focus on verified learning outcomes.",
+      actions: [
+        action("Prepare for a battle", "Help me prepare for a CyberBreach team battle with a safe role split, communication plan and review checklist.", "next-step"),
+        action("Explain the scoring", "Explain how verified battle outcomes differ from personal Academy XP and seasonal faction contribution."),
+        action("Quiz me on teamwork", "Ask me one question about responsible teamwork and fair play in a cybersecurity competition.", "quiz"),
+      ],
+    };
+  }
+
   if (path === "/operations" || path.startsWith("/operations/")) {
     return {
       label: "SECURITY OPERATIONS",
@@ -267,4 +314,37 @@ export function getCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
   }
 
   return defaultGuide();
+}
+
+
+export function getCyroPageGuide(
+  pathname: string,
+  search = "",
+  preferredPath: CyberBreachFactionId | null = null,
+): CyroPageGuide {
+  const guide = getBaseCyroPageGuide(pathname, search);
+  if (!preferredPath) return guide;
+
+  const guardian = guardianProfiles[preferredPath];
+  const guardianContext: CyroGuardianContext = {
+    path: preferredPath,
+    faction: guardian.faction,
+    name: guardian.name,
+    title: guardian.title,
+    motto: guardian.motto,
+    philosophy: guardian.philosophy,
+    objective: guardian.objective,
+  };
+  const guardianAction = action(
+    "Use " + guardian.name + "'s lens",
+    "Help me examine the current topic through " + guardian.name + "'s " + guardian.title +
+      " perspective: " + guardian.philosophy +
+      " Keep CYRO neutral. Treat this as one optional perspective, not an established fact or a rule for what I must believe. Never restrict my learning options.",
+  );
+
+  return {
+    ...guide,
+    guardianContext,
+    actions: [...guide.actions, guardianAction],
+  };
 }
