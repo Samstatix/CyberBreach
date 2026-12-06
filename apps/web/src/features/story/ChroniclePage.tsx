@@ -56,7 +56,7 @@ export default function ChroniclePage() {
       : "LOCAL / PARTIAL RECORD";
 
   return (
-    <section className="section-page chronicle-page">
+    <section className="section-page chronicle-page" data-faction={preferredPath ?? "neutral"}>
       <div className="eyebrow chronicle-eyebrow"><Radio size={13}/> THE BREACH ARCHIVE / LIVING STORY</div>
       <h1>The story moves when you do.</h1>
       <p className="section-description">CyberBreach has a shared history, but your route through it is your own. Story fragments open as your recorded learning, challenges and practical work grow. The archive never invents an achievement or decides which faction is right.</p>
