@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
+import { challengeCatalog, getPublishedChallenges } from "../ctf/challengeCatalog";
+import { practicalMissions } from "../labs/interactiveMissions";
 import { skillTrees } from "./skillTrees";
 
 describe("CyberBreach operator skill trees", () => {
-  it("provides eighteen non-empty specialization paths", () => {
-    expect(skillTrees).toHaveLength(18);
+  it("provides nineteen non-empty specialization and practice paths", () => {
+    expect(skillTrees).toHaveLength(19);
     expect(skillTrees.every((tree) => tree.nodes.length > 0)).toBe(true);
     expect(new Set(skillTrees.map((tree) => tree.id)).size).toBe(skillTrees.length);
   });
@@ -27,6 +29,24 @@ describe("CyberBreach operator skill trees", () => {
       "linux-default-gateway",
       "linux-current-user",
     ]);
+  });
+
+  it("connects all twelve guided rooms to a dedicated practice progression path", () => {
+    const practice = skillTrees.find((tree) => tree.id === "guided-practice");
+    const nodes = practice?.nodes ?? [];
+    expect(nodes).toHaveLength(12);
+    expect(nodes.every((node) => node.kind === "practice")).toBe(true);
+    expect(nodes.map((node) => node.reference)).toEqual(practicalMissions.map((mission) => mission.id));
+  });
+
+  it("never exposes unpublished challenge drafts through skill trees", () => {
+    const challengeReferences = skillTrees.flatMap((tree) =>
+      tree.nodes.filter((node) => node.kind === "challenge").map((node) => node.reference)
+    );
+    const publishedSlugs = new Set(getPublishedChallenges().map((challenge) => challenge.slug));
+    const draftSlugs = challengeCatalog.filter((challenge) => challenge.status === "draft").map((challenge) => challenge.slug);
+    expect(challengeReferences.every((slug) => publishedSlugs.has(slug))).toBe(true);
+    expect(challengeReferences.some((slug) => draftSlugs.includes(slug))).toBe(false);
   });
 
   it("keeps every skill node identifier unique", () => {
