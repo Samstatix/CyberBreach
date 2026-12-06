@@ -103,7 +103,7 @@ describe("CYRO contextual page guides", () => {
     expect(guide.label).toBe("THE LIVING STORY ARCHIVE");
     expect(guide.actions).toHaveLength(3);
     expect(guide.actions.some((item) => /Do not invent activities/.test(item.prompt))).toBe(true);
-    expect(guide.actions.some((item) => /next story[- ]fragment/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => /story-fragment requirements/.test(item.prompt))).toBe(true);
   });
 
   it("provides a useful fallback for an unknown route", () => {
