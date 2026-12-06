@@ -271,7 +271,7 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
       detail: "Story fragments open from your recorded Academy, CTF and hands-on progress. The shared record stays separate from each faction's interpretation.",
       actions: [
         action("Explain the archive", "Explain the unlocked CyberBreach story fragments. Separate established shared events from Sentinel, Phantom and Rogue interpretations. Do not invent activities or claim that any faction caused The Breach."),
-        action("What can I unlock next?", "Using only the learner progress available to you, identify the next story fragment's requirements and suggest one safe learning activity that could help meet them.", "next-step"),
+        action("What can I unlock next?", "Using the authenticated learner progress snapshot, explain which story-fragment requirements are met and what remains. Guided practice-room completions may be browser-local and absent from the server snapshot; ask the learner about them rather than assuming zero. Suggest one safe learning activity that could help meet the next requirement.", "next-step"),
         action("Compare the three perspectives", "Compare how AEGIS, VEX and NULL might interpret the current CyberBreach story without declaring one faction correct or guilty."),
       ],
     };
