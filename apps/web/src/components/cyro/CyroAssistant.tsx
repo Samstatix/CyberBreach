@@ -65,7 +65,7 @@ export default function CyroAssistant() {
   useEffect(() => {
     let active = true;
     async function loadPreferredPath() {
-      if (authLoading) return;
+      if (authLoading) { setPreferredPath(null); return; }
       if (!user || !supabase) { setPreferredPath(null); return; }
       setPreferredPath(null);
       try {
