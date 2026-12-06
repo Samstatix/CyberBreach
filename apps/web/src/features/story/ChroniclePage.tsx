@@ -52,7 +52,7 @@ export default function ChroniclePage() {
   const recordStatus = progressLoading
     ? "SYNCING YOUR FIELD RECORD"
     : progress.synced
-      ? "ACCOUNT RECORD SYNCHRONISED"
+      ? "ACCOUNT ACTIVITY SYNCED · PRACTICE ROOMS LOCAL"
       : "LOCAL / PARTIAL RECORD";
 
   return (
