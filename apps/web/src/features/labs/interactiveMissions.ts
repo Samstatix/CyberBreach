@@ -69,17 +69,20 @@ export type PracticalLabContext = {
   evidence: string[];
   task: string;
 };
-export function getPracticalLabContext(id: string | null): PracticalLabContext | undefined {
+export function getPracticalLabContext(id: string | null, stageIndex = 0): PracticalLabContext | undefined {
   const mission = practicalMissions.find((item) => item.id === id);
   if (!mission) return undefined;
-  const firstStage=getMissionStages(mission)[0];
+  const stages = getMissionStages(mission);
+  const safeIndex = Math.max(0, Math.min(stages.length - 1, Math.trunc(stageIndex) || 0));
+  const stage = stages[safeIndex];
+  if (!stage) return undefined;
   return {
     title: mission.title,
     discipline: mission.discipline,
-    objective: mission.objective,
+    objective: stage.objective,
     brief: mission.brief,
-    evidenceTitle: firstStage.evidenceTitle,
-    evidence: firstStage.evidence,
-    task: firstStage.task,
+    evidenceTitle: stage.evidenceTitle,
+    evidence: stage.evidence,
+    task: stage.task,
   };
 }
