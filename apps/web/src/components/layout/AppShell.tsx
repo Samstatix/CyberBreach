@@ -2,7 +2,6 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Menu, Shield, Trophy, Users, UserRound, Building2, Swords, Orbit, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../features/auth/AuthProvider";
-import CyroAssistant from "../cyro/CyroAssistant";
 import { usePlayerProgress } from "../../features/progression/progressionService";
 import { supabase } from "../../lib/supabase";
 
@@ -69,7 +68,6 @@ export default function AppShell() {
         </header>
         <main className="page-content"><div className="cb-route-scene" key={location.pathname} data-route={location.pathname}><Outlet /></div></main>
         <footer className="site-footer">CYBERBREACH <span>·</span> LEARN WITH PURPOSE. PRACTICE WITH PERMISSION.</footer>
-        <CyroAssistant />
       </div>
     </div>
   );
