@@ -26,6 +26,15 @@
 - Promote a draft only after creating a fresh high-entropy flag, private reproducible walkthrough and defensive notes, then independently solving and testing the complete authenticated submission/reveal flow.
 - Keep the administrator-only private-content loader's exact published-challenge ID check intact. Drafts must not be added to the private-content file until they are promoted to published.
 
+## Phase 108 — Connected learning pathways
+
+- A recommended path should connect a relevant Academy course sequence, a goal-matched guided practice room and one or more related published CTF categories.
+- Academy completion is read from the existing lesson-progress service; challenge completion is read from the existing verified progression service.
+- Guided room completion is a local browser practice milestone only. It must not award XP, competitive points or imply a server-verified assessment.
+- The recommended CTF shortcut is shown as ready only after the recommended course sequence and practice room are complete. This is a learning recommendation, not a restriction on the main CTF Arena.
+- Keep local practice progress separate from Academy XP, scored lab tasks, Operations missions and competitive CTF solves.
+- The operator skill tree must include all twelve guided practice rooms and must use the published challenge catalogue only. Draft challenges must not appear in learner-facing progression.
+
 ## Challenge difficulty
 - **Medium:** applies one core concept with a clear evidence trail.
 - **Hard:** combines multiple concepts or requires the learner to adapt a technique.
