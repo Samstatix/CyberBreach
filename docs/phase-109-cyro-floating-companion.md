@@ -10,15 +10,15 @@ The existing `CyroAssistant` already implemented a floating launcher and a chat 
 
 ## Interaction
 
-- A floating **ASK CYRO** launcher is displayed at the lower-right corner throughout the AppShell workspace, including for signed-out visitors.
+- A floating **ASK CYRO** launcher is mounted once at the application root and displayed at the lower-right corner across public and workspace routes, including for signed-out visitors. The public landing page's existing no-account briefing remains available; its full-screen dialog naturally layers above the launcher.
 - Selecting the launcher opens the assistant panel without changing the route.
 - The header has separate expand/restore and minimize controls.
 - The launcher remains available while the panel is minimized.
 - Pressing Escape minimizes the panel.
 - The panel focuses the prompt when an authenticated learner opens it.
-- The conversation state remains in component memory when minimized and while navigating between AppShell child routes.
+- The conversation state remains in component memory when minimized and while navigating between routes, including transitions between the public landing page and the workspace.
 - The expanded panel uses a wider desktop layout and adapts to mobile viewport dimensions.
-- The launcher and controls have accessible labels, dialog semantics, keyboard support and visible focus styling.
+- The launcher and controls have accessible labels, dialog semantics, keyboard support and visible focus styling. Its stacking order keeps it above ordinary workspace content but below full-screen dialogs.
 - The launcher uses a high fixed stacking order so it remains visible above workspace content and common overlays.
 
 ## Access and privacy
