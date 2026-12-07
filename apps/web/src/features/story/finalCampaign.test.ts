@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCapstoneReport, finalCampaignStages, getCapstoneSummary, saveCapstoneAnswer, validateCapstoneRecords } from "./finalCampaign";
+import { buildCapstoneReport, finalCampaignStages, getCapstoneSummary, saveCapstoneAnswer, validateCapstoneRecords, type CapstoneRecord } from "./finalCampaign";
 
 describe("The Breach final campaign", () => {
   it("contains four ordered defensive incident-response stages", () => {
@@ -13,7 +13,7 @@ describe("The Breach final campaign", () => {
   });
 
   it("allows sequential completion and reports a finished capstone", () => {
-    let records = [];
+    let records: CapstoneRecord[] = [];
     for (const stage of finalCampaignStages) records = saveCapstoneAnswer(records, stage.id, stage.correctOption);
     expect(getCapstoneSummary(records).finished).toBe(true);
     expect(getCapstoneSummary(records).completed).toBe(4);
