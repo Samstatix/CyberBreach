@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { CheckCircle2, ClipboardList, FileSearch, GitBranch, ShieldCheck } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
+import { useLearnerWorkspace } from "../../lib/learnerWorkspace";
+import { LearnerWorkspaceStatus } from "./LearnerWorkspaceStatus";
 import {
   getHypothesisEvidence,
   getInvestigationReviewStorageKey,
@@ -9,66 +11,37 @@ import {
   validateReviewedEvidence,
 } from "./investigationEvidence";
 
-function readReviewed(storageKey: string): string[] {
-  try {
-    return typeof window === "undefined"
-      ? []
-      : validateReviewedEvidence(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
-  } catch {
-    return [];
-  }
-}
+const EMPTY_REVIEW_RECORDS: ReturnType<typeof validateReviewedEvidence> = [];
 
 export default function InvestigationBoardPage() {
   const { user } = useAuth();
   const reviewStorageKey = getInvestigationReviewStorageKey(user?.id);
-  const [reviewJournal, setReviewJournal] = useState(() => ({
+  const {
+    records: reviewRecords,
+    updateRecords: updateReviewRecords,
+    syncState: reviewSyncState,
+    syncError: reviewSyncError,
+    retrySync: retryReviewSync,
+    isCloudEnabled: reviewCloudEnabled,
+  } = useLearnerWorkspace({
+    userId: user?.id,
+    workspaceKey: "investigation_reviews",
     storageKey: reviewStorageKey,
-    records: readReviewed(reviewStorageKey),
-  }));
-  const reviewed = reviewJournal.storageKey === reviewStorageKey ? reviewJournal.records : [];
+    initialValue: EMPTY_REVIEW_RECORDS,
+    validate: validateReviewedEvidence,
+  });
+  const reviewed = reviewRecords.filter((record) => record.reviewed).map((record) => record.evidenceId);
   const [activeHypothesis, setActiveHypothesis] = useState(investigationHypotheses[0].id);
   const selectedLinks = useMemo(() => getHypothesisEvidence(activeHypothesis), [activeHypothesis]);
 
-  useEffect(() => {
-    setReviewJournal({
-      storageKey: reviewStorageKey,
-      records: readReviewed(reviewStorageKey),
-    });
-  }, [reviewStorageKey]);
-
-  useEffect(() => {
-    if (reviewJournal.storageKey !== reviewStorageKey) return;
-    try {
-      window.localStorage.setItem(reviewStorageKey, JSON.stringify(reviewJournal.records));
-    } catch {
-      // The evidence board remains usable if browser storage is unavailable.
-    }
-  }, [reviewJournal, reviewStorageKey]);
-
-  useEffect(() => {
-    function restoreReviewMarks(event: StorageEvent) {
-      if (event.key !== reviewStorageKey) return;
-      setReviewJournal({
-        storageKey: reviewStorageKey,
-        records: readReviewed(reviewStorageKey),
-      });
-    }
-    window.addEventListener("storage", restoreReviewMarks);
-    return () => window.removeEventListener("storage", restoreReviewMarks);
-  }, [reviewStorageKey]);
-
   function toggleReviewed(id: string) {
-    setReviewJournal((current) => ({
-      storageKey: reviewStorageKey,
-      records: validateReviewedEvidence(
-        current.storageKey === reviewStorageKey
-          ? current.records.includes(id)
-            ? current.records.filter((item) => item !== id)
-            : [...current.records, id]
-          : [id],
-      ),
-    }));
+    updateReviewRecords((current) => {
+      const existing = current.find((record) => record.evidenceId === id);
+      return validateReviewedEvidence([
+        ...current.filter((record) => record.evidenceId !== id),
+        { evidenceId: id, reviewed: !existing?.reviewed, updatedAt: new Date().toISOString() },
+      ]);
+    });
   }
 
   return (
@@ -98,11 +71,11 @@ export default function InvestigationBoardPage() {
           {investigationHypotheses.filter((item) => item.id === activeHypothesis).map((item) => <div className="investigation-hypothesis" key={item.id}>
             <h3>{item.title}</h3><p>{item.statement}</p><div className="investigation-confidence"><b>CONFIDENCE NOTE</b><span>{item.confidenceNote}</span></div>
           </div>)}
-          <div className="investigation-links">{selectedLinks.map((link) => <article key={link.evidenceId}><span className={"investigation-relation relation-" + link.relation}>{link.relation.toUpperCase()}</span><strong>{link.evidence.title}</strong><p>{link.explanation}</p><small>{reviewed.includes(link.evidenceId) ? "REVIEWED IN THIS BROWSER" : "NOT YET MARKED REVIEWED"}</small></article>)}</div>
+          <div className="investigation-links">{selectedLinks.map((link) => <article key={link.evidenceId}><span className={"investigation-relation relation-" + link.relation}>{link.relation.toUpperCase()}</span><strong>{link.evidence.title}</strong><p>{link.explanation}</p><small>{reviewed.includes(link.evidenceId) ? "MARKED REVIEWED" : "NOT YET MARKED REVIEWED"}</small></article>)}</div>
           <div className="investigation-caution"><ShieldCheck size={16}/><span>No hypothesis is declared correct. A sound conclusion needs corroboration, provenance, context and a record of what remains unknown.</span></div>
         </section>
       </div>
-      <p className="investigation-local-note">REVIEW MARKS ARE STORED LOCALLY PER ACCOUNT IN THIS BROWSER. THEY DO NOT SYNC ACROSS DEVICES, CHANGE CASE EVIDENCE OR CREATE A SERVER-SIDE INVESTIGATION RECORD.</p>
+      <LearnerWorkspaceStatus state={reviewSyncState} cloudEnabled={reviewCloudEnabled} error={reviewSyncError} onRetry={retryReviewSync} />
     </section>
   );
 }

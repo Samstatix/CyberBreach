@@ -4,22 +4,16 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { usePlayerProgress } from "../progression/progressionService";
 import { supabase } from "../../lib/supabase";
+import { useLearnerWorkspace } from "../../lib/learnerWorkspace";
+import { LearnerWorkspaceStatus } from "./LearnerWorkspaceStatus";
 import type { CyberBreachFactionId } from "./cyberBreachLore";
 import { getLivingStory } from "./livingStory";
 import { getStoryDecisionSummary, getStoryDecisionStorageKey, parseStoryDecisionRecords, saveStoryDecision, storyDecisionCatalog, type StoryDecisionId, type StoryDecisionRecord } from "./storyDecisions";
 
+const EMPTY_STORY_DECISIONS: StoryDecisionRecord[] = [];
+
 function isFactionPath(value: unknown): value is CyberBreachFactionId {
   return value === "sentinel" || value === "phantom" || value === "rogue";
-}
-
-function readStoryDecisionRecords(storageKey: string): StoryDecisionRecord[] {
-  try {
-    return typeof window === "undefined"
-      ? []
-      : parseStoryDecisionRecords(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
-  } catch {
-    return [];
-  }
 }
 
 export default function ChroniclePage() {
@@ -28,13 +22,20 @@ export default function ChroniclePage() {
   const [preferredPath, setPreferredPath] = useState<CyberBreachFactionId | null>(null);
   const [pathLoading, setPathLoading] = useState(true);
   const decisionStorageKey = getStoryDecisionStorageKey(user?.id);
-  const [decisionJournal, setDecisionJournal] = useState(() => ({
+  const {
+    records: decisionRecords,
+    updateRecords: updateDecisionRecords,
+    syncState: decisionSyncState,
+    syncError: decisionSyncError,
+    retrySync: retryDecisionSync,
+    isCloudEnabled: decisionCloudEnabled,
+  } = useLearnerWorkspace<StoryDecisionRecord[]>({
+    userId: user?.id,
+    workspaceKey: "story_decisions",
     storageKey: decisionStorageKey,
-    records: readStoryDecisionRecords(decisionStorageKey),
-  }));
-  const decisionRecords = decisionJournal.storageKey === decisionStorageKey
-    ? decisionJournal.records
-    : [];
+    initialValue: EMPTY_STORY_DECISIONS,
+    validate: parseStoryDecisionRecords,
+  });
 
   useEffect(() => {
     let active = true;
@@ -67,43 +68,8 @@ export default function ChroniclePage() {
     return () => { active = false; };
   }, [authLoading, user?.id]);
 
-  useEffect(() => {
-    setDecisionJournal({
-      storageKey: decisionStorageKey,
-      records: readStoryDecisionRecords(decisionStorageKey),
-    });
-  }, [decisionStorageKey]);
-
-  useEffect(() => {
-    if (decisionJournal.storageKey !== decisionStorageKey) return;
-    try {
-      window.localStorage.setItem(decisionStorageKey, JSON.stringify(decisionJournal.records));
-    } catch {
-      // The Chronicle remains usable if browser storage is unavailable.
-    }
-  }, [decisionJournal, decisionStorageKey]);
-
-  useEffect(() => {
-    function restoreDecisions(event: StorageEvent) {
-      if (event.key !== decisionStorageKey) return;
-      setDecisionJournal({
-        storageKey: decisionStorageKey,
-        records: readStoryDecisionRecords(decisionStorageKey),
-      });
-    }
-    window.addEventListener("storage", restoreDecisions);
-    return () => window.removeEventListener("storage", restoreDecisions);
-  }, [decisionStorageKey]);
-
   const chooseStoryDecision = (decisionId: StoryDecisionId, choiceId: StoryDecisionRecord["choiceId"]) => {
-    setDecisionJournal((current) => ({
-      storageKey: decisionStorageKey,
-      records: saveStoryDecision(
-        current.storageKey === decisionStorageKey ? current.records : [],
-        decisionId,
-        choiceId,
-      ),
-    }));
+    updateDecisionRecords((current) => saveStoryDecision(current, decisionId, choiceId));
   };
   const decisionSummary = useMemo(() => getStoryDecisionSummary(decisionRecords), [decisionRecords]);
   const story = useMemo(() => getLivingStory(progress, preferredPath), [progress, preferredPath]);
@@ -250,7 +216,7 @@ export default function ChroniclePage() {
             );
           })}
         </div>
-        <p className="chronicle-decision-storage">DECISION HISTORY IS SAVED LOCALLY IN THIS BROWSER, SEPARATELY FOR EACH ACCOUNT. IT DOES NOT SYNC ACROSS DEVICES.</p>
+        <LearnerWorkspaceStatus state={decisionSyncState} cloudEnabled={decisionCloudEnabled} error={decisionSyncError} onRetry={retryDecisionSync} />
       </section>
 
       <section className="chronicle-principle">

@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, CheckCircle2, ClipboardCheck, FileText, RotateCcw, ShieldCheck } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
+import { useLearnerWorkspace } from "../../lib/learnerWorkspace";
+import { LearnerWorkspaceStatus } from "./LearnerWorkspaceStatus";
 import {
   buildCapstoneReport,
   finalCampaignStages,
@@ -11,70 +13,47 @@ import {
   type CapstoneRecord,
 } from "./finalCampaign";
 
-function readRecords(storageKey: string): CapstoneRecord[] {
-  try {
-    return typeof window === "undefined"
-      ? []
-      : validateCapstoneRecords(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
-  } catch {
-    return [];
-  }
-}
+const EMPTY_CAPSTONE_RECORDS: CapstoneRecord[] = [];
 
 export default function FinalCampaignPage() {
   const { user } = useAuth();
   const storageKey = getCapstoneStorageKey(user?.id);
-  const [recordJournal, setRecordJournal] = useState(() => ({
+  const {
+    records,
+    updateRecords,
+    syncState,
+    syncError,
+    retrySync,
+    isCloudEnabled,
+  } = useLearnerWorkspace<CapstoneRecord[]>({
+    userId: user?.id,
+    workspaceKey: "final_campaign",
     storageKey,
-    records: readRecords(storageKey),
-  }));
-  const records = recordJournal.storageKey === storageKey ? recordJournal.records : [];
+    initialValue: EMPTY_CAPSTONE_RECORDS,
+    validate: validateCapstoneRecords,
+  });
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [notes, setNotes] = useState("");
-  const currentAnswers = recordJournal.storageKey === storageKey ? answers : {};
-  const currentNotes = recordJournal.storageKey === storageKey ? notes : "";
+  const [answerScope, setAnswerScope] = useState(storageKey);
+  const currentAnswers = answerScope === storageKey ? answers : {};
+  const currentNotes = answerScope === storageKey ? notes : "";
   const summary = useMemo(() => getCapstoneSummary(records), [records]);
   const report = useMemo(() => summary.finished ? buildCapstoneReport(records, currentNotes) : "", [records, currentNotes, summary.finished]);
 
   useEffect(() => {
-    setRecordJournal({ storageKey, records: readRecords(storageKey) });
+    setAnswerScope(storageKey);
     setAnswers({});
     setNotes("");
   }, [storageKey]);
 
-  useEffect(() => {
-    if (recordJournal.storageKey !== storageKey) return;
-    try {
-      window.localStorage.setItem(storageKey, JSON.stringify(recordJournal.records));
-    } catch {
-      // The capstone remains usable if browser storage is unavailable.
-    }
-  }, [recordJournal, storageKey]);
-
-  useEffect(() => {
-    function restoreRecords(event: StorageEvent) {
-      if (event.key !== storageKey) return;
-      setRecordJournal({ storageKey, records: readRecords(storageKey) });
-    }
-    window.addEventListener("storage", restoreRecords);
-    return () => window.removeEventListener("storage", restoreRecords);
-  }, [storageKey]);
-
   function submit(stageId: string) {
-    const selected = currentAnswers[stageId];
+    const selected = currentAnswers[stageId] ?? records.find((record) => record.stageId === stageId)?.selectedOption;
     if (!selected) return;
-    setRecordJournal((current) => ({
-      storageKey,
-      records: saveCapstoneAnswer(
-        current.storageKey === storageKey ? current.records : [],
-        stageId,
-        selected,
-      ),
-    }));
+    updateRecords((current) => saveCapstoneAnswer(current, stageId, selected));
   }
 
   function reset() {
-    setRecordJournal({ storageKey, records: [] });
+    updateRecords(() => []);
     setAnswers({});
     setNotes("");
   }
@@ -104,7 +83,8 @@ export default function FinalCampaignPage() {
         </article>;
       })}</div>
       {summary.finished && <section className="final-report"><div><FileText size={18}/><div><span>CAPSTONE OUTPUT</span><h2>Executive incident brief</h2></div></div><p>Review the generated report. Add your own notes, but keep supplied facts separate from your interpretation.</p><label htmlFor="capstone-notes">LEARNER NOTES (OPTIONAL)</label><textarea id="capstone-notes" value={currentNotes} onChange={(event) => setNotes(event.target.value.slice(0,1200))} placeholder="Add unresolved questions, lessons learned or recommended follow-up…" rows={4}/><textarea className="final-report-output" aria-label="Generated executive report" readOnly value={report} rows={16}/><small>{report.length} CHARACTERS · GENERATED FROM YOUR VERIFIED DECISIONS AND NOTES</small><button type="button" className="final-stage-submit" onClick={reset}><RotateCcw size={13}/> RESET CAPSTONE</button></section>}
-      <div className="final-campaign-foot"><ClipboardCheck size={16}/><span>Decision records are saved locally per account in this browser and do not sync across devices. Completion adds no XP, CTF score or certification. The final report is a training artifact, not a real incident record.</span></div>
+      <div className="final-campaign-foot"><ClipboardCheck size={16}/><span>Decision records are saved in your browser and, when signed in with account sync enabled, in your private learner workspace. Completion adds no XP, CTF score or certification. Learner notes remain in this page session and are not synced. The final report is a training artifact, not a real incident record.</span></div>
+      <LearnerWorkspaceStatus state={syncState} cloudEnabled={isCloudEnabled} error={syncError} onRetry={retrySync} />
     </section>
   );
 }

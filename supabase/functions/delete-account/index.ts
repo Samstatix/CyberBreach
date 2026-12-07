@@ -39,7 +39,7 @@ Deno.serve(async (request: Request) => {
   if (authError || !user) return jsonResponse({ error: "Your session is invalid or has expired." }, 401);
 
   // The service-role client is used only after the caller identity is verified.
-  // Deleting auth.users cascades through the user's profile, solves, XP and team membership.
+  // Deleting auth.users cascades through the user's profile, solves, XP, team membership and persistent learner workspace records.
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });

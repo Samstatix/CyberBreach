@@ -71,8 +71,13 @@ describe("Phase 120–121 cross-feature integration", () => {
 
   it("keeps evidence review marks separate from the underlying synthetic evidence", () => {
     const before = investigationEvidence[0].observation;
-    const reviewed = validateReviewedEvidence([investigationEvidence[0].id]);
-    expect(reviewed).toEqual([investigationEvidence[0].id]);
+    const reviewed = validateReviewedEvidence([{
+      evidenceId: investigationEvidence[0].id,
+      reviewed: true,
+      updatedAt: "2026-12-07T10:00:00.000Z",
+    }]);
+    expect(reviewed[0].evidenceId).toBe(investigationEvidence[0].id);
+    expect(reviewed[0].reviewed).toBe(true);
     expect(investigationEvidence[0].observation).toBe(before);
   });
 

@@ -77,7 +77,7 @@ export function getCapstoneStorageKey(userId?: string | null): string {
     : `${CAPSTONE_STORAGE_KEY}:guest`;
 }
 
-export type CapstoneRecord = { stageId: string; selectedOption: string; correct: boolean };
+export type CapstoneRecord = { stageId: string; selectedOption: string; correct: boolean; updatedAt?: string };
 
 export function validateCapstoneRecords(value: unknown): CapstoneRecord[] {
   if (!Array.isArray(value)) return [];
@@ -88,7 +88,15 @@ export function validateCapstoneRecords(value: unknown): CapstoneRecord[] {
     const stage = finalCampaignStages.find((candidate) => candidate.id === record.stageId);
     const option = stage?.options.find((candidate) => candidate.id === record.selectedOption);
     if (!stage || !option) continue;
-    latest.set(stage.id, { stageId: stage.id, selectedOption: option.id, correct: option.id === stage.correctOption });
+    const updatedAt = typeof record.updatedAt === "string" && Number.isFinite(Date.parse(record.updatedAt))
+      ? record.updatedAt
+      : undefined;
+    latest.set(stage.id, {
+      stageId: stage.id,
+      selectedOption: option.id,
+      correct: option.id === stage.correctOption,
+      ...(updatedAt ? { updatedAt } : {}),
+    });
   }
   const ordered: CapstoneRecord[] = [];
   let previousComplete = true;
@@ -105,7 +113,7 @@ export function validateCapstoneRecords(value: unknown): CapstoneRecord[] {
   return ordered;
 }
 
-export function saveCapstoneAnswer(records: CapstoneRecord[], stageId: string, optionId: string): CapstoneRecord[] {
+export function saveCapstoneAnswer(records: CapstoneRecord[], stageId: string, optionId: string, updatedAt = new Date().toISOString()): CapstoneRecord[] {
   const stage = finalCampaignStages.find((item) => item.id === stageId);
   const option = stage?.options.find((item) => item.id === optionId);
   if (!stage || !option) return records;
@@ -115,7 +123,7 @@ export function saveCapstoneAnswer(records: CapstoneRecord[], stageId: string, o
     if (!records.some((record) => record.stageId === previous.id && record.correct)) return records;
   }
   return validateCapstoneRecords([...records.filter((record) => record.stageId !== stageId), {
-    stageId, selectedOption: option.id, correct: option.id === stage.correctOption,
+    stageId, selectedOption: option.id, correct: option.id === stage.correctOption, updatedAt,
   }]);
 }
 

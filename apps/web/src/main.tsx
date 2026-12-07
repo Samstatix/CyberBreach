@@ -9,6 +9,7 @@ import "./styles/auth.css";
 import "./styles/platform.css";
 import "./styles/cyro.css";
 import "./styles/progression.css";
+import "./styles/learner-workspace.css";
 import "./styles/public.css";
 import "./styles/onboarding.css";
 import "./styles/motion.css";
