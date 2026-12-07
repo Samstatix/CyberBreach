@@ -150,3 +150,8 @@ Run `041_cyro_spaced_repetition_scheduler.sql` after applying `202612070003_phas
 ## Phase 125 — CYRO active-recall sessions
 
 Phase 125 does not add database tables or RPCs. It reuses the Phase 124 revision scheduler and Academy lesson question catalogue; run the existing `041_cyro_spaced_repetition_scheduler.sql` verification after applying the Phase 124 migration.
+
+
+## Phase 126 — CYRO revision rhythm preferences
+
+Run `042_cyro_revision_rhythm_preferences.sql` after applying `202612070005_phase126_cyro_revision_rhythm_preferences.sql`. Verify RLS, owner-scoped read access, no direct browser writes and authenticated-only security-definer save RPC.
