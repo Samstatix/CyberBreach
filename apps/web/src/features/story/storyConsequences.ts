@@ -69,7 +69,7 @@ export function getStoryConsequenceSummary(records: StoryReflectionRecord[]): St
   const latest = mapped[mapped.length - 1];
   const headline = latest ? "Your latest direction: " + latest.threadLabel : "Your story is still open";
   const narrative = latest
-    ? latest.personalEcho + " Earlier decisions remain part of your journey, and you can revisit a reflection at any time."
+    ? latest.personalEcho + " This choice does not rewrite shared history or establish who caused The Breach. Earlier decisions remain part of your journey, and you can revisit a reflection at any time."
     : "Complete your chosen Guardian campaign to encounter its first reflective choice. Every path remains available.";
 
   return { records: mapped, threads, headline, narrative };
