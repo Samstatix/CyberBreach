@@ -9,6 +9,26 @@ begin
     raise exception 'learner_workspace_records must have RLS enabled';
   end if;
 
+  if not exists (
+    select 1
+    from pg_policy
+    where polrelid = 'public.learner_workspace_records'::regclass
+      and polcmd = 'r'
+      and pg_get_expr(polqual, polrelid) like '%auth.uid()%'
+  ) then
+    raise exception 'Learner workspace must have an owner-scoped SELECT policy';
+  end if;
+
+  if not exists (
+    select 1
+    from pg_constraint
+    where conrelid = 'public.learner_workspace_records'::regclass
+      and contype = 'f'
+      and confdeltype = 'c'
+  ) then
+    raise exception 'Learner workspace rows must cascade on account deletion';
+  end if;
+
   if has_table_privilege('anon', 'public.learner_workspace_records', 'select')
      or has_table_privilege('authenticated', 'public.learner_workspace_records', 'select')
      or has_table_privilege('authenticated', 'public.learner_workspace_records', 'insert')
