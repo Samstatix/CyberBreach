@@ -155,3 +155,8 @@ Phase 125 does not add database tables or RPCs. It reuses the Phase 124 revision
 ## Phase 126 — CYRO revision rhythm preferences
 
 Run `042_cyro_revision_rhythm_preferences.sql` after applying `202612070005_phase126_cyro_revision_rhythm_preferences.sql`. Verify RLS, owner-scoped read access, no direct browser writes and authenticated-only security-definer save RPC.
+
+
+## Phase 127 — CYRO learning coverage map
+
+No new database tables or RPCs are introduced. The map reads the existing lesson-progress state and does not change progression, XP or assessment records.
