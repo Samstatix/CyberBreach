@@ -107,8 +107,10 @@ begin
     raise exception 'Authentication required' using errcode = '28000';
   end if;
 
-  if p_answers is null or jsonb_typeof(p_answers) <> 'array'
-     or jsonb_array_length(p_answers) <> 6 then
+  if p_answers is null or jsonb_typeof(p_answers) <> 'array' then
+    raise exception 'Skill-check answers must be a JSON array' using errcode = '22023';
+  end if;
+  if jsonb_array_length(p_answers) <> 6 then
     raise exception 'A complete six-question skill check is required' using errcode = '22023';
   end if;
 
@@ -122,7 +124,8 @@ begin
     v_question_id := v_item ->> 'question_id';
     v_selected_option := v_item ->> 'selected_option';
 
-    if v_question_id is null or v_selected_option not in ('a', 'b', 'c') then
+    if v_question_id is null or v_selected_option is null
+       or v_selected_option not in ('a', 'b', 'c') then
       raise exception 'Skill-check answer is invalid' using errcode = '22023';
     end if;
 
