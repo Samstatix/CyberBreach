@@ -102,6 +102,7 @@ declare
   v_seen text[] := array[]::text[];
   v_recorded integer := 0;
   v_attempted_at timestamptz := now();
+  v_recent_attempt boolean := false;
 begin
   if v_user_id is null then
     raise exception 'Authentication required' using errcode = '28000';
@@ -112,6 +113,21 @@ begin
   end if;
   if jsonb_array_length(p_answers) <> 6 then
     raise exception 'A complete six-question skill check is required' using errcode = '22023';
+  end if;
+  if octet_length(p_answers::text) > 4096 then
+    raise exception 'Skill-check payload is too large' using errcode = '22023';
+  end if;
+
+  perform pg_advisory_xact_lock(
+    hashtextextended(v_user_id::text || ':cyro-skill-check', 0)
+  );
+  select exists (
+    select 1 from public.cyro_skill_check_attempts as recent
+    where recent.user_id = v_user_id
+      and recent.attempted_at > now() - interval '10 seconds'
+  ) into v_recent_attempt;
+  if v_recent_attempt then
+    raise exception 'Please wait a few seconds before submitting another self-check' using errcode = 'P0001';
   end if;
 
   for v_item in
