@@ -4,6 +4,7 @@ import { Compass, Crosshair, ShieldCheck, Scale, Eye, CircleHelp } from "lucide-
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
+import ProportionateResponseSimulator from "./ProportionateResponseSimulator";
 
 type LensSelection = "compare" | CyberBreachFactionId;
 
@@ -83,6 +84,7 @@ export default function GuardianPerspectiveLab() {
         <small>This is a practice reflection only. It does not change your saved Guardian, story choices, access, XP or leaderboard position.</small>
       </div>
       <EvidenceClassificationExercise scenario={scenario}/>
+      <ProportionateResponseSimulator scenario={scenario}/>
     </section>
   );
 }
