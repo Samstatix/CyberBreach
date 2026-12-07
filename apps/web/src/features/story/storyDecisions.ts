@@ -7,10 +7,12 @@ export type StoryDecisionChoice = {
   thread: string;
 };
 
+export type StoryDecisionPath = CyberBreachFactionId | "convergence" | "finale";
+
 export type StoryDecision = {
   id: string;
   campaignId: string;
-  path: CyberBreachFactionId;
+  path: StoryDecisionPath;
   title: string;
   question: string;
   context: string;
@@ -45,6 +47,45 @@ export const storyDecisionCatalog: StoryDecision[] = [
     ],
   },
   {
+    id: "convergence-01",
+    campaignId: "convergence",
+    path: "convergence",
+    title: "Three Accounts, One Timeline",
+    question: "The three campaigns contain different fragments of the same fractured world. What should the joint investigation establish first?",
+    context: "The campaigns document separate fictional organisations and events. Their timestamps are not one shared clock, and their evidence does not yet establish the cause of The Breach.",
+    choices: [
+      { id: "convergence-preserve-sources", title: "Preserve each original source", description: "Keep the records in their original context and establish provenance before drawing links between them.", thread: "evidence-preservation" },
+      { id: "convergence-cross-check-claims", title: "Cross-check each faction's claims", description: "Compare the claims against the evidence each route actually collected and record where they disagree.", thread: "shared-investigation" },
+      { id: "convergence-publish-unknowns", title: "Publish the unanswered questions", description: "Share a transparent list of established facts, competing hypotheses and missing evidence.", thread: "public-scrutiny" },
+    ],
+  },
+  {
+    id: "convergence-02",
+    campaignId: "convergence",
+    path: "convergence",
+    title: "The Withheld Record",
+    question: "The Sentinel archive may contain information about the period before The Breach. What condition should govern any review of it?",
+    context: "The existence of a sealed record is established. Its contents, author, purpose and reason for being withheld remain unknown. Opening it is a process decision, not proof of guilt.",
+    choices: [
+      { id: "convergence-independent-custodian", title: "Use an independent custodian", description: "Ask a neutral custodian to verify integrity and chain of custody before an authorised review.", thread: "independent-review" },
+      { id: "convergence-joint-observers", title: "Invite observers from all paths", description: "Allow Sentinel, Phantom and Rogue representatives to observe a controlled review and record their interpretations separately.", thread: "shared-investigation" },
+      { id: "convergence-verify-before-release", title: "Verify before any release", description: "Keep the archive sealed while its integrity and disclosure conditions are independently assessed.", thread: "evidence-preservation" },
+    ],
+  },
+  {
+    id: "convergence-03",
+    campaignId: "convergence",
+    path: "convergence",
+    title: "The Cloudfall Boundary",
+    question: "The investigation reaches an unfamiliar Cloudfall signal. How should the three perspectives approach it together?",
+    context: "Cloudfall appeared after The Breach. Its origin and behaviour remain unresolved. The factions can study it without claiming ownership or assuming hostile intent.",
+    choices: [
+      { id: "convergence-observe-first", title: "Observe before interacting", description: "Map the visible signal and document what can be established without expanding contact.", thread: "careful-exploration" },
+      { id: "convergence-controlled-model", title: "Build a controlled model", description: "Reproduce the observable pattern in an isolated simulation and document the limits of the model.", thread: "controlled-validation" },
+      { id: "convergence-shared-charter", title: "Agree a shared research charter", description: "Set transparent observation boundaries and invite each faction to contribute evidence under the same rules.", thread: "shared-discovery" },
+    ],
+  },
+  {
     id: "rogue-reflection-01",
     campaignId: "cloudfall",
     path: "rogue",
@@ -61,6 +102,10 @@ export const storyDecisionCatalog: StoryDecision[] = [
 
 export function findStoryDecision(campaignId?: string | null): StoryDecision | undefined {
   return storyDecisionCatalog.find((decision) => decision.campaignId === campaignId);
+}
+
+export function findStoryDecisionById(decisionId?: string | null): StoryDecision | undefined {
+  return storyDecisionCatalog.find((decision) => decision.id === decisionId);
 }
 
 export function findStoryChoice(decisionId: string, choiceId: string): StoryDecisionChoice | undefined {
