@@ -20,11 +20,11 @@ After all four stages are verified, the page generates a plain-text training bri
 ## Data and safety
 
 - Scenario content is synthetic and fixed.
-- Decisions and optional report notes remain in page state; validated stage decisions are saved in browser local storage.
+- Optional report notes remain in page state; validated stage decisions are saved in browser local storage under separate guest and authenticated-account keys, without cross-device sync.
 - No real system, account or organisation is contacted.
 - No XP, CTF score, certification or professional qualification is awarded.
 - No new database table, migration or external service is introduced.
 
 ## Validation
 
-Tests cover stage ordering, sequential completion, incorrect answers, restored-record validation, transparent report content and note length limits. CYRO route tests cover final-campaign coaching and evidence integrity. CI must pass before merge.
+Tests cover stage ordering, sequential completion, incorrect answers, out-of-order restored records, account/guest storage isolation, transparent report content and note length limits. CYRO route tests cover final-campaign coaching and evidence integrity. CI must pass before merge.

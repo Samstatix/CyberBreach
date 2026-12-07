@@ -18,11 +18,11 @@ Each role has a task, response options, feedback and a handoff to the next role.
 - Add the `/team-operations` page and navigation item.
 - Learners complete each role task and can reconsider a response.
 - The debrief shows which responsibilities have been completed.
-- Task records are validated and saved in browser local storage.
+- Task records are validated and saved in browser local storage under separate guest and authenticated-account keys; they do not sync across devices.
 
 ## Scope boundary
 
-This phase is a **single-player tabletop simulation**, not live multiplayer. It does not create teams, invite users, synchronize actions across accounts or claim that multiple people collaborated. All scenario content is synthetic. No XP or competitive score is awarded. No database migration or external service is introduced.
+This phase is a **single-player tabletop simulation**, not live multiplayer. It does not create teams, invite users, synchronize actions across accounts or claim that multiple people collaborated. Browser-local decisions are isolated between signed-in accounts. All scenario content is synthetic. No XP or competitive score is awarded. No database migration or external service is introduced.
 
 ## Validation
 

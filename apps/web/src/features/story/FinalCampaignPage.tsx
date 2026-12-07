@@ -1,33 +1,80 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, CheckCircle2, ClipboardCheck, FileText, RotateCcw, ShieldCheck } from "lucide-react";
-import { buildCapstoneReport, finalCampaignStages, getCapstoneSummary, saveCapstoneAnswer, validateCapstoneRecords, type CapstoneRecord } from "./finalCampaign";
+import { useAuth } from "../auth/AuthProvider";
+import {
+  buildCapstoneReport,
+  finalCampaignStages,
+  getCapstoneStorageKey,
+  getCapstoneSummary,
+  saveCapstoneAnswer,
+  validateCapstoneRecords,
+  type CapstoneRecord,
+} from "./finalCampaign";
 
-const STORAGE_KEY = "cyberbreach.final-campaign.v1";
-function loadRecords(): CapstoneRecord[] {
-  try { return validateCapstoneRecords(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]")); }
-  catch { return []; }
+function readRecords(storageKey: string): CapstoneRecord[] {
+  try {
+    return typeof window === "undefined"
+      ? []
+      : validateCapstoneRecords(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
+  } catch {
+    return [];
+  }
 }
 
 export default function FinalCampaignPage() {
-  const [records, setRecords] = useState<CapstoneRecord[]>(loadRecords);
+  const { user } = useAuth();
+  const storageKey = getCapstoneStorageKey(user?.id);
+  const [recordJournal, setRecordJournal] = useState(() => ({
+    storageKey,
+    records: readRecords(storageKey),
+  }));
+  const records = recordJournal.storageKey === storageKey ? recordJournal.records : [];
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [notes, setNotes] = useState("");
   const summary = useMemo(() => getCapstoneSummary(records), [records]);
   const report = useMemo(() => summary.finished ? buildCapstoneReport(records, notes) : "", [records, notes, summary.finished]);
 
+  useEffect(() => {
+    setRecordJournal({ storageKey, records: readRecords(storageKey) });
+    setAnswers({});
+    setNotes("");
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (recordJournal.storageKey !== storageKey) return;
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(recordJournal.records));
+    } catch {
+      // The capstone remains usable if browser storage is unavailable.
+    }
+  }, [recordJournal, storageKey]);
+
+  useEffect(() => {
+    function restoreRecords(event: StorageEvent) {
+      if (event.key !== storageKey) return;
+      setRecordJournal({ storageKey, records: readRecords(storageKey) });
+    }
+    window.addEventListener("storage", restoreRecords);
+    return () => window.removeEventListener("storage", restoreRecords);
+  }, [storageKey]);
+
   function submit(stageId: string) {
     const selected = answers[stageId];
     if (!selected) return;
-    const next = saveCapstoneAnswer(records, stageId, selected);
-    setRecords(next);
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* Continue in memory if storage is unavailable. */ }
+    setRecordJournal((current) => ({
+      storageKey,
+      records: saveCapstoneAnswer(
+        current.storageKey === storageKey ? current.records : [],
+        stageId,
+        selected,
+      ),
+    }));
   }
 
   function reset() {
-    setRecords([]);
+    setRecordJournal({ storageKey, records: [] });
     setAnswers({});
     setNotes("");
-    try { window.localStorage.removeItem(STORAGE_KEY); } catch { /* Keep the page usable. */ }
   }
 
   return (
@@ -55,7 +102,7 @@ export default function FinalCampaignPage() {
         </article>;
       })}</div>
       {summary.finished && <section className="final-report"><div><FileText size={18}/><div><span>CAPSTONE OUTPUT</span><h2>Executive incident brief</h2></div></div><p>Review the generated report. Add your own notes, but keep supplied facts separate from your interpretation.</p><label htmlFor="capstone-notes">LEARNER NOTES (OPTIONAL)</label><textarea id="capstone-notes" value={notes} onChange={(event) => setNotes(event.target.value.slice(0,1200))} placeholder="Add unresolved questions, lessons learned or recommended follow-up…" rows={4}/><textarea className="final-report-output" aria-label="Generated executive report" readOnly value={report} rows={16}/><small>{report.length} CHARACTERS · GENERATED FROM YOUR VERIFIED DECISIONS AND NOTES</small><button type="button" className="final-stage-submit" onClick={reset}><RotateCcw size={13}/> RESET CAPSTONE</button></section>}
-      <div className="final-campaign-foot"><ClipboardCheck size={16}/><span>Decision records are saved locally in this browser. Completion adds no XP, CTF score or certification. The final report is a training artifact, not a real incident record.</span></div>
+      <div className="final-campaign-foot"><ClipboardCheck size={16}/><span>Decision records are saved locally per account in this browser and do not sync across devices. Completion adds no XP, CTF score or certification. The final report is a training artifact, not a real incident record.</span></div>
     </section>
   );
 }
