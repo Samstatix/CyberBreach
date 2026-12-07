@@ -303,6 +303,18 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/evidence") {
+    return {
+      label: "THE EVIDENCE ARCHIVE",
+      detail: "Review synthetic campaign evidence only after its chapter is completed. Keep each organisation's timeline separate and distinguish observation from attribution.",
+      actions: [
+        action("Build an evidence timeline", "Help me organise the completed campaign evidence in its original source and timestamp order. Do not merge timestamps from different fictional organisations."),
+        action("Challenge a hypothesis", "Help me test a CyberBreach story hypothesis by identifying supporting evidence, contradictory evidence and what remains unknown. Do not treat faction suspicion as proof."),
+        action("Prepare an analyst note", "Help me write a concise, evidence-led note that separates facts, hypotheses, confidence and unanswered questions."),
+      ],
+    };
+  }
+
   if (path === "/chronicle") {
     return {
       label: "THE LIVING STORY ARCHIVE",
