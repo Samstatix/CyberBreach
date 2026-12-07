@@ -487,3 +487,10 @@ Apply the Phase 122 migration first, then `supabase/migrations/202612070002_phas
 The adaptive learning page now includes a learner-controlled revision room. Learners can add completed Academy lessons, review due cards with Again / Hard / Good / Easy recall ratings, and pause, resume or remove cards. A bounded SM-2-inspired schedule updates intervals from one to at most 180 days. Guest queues remain in the current browser; signed-in queues are account-owned and use authenticated server RPCs. Ratings are reminders about one review experience, not mastery or competence scores. See [Phase 124 documentation](docs/phase-124-spaced-repetition-revision-scheduler.md).
 
 Apply the Phase 123 migration first, then `supabase/migrations/202612070003_phase124_spaced_repetition_revision_scheduler.sql`, and run `supabase/verification/041_cyro_spaced_repetition_scheduler.sql`. Deploy the updated `cyro-assistant` Edge Function and frontend after verification.
+
+
+## Phase 125 — CYRO Active-Recall Review Sessions
+
+The revision room now turns due cards into focused active-recall sessions. Each session contains up to ten due Academy lessons, asks the learner the original lesson question before revealing its explanation, then asks for an Again / Hard / Good / Easy recall rating. The session advances only after the schedule update succeeds. See [Phase 125 documentation](docs/phase-125-cyro-active-recall-review-sessions.md).
+
+No answers are added to the account revision table, and active-recall sessions do not award XP or alter CTF scoring. The session uses existing Academy questions and feedback.

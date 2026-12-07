@@ -145,3 +145,8 @@ Run `040_cyro_adaptive_learning_engine.sql` after applying `202612070002_phase12
 ## Phase 124 — CYRO spaced-repetition revision scheduler
 
 Run `041_cyro_spaced_repetition_scheduler.sql` after applying `202612070003_phase124_spaced_repetition_revision_scheduler.sql`. Verify RLS, owner-scoped read access, no direct client writes, authenticated-only security-definer RPCs, and one revision card per learner/lesson.
+
+
+## Phase 125 — CYRO active-recall sessions
+
+Phase 125 does not add database tables or RPCs. It reuses the Phase 124 revision scheduler and Academy lesson question catalogue; run the existing `041_cyro_spaced_repetition_scheduler.sql` verification after applying the Phase 124 migration.

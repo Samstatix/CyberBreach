@@ -571,3 +571,37 @@
 .revision-secondary-list button:hover:not(:disabled){border-color:var(--accent-dim);color:var(--accent-bright)}
 .revision-empty-state{margin:0;padding:12px;border:1px dashed var(--border);border-radius:6px;color:var(--text-2);font-size:9px;line-height:1.6}
 @media(max-width:700px){.revision-add-row{grid-template-columns:1fr}.revision-queue-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.revision-card{grid-template-columns:1fr}.revision-card>a{justify-self:start}.revision-rating-row{grid-template-columns:repeat(2,minmax(0,1fr))}.revision-secondary-list article{grid-template-columns:minmax(0,1fr) auto}.revision-secondary-list article>div{grid-column:1/-1}}
+
+/* Phase 125 — guided active-recall review sessions */
+.revision-session-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--accent-dim);border-radius:7px;background:rgba(54,185,237,.06)}
+.revision-session-launch>div{display:grid;gap:4px}
+.revision-session-launch strong{color:var(--text-0);font-size:10px}
+.revision-session-launch small{color:var(--text-2);font-size:8px;line-height:1.5}
+.revision-session-panel{display:grid;gap:13px;padding:15px;border:1px solid var(--accent-dim);border-radius:8px;background:var(--surface-2)}
+.revision-session-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.revision-session-topline>span,.revision-session-progress>span{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.7px}
+.revision-session-topline button,.revision-session-complete-actions button{padding:6px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);color:var(--text-2);font:7px var(--font-mono);cursor:pointer}
+.revision-session-progress{display:grid;gap:6px}
+.revision-session-progress>div{height:5px;overflow:hidden;border-radius:99px;background:var(--surface-1)}
+.revision-session-progress>div>span{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .2s ease}
+.revision-session-panel h3{margin:-6px 0 0;color:var(--text-0);font-size:13px}
+.revision-session-question{margin:0;color:var(--text-1);font-size:10px;line-height:1.7}
+.revision-session-options{display:grid;gap:7px}
+.revision-session-options label{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-1);font-size:9px;line-height:1.6;cursor:pointer}
+.revision-session-options label.selected{border-color:var(--accent-dim);background:rgba(54,185,237,.08);color:var(--text-0)}
+.revision-session-options input{margin:2px 0 0;accent-color:var(--accent)}
+.revision-answer-result{display:grid;gap:6px;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1)}
+.revision-answer-result.correct{border-color:rgba(70,190,130,.45)}
+.revision-answer-result.incorrect{border-color:rgba(225,165,70,.45)}
+.revision-answer-result strong{font:8px var(--font-mono);letter-spacing:.6px;color:var(--text-0)}
+.revision-answer-result p{margin:0;color:var(--text-1);font-size:9px;line-height:1.7}
+.revision-answer-result small{color:var(--text-2);font-size:8px;line-height:1.6}
+.session-rating-row{margin-top:0}
+.revision-session-complete{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:10px;padding:14px;border:1px solid rgba(70,190,130,.4);border-radius:7px;background:var(--surface-2)}
+.revision-session-complete>svg{color:var(--success)}
+.revision-session-complete>div:nth-child(2){display:grid;gap:4px}
+.revision-session-complete strong{color:var(--text-0);font-size:10px}
+.revision-session-complete p{margin:0;color:var(--text-1);font-size:8px;line-height:1.6}
+.revision-session-complete-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}
+.revision-session-complete-actions button:last-child{border-color:var(--accent-dim);color:var(--accent-bright)}
+@media(max-width:700px){.revision-session-launch{align-items:stretch;flex-direction:column}.revision-session-launch .adaptive-submit{width:100%}}

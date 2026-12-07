@@ -7,6 +7,7 @@ import { academyCourses, findLesson } from "../academy/academyContent";
 import { diagnosticQuestions, scoreDiagnostic } from "./diagnosticAssessment";
 import { buildRemediationSuggestions } from "./remediationPlanner";
 import { buildAdaptiveStudyPlan, type CyroSkillCheckSignal } from "./adaptiveLearningEngine";
+import { buildRevisionSession, evaluateRevisionAnswer, type RevisionSessionItem, type RevisionAnswerResult } from "./revisionSessionEngine";
 import {
   DEFAULT_CYRO_ADAPTIVE_PREFERENCES,
   loadCyroAdaptivePreferences,
@@ -144,6 +145,10 @@ export default function AdaptiveLearningPage() {
   const [revisionMessageIsError, setRevisionMessageIsError] = useState(false);
   const [selectedRevisionLessonId, setSelectedRevisionLessonId] = useState("");
   const [revisionClock, setRevisionClock] = useState(() => Date.now());
+  const [revisionSessionItems, setRevisionSessionItems] = useState<RevisionSessionItem[]>([]);
+  const [revisionSessionIndex, setRevisionSessionIndex] = useState(0);
+  const [revisionSessionAnswer, setRevisionSessionAnswer] = useState("");
+  const [revisionSessionResult, setRevisionSessionResult] = useState<RevisionAnswerResult | null>(null);
   const result = useMemo(() => submitted ? scoreDiagnostic(answers) : null, [answers, submitted]);
   const suggestions = useMemo(() => result ? buildRemediationSuggestions(result.byCategory) : [], [result]);
   const answeredCount = Object.keys(answers).filter((id) => diagnosticQuestions.some((question) => question.id === id)).length;
@@ -168,6 +173,11 @@ export default function AdaptiveLearningPage() {
   const dueRevisionCards = sortedRevisionCards.filter((card) => card.status === "active" && Date.parse(card.dueAt) <= revisionClock);
   const upcomingRevisionCards = sortedRevisionCards.filter((card) => card.status === "active" && Date.parse(card.dueAt) > revisionClock);
   const pausedRevisionCards = sortedRevisionCards.filter((card) => card.status === "paused");
+  const activeRevisionSessionItem = revisionSessionItems[revisionSessionIndex] ?? null;
+  const activeRevisionSessionCard = activeRevisionSessionItem
+    ? revisionCards.find((card) => card.lessonId === activeRevisionSessionItem.lessonId) ?? null
+    : null;
+  const revisionSessionComplete = revisionSessionItems.length > 0 && revisionSessionIndex >= revisionSessionItems.length;
 
   useEffect(() => {
     const timer = window.setInterval(() => setRevisionClock(Date.now()), 60_000);
@@ -286,34 +296,80 @@ export default function AdaptiveLearningPage() {
     }
   }
 
-  async function rateRevisionLesson(card: RevisionCard, rating: RevisionRating) {
-    if (revisionBusy || card.status !== "active" || Date.parse(card.dueAt) > Date.now()) return;
+  async function rateRevisionLesson(card: RevisionCard, rating: RevisionRating): Promise<boolean> {
+    if (revisionBusy || card.status !== "active" || Date.parse(card.dueAt) > Date.now()) return false;
     setRevisionBusy(card.lessonId);
     setRevisionMessage("");
     setRevisionMessageIsError(false);
     try {
+      const nextInterval = calculateNextRevision(card, rating).intervalDays;
       if (user) {
         await recordCyroRevisionReview(card.lessonId, rating);
-        setRevisionCards(await loadCyroRevisionCards(user.id));
+        try {
+          setRevisionCards(await loadCyroRevisionCards(user.id));
+          setRevisionMessage("Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + ".");
+        } catch {
+          setRevisionMessage("Review saved to your account. Reload the page to refresh the updated due date.");
+          setRevisionMessageIsError(true);
+        }
       } else {
         const next = revisionCards.map((item) =>
           item.lessonId === card.lessonId ? calculateNextRevision(item, rating) : item
         );
         if (!writeGuestRevisionCards(next)) throw new Error("Browser storage is unavailable.");
         setRevisionCards(next);
+        setRevisionMessage("Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + ".");
       }
-      const updated = user
-        ? undefined
-        : revisionCards.find((item) => item.lessonId === card.lessonId);
-      const nextInterval = updated ? calculateNextRevision(updated, rating).intervalDays : undefined;
-      setRevisionMessage(nextInterval
-        ? "Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + "."
-        : "Review saved. Your next due date has been updated.");
+      return true;
     } catch (error) {
       setRevisionMessage(error instanceof Error ? error.message : "The review could not be saved.");
       setRevisionMessageIsError(true);
+      return false;
     } finally {
       setRevisionBusy("");
+    }
+  }
+
+  function startRevisionSession() {
+    const items = buildRevisionSession(revisionCards, revisionClock, 10);
+    if (items.length === 0) {
+      setRevisionMessage("There are no due lessons with an available Academy review question.");
+      setRevisionMessageIsError(false);
+      return;
+    }
+    setRevisionSessionItems(items);
+    setRevisionSessionIndex(0);
+    setRevisionSessionAnswer("");
+    setRevisionSessionResult(null);
+    setRevisionMessage("");
+    setRevisionMessageIsError(false);
+  }
+
+  function endRevisionSession() {
+    setRevisionSessionItems([]);
+    setRevisionSessionIndex(0);
+    setRevisionSessionAnswer("");
+    setRevisionSessionResult(null);
+  }
+
+  function submitRevisionSessionAnswer() {
+    if (!activeRevisionSessionItem || !revisionSessionAnswer || revisionSessionResult) return;
+    const result = evaluateRevisionAnswer(activeRevisionSessionItem.lessonId, revisionSessionAnswer);
+    if (!result) {
+      setRevisionMessage("That answer could not be checked. Reopen the Academy lesson and try again.");
+      setRevisionMessageIsError(true);
+      return;
+    }
+    setRevisionSessionResult(result);
+  }
+
+  async function rateCurrentRevisionSession(rating: RevisionRating) {
+    if (!activeRevisionSessionCard || !revisionSessionResult || revisionBusy) return;
+    const saved = await rateRevisionLesson(activeRevisionSessionCard, rating);
+    if (saved) {
+      setRevisionSessionIndex((current) => current + 1);
+      setRevisionSessionAnswer("");
+      setRevisionSessionResult(null);
     }
   }
 
@@ -517,18 +573,49 @@ export default function AdaptiveLearningPage() {
         {progressLoading && <p className="adaptive-submit-note">Checking completed Academy lessons…</p>}
         {!revisionLoading && !progressLoading && completedLessonOptions.length === 0 && <p className="revision-empty-state">Complete an Academy lesson first. You can then add it here for a future review.</p>}
         {!revisionLoading && dueRevisionCards.length === 0 && <p className="revision-empty-state">Nothing is due right now. Your upcoming reviews will appear here when their scheduled date arrives.</p>}
+        {dueRevisionCards.length > 0 && revisionSessionItems.length === 0 && <div className="revision-session-launch">
+          <div><strong>{dueRevisionCards.length} lesson{dueRevisionCards.length === 1 ? "" : "s"} ready for active recall</strong><small>Each session contains up to 10 due lessons and uses the existing Academy question and explanation.</small></div>
+          <button className="adaptive-submit" type="button" disabled={Boolean(revisionBusy)} onClick={startRevisionSession}><BookOpen size={14}/> START REVIEW SESSION</button>
+        </div>}
+        {revisionSessionItems.length > 0 && !revisionSessionComplete && activeRevisionSessionItem && <section className="revision-session-panel" aria-labelledby="revision-session-title">
+          <div className="revision-session-topline"><span>ACTIVE RECALL SESSION</span><button type="button" disabled={Boolean(revisionBusy)} onClick={endRevisionSession}>END SESSION</button></div>
+          <div className="revision-session-progress"><span>QUESTION {revisionSessionIndex + 1} OF {revisionSessionItems.length}</span><div><span style={{ width: ((revisionSessionIndex + 1) / revisionSessionItems.length * 100) + "%" }}/></div></div>
+          <span className="eyebrow">{activeRevisionSessionItem.courseTitle}</span>
+          <h3 id="revision-session-title">{activeRevisionSessionItem.lessonTitle}</h3>
+          <p className="revision-session-question">{activeRevisionSessionItem.question}</p>
+          <div className="revision-session-options">
+            {activeRevisionSessionItem.options.map((option) => <label className={revisionSessionAnswer === option.id ? "selected" : ""} key={option.id}>
+              <input type="radio" name="cyro-revision-session-answer" value={option.id} checked={revisionSessionAnswer === option.id} disabled={Boolean(revisionSessionResult) || Boolean(revisionBusy)} onChange={() => setRevisionSessionAnswer(option.id)}/>
+              <span>{option.label}</span>
+            </label>)}
+          </div>
+          {!revisionSessionResult && <button className="adaptive-submit" type="button" disabled={!revisionSessionAnswer || Boolean(revisionBusy)} onClick={submitRevisionSessionAnswer}>CHECK MY ANSWER <ArrowUpRight size={13}/></button>}
+          {revisionSessionResult && <div className={revisionSessionResult.correct ? "revision-answer-result correct" : "revision-answer-result incorrect"}>
+            <strong>{revisionSessionResult.correct ? "CORRECT — NICE RECALL" : "NOT QUITE — REVIEW THE EXPLANATION"}</strong>
+            <p>{revisionSessionResult.explanation}</p>
+            <small>{revisionSessionResult.correct ? "Now choose how easily you recalled the idea." : "If you could not recall the idea, Again is a useful choice. You remain in control of the rating."}</small>
+          </div>}
+          {revisionSessionResult && <div className="revision-rating-row session-rating-row">
+            <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateCurrentRevisionSession("again")}>AGAIN <small>Forgot</small></button>
+            <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateCurrentRevisionSession("hard")}>HARD <small>Struggled</small></button>
+            <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateCurrentRevisionSession("good")}>GOOD <small>Recalled</small></button>
+            <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateCurrentRevisionSession("easy")}>EASY <small>Very easy</small></button>
+          </div>}
+        </section>}
+        {revisionSessionItems.length > 0 && !revisionSessionComplete && !activeRevisionSessionItem && <section className="revision-session-complete">
+          <div><strong>This review item is no longer available.</strong><p>Your schedule is unchanged. Close this session and refresh the revision queue.</p></div>
+          <div className="revision-session-complete-actions"><button type="button" onClick={endRevisionSession}>CLOSE SESSION</button></div>
+        </section>}
+        {revisionSessionItems.length > 0 && revisionSessionComplete && <section className="revision-session-complete">
+          <CheckCircle2 size={22}/><div><strong>Review session complete.</strong><p>You finished {revisionSessionItems.length} active-recall review{revisionSessionItems.length === 1 ? "" : "s"}. Your next dates have been updated.</p></div>
+          <div className="revision-session-complete-actions"><button type="button" onClick={endRevisionSession}>CLOSE SESSION</button>{dueRevisionCards.length > 0 && <button type="button" onClick={startRevisionSession}>START NEXT SESSION ({dueRevisionCards.length} DUE)</button>}</div>
+        </section>}
         {dueRevisionCards.length > 0 && <div className="revision-card-list">
           {dueRevisionCards.map((card) => {
             const lesson = revisionLessonTitle(card.lessonId);
             return <article className="revision-card due" key={card.lessonId}>
               <div className="revision-card-copy"><span>DUE NOW · {lesson.course}</span><strong>{lesson.title}</strong><small>{card.intervalDays}-day interval · {card.repetitions} successful review{card.repetitions === 1 ? "" : "s"} · {card.lapses} lapse{card.lapses === 1 ? "" : "s"}</small></div>
               <Link to={"/academy/lessons/" + card.lessonId}>OPEN LESSON <ArrowUpRight size={12}/></Link>
-              <div className="revision-rating-row">
-                <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateRevisionLesson(card, "again")}>AGAIN <small>Forgot</small></button>
-                <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateRevisionLesson(card, "hard")}>HARD <small>Struggled</small></button>
-                <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateRevisionLesson(card, "good")}>GOOD <small>Recalled</small></button>
-                <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateRevisionLesson(card, "easy")}>EASY <small>Very easy</small></button>
-              </div>
             </article>;
           })}
         </div>}

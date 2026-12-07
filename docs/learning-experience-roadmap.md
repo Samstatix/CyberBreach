@@ -55,3 +55,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Keep guest schedules in the current browser and signed-in schedules in account-owned Supabase records.
 - Treat recall ratings as one-session feedback, never as a mastery score, certification, XP event or curriculum gate.
 - Let CYRO explain the read-only revision context while the learner makes schedule changes in the revision room.
+
+
+## Phase 125 — Active-recall review sessions
+
+- Turn due revision cards into focused sessions of up to ten lessons.
+- Ask the original Academy lesson question before showing its authored explanation.
+- Require an answer before revealing feedback and enabling the recall rating.
+- Advance only after the revision interval update is confirmed.
+- Preserve learner control over Again / Hard / Good / Easy ratings and session exit.
+- Do not store selected answers or add XP, mastery scores or CTF points.
