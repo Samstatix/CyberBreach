@@ -56,6 +56,13 @@ export function buildGuardianScenarioDebrief(scenario: GuardianPerspectiveScenar
       "\n  - Corroboration: " + source.corroborationCheck
     ),
     "",
+    "## Evidence preservation plan",
+    ...scenario.preservationPlan.map((step, index) =>
+      (index + 1) + ". " + step.label +
+      "\n  - Why it matters: " + step.rationale +
+      "\n  - Caution: " + step.caution
+    ),
+    "",
     "## Guardian perspectives",
     ...perspectiveSections.flatMap((section) => [section, ""]),
     "## Evidence classification",
