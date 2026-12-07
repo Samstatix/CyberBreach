@@ -97,6 +97,13 @@ describe("CYRO contextual page guides", () => {
     expect(getCyroPageGuide("/battles").label).toBe("BATTLE ARENA");
   });
 
+  it("recognises the adaptive learning plan and frames diagnostics as revision guidance", () => {
+    const guide = getCyroPageGuide("/learning-plan");
+    expect(guide.label).toBe("CYRO ADAPTIVE LEARNING");
+    expect(guide.actions).toHaveLength(3);
+    expect(guide.detail).toContain("not proof of a knowledge gap");
+  });
+
   it("recognises the Living Story Chronicle and keeps its guidance evidence-led", () => {
     const guide = getCyroPageGuide("/chronicle");
 
