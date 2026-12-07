@@ -4,6 +4,9 @@ import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { campaignCatalog, findCampaign } from "./campaignCatalog";
 import { loadCampaignProgress, submitCampaignDecision } from "./campaignProgress";
+import { supabase } from "../../lib/supabase";
+import { StoryReflectionPanel } from "../story/StoryReflectionPanel";
+import type { CyberBreachFactionId } from "../story/cyberBreachLore";
 
 export default function CampaignHubPage() {
   const { user } = useAuth();
@@ -20,14 +23,24 @@ export default function CampaignHubPage() {
   const [busy, setBusy] = useState(false);
   const [showHint, setShowHint] = useState(false);
   const [syncWarning, setSyncWarning] = useState("");
+  const [preferredPath, setPreferredPath] = useState<CyberBreachFactionId | null>(null);
 
   useEffect(() => {
     let active = true;
     setLoading(true);
-    void loadCampaignProgress(user?.id).then((snapshot) => {
+    void Promise.all([
+      loadCampaignProgress(user?.id),
+      user && supabase ? supabase.rpc("get_my_onboarding_state") : Promise.resolve({ data: null, error: null }),
+    ]).then(([snapshot, onboarding]) => {
       if (!active) return;
       setCompleted(snapshot.completedStepIds);
       setSyncWarning(snapshot.warning);
+      const path = (onboarding.data as { preferred_path?: unknown } | null)?.preferred_path;
+      setPreferredPath(path === "sentinel" || path === "phantom" || path === "rogue" ? path : null);
+      setLoading(false);
+    }).catch(() => {
+      if (!active) return;
+      setPreferredPath(null);
       setLoading(false);
     });
     return () => { active = false; };
@@ -123,6 +136,28 @@ export default function CampaignHubPage() {
   .cb-campaigns .campaign-debrief p{color:#b6c8d8;font-size:12px;line-height:1.8}
   .cb-campaigns .campaign-hint{display:inline-flex;align-items:center;gap:7px;margin-top:15px;color:#a8c3d9;background:none;border:0;cursor:pointer;font-size:11px}
   .cb-campaigns .campaign-footer-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .cb-campaigns .story-reflection-panel{margin-top:20px;padding:20px;border:1px solid color-mix(in srgb,var(--campaign-accent) 38%,#26394b);border-radius:12px;background:linear-gradient(145deg,color-mix(in srgb,var(--campaign-accent) 9%,#0e1722),#0b121c)}
+  .cb-campaigns .story-reflection-heading{display:flex;align-items:center;gap:12px}
+  .cb-campaigns .story-reflection-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid color-mix(in srgb,var(--campaign-accent) 42%,#26394b);border-radius:11px;color:var(--campaign-accent)}
+  .cb-campaigns .story-reflection-heading span,.cb-campaigns .story-reflection-rule,.cb-campaigns .story-reflection-saved small{font:9px var(--font-mono,monospace);letter-spacing:.6px;color:#90a8bc}
+  .cb-campaigns .story-reflection-heading h2{margin:5px 0 0;font-size:20px}
+  .cb-campaigns .story-reflection-context,.cb-campaigns .story-reflection-panel>h3{color:#d7e4ef;font-size:12px;line-height:1.8}
+  .cb-campaigns .story-reflection-rule{padding:10px 12px;border-left:2px solid var(--campaign-accent);background:#09131d;line-height:1.7}
+  .cb-campaigns .story-reflection-choices{display:grid;gap:8px}
+  .cb-campaigns .story-reflection-choice{display:flex;gap:12px;width:100%;padding:13px;text-align:left;border:1px solid #2c4053;border-radius:9px;background:#111d2a;color:#dbe7f2;cursor:pointer}
+  .cb-campaigns .story-reflection-choice.selected{border-color:var(--campaign-accent);background:color-mix(in srgb,var(--campaign-accent) 12%,#111d2a)}
+  .cb-campaigns .story-reflection-choice>span{display:grid;place-items:center;flex:none;width:25px;height:25px;border:1px solid #53697c;border-radius:50%;color:var(--campaign-accent);font:10px var(--font-mono,monospace)}
+  .cb-campaigns .story-reflection-choice strong{font-size:12px}
+  .cb-campaigns .story-reflection-choice p,.cb-campaigns .story-reflection-saved p{margin:5px 0 0;color:#9db2c5;font-size:11px;line-height:1.7}
+  .cb-campaigns .story-reflection-submit,.cb-campaigns .story-reflection-secondary{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:max-content;margin-top:10px;padding:11px 15px;border:1px solid var(--campaign-accent);border-radius:7px;background:color-mix(in srgb,var(--campaign-accent) 14%,#101a25);color:#f1f7ff;font-size:9px;font-weight:700;letter-spacing:.7px;cursor:pointer}
+  .cb-campaigns .story-reflection-submit:disabled{opacity:.45;cursor:not-allowed}
+  .cb-campaigns .story-reflection-saved{padding:13px;border:1px solid #30465b;border-radius:9px;background:#0a1520}
+  .cb-campaigns .story-reflection-saved>div{display:flex;align-items:center;gap:7px;color:var(--campaign-accent);font:8px var(--font-mono,monospace);letter-spacing:.8px}
+  .cb-campaigns .story-reflection-saved>strong{display:block;margin-top:10px;color:#eef6ff}
+  .cb-campaigns .story-reflection-warning{color:#e7bb72;font-size:10px}
+  .cb-campaigns .story-reflection-signin a{display:inline-flex;align-items:center;gap:7px;color:var(--campaign-accent);font:9px var(--font-mono,monospace)}
+  .cb-campaigns .story-reflection-feedback{color:#9ed8b8;font-size:10px;line-height:1.6}
+
   @media(max-width:900px){.cb-campaigns .campaign-grid{grid-template-columns:1fr 1fr}}
   @media(max-width:600px){.cb-campaigns .campaign-grid{grid-template-columns:1fr}.cb-campaigns .campaign-card{min-height:250px}.cb-campaigns .campaign-hero h1{font-size:36px}}
   @media(prefers-reduced-motion:reduce){.cb-campaigns *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -163,7 +198,7 @@ export default function CampaignHubPage() {
         <ul>{campaign.objectives.map((item)=><li key={item}>{item}</li>)}</ul>
         <div className="campaign-progress-track"><span style={{width:(completedCount/campaign.chapters.length*100)+"%"}}/></div>
         <p>{completedCount} of {campaign.chapters.length} chapters completed</p>
-        {campaignCompleted && <p><Trophy size={15}/> Campaign complete. You have finished every chapter.</p>}
+        {campaignCompleted && <><p><Trophy size={15}/> Campaign complete. You have finished every chapter.</p><StoryReflectionPanel campaignId={campaign.id} userId={user?.id} preferredPath={preferredPath}/></>}
       </div>
       <div className="campaign-chapter-list">{campaign.chapters.map((chapter,index)=>{
         const done=completed.includes(chapter.id);
