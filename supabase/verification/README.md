@@ -135,3 +135,8 @@ Run `037_student_battle_arena.sql` after `202612040017_student_battle_arena.sql`
 ## Phase 122 — Persistent learner workspace
 
 Run `039_persistent_learner_workspace.sql` after applying migration `202612070001_phase122_persistent_learner_workspace.sql`. Confirm RLS is enabled, browser roles have no direct table privileges, only authenticated users can execute the workspace RPCs, server-side task correctness is derived from the catalog, legacy review records migrate, and skipped capstone stages or unknown story choices are rejected.
+
+
+## Phase 123 — CYRO adaptive learning engine
+
+Run `040_cyro_adaptive_learning_engine.sql` after applying `202612070002_phase123_cyro_adaptive_learning_engine.sql`. Verify RLS on adaptive preferences and skill-check history, authenticated owner-scoped preference access, read-only category outcomes, and authenticated-only execution of `record_cyro_skill_check(jsonb)`.
