@@ -247,7 +247,7 @@ export default function AdaptiveLearningPage() {
           <div><span className="eyebrow">OPTIONAL REFRESHER SIGNALS</span><h3>Topics you may want to revisit</h3></div>
           {plan.optionalReviews.map((item) => <article key={item.category}><div><strong>{item.courseTitle} · {item.lessonTitle}</strong><p>{item.reason}</p></div><Link to={"/academy/lessons/" + item.lessonId}>REVISIT <ArrowUpRight size={12}/></Link></article>)}
         </section>}
-        <p className="adaptive-plan-footnote">The plan uses verified Academy lesson completions and solved CTF challenges. Guided practice-room completion is browser-local. CTF access is never restricted by this recommendation.</p>
+        <p className="adaptive-plan-footnote">The plan uses verified Academy lesson completions and solved CTF challenges. Your recommended CTF categories show {plan.solvedChallengesInRecommendedCategories} of {plan.availableChallengesInRecommendedCategories} published challenges solved. Guided practice-room completion is browser-local. CTF access is never restricted by this recommendation.</p>
         {recentSkillChecks.length > 0 && <p className="adaptive-history-note">CYRO has up to {recentSkillChecks.length} recent category-level self-check outcomes available. Only outcomes and timestamps are stored; raw answers and chat transcripts are not.</p>}
         {historyMessage && <p className="adaptive-inline-message error" role="status">{historyMessage}</p>}
       </section>
