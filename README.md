@@ -523,3 +523,8 @@ The CYRO learning plan now includes three neutral hypothetical cybersecurity sce
 ## Phase 130 — Evidence Classification Workshop
 
 The Guardian Perspective Lab now includes an unscored evidence exercise. Learners classify scenario statements as observed facts, inferences or claims not yet established, with immediate explanations. Answers remain in page state only; no profile, score or database record is changed. See [Phase 130 documentation](docs/phase-130-evidence-classification-workshop.md).
+
+
+## Phase 131 — Proportionate Response Simulator
+
+Learners can examine three possible responses to each fictional security scenario: proportionate, premature/overbroad, or insufficiently protective. Each choice explains its trade-offs and the evidence that could change the assessment. The exercise is unscored and stores no answers. See [Phase 131 documentation](docs/phase-131-proportionate-response-simulator.md).
