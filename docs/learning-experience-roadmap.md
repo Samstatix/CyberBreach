@@ -119,3 +119,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Explain proportionate, premature and insufficient response postures.
 - State what new evidence would justify reassessing the decision.
 - Keep the exercise hypothetical, unscored and local to the page session.
+
+
+## Phase 132 — Scenario debrief export
+
+- Generate a portable Markdown learning debrief for the selected hypothetical scenario.
+- Include known facts, unknowns, Guardian perspectives, evidence classifications and response trade-offs.
+- Provide preview and clipboard copy with a manual-copy fallback.
+- Keep the report local and exclude learner answers or personal information.
