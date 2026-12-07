@@ -151,3 +151,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Keep verified facts, unknowns, next steps and escalation triggers distinct.
 - Include a next-update condition and avoid unsupported compromise claims.
 - Provide preview and clipboard copy without storing learner data.
+
+
+## Phase 136 — Evidence corroboration workbench
+
+- Show source provenance and the claims each source can and cannot support.
+- Identify independent corroboration checks.
+- Keep reported statements, direct observations, system records and analyst inferences distinct.
+- Avoid numeric confidence scores and keep read markers local to the page session.
