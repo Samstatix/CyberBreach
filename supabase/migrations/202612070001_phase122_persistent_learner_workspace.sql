@@ -62,9 +62,11 @@ begin
     raise exception 'Unsupported learner workspace' using errcode = '22023';
   end if;
 
-  if p_payload is null or jsonb_typeof(p_payload) <> 'array'
-     or jsonb_array_length(p_payload) > 10 then
-    raise exception 'Learner workspace payload must be a small JSON array' using errcode = '22023';
+  if p_payload is null or jsonb_typeof(p_payload) <> 'array' then
+    raise exception 'Learner workspace payload must be a JSON array' using errcode = '22023';
+  end if;
+  if jsonb_array_length(p_payload) > 10 then
+    raise exception 'Learner workspace payload contains too many records' using errcode = '22023';
   end if;
 
   if octet_length(p_payload::text) > 32768 then
@@ -80,7 +82,7 @@ begin
       end if;
       v_id := v_item ->> 'decisionId';
       v_option := v_item ->> 'choiceId';
-      if not (
+      if v_id is null or v_option is null or not (
         (v_id = 'signal-response' and v_option in ('protect', 'question', 'explore')) or
         (v_id = 'evidence-priority' and v_option in ('preserve', 'verify', 'connect')) or
         (v_id = 'cloudfall-approach' and v_option in ('cautious', 'open', 'collaborative'))
@@ -122,7 +124,7 @@ begin
       else
         raise exception 'Evidence review record is invalid' using errcode = '22023';
       end if;
-      if v_id not in ('ev-auth-01', 'ev-net-02', 'ev-endpoint-03', 'ev-change-04', 'ev-witness-05', 'ev-config-06') then
+      if v_id is null or v_id not in ('ev-auth-01', 'ev-net-02', 'ev-endpoint-03', 'ev-change-04', 'ev-witness-05', 'ev-config-06') then
         raise exception 'Unknown evidence identifier' using errcode = '22023';
       end if;
       if v_id = any(v_seen) then
@@ -243,10 +245,10 @@ begin
 
   return query
   select record.workspace_key, record.payload, record.revision, record.updated_at
-  from public.learner_workspace_records as record
-  where record.user_id = v_user_id
-    and (p_workspace_key is null or record.workspace_key = p_workspace_key)
-  order by record.workspace_key;
+  from public.learner_workspace_records as workspace_row
+  where workspace_row.user_id = v_user_id
+    and (p_workspace_key is null or workspace_row.workspace_key = p_workspace_key)
+  order by workspace_row.workspace_key;
 end;
 $$;
 
@@ -288,13 +290,13 @@ begin
     returning * into v_record;
     v_saved := found;
   else
-    update public.learner_workspace_records as record
+    update public.learner_workspace_records as workspace_row
     set payload = v_payload,
-        revision = record.revision + 1,
+        revision = workspace_row.revision + 1,
         updated_at = now()
-    where record.user_id = v_user_id
-      and record.workspace_key = p_workspace_key
-      and record.revision = p_expected_revision
+    where workspace_row.user_id = v_user_id
+      and workspace_row.workspace_key = p_workspace_key
+      and workspace_row.revision = p_expected_revision
     returning * into v_record;
     v_saved := found;
   end if;
@@ -310,9 +312,9 @@ begin
   end if;
 
   select * into v_record
-  from public.learner_workspace_records as record
-  where record.user_id = v_user_id
-    and record.workspace_key = p_workspace_key;
+  from public.learner_workspace_records as workspace_row
+  where workspace_row.user_id = v_user_id
+    and workspace_row.workspace_key = p_workspace_key;
 
   if not found then
     raise exception 'Workspace changed during save; reload and retry' using errcode = '40001';
