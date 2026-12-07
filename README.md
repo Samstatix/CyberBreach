@@ -508,3 +508,8 @@ Apply `supabase/migrations/202612070005_phase126_cyro_revision_rhythm_preference
 The learning plan now includes a coverage map for all Academy courses, grouped into eight skill tracks. It shows recorded lesson completions, course status and curriculum coverage, with direct links back to each course. Coverage reflects recorded activity only; it is not a skill, mastery or certification score. See [Phase 127 documentation](docs/phase-127-cyro-learning-coverage-map.md).
 
 No database migration is required; the map uses the existing authenticated/guest lesson-progress source.
+
+
+## Phase 128 — CYRO Guardian Mentor Lenses
+
+CYRO's adaptive learning plan now offers the AEGIS (Sentinel), VEX (Phantom) and NULL (Rogue) teaching perspectives, each with a learning approach, reflection questions, practice prompt and safety boundary. A temporary lens never changes the saved personal path, seasonal membership or curriculum access. No database migration is required. See [Phase 128 documentation](docs/phase-128-cyro-guardian-mentor-lenses.md).
