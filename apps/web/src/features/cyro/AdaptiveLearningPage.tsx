@@ -302,23 +302,24 @@ export default function AdaptiveLearningPage() {
     setRevisionMessage("");
     setRevisionMessageIsError(false);
     try {
+      const nextInterval = calculateNextRevision(card, rating).intervalDays;
       if (user) {
         await recordCyroRevisionReview(card.lessonId, rating);
-        setRevisionCards(await loadCyroRevisionCards(user.id));
+        try {
+          setRevisionCards(await loadCyroRevisionCards(user.id));
+          setRevisionMessage("Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + ".");
+        } catch {
+          setRevisionMessage("Review saved to your account. Reload the page to refresh the updated due date.");
+          setRevisionMessageIsError(true);
+        }
       } else {
         const next = revisionCards.map((item) =>
           item.lessonId === card.lessonId ? calculateNextRevision(item, rating) : item
         );
         if (!writeGuestRevisionCards(next)) throw new Error("Browser storage is unavailable.");
         setRevisionCards(next);
+        setRevisionMessage("Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + ".");
       }
-      const updated = user
-        ? undefined
-        : revisionCards.find((item) => item.lessonId === card.lessonId);
-      const nextInterval = updated ? calculateNextRevision(updated, rating).intervalDays : undefined;
-      setRevisionMessage(nextInterval
-        ? "Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + "."
-        : "Review saved. Your next due date has been updated.");
       return true;
     } catch (error) {
       setRevisionMessage(error instanceof Error ? error.message : "The review could not be saved.");
@@ -572,12 +573,12 @@ export default function AdaptiveLearningPage() {
         {progressLoading && <p className="adaptive-submit-note">Checking completed Academy lessons…</p>}
         {!revisionLoading && !progressLoading && completedLessonOptions.length === 0 && <p className="revision-empty-state">Complete an Academy lesson first. You can then add it here for a future review.</p>}
         {!revisionLoading && dueRevisionCards.length === 0 && <p className="revision-empty-state">Nothing is due right now. Your upcoming reviews will appear here when their scheduled date arrives.</p>}
-        {dueRevisionCards.length > 0 && <div className="revision-session-launch">
+        {dueRevisionCards.length > 0 && revisionSessionItems.length === 0 && <div className="revision-session-launch">
           <div><strong>{dueRevisionCards.length} lesson{dueRevisionCards.length === 1 ? "" : "s"} ready for active recall</strong><small>Each session contains up to 10 due lessons and uses the existing Academy question and explanation.</small></div>
           <button className="adaptive-submit" type="button" disabled={Boolean(revisionBusy)} onClick={startRevisionSession}><BookOpen size={14}/> START REVIEW SESSION</button>
         </div>}
         {revisionSessionItems.length > 0 && !revisionSessionComplete && activeRevisionSessionItem && <section className="revision-session-panel" aria-labelledby="revision-session-title">
-          <div className="revision-session-topline"><span>ACTIVE RECALL SESSION</span><button type="button" onClick={endRevisionSession}>END SESSION</button></div>
+          <div className="revision-session-topline"><span>ACTIVE RECALL SESSION</span><button type="button" disabled={Boolean(revisionBusy)} onClick={endRevisionSession}>END SESSION</button></div>
           <div className="revision-session-progress"><span>QUESTION {revisionSessionIndex + 1} OF {revisionSessionItems.length}</span><div><span style={{ width: ((revisionSessionIndex + 1) / revisionSessionItems.length * 100) + "%" }}/></div></div>
           <span className="eyebrow">{activeRevisionSessionItem.courseTitle}</span>
           <h3 id="revision-session-title">{activeRevisionSessionItem.lessonTitle}</h3>
