@@ -1,33 +1,74 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, CheckCircle2, ClipboardCheck, FileText, RotateCcw, ShieldCheck } from "lucide-react";
-import { buildCapstoneReport, finalCampaignStages, getCapstoneSummary, saveCapstoneAnswer, validateCapstoneRecords, type CapstoneRecord } from "./finalCampaign";
+import { useAuth } from "../auth/AuthProvider";
+import { buildCapstoneReport, finalCampaignStages, getCapstoneSummary, getFinalCampaignStorageKey, saveCapstoneAnswer, validateCapstoneRecords, type CapstoneRecord } from "./finalCampaign";
 
-const STORAGE_KEY = "cyberbreach.final-campaign.v1";
-function loadRecords(): CapstoneRecord[] {
-  try { return validateCapstoneRecords(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]")); }
-  catch { return []; }
+function readRecords(storageKey: string): CapstoneRecord[] {
+  try {
+    return typeof window === "undefined"
+      ? []
+      : validateCapstoneRecords(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
+  } catch {
+    return [];
+  }
 }
 
 export default function FinalCampaignPage() {
-  const [records, setRecords] = useState<CapstoneRecord[]>(loadRecords);
+  const { user } = useAuth();
+  const storageKey = getFinalCampaignStorageKey(user?.id);
+  const [journal, setJournal] = useState(() => ({
+    storageKey,
+    records: readRecords(storageKey),
+  }));
+  const records = journal.storageKey === storageKey ? journal.records : [];
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [notes, setNotes] = useState("");
+  const currentAnswers = journal.storageKey === storageKey ? answers : {};
+  const currentNotes = journal.storageKey === storageKey ? notes : "";
   const summary = useMemo(() => getCapstoneSummary(records), [records]);
-  const report = useMemo(() => summary.finished ? buildCapstoneReport(records, notes) : "", [records, notes, summary.finished]);
+  const report = useMemo(() => summary.finished ? buildCapstoneReport(records, currentNotes) : "", [records, currentNotes, summary.finished]);
+
+  useEffect(() => {
+    setJournal({ storageKey, records: readRecords(storageKey) });
+    setAnswers({});
+    setNotes("");
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (journal.storageKey !== storageKey) return;
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(journal.records));
+    } catch {
+      // Keep the capstone usable when browser storage is unavailable.
+    }
+  }, [journal, storageKey]);
+
+  useEffect(() => {
+    function restoreRecords(event: StorageEvent) {
+      if (event.key !== storageKey) return;
+      setJournal({ storageKey, records: readRecords(storageKey) });
+    }
+    window.addEventListener("storage", restoreRecords);
+    return () => window.removeEventListener("storage", restoreRecords);
+  }, [storageKey]);
 
   function submit(stageId: string) {
-    const selected = answers[stageId];
+    const selected = currentAnswers[stageId];
     if (!selected) return;
-    const next = saveCapstoneAnswer(records, stageId, selected);
-    setRecords(next);
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* Continue in memory if storage is unavailable. */ }
+    setJournal((current) => ({
+      storageKey,
+      records: saveCapstoneAnswer(
+        current.storageKey === storageKey ? current.records : [],
+        stageId,
+        selected,
+      ),
+    }));
   }
 
   function reset() {
-    setRecords([]);
+    setJournal({ storageKey, records: [] });
     setAnswers({});
     setNotes("");
-    try { window.localStorage.removeItem(STORAGE_KEY); } catch { /* Keep the page usable. */ }
   }
 
   return (
@@ -41,7 +82,7 @@ export default function FinalCampaignPage() {
         const record = records.find((item) => item.stageId === stage.id);
         const previousComplete = index === 0 || records.some((item) => item.stageId === finalCampaignStages[index-1].id && item.correct);
         const unlocked = previousComplete;
-        const selected = answers[stage.id] ?? record?.selectedOption ?? "";
+        const selected = currentAnswers[stage.id] ?? record?.selectedOption ?? "";
         return <article className={"final-stage" + (record?.correct ? " complete" : unlocked ? " open" : " locked")} key={stage.id}>
           <div className="final-stage-head"><span>STAGE {index+1} / {String(stage.id).toUpperCase()}</span><strong>{record?.correct ? "VERIFIED" : unlocked ? "AVAILABLE" : "LOCKED"}</strong></div>
           <h3>{stage.title}</h3><p>{stage.objective}</p>
@@ -55,7 +96,7 @@ export default function FinalCampaignPage() {
         </article>;
       })}</div>
       {summary.finished && <section className="final-report"><div><FileText size={18}/><div><span>CAPSTONE OUTPUT</span><h2>Executive incident brief</h2></div></div><p>Review the generated report. Add your own notes, but keep supplied facts separate from your interpretation.</p><label htmlFor="capstone-notes">LEARNER NOTES (OPTIONAL)</label><textarea id="capstone-notes" value={notes} onChange={(event) => setNotes(event.target.value.slice(0,1200))} placeholder="Add unresolved questions, lessons learned or recommended follow-up…" rows={4}/><textarea className="final-report-output" aria-label="Generated executive report" readOnly value={report} rows={16}/><small>{report.length} CHARACTERS · GENERATED FROM YOUR VERIFIED DECISIONS AND NOTES</small><button type="button" className="final-stage-submit" onClick={reset}><RotateCcw size={13}/> RESET CAPSTONE</button></section>}
-      <div className="final-campaign-foot"><ClipboardCheck size={16}/><span>Decision records are saved locally in this browser. Completion adds no XP, CTF score or certification. The final report is a training artifact, not a real incident record.</span></div>
+      <div className="final-campaign-foot"><ClipboardCheck size={16}/><span>Decision records are saved locally per account in this browser and do not sync across devices. Learner notes remain in the current page session. Completion adds no XP, CTF score or certification. The final report is a training artifact, not a real incident record.</span></div>
     </section>
   );
 }
