@@ -166,7 +166,7 @@ export default function CyroAssistant() {
       const stageIndex = Number(new URLSearchParams(location.search).get("stage") ?? 0);
       const practicalLabContext = location.pathname === "/labs/missions" ? getPracticalLabContext(missionId, stageIndex) : location.pathname === "/labs/professional-missions" ? getProfessionalMissionContext(new URLSearchParams(location.search).get("case"), stageIndex) : undefined;
       const { data, error: invokeError } = await supabase.functions.invoke("cyro-assistant", {
-        body: { messages: next.slice(-12), page: location.pathname, mode, hintLevel: requestedHintLevel, lessonContext, practicalLabContext, challengeContext: pageGuide.challengeContext },
+        body: { messages: next.slice(-12), page: location.pathname, mode, hintLevel: requestedHintLevel, lessonContext, practicalLabContext, challengeContext: pageGuide.challengeContext, guardianLens: pageGuide.guardianContext?.path ?? null },
       });
       if (invokeError) throw invokeError;
       if (typeof data?.reply !== "string" || !data.reply.trim()) throw new Error("CYRO did not return an answer. Please try again.");
@@ -193,7 +193,7 @@ export default function CyroAssistant() {
           <section className="cyro-page-guide" aria-label="CYRO suggestions for the current area">
             <div className="cyro-page-guide-heading"><div><span>CURRENT AREA</span><strong>{pageGuide.label}</strong></div><div className="cyro-guide-actions"><Link to="/learning-plan" className="cyro-plan-link">MY PLAN</Link><button type="button" className="cyro-skill-check" disabled={busy} onClick={startDiagnostic}>SKILL CHECK</button></div></div>
             <p>{pageGuide.detail}</p>
-            {pageGuide.guardianContext && <div className="cyro-guardian-lens"><span>YOUR PERSONAL PATH</span><strong>{pageGuide.guardianContext.name} · {pageGuide.guardianContext.title}</strong><small>{pageGuide.guardianContext.motto}</small></div>}
+            {pageGuide.guardianContext && <div className="cyro-guardian-lens"><span>{pageGuide.guardianContext.isTemporary ? "TEMPORARY TEACHING LENS" : "YOUR PERSONAL PATH"}</span><strong>{pageGuide.guardianContext.name} · {pageGuide.guardianContext.title}</strong><small>{pageGuide.guardianContext.motto}</small></div>}
             <div className="cyro-page-actions" role="group" aria-label="Suggested questions for this page">
               {pageGuide.actions.map((action) => <button type="button" key={action.label} disabled={busy} onClick={() => runQuickAction(action)}>{action.label}</button>)}
             </div>
