@@ -129,6 +129,14 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
           {
                 "id": "auth-event-4",
                 "sequence": 4,
+                "timeLabel": "09:30",
+                "event": "An initial review notes that the timing may connect the configuration change to the sign-in increase.",
+                "source": "Initial analyst hypothesis",
+                "confidence": "inferred"
+          },
+          {
+                "id": "auth-event-5",
+                "sequence": 4,
                 "timeLabel": "09:45",
                 "event": "The initial review finds no confirmed successful account takeover.",
                 "source": "Session review at this point",
@@ -220,6 +228,14 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
           {
                 "id": "api-event-4",
                 "sequence": 4,
+                "timeLabel": "11:15",
+                "event": "An initial review suggests a deployment setting may have exposed the route.",
+                "source": "Initial analyst hypothesis",
+                "confidence": "inferred"
+          },
+          {
+                "id": "api-event-5",
+                "sequence": 4,
                 "timeLabel": "11:30",
                 "event": "The owner says the route was intended for internal use only.",
                 "source": "Route owner statement",
@@ -310,6 +326,14 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
           },
           {
                 "id": "export-event-4",
+                "sequence": 4,
+                "timeLabel": "08:00",
+                "event": "An initial review suggests a synchronisation-rule change may explain the volume increase.",
+                "source": "Initial analyst hypothesis",
+                "confidence": "inferred"
+          },
+          {
+                "id": "export-event-5",
                 "sequence": 4,
                 "timeLabel": "08:30",
                 "event": "The workspace owner says they did not request a manual export.",
