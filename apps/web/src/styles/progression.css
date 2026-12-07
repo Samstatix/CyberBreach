@@ -720,3 +720,27 @@
 @media(max-width:760px){.guardian-perspective-cards{grid-template-columns:1fr}.guardian-scenario-evidence{grid-template-columns:1fr}}
 @media(max-width:560px){.guardian-perspective-lab{padding:12px}.guardian-scenario-picker{grid-template-columns:1fr}.guardian-scenario-picker button{grid-template-columns:80px minmax(0,1fr);align-items:center}.guardian-perspective-tabs button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){.guardian-scenario-picker button{transition:none}}
+
+/* Phase 130 — private, unscored evidence classification practice */
+.evidence-classification-workshop{display:grid;gap:11px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.evidence-classification-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.evidence-classification-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px;line-height:1.45}
+.evidence-classification-heading button{display:inline-flex;align-items:center;gap:5px;min-height:27px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);color:var(--text-2);font:7px var(--font-mono);cursor:pointer}
+.evidence-classification-heading button:hover{border-color:var(--accent-dim);color:var(--accent-bright)}
+.evidence-classification-workshop>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.55}
+.evidence-classification-items{display:grid;gap:8px}
+.evidence-classification-item{display:grid;gap:8px;padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1)}
+.evidence-classification-number{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.7px}
+.evidence-classification-item>strong{color:var(--text-0);font-size:9px;line-height:1.55}
+.evidence-classification-choices{display:flex;flex-wrap:wrap;gap:6px}
+.evidence-classification-choices button{min-height:28px;padding:6px 9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-2);color:var(--text-2);font:7px var(--font-mono);cursor:pointer}
+.evidence-classification-choices button.active{border-color:var(--accent-dim);background:rgba(54,185,237,.1);color:var(--accent-bright)}
+.evidence-classification-choices button:focus-visible,.evidence-classification-heading button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.evidence-classification-feedback{display:grid;gap:4px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-2)}
+.evidence-classification-feedback.aligned{border-color:color-mix(in srgb,var(--success) 35%,var(--border))}
+.evidence-classification-feedback.reconsider{border-color:color-mix(in srgb,var(--warning) 35%,var(--border))}
+.evidence-classification-feedback strong{color:var(--text-0);font-size:8px}
+.evidence-classification-feedback span{color:var(--accent-bright);font:7px var(--font-mono)}
+.evidence-classification-feedback p{margin:0;color:var(--text-1);font-size:8px;line-height:1.55}
+.evidence-classification-privacy{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:560px){.evidence-classification-workshop{padding:10px}.evidence-classification-heading{align-items:flex-start}.evidence-classification-choices button{flex:1 1 30%}}
