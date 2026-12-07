@@ -2,17 +2,21 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, CheckCircle2, Compass, RefreshCw, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { CyberBreachFactionId } from "./cyberBreachLore";
-import { findStoryChoice, findStoryDecision } from "./storyDecisions";
+import { findStoryChoice, findStoryDecision, findStoryDecisionById } from "./storyDecisions";
 import { loadStoryReflections, saveStoryReflection, type StoryReflectionRecord } from "./storyDecisionService";
 
 type Props = {
   campaignId: string;
   userId?: string;
   preferredPath?: CyberBreachFactionId | null;
+  decisionId?: string;
+  locked?: boolean;
+  lockedMessage?: string;
+  onSaved?: (record: StoryReflectionRecord) => void;
 };
 
-export default function StoryReflectionPanel({ campaignId, userId, preferredPath = null }: Props) {
-  const decision = findStoryDecision(campaignId);
+export default function StoryReflectionPanel({ campaignId, userId, preferredPath = null, decisionId, locked = false, lockedMessage, onSaved }: Props) {
+  const decision = decisionId ? findStoryDecisionById(decisionId) : findStoryDecision(campaignId);
   const [record, setRecord] = useState<StoryReflectionRecord | null>(null);
   const [choiceId, setChoiceId] = useState("");
   const [editing, setEditing] = useState(false);
@@ -41,6 +45,7 @@ export default function StoryReflectionPanel({ campaignId, userId, preferredPath
   );
 
   if (!decision) return null;
+  if (locked) return <section className="story-reflection-panel story-reflection-locked"><div className="story-reflection-heading"><div className="story-reflection-icon"><Compass size={20}/></div><div><span>CONVERGENCE / NEXT STAGE</span><h2>{decision.title}</h2></div></div><p>{lockedMessage ?? "Complete the previous reflection to open this stage."}</p></section>;
 
   async function save() {
     if (!choiceId || busy || !decision) return;
@@ -49,6 +54,7 @@ export default function StoryReflectionPanel({ campaignId, userId, preferredPath
     try {
       const next = await saveStoryReflection(userId, decision.campaignId, decision.id, choiceId);
       setRecord(next);
+      onSaved?.(next);
       setEditing(false);
       setFeedback("Your reflection is saved. This is a narrative preference, not a scored answer.");
     } catch (error) {
