@@ -86,6 +86,20 @@ describe("CYRO Guardian Perspective Lab", () => {
     }
   });
 
+  it("maps source provenance, limits and corroboration checks for each scenario", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      expect(scenario.evidenceSources).toHaveLength(4);
+      for (const source of scenario.evidenceSources) {
+        expect(source.sourceName.length).toBeGreaterThan(5);
+        expect(source.whatItSupports.length).toBeGreaterThan(30);
+        expect(source.whatItDoesNotProve.length).toBeGreaterThan(30);
+        expect(source.corroborationCheck.length).toBeGreaterThan(30);
+        expect(["system-record", "direct-observation", "reported-statement", "analyst-inference"]).toContain(source.provenance);
+        expect(source).not.toHaveProperty("confidence");
+      }
+    }
+  });
+
   it("offers a balanced synthesis without scores or identity changes", () => {
     for (const scenario of guardianPerspectiveScenarios) {
       expect(scenario.synthesis.length).toBeGreaterThanOrEqual(3);

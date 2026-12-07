@@ -548,3 +548,8 @@ The Guardian scenario lab now displays a filterable five-step timeline with sour
 ## Phase 135 — Stakeholder Briefing Composer
 
 The scenario lab can generate a technical-team or leadership update from the current fictional evidence. Both versions distinguish facts from unknowns, avoid unsupported compromise claims and include reassessment triggers. Preview and copy are local; no learner data is included. See [Phase 135 documentation](docs/phase-135-stakeholder-briefing-composer.md).
+
+
+## Phase 136 — Evidence Corroboration Workbench
+
+Learners can review each scenario source, what it supports, what it does not prove and what independent evidence could corroborate it. Provenance is labelled without assigning numeric confidence. Read markers remain local to the page session. See [Phase 136 documentation](docs/phase-136-evidence-corroboration-workbench.md).
