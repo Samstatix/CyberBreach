@@ -553,3 +553,8 @@ The scenario lab can generate a technical-team or leadership update from the cur
 ## Phase 136 — Evidence Corroboration Workbench
 
 Learners can review each scenario source, what it supports, what it does not prove and what independent evidence could corroborate it. Provenance is labelled without assigning numeric confidence. Read markers remain local to the page session. See [Phase 136 documentation](docs/phase-136-evidence-corroboration-workbench.md).
+
+
+## Phase 137 — Evidence Preservation Planner
+
+The scenario lab now includes a local evidence-preservation planning checklist for each hypothetical case. It covers original records, collection scope, access controls, integrity metadata and chain-of-custody notes. Checklist markers do not claim evidence was actually collected. See [Phase 137 documentation](docs/phase-137-evidence-preservation-planner.md).
