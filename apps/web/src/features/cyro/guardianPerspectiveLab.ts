@@ -175,3 +175,15 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
 export function findGuardianPerspectiveScenario(id: string): GuardianPerspectiveScenario | undefined {
   return guardianPerspectiveScenarios.find((scenario) => scenario.id === id);
 }
+
+export function evaluateEvidenceClassification(
+  statement: EvidenceStatement,
+  selected: EvidenceClassification | null,
+): { isCorrect: boolean; expected: EvidenceClassification; explanation: string } | null {
+  if (!selected) return null;
+  return {
+    isCorrect: selected === statement.classification,
+    expected: statement.classification,
+    explanation: statement.explanation,
+  };
+}
