@@ -9,6 +9,18 @@ import { buildRemediationSuggestions } from "./remediationPlanner";
 import { buildAdaptiveStudyPlan, type CyroSkillCheckSignal } from "./adaptiveLearningEngine";
 import { buildRevisionSession, evaluateRevisionAnswer, type RevisionSessionItem, type RevisionAnswerResult } from "./revisionSessionEngine";
 import {
+  countReviewsToday,
+  DEFAULT_REVISION_RHYTHM_PREFERENCES,
+  getRemainingDailyReviews,
+  getSelectedWeekdays,
+  isScheduledReviewDay,
+  normalizeRevisionRhythmPreferences,
+  REVISION_WEEKDAYS,
+  toggleReviewDay,
+  type RevisionRhythmPreferences,
+} from "./revisionRhythm";
+import { loadCyroRevisionRhythmPreferences, saveCyroRevisionRhythmPreferences } from "./cyroRevisionRhythmService";
+import {
   DEFAULT_CYRO_ADAPTIVE_PREFERENCES,
   loadCyroAdaptivePreferences,
   loadCyroSkillCheckHistory,
@@ -37,6 +49,7 @@ import {
 
 const GUEST_PLAN_KEY = "cyberbreach.cyro-adaptive-plan.guest.v1";
 const GUEST_REVISION_KEY = "cyberbreach.cyro-revision-cards.guest.v1";
+const GUEST_RHYTHM_KEY = "cyberbreach.cyro-revision-rhythm.guest.v1";
 const EXPERIENCE_OPTIONS: Array<{ id: LearningExperience; label: string }> = [
   { id: "new", label: "I'm completely new" },
   { id: "some", label: "I know a few basics" },
@@ -110,6 +123,22 @@ function writeGuestRevisionCards(cards: RevisionCard[]): boolean {
     return false;
   }
 }
+function readGuestRevisionRhythm(): RevisionRhythmPreferences {
+  try {
+    return normalizeRevisionRhythmPreferences(JSON.parse(window.localStorage.getItem(GUEST_RHYTHM_KEY) ?? "null"));
+  } catch {
+    return DEFAULT_REVISION_RHYTHM_PREFERENCES;
+  }
+}
+
+function writeGuestRevisionRhythm(preferences: RevisionRhythmPreferences): boolean {
+  try {
+    window.localStorage.setItem(GUEST_RHYTHM_KEY, JSON.stringify(preferences));
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function formatRevisionDate(value: string): string {
   const date = new Date(value);
@@ -149,6 +178,11 @@ export default function AdaptiveLearningPage() {
   const [revisionSessionIndex, setRevisionSessionIndex] = useState(0);
   const [revisionSessionAnswer, setRevisionSessionAnswer] = useState("");
   const [revisionSessionResult, setRevisionSessionResult] = useState<RevisionAnswerResult | null>(null);
+  const [rhythmPreferences, setRhythmPreferences] = useState<RevisionRhythmPreferences>(DEFAULT_REVISION_RHYTHM_PREFERENCES);
+  const [rhythmLoading, setRhythmLoading] = useState(true);
+  const [savingRhythm, setSavingRhythm] = useState(false);
+  const [rhythmMessage, setRhythmMessage] = useState("");
+  const [rhythmMessageIsError, setRhythmMessageIsError] = useState(false);
   const result = useMemo(() => submitted ? scoreDiagnostic(answers) : null, [answers, submitted]);
   const suggestions = useMemo(() => result ? buildRemediationSuggestions(result.byCategory) : [], [result]);
   const answeredCount = Object.keys(answers).filter((id) => diagnosticQuestions.some((question) => question.id === id)).length;
@@ -178,6 +212,10 @@ export default function AdaptiveLearningPage() {
     ? revisionCards.find((card) => card.lessonId === activeRevisionSessionItem.lessonId) ?? null
     : null;
   const revisionSessionComplete = revisionSessionItems.length > 0 && revisionSessionIndex >= revisionSessionItems.length;
+  const reviewedToday = countReviewsToday(revisionCards, new Date(revisionClock));
+  const remainingDailyReviews = getRemainingDailyReviews(rhythmPreferences, revisionCards, new Date(revisionClock));
+  const todayIsScheduled = isScheduledReviewDay(rhythmPreferences.activeDaysMask, new Date(revisionClock));
+  const selectedReviewDays = getSelectedWeekdays(rhythmPreferences.activeDaysMask);
 
   useEffect(() => {
     const timer = window.setInterval(() => setRevisionClock(Date.now()), 60_000);
@@ -267,6 +305,67 @@ export default function AdaptiveLearningPage() {
     return () => { active = false; };
   }, [authLoading, user?.id]);
 
+  useEffect(() => {
+    let active = true;
+    if (authLoading) return;
+    setRhythmLoading(true);
+    setRhythmMessage("");
+    setRhythmMessageIsError(false);
+
+    if (!user) {
+      setRhythmPreferences(readGuestRevisionRhythm());
+      setRhythmLoading(false);
+      return () => { active = false; };
+    }
+
+    void loadCyroRevisionRhythmPreferences(user.id)
+      .then((preferences) => {
+        if (active) setRhythmPreferences(preferences);
+      })
+      .catch(() => {
+        if (active) {
+          setRhythmPreferences(DEFAULT_REVISION_RHYTHM_PREFERENCES);
+          setRhythmMessage("Your account rhythm settings could not be loaded. Check that the Phase 126 migration has been applied.");
+          setRhythmMessageIsError(true);
+        }
+      })
+      .finally(() => {
+        if (active) setRhythmLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [authLoading, user?.id]);
+
+  async function saveRevisionRhythm() {
+    if (rhythmLoading || savingRhythm) return;
+    setSavingRhythm(true);
+    setRhythmMessage("");
+    setRhythmMessageIsError(false);
+    try {
+      if (user) {
+        await saveCyroRevisionRhythmPreferences(rhythmPreferences);
+        setRhythmMessage("Your daily target and preferred review days are saved to your account.");
+      } else if (writeGuestRevisionRhythm(rhythmPreferences)) {
+        setRhythmMessage("Your review rhythm is saved in this browser.");
+      } else {
+        throw new Error("Browser storage is unavailable.");
+      }
+    } catch (error) {
+      setRhythmMessage(error instanceof Error ? error.message : "Your review rhythm could not be saved.");
+      setRhythmMessageIsError(true);
+    } finally {
+      setSavingRhythm(false);
+    }
+  }
+
+  function toggleScheduledReviewDay(bit: number) {
+    setRhythmPreferences((current) => ({
+      ...current,
+      activeDaysMask: toggleReviewDay(current.activeDaysMask, bit),
+    }));
+    setRhythmMessage("");
+  }
+
   async function addRevisionLesson() {
     const lessonId = selectedRevisionLessonId;
     if (!lessonId || revisionBusy || revisionLoading || progressLoading) return;
@@ -330,8 +429,20 @@ export default function AdaptiveLearningPage() {
     }
   }
 
-  function startRevisionSession() {
-    const items = buildRevisionSession(revisionCards, revisionClock, 10);
+  function startRevisionSession(ignoreRhythm = false) {
+    if (rhythmLoading) return;
+    if (!ignoreRhythm && !todayIsScheduled) {
+      setRevisionMessage("Today is a planned rest day. You can still choose to review due cards now.");
+      setRevisionMessageIsError(false);
+      return;
+    }
+    if (!ignoreRhythm && remainingDailyReviews <= 0) {
+      setRevisionMessage("You have reached today's planned review target. You can still choose to continue.");
+      setRevisionMessageIsError(false);
+      return;
+    }
+    const limit = ignoreRhythm ? 10 : Math.min(10, remainingDailyReviews);
+    const items = buildRevisionSession(revisionCards, revisionClock, limit);
     if (items.length === 0) {
       setRevisionMessage("There are no due lessons with an available Academy review question.");
       setRevisionMessageIsError(false);
