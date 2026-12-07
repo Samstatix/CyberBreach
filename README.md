@@ -505,6 +505,6 @@ Apply `supabase/migrations/202612070005_phase126_cyro_revision_rhythm_preference
 
 ## Phase 127 — CYRO Full-Curriculum Learning Coverage Map
 
-The learning plan now includes a coverage map for all Academy courses, grouped into seven skill tracks. It shows recorded lesson completions, course status and curriculum coverage, with direct links back to each course. Coverage reflects recorded activity only; it is not a skill, mastery or certification score. See [Phase 127 documentation](docs/phase-127-cyro-learning-coverage-map.md).
+The learning plan now includes a coverage map for all Academy courses, grouped into eight skill tracks. It shows recorded lesson completions, course status and curriculum coverage, with direct links back to each course. Coverage reflects recorded activity only; it is not a skill, mastery or certification score. See [Phase 127 documentation](docs/phase-127-cyro-learning-coverage-map.md).
 
 No database migration is required; the map uses the existing authenticated/guest lesson-progress source.
