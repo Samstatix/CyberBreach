@@ -108,6 +108,14 @@ describe("CYRO contextual page guides", () => {
     expect(chapter.actions.some((item) => /Do not reveal the correct choice/.test(item.prompt))).toBe(true);
   });
 
+  it("recognises the Evidence Archive and teaches evidence-versus-attribution discipline", () => {
+    const guide = getCyroPageGuide("/evidence");
+    expect(guide.label).toBe("THE EVIDENCE ARCHIVE");
+    expect(guide.actions).toHaveLength(3);
+    expect(guide.actions.some((item) => /Do not merge timestamps/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => /faction suspicion as proof/.test(item.prompt))).toBe(true);
+  });
+
   it("recognises the Living Story Chronicle and keeps its guidance evidence-led", () => {
     const guide = getCyroPageGuide("/chronicle");
 
