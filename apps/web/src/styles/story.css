@@ -85,3 +85,27 @@
 .evidence-board-boundary strong{color:var(--text-0);font-size:10px}
 .evidence-board-boundary p{margin:5px 0 0;color:var(--text-1);font-size:9px;line-height:1.7}
 @media(max-width:700px){.evidence-hypothesis-grid{grid-template-columns:1fr}.evidence-board-hero{grid-template-columns:1fr}.evidence-board-hero-stat{text-align:left}}
+
+/* Phase 116 — personal Guardian briefing inside the seasonal HQ */
+.story-briefing-panel{display:grid;gap:12px;padding:17px;border:1px solid color-mix(in srgb,var(--story-accent,var(--accent)) 30%,var(--border));border-radius:var(--radius-md);background:linear-gradient(135deg,color-mix(in srgb,var(--story-accent,var(--accent)) 7%,var(--surface-1)),var(--surface-1))}
+.story-briefing-panel[data-path="sentinel"]{--story-accent:#55a8ff}
+.story-briefing-panel[data-path="phantom"]{--story-accent:#ff667d}
+.story-briefing-panel[data-path="rogue"]{--story-accent:#b7a5ff}
+.story-briefing-top{display:flex;align-items:center;gap:12px}
+.story-briefing-symbol{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid color-mix(in srgb,var(--story-accent,var(--accent)) 35%,var(--border));border-radius:10px;color:var(--story-accent,var(--accent))}
+.story-briefing-top span,.story-briefing-meta,.story-briefing-next>div>span{display:block;color:var(--text-2);font:7px var(--font-mono);letter-spacing:.75px}
+.story-briefing-top h2{margin:5px 0 0;color:var(--text-0);font-size:14px}
+.story-briefing-copy{margin:0;color:var(--text-1);font-size:9px;line-height:1.7}
+.story-briefing-panel>a{display:inline-flex;align-items:center;gap:6px;width:max-content;color:var(--story-accent,var(--accent));font:8px var(--font-mono);letter-spacing:.7px}
+.story-briefing-meta{display:flex;justify-content:space-between;gap:10px}
+.story-briefing-meta strong{color:var(--story-accent,var(--accent))}
+.story-briefing-track{height:5px;overflow:hidden;border-radius:9px;background:var(--surface-2)}
+.story-briefing-track span{display:block;height:100%;border-radius:9px;background:var(--story-accent,var(--accent));transition:width .3s}
+.story-briefing-next{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--story-accent,var(--accent))}
+.story-briefing-next>div{display:grid;gap:5px}
+.story-briefing-next strong{color:var(--text-0);font-size:10px}
+.story-briefing-next small{color:var(--text-1);font-size:8px;line-height:1.65}
+.story-briefing-links{display:flex;flex-wrap:wrap;gap:13px}
+.story-briefing-links a{display:inline-flex;align-items:center;gap:5px;color:var(--story-accent,var(--accent));font:7px var(--font-mono);letter-spacing:.6px}
+.story-briefing-warning{margin:0;color:var(--warning);font-size:8px;line-height:1.6}
+@media(prefers-reduced-motion:reduce){.story-briefing-track span{transition:none}}
