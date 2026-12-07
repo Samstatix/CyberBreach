@@ -537,3 +537,37 @@
 .adaptive-plan-footnote,.adaptive-history-note{display:flex;align-items:flex-start;gap:7px;margin:0;color:var(--text-2);font-size:8px;line-height:1.7}
 .adaptive-history-note{color:var(--text-1)}
 @media(max-width:700px){.adaptive-plan-controls{grid-template-columns:1fr}.adaptive-plan-stats{grid-template-columns:1fr}.adaptive-step{grid-template-columns:30px minmax(0,1fr)}.adaptive-step>a{grid-column:2;justify-self:start}.adaptive-review-signals article{align-items:flex-start;flex-direction:column}.adaptive-panel-heading{flex-direction:column}.adaptive-account-state{align-self:flex-start}}
+
+/* Phase 124 — CYRO spaced-repetition revision room */
+.revision-scheduler-panel{display:grid;gap:13px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-1)}
+.revision-queue-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.revision-queue-stats>div{display:grid;gap:5px;padding:12px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.revision-queue-stats strong{font:18px var(--font-mono);color:var(--text-0)}
+.revision-queue-stats span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.6px}
+.revision-add-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
+.revision-add-row label{display:grid;gap:7px;color:var(--text-1);font:8px var(--font-mono);letter-spacing:.4px}
+.revision-add-row select{width:100%;min-width:0;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);color:var(--text-0);font:10px var(--font-ui)}
+.revision-add-row select:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.revision-card-list,.revision-secondary-list{display:grid;gap:9px}
+.revision-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.revision-card.due{border-color:var(--accent-dim)}
+.revision-card-copy{display:grid;gap:5px;min-width:0}
+.revision-card-copy>span{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.6px}
+.revision-card-copy>strong{color:var(--text-0);font-size:11px}
+.revision-card-copy>small,.revision-secondary-list article small{color:var(--text-2);font:8px/1.6 var(--font-ui)}
+.revision-card>a{display:inline-flex;align-items:center;gap:4px;color:var(--accent-bright);font:7px var(--font-mono);white-space:nowrap}
+.revision-rating-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.revision-rating-row button{display:grid;gap:4px;justify-items:center;padding:9px 5px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-0);font:8px var(--font-mono);letter-spacing:.4px;cursor:pointer}
+.revision-rating-row button:hover:not(:disabled){border-color:var(--accent-dim);background:rgba(54,185,237,.08)}
+.revision-rating-row button:disabled,.revision-secondary-list button:disabled{opacity:.5;cursor:not-allowed}
+.revision-rating-row button small{color:var(--text-2);font:7px var(--font-ui);letter-spacing:0}
+.revision-secondary-list{padding-top:10px;border-top:1px solid var(--border)}
+.revision-secondary-list h3{display:flex;align-items:center;gap:7px;margin:0 0 3px;color:var(--text-1);font:8px var(--font-mono);letter-spacing:.6px}
+.revision-secondary-list h3 svg{color:var(--accent)}
+.revision-secondary-list article{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--border)}
+.revision-secondary-list article>div{display:grid;gap:3px;min-width:0}
+.revision-secondary-list article strong{color:var(--text-0);font-size:9px}
+.revision-secondary-list button{display:inline-flex;align-items:center;gap:4px;padding:6px;border:1px solid var(--border);border-radius:5px;background:var(--surface-2);color:var(--text-1);font:7px var(--font-mono);cursor:pointer;white-space:nowrap}
+.revision-secondary-list button:hover:not(:disabled){border-color:var(--accent-dim);color:var(--accent-bright)}
+.revision-empty-state{margin:0;padding:12px;border:1px dashed var(--border);border-radius:6px;color:var(--text-2);font-size:9px;line-height:1.6}
+@media(max-width:700px){.revision-add-row{grid-template-columns:1fr}.revision-queue-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.revision-card{grid-template-columns:1fr}.revision-card>a{justify-self:start}.revision-rating-row{grid-template-columns:repeat(2,minmax(0,1fr))}.revision-secondary-list article{grid-template-columns:minmax(0,1fr) auto}.revision-secondary-list article>div{grid-column:1/-1}}
