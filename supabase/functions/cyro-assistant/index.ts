@@ -136,6 +136,7 @@ Deno.serve(async (request: Request) => {
     { data: skillCheckRows },
     { data: challengeAttemptRows },
     { data: guidedLabRows },
+    { data: learnerWorkspaceRows, error: learnerWorkspaceError },
   ] = await Promise.all([
     authClient.from("cyro_learning_preferences").select("teaching_level, preferred_language").eq("user_id", user.id).maybeSingle(),
     authClient.rpc("get_my_onboarding_state"),
@@ -143,6 +144,7 @@ Deno.serve(async (request: Request) => {
     authClient.from("cyro_skill_check_attempts").select("category, is_correct, attempted_at").eq("user_id", user.id).order("attempted_at", { ascending: false }).limit(18),
     authClient.from("challenge_attempts").select("is_correct, submitted_at").eq("user_id", user.id).order("submitted_at", { ascending: false }).limit(50),
     authClient.from("cyro_learning_activity").select("activity_id, completed_at").eq("user_id", user.id).order("completed_at", { ascending: false }).limit(20),
+    authClient.rpc("get_my_learner_workspace", { p_workspace_key: null }),
   ]);
   const preferredPath = (onboardingState as { preferred_path?: unknown } | null)?.preferred_path;
   const guardianTeachingContext = preferredPath === "sentinel"
@@ -229,6 +231,31 @@ Deno.serve(async (request: Request) => {
     .filter((item) => typeof item.activity_id === "string")
     .map((item) => item.activity_id)
     .slice(0, 20);
+  const learnerWorkspaceAvailable = !learnerWorkspaceError && Array.isArray(learnerWorkspaceRows);
+  const workspacePayload = (workspaceKey: string): unknown[] => {
+    if (!learnerWorkspaceAvailable) return [];
+    const row = (learnerWorkspaceRows as Array<Record<string, unknown>>)
+      .find((item) => item.workspace_key === workspaceKey);
+    return Array.isArray(row?.payload) ? row.payload : [];
+  };
+  const storyDecisionRecords = workspacePayload("story_decisions");
+  const investigationReviewRecords = workspacePayload("investigation_reviews");
+  const teamOperationRecords = workspacePayload("team_operations");
+  const finalCampaignRecords = workspacePayload("final_campaign");
+  const personalPracticeRecords = {
+    storyDecisionsRecorded: learnerWorkspaceAvailable ? storyDecisionRecords.length : null,
+    evidenceItemsMarkedReviewed: learnerWorkspaceAvailable
+      ? investigationReviewRecords.filter((item) => Boolean(item && typeof item === "object" && (item as Record<string, unknown>).reviewed === true)).length
+      : null,
+    teamTabletopTasksRecorded: learnerWorkspaceAvailable ? teamOperationRecords.length : null,
+    teamTabletopCorrectResponses: learnerWorkspaceAvailable
+      ? teamOperationRecords.filter((item) => Boolean(item && typeof item === "object" && (item as Record<string, unknown>).correct === true)).length
+      : null,
+    capstoneStagesRecorded: learnerWorkspaceAvailable ? finalCampaignRecords.length : null,
+    capstoneCorrectResponses: learnerWorkspaceAvailable
+      ? finalCampaignRecords.filter((item) => Boolean(item && typeof item === "object" && (item as Record<string, unknown>).correct === true)).length
+      : null,
+  };
   const adaptiveLearningContext = {
     learnerSelectedPlan: adaptivePlan,
     recentSkillCheckSignals,
@@ -239,7 +266,8 @@ Deno.serve(async (request: Request) => {
       note: "Up to 50 most recent recorded challenge submissions; attempts indicate activity, not skill or competence.",
     },
     completedGuidedPracticeActivities: guidedPracticeActivities,
-    practiceRoomProgressNote: "Other practice-room completion may be browser-local and is not available in this server snapshot.",
+    personalPracticeRecords,
+    practiceRoomProgressNote: "Other practice-room completion may be browser-local and is not available in this server snapshot. Story decisions, evidence review, tabletop and capstone records describe training activity, not mastery or CTF scoring.",
   };
 
   const endpoint = Deno.env.get("CYRO_OLLAMA_URL");
