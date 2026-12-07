@@ -90,6 +90,34 @@ async function api(path, options = {}) {
 const challenges = requireArray(source.challenges, "challenges");
 const operations = requireArray(source.operationsMissions, "operationsMissions");
 const labs = requireArray(source.labTasks, "labTasks");
+const campaignSteps = requireArray(source.campaignSteps, "campaignSteps");
+
+// Keep this allow-list aligned with the public campaign catalogue. It contains
+// every available choice ID, never the correct choice for any chapter.
+const campaignChoiceIds = {
+  "signal-01-triage": ["signal-01-a", "signal-01-b", "signal-01-c"],
+  "signal-02-correlate": ["signal-02-a", "signal-02-b", "signal-02-c"],
+  "signal-03-contain": ["signal-03-a", "signal-03-b", "signal-03-c"],
+  "glass-01-scope": ["glass-01-a", "glass-01-b", "glass-01-c"],
+  "glass-02-authorisation": ["glass-02-a", "glass-02-b", "glass-02-c"],
+  "glass-03-report": ["glass-03-a", "glass-03-b", "glass-03-c"],
+  "cloudfall-01-access": ["cloudfall-01-a", "cloudfall-01-b", "cloudfall-01-c"],
+  "cloudfall-02-audit": ["cloudfall-02-a", "cloudfall-02-b", "cloudfall-02-c"],
+  "cloudfall-03-response": ["cloudfall-03-a", "cloudfall-03-b", "cloudfall-03-c"],
+};
+
+assertExactIds(
+  Object.keys(campaignChoiceIds),
+  campaignSteps.map((entry) => requireText(entry?.stepId, "campaign step id", 120)),
+  "Campaign answer content",
+);
+for (const entry of campaignSteps) {
+  const stepId = requireText(entry?.stepId, "campaign step id", 120);
+  const choiceId = requireText(entry?.correctChoiceId, "correct campaign choice for " + stepId, 72);
+  if (!campaignChoiceIds[stepId]?.includes(choiceId)) {
+    throw new Error("The configured campaign choice is not available for step " + stepId + ".");
+  }
+}
 
 const [publishedChallenges, activeMissions, activeLabs] = await Promise.all([
   api("challenges?select=id,slug&status=eq.published"),
@@ -176,7 +204,17 @@ for (const entry of labs) {
   });
 }
 
+for (const entry of campaignSteps) {
+  const stepId = requireText(entry.stepId, "campaign step id", 120);
+  const choiceId = requireText(entry.correctChoiceId, "correct campaign choice for " + stepId, 72);
+  await api("rpc/set_private_campaign_step_answer", {
+    method: "POST",
+    body: { p_step_id: stepId, p_choice_id: choiceId },
+  });
+}
+
 console.log(
   "Private content loaded successfully: " + challenges.length + " CTF challenges, " +
-  operations.length + " Operations missions and " + labs.length + " browser-lab tasks.",
+  operations.length + " Operations missions, " + labs.length + " browser-lab tasks and " +
+  campaignSteps.length + " campaign steps.",
 );

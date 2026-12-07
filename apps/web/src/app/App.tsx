@@ -39,6 +39,7 @@ const GrcRiskManagementPage=lazy(()=>import("../features/labs/GrcRiskManagementP
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
+const CampaignHubPage=lazy(()=>import("../features/campaigns/CampaignHubPage"));
 const PurpleTeamOperationsPage=lazy(()=>import("../features/labs/PurpleTeamOperationsPage"));
 const ThreatHuntingEngineeringPage=lazy(()=>import("../features/labs/ThreatHuntingEngineeringPage"));
 const MalwareAnalysisPage=lazy(()=>import("../features/labs/MalwareAnalysisPage"));
@@ -140,6 +141,7 @@ export default function App(){
   <Route path="labs/grc-risk-management" element={<GrcRiskManagementPage/>}/>
   <Route path="labs/missions" element={<InteractiveMissionPage/>}/>
   <Route path="labs/professional-missions" element={<ProfessionalMissionEnginePage/>}/>
+  <Route path="campaigns" element={<CampaignHubPage/>}/>
   <Route path="labs/purple-team" element={<PurpleTeamOperationsPage/>}/>
   <Route path="labs/threat-hunting" element={<ThreatHuntingEngineeringPage/>}/>
   <Route path="labs/malware-analysis" element={<MalwareAnalysisPage/>}/>
