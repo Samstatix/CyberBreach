@@ -1,0 +1,66 @@
+import type { GuardianPerspectiveScenario } from "./guardianPerspectiveLab";
+
+const postureLabels = {
+  proportionate: "Proportionate with current evidence",
+  premature: "Potentially premature or too broad",
+  insufficient: "Insufficiently protective",
+} as const;
+
+const classificationLabels = {
+  observed: "Observed fact",
+  inference: "Inference",
+  "not-established": "Not established",
+} as const;
+
+export function buildGuardianScenarioDebrief(scenario: GuardianPerspectiveScenario): string {
+  const perspectiveSections = [
+    { name: "AEGIS / SENTINEL", perspective: scenario.perspectives.sentinel },
+    { name: "VEX / PHANTOM", perspective: scenario.perspectives.phantom },
+    { name: "NULL / ROGUE", perspective: scenario.perspectives.rogue },
+  ].map(({ name, perspective }) => [
+    "### " + name,
+    "- Focus: " + perspective.focus,
+    "- First question: " + perspective.firstQuestion,
+    "- Safe next step: " + perspective.safeNextStep,
+    "- Possible blind spot: " + perspective.blindSpot,
+  ].join("\n"));
+
+  return [
+    "# CyberBreach Scenario Debrief",
+    "",
+    "> Hypothetical learning exercise. This is not a report of a real incident or an instruction to act on a live system.",
+    "",
+    "## Scenario",
+    "**" + scenario.title + "**",
+    scenario.summary,
+    "",
+    "## Known facts",
+    ...scenario.knownFacts.map((fact) => "- " + fact),
+    "",
+    "## Not established",
+    ...scenario.notEstablished.map((fact) => "- " + fact),
+    "",
+    "## Guardian perspectives",
+    ...perspectiveSections.flatMap((section) => [section, ""]),
+    "## Evidence classification",
+    ...scenario.evidenceStatements.map((item) =>
+      "- **" + classificationLabels[item.classification] + ":** " + item.statement + "\n  - " + item.explanation
+    ),
+    "",
+    "## Response trade-offs",
+    ...scenario.responseOptions.map((option) =>
+      "- **" + option.label + " — " + postureLabels[option.posture] + "**\n  - Action: " + option.action +
+      "\n  - Rationale: " + option.rationale +
+      "\n  - Reassess when: " + option.reassessWhen
+    ),
+    "",
+    "## Balanced next steps",
+    ...scenario.synthesis.map((step, index) => (index + 1) + ". " + step),
+    "",
+    "## Reflection",
+    scenario.reflectionPrompt,
+    "",
+    "---",
+    "Generated locally by the CyberBreach learning workspace. No learner answers or personal notes are included.",
+  ].join("\n");
+}

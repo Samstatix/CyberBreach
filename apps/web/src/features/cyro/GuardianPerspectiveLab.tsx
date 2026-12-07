@@ -5,6 +5,7 @@ import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLo
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
 import ProportionateResponseSimulator from "./ProportionateResponseSimulator";
+import ScenarioDebriefExport from "./ScenarioDebriefExport";
 
 type LensSelection = "compare" | CyberBreachFactionId;
 
@@ -85,6 +86,7 @@ export default function GuardianPerspectiveLab() {
       </div>
       <EvidenceClassificationExercise scenario={scenario}/>
       <ProportionateResponseSimulator scenario={scenario}/>
+      <ScenarioDebriefExport scenario={scenario}/>
     </section>
   );
 }
