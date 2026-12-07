@@ -528,3 +528,8 @@ The Guardian Perspective Lab now includes an unscored evidence exercise. Learner
 ## Phase 131 — Proportionate Response Simulator
 
 Learners can examine three possible responses to each fictional security scenario: proportionate, premature/overbroad, or insufficiently protective. Each choice explains its trade-offs and the evidence that could change the assessment. The exercise is unscored and stores no answers. See [Phase 131 documentation](docs/phase-131-proportionate-response-simulator.md).
+
+
+## Phase 132 — Scenario Debrief Export
+
+Learners can preview and copy a structured Markdown debrief for the selected hypothetical scenario. The report includes facts, unknowns, Guardian perspectives, evidence classifications, response trade-offs and a balanced sequence. It is generated locally and excludes learner answers or personal notes. See [Phase 132 documentation](docs/phase-132-scenario-debrief-export.md).
