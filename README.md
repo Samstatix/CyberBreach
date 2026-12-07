@@ -533,3 +533,8 @@ Learners can examine three possible responses to each fictional security scenari
 ## Phase 132 — Scenario Debrief Export
 
 Learners can preview and copy a structured Markdown debrief for the selected hypothetical scenario. The report includes facts, unknowns, Guardian perspectives, evidence classifications, response trade-offs and a balanced sequence. It is generated locally and excludes learner answers or personal notes. See [Phase 132 documentation](docs/phase-132-scenario-debrief-export.md).
+
+
+## Phase 133 — Branching Scenario Outcomes
+
+Each response option in the Guardian scenario lab now reveals a fictional next beat, new evidence and a follow-up question. Branches show trade-offs without predicting real incidents, assigning scores or changing learner identity. See [Phase 133 documentation](docs/phase-133-branching-scenario-outcomes.md).
