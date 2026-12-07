@@ -1,4 +1,4 @@
-import { findStoryChoice, findStoryDecision } from "./storyDecisions";
+import { findStoryChoice, findStoryDecisionById } from "./storyDecisions";
 import type { StoryReflectionRecord } from "./storyDecisionService";
 
 export type StoryConsequence = {
@@ -47,7 +47,7 @@ const personalEchoes: Record<string, string> = {
 
 export function getStoryConsequenceSummary(records: StoryReflectionRecord[]): StoryConsequenceSummary {
   const mapped = records.flatMap((record): StoryConsequence[] => {
-    const decision = findStoryDecision(record.campaignId);
+    const decision = findStoryDecisionById(record.decisionId);
     const choice = findStoryChoice(record.decisionId, record.selectedChoiceId);
     if (!decision || decision.id !== record.decisionId || !choice) return [];
     return [{
