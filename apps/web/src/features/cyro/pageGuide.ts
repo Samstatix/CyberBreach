@@ -273,6 +273,7 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
         action("Explain the archive", "Explain the unlocked CyberBreach story fragments. Separate established shared events from Sentinel, Phantom and Rogue interpretations. Do not invent activities or claim that any faction caused The Breach."),
         action("What can I unlock next?", "Using the authenticated learner progress snapshot, explain which story-fragment requirements are met and what remains. Guided practice-room completions may be browser-local and absent from the server snapshot; ask the learner about them rather than assuming zero. Suggest one safe learning activity that could help meet the next requirement.", "next-step"),
         action("Compare the three perspectives", "Compare how AEGIS, VEX and NULL might interpret the current CyberBreach story without declaring one faction correct or guilty."),
+        action("Help me think through a decision", "Help the learner compare the options in the current Chronicle decision. Explain trade-offs and uncertainty without choosing on their behalf, revealing future story content or claiming the choice changes shared canon. Remind them that decisions are currently saved only in this browser."),
       ],
     };
   }
