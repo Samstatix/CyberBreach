@@ -64,6 +64,12 @@ export const investigationHypotheses: InvestigationHypothesis[] = [
   },
 ];
 
+export type InvestigationReviewRecord = {
+  evidenceId: string;
+  reviewed: boolean;
+  updatedAt: string;
+};
+
 export const INVESTIGATION_REVIEW_STORAGE_KEY = "cyberbreach.investigation.reviewed.v1";
 
 export function getInvestigationReviewStorageKey(userId?: string | null): string {
@@ -75,9 +81,40 @@ export function getInvestigationReviewStorageKey(userId?: string | null): string
 
 const evidenceIds = new Set(investigationEvidence.map((item) => item.id));
 
-export function validateReviewedEvidence(value: unknown): string[] {
+export function validateReviewedEvidence(value: unknown): InvestigationReviewRecord[] {
   if (!Array.isArray(value)) return [];
-  return [...new Set(value.filter((id): id is string => typeof id === "string" && evidenceIds.has(id)))];
+  const latest = new Map<string, InvestigationReviewRecord>();
+
+  for (const item of value) {
+    let evidenceId: string;
+    let reviewed: boolean;
+    let updatedAt: string;
+
+    if (typeof item === "string") {
+      // Migrate the Phase 120–121 string-array format without losing review marks.
+      evidenceId = item;
+      reviewed = true;
+      updatedAt = new Date(0).toISOString();
+    } else if (item && typeof item === "object") {
+      const record = item as Record<string, unknown>;
+      evidenceId = typeof record.evidenceId === "string" ? record.evidenceId : "";
+      reviewed = typeof record.reviewed === "boolean" ? record.reviewed : false;
+      updatedAt = typeof record.updatedAt === "string" && Number.isFinite(Date.parse(record.updatedAt))
+        ? record.updatedAt
+        : new Date(0).toISOString();
+    } else {
+      continue;
+    }
+
+    if (!evidenceIds.has(evidenceId)) continue;
+    const next = { evidenceId, reviewed, updatedAt };
+    const existing = latest.get(evidenceId);
+    if (!existing || Date.parse(next.updatedAt) >= Date.parse(existing.updatedAt)) {
+      latest.set(evidenceId, next);
+    }
+  }
+
+  return investigationEvidence.flatMap((item) => latest.has(item.id) ? [latest.get(item.id)!] : []);
 }
 
 export function getHypothesisEvidence(hypothesisId: string) {
