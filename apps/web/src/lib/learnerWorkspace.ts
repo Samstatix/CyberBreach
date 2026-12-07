@@ -186,6 +186,7 @@ export function useLearnerWorkspace<T>({
         latestRef.current = next;
         if (active) setJournal(next);
       } catch (error) {
+        if (!active) return;
         const current = latestRef.current.scope === scope
           ? latestRef.current
           : initialState;
