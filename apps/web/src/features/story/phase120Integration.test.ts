@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { getCampaignMissions } from "./campaignMissions";
 import { getLivingStory } from "./livingStory";
-import { getStoryDecisionSummary, saveStoryDecision } from "./storyDecisions";
-import { investigationEvidence, investigationHypotheses, validateReviewedEvidence } from "./investigationEvidence";
-import { getTeamMissionSummary, recordTeamTask } from "./teamOperations";
-import { finalCampaignStages, getCapstoneSummary, saveCapstoneAnswer } from "./finalCampaign";
+import { getStoryDecisionStorageKey, getStoryDecisionSummary, saveStoryDecision } from "./storyDecisions";
+import { getInvestigationReviewStorageKey, investigationEvidence, investigationHypotheses, validateReviewedEvidence } from "./investigationEvidence";
+import { getTeamMissionSummary, getTeamOperationsStorageKey, recordTeamTask } from "./teamOperations";
+import { finalCampaignStages, getCapstoneSummary, getFinalCampaignStorageKey, saveCapstoneAnswer } from "./finalCampaign";
 import { getSkillPortfolio } from "../progression/portfolioModel";
 import type { PlayerProgress } from "../progression/progressionService";
 
@@ -26,6 +26,32 @@ const empty = {
 >;
 
 describe("Phase 120 cross-feature integration", () => {
+  it("isolates every browser-local learner journal by account", () => {
+    const firstAccount = [
+      getStoryDecisionStorageKey("user-one"),
+      getInvestigationReviewStorageKey("user-one"),
+      getTeamOperationsStorageKey("user-one"),
+      getFinalCampaignStorageKey("user-one"),
+    ];
+    const secondAccount = [
+      getStoryDecisionStorageKey("user-two"),
+      getInvestigationReviewStorageKey("user-two"),
+      getTeamOperationsStorageKey("user-two"),
+      getFinalCampaignStorageKey("user-two"),
+    ];
+    const guest = [
+      getStoryDecisionStorageKey(),
+      getInvestigationReviewStorageKey(),
+      getTeamOperationsStorageKey(),
+      getFinalCampaignStorageKey(),
+    ];
+
+    expect(firstAccount.every((key) => key.endsWith(":account:user-one"))).toBe(true);
+    expect(secondAccount.every((key) => key.endsWith(":account:user-two"))).toBe(true);
+    expect(guest.every((key) => key.endsWith(":guest"))).toBe(true);
+    expect(new Set([...firstAccount, ...secondAccount, ...guest]).size).toBe(12);
+  });
+
   it("exposes all learner experiences without requiring a shared backend record", () => {
     expect(getLivingStory(empty).chapters.length).toBeGreaterThan(0);
     expect(getCampaignMissions(empty)).toHaveLength(5);
