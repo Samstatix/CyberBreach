@@ -279,7 +279,7 @@ export default function AdaptiveLearningPage() {
             return <article key={question.id}><span className={correct ? "correct" : "review"}>{correct ? <CheckCircle2 size={14}/> : <BrainCircuit size={14}/>} {correct ? "CORRECT" : "REVISIT"}</span><strong>{question.label}</strong><p>{question.explanation}</p></article>;
           })}</div>
           <section className="adaptive-recommendations"><div><span className="eyebrow">CYRO'S NEXT STEPS</span><h2>Suggested revision</h2></div>
-            {suggestions.length ? suggestions.map((item) => <article key={item.category}><div><strong>{item.courseTitle}</strong><p>{item.reason}</p></div><Link to={"/academy/lessons/" + item.lessonId}>OPEN {item.lessonTitle} <ArrowUpRight size={12}/></Link>) : <p>No revision suggestions from this sample. Continue your chosen learning path or explore a more advanced topic when you are ready.</p>}
+            {suggestions.length ? suggestions.map((item) => <article key={item.category}><div><strong>{item.courseTitle}</strong><p>{item.reason}</p></div><Link to={"/academy/lessons/" + item.lessonId}>OPEN {item.lessonTitle} <ArrowUpRight size={12}/></Link></article>) : <p>No revision suggestions from this sample. Continue your chosen learning path or explore a more advanced topic when you are ready.</p>}
           </section>
           {checkMessage && <p className="adaptive-inline-message" role="status">{checkMessage}</p>}
           <button className="adaptive-submit" type="button" onClick={resetCheck}><RotateCcw size={14}/> TRY AGAIN</button>
