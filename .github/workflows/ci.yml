@@ -15,6 +15,7 @@ on:
       - phase-119-final-campaign
       - phase-120-integration-release-readiness
       - phase-121-account-scoped-workspace
+      - phase-122-persistent-learner-workspace
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
