@@ -65,3 +65,14 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Advance only after the revision interval update is confirmed.
 - Preserve learner control over Again / Hard / Good / Easy ratings and session exit.
 - Do not store selected answers or add XP, mastery scores or CTF points.
+
+
+## Phase 126 — Learner-controlled review rhythm
+
+- Let learners choose a daily target of 5, 10 or 15 due-card reviews.
+- Let learners select preferred weekdays with at least one day active.
+- Count today's completed review cards using the learner's local calendar day.
+- Use the remaining target to size active-recall sessions; retain a ten-card per-session maximum.
+- Keep rest days and daily targets advisory, with an explicit review-anyway override.
+- Do not send push notifications, move due dates, create XP or shame learners for taking breaks.
+- Persist account settings privately; keep guest settings in the current browser.
