@@ -97,6 +97,13 @@ describe("CYRO contextual page guides", () => {
     expect(getCyroPageGuide("/battles").label).toBe("BATTLE ARENA");
   });
 
+  it("recognises the final campaign and its evidence-led debrief guidance", () => {
+    const guide = getCyroPageGuide("/final-campaign");
+    expect(guide.label).toBe("THE BREACH / FINAL CAMPAIGN");
+    expect(guide.actions).toHaveLength(3);
+    expect(guide.detail).toContain("four-stage defensive capstone");
+  });
+
   it("recognises the single-player Team Operations tabletop", () => {
     const guide = getCyroPageGuide("/team-operations");
     expect(guide.label).toBe("TEAM OPERATIONS TABLETOP");
