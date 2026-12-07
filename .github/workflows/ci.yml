@@ -5,6 +5,16 @@ on:
   push:
     branches:
       - main
+      - phase-112-living-story-system
+      - phase-113-interactive-story-decisions
+      - phase-114-campaign-mission-system
+      - phase-115-investigation-evidence-board
+      - phase-116-guardian-skill-portfolio
+      - phase-117-adaptive-cyro
+      - phase-118-team-operations
+      - phase-119-final-campaign
+      - phase-120-integration-release-readiness
+      - phase-121-account-scoped-workspace
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -76,6 +86,7 @@ on:
       - phase-118-team-operations
       - phase-119-final-campaign
       - phase-120-integration-release-readiness
+      - phase-121-account-scoped-workspace
       - phase-56-advanced-threat-intelligence
       - phase-112-living-story-system
       - phase-113-interactive-story-decisions
