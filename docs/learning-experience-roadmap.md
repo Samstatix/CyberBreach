@@ -159,3 +159,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Identify independent corroboration checks.
 - Keep reported statements, direct observations, system records and analyst inferences distinct.
 - Avoid numeric confidence scores and keep read markers local to the page session.
+
+
+## Phase 137 — Evidence preservation planner
+
+- Provide scenario-specific evidence preservation planning steps and cautions.
+- Distinguish reading a checklist from actually collecting or preserving evidence.
+- Include integrity, access-control, minimisation and handoff considerations.
+- Keep checklist markers local and include the plan in the debrief export.
