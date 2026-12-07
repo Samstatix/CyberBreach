@@ -97,6 +97,13 @@ describe("CYRO contextual page guides", () => {
     expect(getCyroPageGuide("/battles").label).toBe("BATTLE ARENA");
   });
 
+  it("recognises the integrated Command Center and navigation guidance", () => {
+    const guide = getCyroPageGuide("/command-center");
+    expect(guide.label).toBe("CYBERBREACH COMMAND CENTER");
+    expect(guide.actions).toHaveLength(3);
+    expect(guide.detail).toContain("central map");
+  });
+
   it("recognises the final campaign and its evidence-led debrief guidance", () => {
     const guide = getCyroPageGuide("/final-campaign");
     expect(guide.label).toBe("THE BREACH / FINAL CAMPAIGN");
