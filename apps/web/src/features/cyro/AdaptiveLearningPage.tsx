@@ -143,6 +143,7 @@ export default function AdaptiveLearningPage() {
   const [revisionMessage, setRevisionMessage] = useState("");
   const [revisionMessageIsError, setRevisionMessageIsError] = useState(false);
   const [selectedRevisionLessonId, setSelectedRevisionLessonId] = useState("");
+  const [revisionClock, setRevisionClock] = useState(() => Date.now());
   const result = useMemo(() => submitted ? scoreDiagnostic(answers) : null, [answers, submitted]);
   const suggestions = useMemo(() => result ? buildRemediationSuggestions(result.byCategory) : [], [result]);
   const answeredCount = Object.keys(answers).filter((id) => diagnosticQuestions.some((question) => question.id === id)).length;
@@ -164,9 +165,14 @@ export default function AdaptiveLearningPage() {
     [completedLessonOptions, queuedRevisionIds],
   );
   const sortedRevisionCards = useMemo(() => sortRevisionCards(revisionCards), [revisionCards]);
-  const dueRevisionCards = sortedRevisionCards.filter((card) => card.status === "active" && Date.parse(card.dueAt) <= Date.now());
-  const upcomingRevisionCards = sortedRevisionCards.filter((card) => card.status === "active" && Date.parse(card.dueAt) > Date.now());
+  const dueRevisionCards = sortedRevisionCards.filter((card) => card.status === "active" && Date.parse(card.dueAt) <= revisionClock);
+  const upcomingRevisionCards = sortedRevisionCards.filter((card) => card.status === "active" && Date.parse(card.dueAt) > revisionClock);
   const pausedRevisionCards = sortedRevisionCards.filter((card) => card.status === "paused");
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setRevisionClock(Date.now()), 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     if (!availableRevisionLessons.some((lesson) => lesson.lessonId === selectedRevisionLessonId)) {
