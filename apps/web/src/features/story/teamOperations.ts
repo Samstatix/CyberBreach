@@ -57,6 +57,15 @@ export const teamTasks: TeamTask[] = [
 
 export type TeamTaskRecord = { taskId: string; selectedOption: string; correct: boolean };
 
+export const TEAM_OPERATIONS_STORAGE_KEY = "cyberbreach.team-operations.v1";
+
+export function getTeamOperationsStorageKey(userId?: string | null): string {
+  const accountId = typeof userId === "string" ? userId.trim() : "";
+  return accountId
+    ? `${TEAM_OPERATIONS_STORAGE_KEY}:account:${accountId}`
+    : `${TEAM_OPERATIONS_STORAGE_KEY}:guest`;
+}
+
 export function validateTeamTaskRecords(value: unknown): TeamTaskRecord[] {
   if (!Array.isArray(value)) return [];
   const latest = new Map<string, TeamTaskRecord>();
