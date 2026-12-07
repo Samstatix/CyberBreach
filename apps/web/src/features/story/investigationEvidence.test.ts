@@ -21,7 +21,9 @@ describe("synthetic investigation evidence board", () => {
   });
 
   it("validates reviewed evidence IDs and removes duplicates", () => {
-    expect(validateReviewedEvidence(["ev-auth-01", "ev-auth-01", "unknown", 3])).toEqual(["ev-auth-01"]);
+    expect(validateReviewedEvidence(["ev-auth-01", "ev-auth-01", "unknown", 3])).toEqual([
+      { evidenceId: "ev-auth-01", reviewed: true, updatedAt: "1970-01-01T00:00:00.000Z" },
+    ]);
     expect(validateReviewedEvidence("ev-auth-01")).toEqual([]);
   });
 
