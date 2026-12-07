@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { getHypothesisEvidence, investigationEvidence, investigationHypotheses, validateReviewedEvidence } from "./investigationEvidence";
+import {
+  getHypothesisEvidence,
+  getInvestigationReviewStorageKey,
+  INVESTIGATION_REVIEW_STORAGE_KEY,
+  investigationEvidence,
+  investigationHypotheses,
+  validateReviewedEvidence,
+} from "./investigationEvidence";
 
 describe("synthetic investigation evidence board", () => {
   it("contains uniquely identified evidence with explicit limitations", () => {
@@ -16,6 +23,17 @@ describe("synthetic investigation evidence board", () => {
   it("validates reviewed evidence IDs and removes duplicates", () => {
     expect(validateReviewedEvidence(["ev-auth-01", "ev-auth-01", "unknown", 3])).toEqual(["ev-auth-01"]);
     expect(validateReviewedEvidence("ev-auth-01")).toEqual([]);
+  });
+
+  it("keeps guest and signed-in review marks in separate browser storage scopes", () => {
+    const guestKey = getInvestigationReviewStorageKey();
+    const firstAccountKey = getInvestigationReviewStorageKey("user-one");
+    const secondAccountKey = getInvestigationReviewStorageKey("user-two");
+
+    expect(guestKey).toBe(`${INVESTIGATION_REVIEW_STORAGE_KEY}:guest`);
+    expect(firstAccountKey).toBe(`${INVESTIGATION_REVIEW_STORAGE_KEY}:account:user-one`);
+    expect(secondAccountKey).toBe(`${INVESTIGATION_REVIEW_STORAGE_KEY}:account:user-two`);
+    expect(new Set([guestKey, firstAccountKey, secondAccountKey]).size).toBe(3);
   });
 
   it("returns evidence links with their source record", () => {
