@@ -818,3 +818,21 @@
 .scenario-timeline-gaps>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.6px}
 .scenario-timeline-gaps ul{display:grid;gap:5px;margin:0;padding-left:17px;color:var(--text-1);font-size:8px;line-height:1.5}
 @media(max-width:560px){.scenario-timeline-event{grid-template-columns:48px minmax(0,1fr);gap:7px}.scenario-timeline-confidence{grid-column:2;justify-self:start}}
+
+/* Phase 135 — technical and leadership scenario briefing composer */
+.scenario-briefing-composer{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.scenario-briefing-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.scenario-briefing-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.scenario-briefing-heading button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:29px;padding:6px 9px;border:1px solid var(--accent-dim);border-radius:5px;background:rgba(54,185,237,.08);color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.4px;cursor:pointer}
+.scenario-briefing-heading button:hover{background:rgba(54,185,237,.14)}
+.scenario-briefing-heading button:focus-visible,.scenario-briefing-audience button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.scenario-briefing-composer>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.55}
+.scenario-briefing-audience{display:flex;flex-wrap:wrap;gap:6px}
+.scenario-briefing-audience button{min-height:28px;padding:6px 9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);color:var(--text-2);font:7px var(--font-mono);letter-spacing:.45px;cursor:pointer}
+.scenario-briefing-audience button.active{border-color:var(--accent-dim);background:rgba(54,185,237,.1);color:var(--accent-bright)}
+.scenario-briefing-status{padding:8px 9px;border:1px solid var(--border);border-radius:5px;color:var(--text-1);font-size:8px}
+.scenario-briefing-status.success{border-color:color-mix(in srgb,var(--success) 35%,var(--border));color:var(--success)}
+.scenario-briefing-preview{border:1px solid var(--border);border-radius:6px;background:var(--surface-1)}
+.scenario-briefing-preview summary{padding:9px 10px;color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.6px;cursor:pointer}
+.scenario-briefing-preview pre{max-height:380px;overflow:auto;margin:0;padding:11px;border-top:1px solid var(--border);color:var(--text-1);font:8px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.scenario-briefing-composer>small{color:var(--text-2);font-size:7px;line-height:1.5}
