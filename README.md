@@ -473,3 +473,10 @@ The Phase 112 Story Chronicle is extended with interactive personal narrative de
 The Story Chronicle, Investigation Board, Team Operations tabletop and Final Campaign now use an account-owned workspace store for signed-in learners. The new Supabase migration stores only validated personal journal records, with RLS, authenticated RPCs, optimistic revisions and cross-device conflict merging. Guest activity remains browser-local, capstone notes remain session-only, and these records do not affect XP or CTF scoring. See [Phase 122 documentation](docs/phase-122-persistent-learner-workspace.md).
 
 Apply `supabase/migrations/202612070001_phase122_persistent_learner_workspace.sql` and run `supabase/verification/039_persistent_learner_workspace.sql` before expecting the new account sync to work in a deployed environment. The migration is authored in this branch and has not been applied to production.
+
+
+## Phase 123 — CYRO Intelligence & Adaptive Learning Engine
+
+CYRO now uses the learner's explicit study goal, starting experience and weekly time budget together with verified Academy progress, recent CTF submissions, guided practice activity, personal training journals and private category-level self-check signals. The `/learning-plan` page builds a progress-aware route from the existing Academy catalogue, offers optional refreshers after repeated relevant sample misses, and keeps the learner in control. See [Phase 123 documentation](docs/phase-123-cyro-intelligence-engine.md).
+
+Apply the Phase 122 migration first, then `supabase/migrations/202612070002_phase123_cyro_adaptive_learning_engine.sql`, and run `supabase/verification/040_cyro_adaptive_learning_engine.sql`. The Phase 123 migration is authored in this branch and has not been applied to production.
