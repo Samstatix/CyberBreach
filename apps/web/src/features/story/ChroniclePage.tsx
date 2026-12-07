@@ -6,9 +6,20 @@ import { usePlayerProgress } from "../progression/progressionService";
 import { supabase } from "../../lib/supabase";
 import type { CyberBreachFactionId } from "./cyberBreachLore";
 import { getLivingStory } from "./livingStory";
+import { getStoryDecisionSummary, getStoryDecisionStorageKey, parseStoryDecisionRecords, saveStoryDecision, storyDecisionCatalog, type StoryDecisionId, type StoryDecisionRecord } from "./storyDecisions";
 
 function isFactionPath(value: unknown): value is CyberBreachFactionId {
   return value === "sentinel" || value === "phantom" || value === "rogue";
+}
+
+function readStoryDecisionRecords(storageKey: string): StoryDecisionRecord[] {
+  try {
+    return typeof window === "undefined"
+      ? []
+      : parseStoryDecisionRecords(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
+  } catch {
+    return [];
+  }
 }
 
 export default function ChroniclePage() {
@@ -16,6 +27,14 @@ export default function ChroniclePage() {
   const { progress, loading: progressLoading } = usePlayerProgress(user?.id);
   const [preferredPath, setPreferredPath] = useState<CyberBreachFactionId | null>(null);
   const [pathLoading, setPathLoading] = useState(true);
+  const decisionStorageKey = getStoryDecisionStorageKey(user?.id);
+  const [decisionJournal, setDecisionJournal] = useState(() => ({
+    storageKey: decisionStorageKey,
+    records: readStoryDecisionRecords(decisionStorageKey),
+  }));
+  const decisionRecords = decisionJournal.storageKey === decisionStorageKey
+    ? decisionJournal.records
+    : [];
 
   useEffect(() => {
     let active = true;
@@ -48,6 +67,45 @@ export default function ChroniclePage() {
     return () => { active = false; };
   }, [authLoading, user?.id]);
 
+  useEffect(() => {
+    setDecisionJournal({
+      storageKey: decisionStorageKey,
+      records: readStoryDecisionRecords(decisionStorageKey),
+    });
+  }, [decisionStorageKey]);
+
+  useEffect(() => {
+    if (decisionJournal.storageKey !== decisionStorageKey) return;
+    try {
+      window.localStorage.setItem(decisionStorageKey, JSON.stringify(decisionJournal.records));
+    } catch {
+      // The Chronicle remains usable if browser storage is unavailable.
+    }
+  }, [decisionJournal, decisionStorageKey]);
+
+  useEffect(() => {
+    function restoreDecisions(event: StorageEvent) {
+      if (event.key !== decisionStorageKey) return;
+      setDecisionJournal({
+        storageKey: decisionStorageKey,
+        records: readStoryDecisionRecords(decisionStorageKey),
+      });
+    }
+    window.addEventListener("storage", restoreDecisions);
+    return () => window.removeEventListener("storage", restoreDecisions);
+  }, [decisionStorageKey]);
+
+  const chooseStoryDecision = (decisionId: StoryDecisionId, choiceId: StoryDecisionRecord["choiceId"]) => {
+    setDecisionJournal((current) => ({
+      storageKey: decisionStorageKey,
+      records: saveStoryDecision(
+        current.storageKey === decisionStorageKey ? current.records : [],
+        decisionId,
+        choiceId,
+      ),
+    }));
+  };
+  const decisionSummary = useMemo(() => getStoryDecisionSummary(decisionRecords), [decisionRecords]);
   const story = useMemo(() => getLivingStory(progress, preferredPath), [progress, preferredPath]);
   const recordStatus = progressLoading
     ? "SYNCING YOUR FIELD RECORD"
@@ -151,6 +209,48 @@ export default function ChroniclePage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="chronicle-decisions" aria-label="Interactive personal story decisions">
+        <div className="chronicle-section-heading">
+          <div><span className="eyebrow">YOUR INVESTIGATION / PERSONAL ROUTE</span><h2>Decisions that shape your story</h2></div>
+          <span className="chronicle-section-note">{decisionSummary.completed}/{decisionSummary.total} DECISIONS RECORDED</span>
+        </div>
+        <p className="chronicle-decision-intro">These choices shape your personal investigation notes and the perspective of your route. They do not rewrite shared history, change your learning access or award XP. You can reconsider a choice at any time.</p>
+        <div className="chronicle-decision-grid">
+          {storyDecisionCatalog.map((decision) => {
+            const chapter = story.chapters.find((item) => item.id === decision.chapterId);
+            const saved = decisionRecords.find((item) => item.decisionId === decision.id);
+            const selectedChoice = decision.choices.find((item) => item.id === saved?.choiceId);
+            return (
+              <article className={"chronicle-decision-card" + (chapter?.unlocked ? " is-available" : " is-sealed")} key={decision.id}>
+                <div className="chronicle-chapter-top"><span>PERSONAL DECISION / {decision.id.toUpperCase()}</span><span className="chronicle-chapter-status">{chapter?.unlocked ? selectedChoice ? "RECORDED" : "AVAILABLE" : "SEALED"}</span></div>
+                <h3>{decision.title}</h3>
+                <strong className="chronicle-decision-prompt">{decision.prompt}</strong>
+                <p>{decision.context}</p>
+                {chapter?.unlocked ? (
+                  <>
+                    <div className="chronicle-choice-list">
+                      {decision.choices.map((choice) => {
+                        const selected = selectedChoice?.id === choice.id;
+                        return (
+                          <button className={"chronicle-choice" + (selected ? " is-selected" : "")} type="button" key={choice.id} aria-pressed={selected} onClick={() => chooseStoryDecision(decision.id, choice.id)}>
+                            <span className="chronicle-choice-radio" aria-hidden="true">{selected ? "✓" : ""}</span>
+                            <span><strong>{choice.label}</strong><small>{choice.description}</small></span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {selectedChoice && <div className="chronicle-choice-consequence"><span>YOUR CURRENT ROUTE</span><p>{selectedChoice.consequence}</p><small>{selectedChoice.perspective}</small></div>}
+                  </>
+                ) : (
+                  <div className="chronicle-decision-locked"><LockKeyhole size={14}/> Unlock “{chapter?.title ?? "the related chapter"}” to make this decision.</div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+        <p className="chronicle-decision-storage">DECISION HISTORY IS SAVED LOCALLY IN THIS BROWSER, SEPARATELY FOR EACH ACCOUNT. IT DOES NOT SYNC ACROSS DEVICES.</p>
       </section>
 
       <section className="chronicle-principle">
