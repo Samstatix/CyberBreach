@@ -34,6 +34,7 @@ export type LearningCoverageMap = {
 export const learningCoverageTracks = [
   { id: "foundations", title: "Core foundations", description: "The shared building blocks behind every cybersecurity discipline.", courseIds: ["cybersecurity-fundamentals", "networking-essentials", "linux-foundations"] },
   { id: "web", title: "Web and application security", description: "Understand browser/server behaviour, application controls and responsible testing.", courseIds: ["web-security-foundations", "professional-bug-bounty"] },
+  { id: "assessment", title: "Assessment and security automation", description: "Plan authorised security assessments and use code to make repeatable security work more reliable.", courseIds: ["security-assessment-methodology", "python-for-security-automation"] },
   { id: "defense", title: "Defensive operations", description: "Monitor systems, investigate alerts and coordinate defensive improvement.", courseIds: ["soc-siem-operations", "purple-team-operations"] },
   { id: "investigation", title: "Investigation and forensics", description: "Work from evidence, timelines and careful digital investigation.", courseIds: ["digital-forensics-foundations", "osint-foundations", "malware-threat-intelligence"] },
   { id: "engineering", title: "Security engineering", description: "Build deeper foundations in cryptography and AI security.", courseIds: ["cryptography-foundations", "ai-security-foundations"] },
