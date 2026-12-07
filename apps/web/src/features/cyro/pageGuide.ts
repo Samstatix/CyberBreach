@@ -289,6 +289,18 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/final-campaign") {
+    return {
+      label: "THE BREACH / FINAL CAMPAIGN",
+      detail: "A fictional four-stage defensive capstone covering triage, evidence, containment and executive communication.",
+      actions: [
+        action("Explain the current stage", "Explain the current final-campaign stage in simple language, including its evidence, objective and decision trade-offs. Do not reveal future answers."),
+        action("Review my incident report", "Help the learner distinguish confirmed facts, assessment, uncertainty, impact and next steps in their generated training report. Never invent incident facts."),
+        action("Prepare for the executive debrief", "Explain how to communicate a concise defensive incident briefing to non-technical decision-makers, including scope, actions, limitations and accountable follow-up.", "next-step"),
+      ],
+    };
+  }
+
   if (path === "/team-operations") {
     return {
       label: "TEAM OPERATIONS TABLETOP",

@@ -82,6 +82,7 @@ const InvestigationBoardPage=lazy(()=>import("../features/story/InvestigationBoa
 const PortfolioPage=lazy(()=>import("../features/progression/PortfolioPage"));
 const AdaptiveLearningPage=lazy(()=>import("../features/cyro/AdaptiveLearningPage"));
 const TeamOperationsPage=lazy(()=>import("../features/story/TeamOperationsPage"));
+const FinalCampaignPage=lazy(()=>import("../features/story/FinalCampaignPage"));
 const BattleArenaPage=lazy(()=>import("../features/battles/BattleArenaPage"));
 const FactionCommandPage=lazy(()=>import("../features/factions/FactionCommandPage"));
 const FactionHQPage=lazy(()=>import("../features/factions/FactionHQPage"));
@@ -163,6 +164,7 @@ export default function App(){
   <Route path="portfolio" element={<PortfolioPage/>}/>
   <Route path="learning-plan" element={<AdaptiveLearningPage/>}/>
   <Route path="team-operations" element={<TeamOperationsPage/>}/>
+  <Route path="final-campaign" element={<FinalCampaignPage/>}/>
   <Route path="battles" element={<BattleArenaPage/>}/>
   <Route path="factions" element={<FactionCommandPage/>}/>
   <Route path="hq" element={<FactionHQPage/>}/>
