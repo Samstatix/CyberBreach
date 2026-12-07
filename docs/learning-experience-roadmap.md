@@ -111,3 +111,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Provide immediate explanations and allow answers to be changed or reset.
 - Keep practice unscored and local to the page session.
 - Do not create XP, achievements, profile records or leaderboard changes.
+
+
+## Phase 131 — Proportionate response simulator
+
+- Let learners examine response trade-offs against the current evidence.
+- Explain proportionate, premature and insufficient response postures.
+- State what new evidence would justify reassessing the decision.
+- Keep the exercise hypothetical, unscored and local to the page session.
