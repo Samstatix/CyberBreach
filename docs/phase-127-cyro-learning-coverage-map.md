@@ -6,15 +6,16 @@ Give learners a clear view of the whole Cyber Academy, not only the courses in t
 
 ## Coverage tracks
 
-The map groups every Academy course into seven primary tracks:
+The map groups every Academy course into eight primary tracks:
 
 1. Core foundations
 2. Web and application security
-3. Defensive operations
-4. Investigation and forensics
-5. Security engineering
-6. Reverse engineering and low-level security
-7. Applied capstone
+3. Assessment and security automation
+4. Defensive operations
+5. Investigation and forensics
+6. Security engineering
+7. Reverse engineering and low-level security
+8. Applied capstone
 
 Every current Academy course is assigned to exactly one primary track. The pure coverage engine reports any unmapped course IDs so future curriculum additions cannot silently disappear from the map.
 
