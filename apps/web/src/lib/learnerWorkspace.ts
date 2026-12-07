@@ -156,6 +156,7 @@ export function useLearnerWorkspace<T>({
           p_workspace_key: workspaceKey,
         });
         if (error) throw error;
+        if (!active) return;
         const rows = Array.isArray(data) ? data as unknown[] : [];
         const rawRow = rows.find((item) =>
           Boolean(item) && typeof item === "object" &&
