@@ -64,7 +64,7 @@ export function getTeamOperationsStorageKey(userId?: string | null): string {
     : `${TEAM_OPERATIONS_STORAGE_KEY}:guest`;
 }
 
-export type TeamTaskRecord = { taskId: string; selectedOption: string; correct: boolean };
+export type TeamTaskRecord = { taskId: string; selectedOption: string; correct: boolean; updatedAt?: string };
 
 export function validateTeamTaskRecords(value: unknown): TeamTaskRecord[] {
   if (!Array.isArray(value)) return [];
@@ -75,17 +75,25 @@ export function validateTeamTaskRecords(value: unknown): TeamTaskRecord[] {
     const task = teamTasks.find((candidate) => candidate.id === record.taskId);
     const option = task?.options.find((candidate) => candidate.id === record.selectedOption);
     if (!task || !option) continue;
-    latest.set(task.id, { taskId: task.id, selectedOption: option.id, correct: option.id === task.correctOption });
+    const updatedAt = typeof record.updatedAt === "string" && Number.isFinite(Date.parse(record.updatedAt))
+      ? record.updatedAt
+      : undefined;
+    latest.set(task.id, {
+      taskId: task.id,
+      selectedOption: option.id,
+      correct: option.id === task.correctOption,
+      ...(updatedAt ? { updatedAt } : {}),
+    });
   }
   return teamTasks.flatMap((task) => latest.has(task.id) ? [latest.get(task.id)!] : []);
 }
 
-export function recordTeamTask(records: TeamTaskRecord[], taskId: string, optionId: string): TeamTaskRecord[] {
+export function recordTeamTask(records: TeamTaskRecord[], taskId: string, optionId: string, updatedAt = new Date().toISOString()): TeamTaskRecord[] {
   const task = teamTasks.find((item) => item.id === taskId);
   const option = task?.options.find((item) => item.id === optionId);
   if (!task || !option) return records;
   return validateTeamTaskRecords([...records.filter((item) => item.taskId !== taskId), {
-    taskId, selectedOption: optionId, correct: option.id === task.correctOption,
+    taskId, selectedOption: optionId, correct: option.id === task.correctOption, updatedAt,
   }]);
 }
 
