@@ -138,9 +138,9 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
                 "id": "auth-event-5",
                 "sequence": 5,
                 "timeLabel": "09:45",
-                "event": "The initial review finds no confirmed successful account takeover.",
-                "source": "Session review at this point",
-                "confidence": "observed"
+                "event": "The release owner confirms the configuration change was part of the planned deployment.",
+                "source": "Release owner statement",
+                "confidence": "reported"
           }
     ],
     timelineGaps: [
