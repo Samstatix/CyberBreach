@@ -135,3 +135,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Show new evidence and a follow-up question.
 - Explain proportionate, premature and insufficient response consequences without moralising.
 - Keep branches explicitly hypothetical and unscored.
+
+
+## Phase 134 — Evidence timeline and gap analysis
+
+- Show a chronological record sequence for each fictional scenario.
+- Label each entry as observed, reported or inferred and show its source.
+- Let learners filter by provenance.
+- Highlight unresolved investigation gaps and include them in the debrief export.
