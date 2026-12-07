@@ -29,6 +29,54 @@ begin
 end;
 $$;
 
+do $
+declare
+  v_payload jsonb;
+  v_rejected boolean := false;
+begin
+  v_payload := public.validate_learner_workspace_payload(
+    'team_operations',
+    '[{"taskId":"set-response-priority","selectedOption":"scope-first"}]'::jsonb
+  );
+  if v_payload -> 0 ->> 'correct' <> 'true' then
+    raise exception 'Team task correctness must be derived by the database';
+  end if;
+
+  v_payload := public.validate_learner_workspace_payload(
+    'investigation_reviews',
+    '["ev-auth-01"]'::jsonb
+  );
+  if v_payload -> 0 ->> 'reviewed' <> 'true' then
+    raise exception 'Legacy evidence review records must migrate as reviewed';
+  end if;
+
+  begin
+    perform public.validate_learner_workspace_payload(
+      'final_campaign',
+      '[{"stageId":"preserve-and-correlate","selectedOption":"preserve-correlate"}]'::jsonb
+    );
+  exception when sqlstate '22023' then
+    v_rejected := true;
+  end;
+  if not v_rejected then
+    raise exception 'Capstone must reject a skipped stage';
+  end if;
+
+  v_rejected := false;
+  begin
+    perform public.validate_learner_workspace_payload(
+      'story_decisions',
+      '[{"decisionId":"signal-response","choiceId":"made-up","decidedAt":"2026-12-07T10:00:00Z"}]'::jsonb
+    );
+  exception when sqlstate '22023' then
+    v_rejected := true;
+  end;
+  if not v_rejected then
+    raise exception 'Story workspace must reject unknown choices';
+  end if;
+end;
+$;
+
 select
   polname,
   polcmd,
