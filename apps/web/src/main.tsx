@@ -12,6 +12,7 @@ import "./styles/progression.css";
 import "./styles/public.css";
 import "./styles/onboarding.css";
 import "./styles/motion.css";
+import "./styles/story.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
  <StrictMode><CyberBreachModule basename="/"/></StrictMode>
