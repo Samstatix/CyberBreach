@@ -77,6 +77,7 @@ const CommunityEventsPage=lazy(()=>import("../features/community/CommunityEvents
 const ResearchPage=lazy(()=>import("../features/research/ResearchPage"));
 const ProgressionPage=lazy(()=>import("../features/progression/ProgressionPage"));
 const ChroniclePage=lazy(()=>import("../features/story/ChroniclePage"));
+const EvidenceBoardPage=lazy(()=>import("../features/story/EvidenceBoardPage"));
 const CampaignHubPage=lazy(()=>import("../features/campaigns/CampaignHubPage"));
 const BattleArenaPage=lazy(()=>import("../features/battles/BattleArenaPage"));
 const FactionCommandPage=lazy(()=>import("../features/factions/FactionCommandPage"));
@@ -154,6 +155,7 @@ export default function App(){
   <Route path="labs/workbench" element={<LabWorkbenchPage/>}/>
   <Route path="progression" element={<ProgressionPage/>}/>
   <Route path="chronicle" element={<ChroniclePage/>}/>
+  <Route path="evidence" element={<EvidenceBoardPage/>}/>
   <Route path="campaigns" element={<CampaignHubPage/>}/>
   <Route path="battles" element={<BattleArenaPage/>}/>
   <Route path="factions" element={<FactionCommandPage/>}/>
