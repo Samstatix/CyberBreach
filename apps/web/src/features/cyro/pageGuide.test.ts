@@ -86,6 +86,26 @@ describe("CYRO contextual page guides", () => {
     expect(rogueOnCtf.guardianContext?.name).toBe("NULL");
   });
 
+  it("allows a temporary Guardian lens to override the saved path without changing it", () => {
+    const guide = getCyroPageGuide("/ctf", "?mentor=rogue", "sentinel");
+    expect(guide.guardianContext).toMatchObject({
+      path: "rogue",
+      name: "NULL",
+      isTemporary: true,
+    });
+    expect(guide.actions.some((item) => item.prompt.includes("temporary teaching lens"))).toBe(true);
+  });
+
+  it("treats the saved Guardian as the saved path when the same lens is selected", () => {
+    const guide = getCyroPageGuide("/ctf", "?mentor=sentinel", "sentinel");
+    expect(guide.guardianContext).toMatchObject({ path: "sentinel", name: "AEGIS", isTemporary: false });
+  });
+
+  it("ignores invalid temporary Guardian identifiers and keeps the saved path", () => {
+    const guide = getCyroPageGuide("/ctf", "?mentor=admin", "phantom");
+    expect(guide.guardianContext).toMatchObject({ path: "phantom", name: "VEX", isTemporary: false });
+  });
+
   it("does not infer a Guardian from seasonal membership when no personal path is supplied", () => {
     const guide = getCyroPageGuide("/factions");
     expect(guide.guardianContext).toBeUndefined();

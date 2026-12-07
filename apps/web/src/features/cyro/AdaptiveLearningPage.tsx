@@ -8,6 +8,9 @@ import { diagnosticQuestions, scoreDiagnostic } from "./diagnosticAssessment";
 import { buildRemediationSuggestions } from "./remediationPlanner";
 import { buildAdaptiveStudyPlan, type CyroSkillCheckSignal } from "./adaptiveLearningEngine";
 import LearningCoverageSection from "./LearningCoverageSection";
+import GuardianMentorSection from "./GuardianMentorSection";
+import { loadMyGuardianLearningPath } from "./guardianPathService";
+import type { CyberBreachFactionId } from "../story/cyberBreachLore";
 import { buildRevisionSession, evaluateRevisionAnswer, type RevisionSessionItem, type RevisionAnswerResult } from "./revisionSessionEngine";
 import {
   countReviewsToday,
@@ -184,6 +187,7 @@ export default function AdaptiveLearningPage() {
   const [savingRhythm, setSavingRhythm] = useState(false);
   const [rhythmMessage, setRhythmMessage] = useState("");
   const [rhythmMessageIsError, setRhythmMessageIsError] = useState(false);
+  const [preferredGuardianPath, setPreferredGuardianPath] = useState<CyberBreachFactionId | null>(null);
   const result = useMemo(() => submitted ? scoreDiagnostic(answers) : null, [answers, submitted]);
   const suggestions = useMemo(() => result ? buildRemediationSuggestions(result.byCategory) : [], [result]);
   const answeredCount = Object.keys(answers).filter((id) => diagnosticQuestions.some((question) => question.id === id)).length;
@@ -303,6 +307,19 @@ export default function AdaptiveLearningPage() {
         if (active) setRevisionLoading(false);
       });
 
+    return () => { active = false; };
+  }, [authLoading, user?.id]);
+
+  useEffect(() => {
+    let active = true;
+    if (authLoading) return;
+    setPreferredGuardianPath(null);
+    if (!user) {
+      return () => { active = false; };
+    }
+    void loadMyGuardianLearningPath()
+      .then((path) => { if (active) setPreferredGuardianPath(path); })
+      .catch(() => { if (active) setPreferredGuardianPath(null); });
     return () => { active = false; };
   }, [authLoading, user?.id]);
 
@@ -663,6 +680,7 @@ export default function AdaptiveLearningPage() {
       </section>
 
       <LearningCoverageSection completedLessonIds={progress.completedLessonIds}/>
+      <GuardianMentorSection preferredPath={preferredGuardianPath}/>
 
       <section className="revision-scheduler-panel" id="revision-scheduler" aria-labelledby="revision-scheduler-title">
         <div className="adaptive-panel-heading">
