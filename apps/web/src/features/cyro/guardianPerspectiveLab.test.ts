@@ -70,6 +70,20 @@ describe("CYRO Guardian Perspective Lab", () => {
     }
   });
 
+  it("provides a source-labelled chronological timeline and investigation gaps", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      expect(scenario.timelineEvents).toHaveLength(4);
+      expect(scenario.timelineEvents.map((event) => event.sequence)).toEqual([1, 2, 3, 4]);
+      for (const event of scenario.timelineEvents) {
+        expect(event.timeLabel).toMatch(/^\\d{2}:\\d{2}$/);
+        expect(event.event.length).toBeGreaterThan(15);
+        expect(event.source.length).toBeGreaterThan(3);
+        expect(["observed", "reported", "inferred"]).toContain(event.confidence);
+      }
+      expect(scenario.timelineGaps.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("offers a balanced synthesis without scores or identity changes", () => {
     for (const scenario of guardianPerspectiveScenarios) {
       expect(scenario.synthesis.length).toBeGreaterThanOrEqual(3);
