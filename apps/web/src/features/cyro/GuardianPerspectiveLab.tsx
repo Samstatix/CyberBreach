@@ -6,6 +6,7 @@ import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from ".
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
 import ProportionateResponseSimulator from "./ProportionateResponseSimulator";
 import ScenarioDebriefExport from "./ScenarioDebriefExport";
+import ScenarioEvidenceTimeline from "./ScenarioEvidenceTimeline";
 
 type LensSelection = "compare" | CyberBreachFactionId;
 
@@ -50,6 +51,8 @@ export default function GuardianPerspectiveLab() {
           <div><span><CircleHelp size={12}/> WHAT IS NOT ESTABLISHED</span><ul>{scenario.notEstablished.map((fact) => <li key={fact}>{fact}</li>)}</ul></div>
         </div>
       </article>
+
+      <ScenarioEvidenceTimeline scenario={scenario}/>
 
       <div className="guardian-perspective-tabs" role="group" aria-label="Compare all Guardians or focus on one">
         <button type="button" aria-pressed={lensSelection === "compare"} className={lensSelection === "compare" ? "active" : ""} onClick={() => setLensSelection("compare")}>COMPARE ALL THREE</button>
