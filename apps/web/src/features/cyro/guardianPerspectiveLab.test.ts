@@ -60,6 +60,16 @@ describe("CYRO Guardian Perspective Lab", () => {
     }
   });
 
+  it("provides a clearly labelled fictional next beat for every response choice", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      for (const option of scenario.responseOptions) {
+        expect(option.simulatedOutcome.length).toBeGreaterThan(45);
+        expect(option.newEvidence.length).toBeGreaterThan(30);
+        expect(option.nextQuestion).toContain("?");
+      }
+    }
+  });
+
   it("offers a balanced synthesis without scores or identity changes", () => {
     for (const scenario of guardianPerspectiveScenarios) {
       expect(scenario.synthesis.length).toBeGreaterThanOrEqual(3);
