@@ -1,7 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { buildCapstoneReport, finalCampaignStages, getCapstoneSummary, saveCapstoneAnswer, validateCapstoneRecords, type CapstoneRecord } from "./finalCampaign";
+import { buildCapstoneReport, finalCampaignStages, getCapstoneSummary, getFinalCampaignStorageKey, saveCapstoneAnswer, validateCapstoneRecords, type CapstoneRecord, FINAL_CAMPAIGN_STORAGE_KEY } from "./finalCampaign";
 
 describe("The Breach final campaign", () => {
+  it("isolates guest and authenticated-account capstone records", () => {
+    const guestKey = getFinalCampaignStorageKey();
+    const firstAccountKey = getFinalCampaignStorageKey("user-one");
+    const secondAccountKey = getFinalCampaignStorageKey("user-two");
+
+    expect(guestKey).toBe(`${FINAL_CAMPAIGN_STORAGE_KEY}:guest`);
+    expect(firstAccountKey).toBe(`${FINAL_CAMPAIGN_STORAGE_KEY}:account:user-one`);
+    expect(secondAccountKey).toBe(`${FINAL_CAMPAIGN_STORAGE_KEY}:account:user-two`);
+    expect(new Set([guestKey, firstAccountKey, secondAccountKey]).size).toBe(3);
+  });
   it("contains four ordered defensive incident-response stages", () => {
     expect(finalCampaignStages).toHaveLength(4);
     expect(finalCampaignStages.map((stage) => stage.id)).toEqual(["scope-and-triage", "preserve-and-correlate", "contain-and-recover", "report-and-lessons"]);
