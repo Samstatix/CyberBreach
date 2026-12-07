@@ -1,5 +1,5 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Menu, Shield, Trophy, Users, UserRound, Building2, Swords, Orbit, ShieldCheck, Radio } from "lucide-react";
+import { Award, BookOpen, BrainCircuit, Flag, FlaskConical, LayoutDashboard, Menu, Shield, Trophy, Users, UserRound, Building2, Swords, Orbit, ShieldCheck, Radio, Map } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "../../features/auth/AuthProvider";
 import { usePlayerProgress } from "../../features/progression/progressionService";
@@ -12,6 +12,7 @@ const links = [
   { to: "/labs", label: "Cyber Labs", icon: FlaskConical },
   { to: "/progression", label: "Progression", icon: Award },
   { to: "/chronicle", label: "Story Chronicle", icon: Radio },
+  { to: "/campaign", label: "Field Campaign", icon: Map },
   { to: "/battles", label: "Battle Arena", icon: Swords },
   { to: "/factions", label: "Factions", icon: Orbit },
   { to: "/hq", label: "Faction HQ", icon: ShieldCheck },

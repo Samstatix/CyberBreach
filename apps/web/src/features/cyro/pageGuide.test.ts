@@ -97,6 +97,16 @@ describe("CYRO contextual page guides", () => {
     expect(getCyroPageGuide("/battles").label).toBe("BATTLE ARENA");
   });
 
+  it("recognises the Field Campaign and keeps milestone coaching evidence-led", () => {
+    const guide = getCyroPageGuide("/campaign");
+
+    expect(guide.label).toBe("FIELD CAMPAIGN");
+    expect(guide.actions).toHaveLength(3);
+    expect(guide.actions.some((item) => /Do not invent completions/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => /opening a destination page does not complete a milestone/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => item.mode === "next-step")).toBe(true);
+  });
+
   it("recognises the Living Story Chronicle and keeps its guidance evidence-led", () => {
     const guide = getCyroPageGuide("/chronicle");
 
