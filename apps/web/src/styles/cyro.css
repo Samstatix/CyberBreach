@@ -206,3 +206,8 @@
   font:8px var(--font-ui);
   line-height:1.45;
 }
+
+.cyro-plan-link{display:inline-flex;align-items:center;justify-content:center;min-height:27px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;background:#101e2c;color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.5px;text-decoration:none;white-space:nowrap}
+.cyro-plan-link:hover{border-color:var(--accent-dim);background:rgba(54,185,237,.1)}
+.cyro-plan-link:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.cyro-page-guide-heading .cyro-guide-actions{display:flex;align-items:center;gap:6px}
