@@ -15,6 +15,10 @@ describe("CYRO scenario debrief export", () => {
       expect(report).toContain(source.sourceName);
       expect(report).toContain(source.corroborationCheck);
     }
+    for (const step of scenario.preservationPlan) {
+      expect(report).toContain(step.label);
+      expect(report).toContain(step.caution);
+    }
     for (const perspective of Object.values(scenario.perspectives)) {
       expect(report).toContain(perspective.focus);
       expect(report).toContain(perspective.safeNextStep);
