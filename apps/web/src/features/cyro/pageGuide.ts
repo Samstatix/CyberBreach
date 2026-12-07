@@ -265,6 +265,18 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/investigation") {
+    return {
+      label: "EVIDENCE BOARD",
+      detail: "The Signal at the Edge · Synthetic records, competing explanations and explicit evidence limitations.",
+      actions: [
+        action("Separate observation from conclusion", "Help me distinguish what each synthetic evidence record directly observes from what it does not establish. Explain source, timestamp, provenance and limitations without inventing facts."),
+        action("Compare the hypotheses", "Compare the three working hypotheses using supporting, challenging and contextual evidence. Do not declare a hypothesis correct, assign guilt or treat an indicator as proof."),
+        action("Plan the next evidence check", "Suggest one safe, proportionate follow-up check that could distinguish the competing explanations. Explain what result would support or weaken each hypothesis, and preserve uncertainty.", "next-step"),
+      ],
+    };
+  }
+
   if (path === "/campaign") {
     return {
       label: "FIELD CAMPAIGN",
