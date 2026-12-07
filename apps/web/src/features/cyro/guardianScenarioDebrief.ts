@@ -48,6 +48,14 @@ export function buildGuardianScenarioDebrief(scenario: GuardianPerspectiveScenar
     "## Investigation gaps",
     ...scenario.timelineGaps.map((gap) => "- " + gap),
     "",
+    "## Evidence source review",
+    ...scenario.evidenceSources.map((source) =>
+      "- **" + source.sourceName + " (" + source.provenance + ")**" +
+      "\n  - Supports: " + source.whatItSupports +
+      "\n  - Does not prove: " + source.whatItDoesNotProve +
+      "\n  - Corroboration: " + source.corroborationCheck
+    ),
+    "",
     "## Guardian perspectives",
     ...perspectiveSections.flatMap((section) => [section, ""]),
     "## Evidence classification",
