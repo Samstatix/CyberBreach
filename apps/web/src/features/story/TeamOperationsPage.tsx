@@ -31,6 +31,8 @@ export default function TeamOperationsPage() {
   const records = recordJournal.storageKey === storageKey ? recordJournal.records : [];
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [checked, setChecked] = useState<Record<string,boolean>>({});
+  const currentAnswers = recordJournal.storageKey === storageKey ? answers : {};
+  const currentChecked = recordJournal.storageKey === storageKey ? checked : {};
   const summary = useMemo(() => getTeamMissionSummary(records), [records]);
 
   useEffect(() => {
@@ -58,7 +60,7 @@ export default function TeamOperationsPage() {
   }, [storageKey]);
 
   function submit(taskId: string) {
-    const answer = answers[taskId];
+    const answer = currentAnswers[taskId];
     if (!answer) return;
     setRecordJournal((current) => ({
       storageKey,
@@ -81,14 +83,14 @@ export default function TeamOperationsPage() {
       <div className="team-role-grid">{teamRoles.map((role) => <article key={role.id}><Users size={16}/><span>{role.title.toUpperCase()}</span><p>{role.responsibility}</p></article>)}</div>
       <div className="team-task-list">{teamTasks.map((task,index) => {
         const record = records.find((item) => item.taskId === task.id);
-        const isChecked = checked[task.id] === true;
+        const isChecked = currentChecked[task.id] ?? Boolean(record);
         const correct = record?.correct === true;
         const role = teamRoles.find((item) => item.id === task.role)!;
         return <article className={"team-task" + (correct ? " is-complete" : "")} key={task.id}>
           <div className="team-task-top"><span>HANDOFF {String(index+1).padStart(2,"0")}</span><strong>{role.title.toUpperCase()}</strong></div>
           <h3>{task.title}</h3><p>{task.brief}</p>
-          <div className="team-task-options">{task.options.map((option) => <label className={answers[task.id] === option.id ? "selected" : ""} key={option.id}><input type="radio" name={task.id} value={option.id} checked={answers[task.id] === option.id} onChange={() => {setAnswers((current) => ({...current,[task.id]:option.id}));setChecked((current) => ({...current,[task.id]:false}));}}/><span>{option.label}</span></label>)}</div>
-          <button type="button" className="team-task-submit" disabled={!answers[task.id]} onClick={() => submit(task.id)}>CONFIRM ROLE DECISION <Flag size={13}/></button>
+          <div className="team-task-options">{task.options.map((option) => <label className={(currentAnswers[task.id] ?? record?.selectedOption) === option.id ? "selected" : ""} key={option.id}><input type="radio" name={task.id} value={option.id} checked={(currentAnswers[task.id] ?? record?.selectedOption ?? "") === option.id} onChange={() => {setAnswers((current) => ({...current,[task.id]:option.id}));setChecked((current) => ({...current,[task.id]:false}));}}/><span>{option.label}</span></label>)}</div>
+          <button type="button" className="team-task-submit" disabled={!(currentAnswers[task.id] ?? record?.selectedOption)} onClick={() => submit(task.id)}>CONFIRM ROLE DECISION <Flag size={13}/></button>
           {isChecked && <div className={"team-task-feedback" + (correct ? " correct" : " incorrect")}><strong>{correct ? <><CheckCircle2 size={13}/> HANDOFF ACCEPTED</> : "REVIEW THE DECISION"}</strong><p>{task.feedback}</p>{correct && <small>NEXT HANDOFF: {task.handoff}</small>}</div>}
         </article>;
       })}</div>

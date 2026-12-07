@@ -31,8 +31,10 @@ export default function FinalCampaignPage() {
   const records = recordJournal.storageKey === storageKey ? recordJournal.records : [];
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [notes, setNotes] = useState("");
+  const currentAnswers = recordJournal.storageKey === storageKey ? answers : {};
+  const currentNotes = recordJournal.storageKey === storageKey ? notes : "";
   const summary = useMemo(() => getCapstoneSummary(records), [records]);
-  const report = useMemo(() => summary.finished ? buildCapstoneReport(records, notes) : "", [records, notes, summary.finished]);
+  const report = useMemo(() => summary.finished ? buildCapstoneReport(records, currentNotes) : "", [records, currentNotes, summary.finished]);
 
   useEffect(() => {
     setRecordJournal({ storageKey, records: readRecords(storageKey) });
@@ -59,7 +61,7 @@ export default function FinalCampaignPage() {
   }, [storageKey]);
 
   function submit(stageId: string) {
-    const selected = answers[stageId];
+    const selected = currentAnswers[stageId];
     if (!selected) return;
     setRecordJournal((current) => ({
       storageKey,
@@ -88,7 +90,7 @@ export default function FinalCampaignPage() {
         const record = records.find((item) => item.stageId === stage.id);
         const previousComplete = index === 0 || records.some((item) => item.stageId === finalCampaignStages[index-1].id && item.correct);
         const unlocked = previousComplete;
-        const selected = answers[stage.id] ?? record?.selectedOption ?? "";
+        const selected = currentAnswers[stage.id] ?? record?.selectedOption ?? "";
         return <article className={"final-stage" + (record?.correct ? " complete" : unlocked ? " open" : " locked")} key={stage.id}>
           <div className="final-stage-head"><span>STAGE {index+1} / {String(stage.id).toUpperCase()}</span><strong>{record?.correct ? "VERIFIED" : unlocked ? "AVAILABLE" : "LOCKED"}</strong></div>
           <h3>{stage.title}</h3><p>{stage.objective}</p>
@@ -101,7 +103,7 @@ export default function FinalCampaignPage() {
           </> : <small>Complete the previous stage with an evidence-aligned response to unlock this stage.</small>}
         </article>;
       })}</div>
-      {summary.finished && <section className="final-report"><div><FileText size={18}/><div><span>CAPSTONE OUTPUT</span><h2>Executive incident brief</h2></div></div><p>Review the generated report. Add your own notes, but keep supplied facts separate from your interpretation.</p><label htmlFor="capstone-notes">LEARNER NOTES (OPTIONAL)</label><textarea id="capstone-notes" value={notes} onChange={(event) => setNotes(event.target.value.slice(0,1200))} placeholder="Add unresolved questions, lessons learned or recommended follow-up…" rows={4}/><textarea className="final-report-output" aria-label="Generated executive report" readOnly value={report} rows={16}/><small>{report.length} CHARACTERS · GENERATED FROM YOUR VERIFIED DECISIONS AND NOTES</small><button type="button" className="final-stage-submit" onClick={reset}><RotateCcw size={13}/> RESET CAPSTONE</button></section>}
+      {summary.finished && <section className="final-report"><div><FileText size={18}/><div><span>CAPSTONE OUTPUT</span><h2>Executive incident brief</h2></div></div><p>Review the generated report. Add your own notes, but keep supplied facts separate from your interpretation.</p><label htmlFor="capstone-notes">LEARNER NOTES (OPTIONAL)</label><textarea id="capstone-notes" value={currentNotes} onChange={(event) => setNotes(event.target.value.slice(0,1200))} placeholder="Add unresolved questions, lessons learned or recommended follow-up…" rows={4}/><textarea className="final-report-output" aria-label="Generated executive report" readOnly value={report} rows={16}/><small>{report.length} CHARACTERS · GENERATED FROM YOUR VERIFIED DECISIONS AND NOTES</small><button type="button" className="final-stage-submit" onClick={reset}><RotateCcw size={13}/> RESET CAPSTONE</button></section>}
       <div className="final-campaign-foot"><ClipboardCheck size={16}/><span>Decision records are saved locally per account in this browser and do not sync across devices. Completion adds no XP, CTF score or certification. The final report is a training artifact, not a real incident record.</span></div>
     </section>
   );
