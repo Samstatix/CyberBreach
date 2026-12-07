@@ -99,7 +99,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     // The Edge Function deletes auth.users; all account-owned rows cascade.
     // Remove the local account cache as well, then clear this browser session.
-    try { window.localStorage.removeItem("cyberbreach.academy.completed.v1." + userId); } catch { /* Storage may be unavailable. */ }
+    const accountCacheKeys = [
+      "cyberbreach.academy.completed.v1." + userId,
+      "cyberbreach.story-decisions.v1:account:" + userId,
+      "cyberbreach.investigation.reviewed.v1:account:" + userId,
+      "cyberbreach.team-operations.v1:account:" + userId,
+      "cyberbreach.final-campaign.v1:account:" + userId,
+    ];
+    try {
+      for (const key of accountCacheKeys) window.localStorage.removeItem(key);
+    } catch {
+      // Browser storage may be unavailable; server-owned records cascade with auth.users.
+    }
     await supabase.auth.signOut({ scope: "local" });
     setSession(null);
     setPasswordRecovery(false);
