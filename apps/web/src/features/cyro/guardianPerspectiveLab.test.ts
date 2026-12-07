@@ -30,7 +30,7 @@ describe("CYRO Guardian Perspective Lab", () => {
   it("offers a balanced synthesis without scores or identity changes", () => {
     for (const scenario of guardianPerspectiveScenarios) {
       expect(scenario.synthesis.length).toBeGreaterThanOrEqual(3);
-      expect(JSON.stringify(scenario)).not.toMatch(/\\b(?:xp|score|rank|faction membership)\\b/i);
+      expect(JSON.stringify(scenario)).not.toMatch(/\b(?:xp|score|rank|faction membership)\b/i);
     }
   });
 
