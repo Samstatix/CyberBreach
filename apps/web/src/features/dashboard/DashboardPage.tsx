@@ -10,6 +10,7 @@ const areas = [
   { title: "CTF Arena", desc: "Six focused categories, serious challenges and hints that teach you how to think.", tag: "CHALLENGE", to: "/ctf", icon: Flag },
   { title: "Cyber Labs", desc: "Use safe browser simulations, incident-response missions and real isolated training environments.", tag: "PRACTICE", to: "/labs", icon: FlaskConical },
   { title: "Community", desc: "Share knowledge, follow the opt-in leaderboard and learn with other practitioners.", tag: "CONNECT", to: "/community", icon: Users },
+  { title: "Command Center", desc: "Continue your story, campaigns, investigations and professional development.", tag: "OPERATE", to: "/command-center", icon: Layers3 },
 ];
 
 type Faction = "sentinel" | "phantom" | "rogue";
@@ -32,7 +33,7 @@ function LearnerProgressCard({ userId }: { userId?: string }) {
     <section className="learner-progress-card" aria-label="Your learning progress">
       <div className="learner-progress-heading">
         <div><span className="eyebrow">YOUR OPERATOR PROFILE</span><h2>{userId ? "Your progress, in one place." : "Start your learning journey."}</h2></div>
-        <div className="learner-progress-actions"><Link to="/chronicle">FOLLOW THE STORY <ArrowUpRight size={14}/></Link><Link to={userId ? "/progression" : "/account"}>{userId ? "VIEW FULL PROFILE" : "CREATE FREE ACCOUNT"} <ArrowUpRight size={14}/></Link></div>
+        <div className="learner-progress-actions"><Link to="/command-center">OPEN COMMAND CENTER <ArrowUpRight size={14}/></Link><Link to="/chronicle">FOLLOW THE STORY <ArrowUpRight size={14}/></Link><Link to={userId ? "/progression" : "/account"}>{userId ? "VIEW FULL PROFILE" : "CREATE FREE ACCOUNT"} <ArrowUpRight size={14}/></Link></div>
       </div>
       <div className="learner-progress-summary">
         <div><strong>{loading ? "—" : progress.totalXp.toLocaleString()}</strong><span>TOTAL XP</span></div>

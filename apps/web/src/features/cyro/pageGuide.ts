@@ -289,6 +289,18 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/command-center") {
+    return {
+      label: "CYBERBREACH COMMAND CENTER",
+      detail: "A central map of the story, campaign, evidence, portfolio, adaptive learning, tabletop and capstone experiences.",
+      actions: [
+        action("Which area should I visit next?", "Ask the learner what they want to practise or understand, then recommend one relevant CyberBreach destination. Explain why it fits without assuming skill mastery.", "next-step"),
+        action("Explain the learning journey", "Explain how Academy learning, CTF reasoning, safe labs, campaign milestones, investigations and the capstone fit together."),
+        action("Help me prepare for the capstone", "Suggest prerequisite learning and safe practical activities before the final defensive incident-response capstone. Do not claim that opening an area completes its requirements."),
+      ],
+    };
+  }
+
   if (path === "/final-campaign") {
     return {
       label: "THE BREACH / FINAL CAMPAIGN",
