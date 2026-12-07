@@ -29,6 +29,13 @@ export type EvidenceSourceReview = {
   corroborationCheck: string;
 };
 
+export type EvidencePreservationStep = {
+  id: string;
+  label: string;
+  rationale: string;
+  caution: string;
+};
+
 export type ScenarioTimelineEvent = {
   id: string;
   sequence: number;
@@ -64,6 +71,7 @@ export type GuardianPerspectiveScenario = {
   timelineEvents: ScenarioTimelineEvent[];
   timelineGaps: string[];
   evidenceSources: EvidenceSourceReview[];
+  preservationPlan: EvidencePreservationStep[];
   synthesis: string[];
   reflectionPrompt: string;
 };
@@ -192,6 +200,32 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
                 "whatItSupports": "The owner reports that the configuration change was part of the planned deployment.",
                 "whatItDoesNotProve": "A planned change is not automatically a safe change and does not establish causation.",
                 "corroborationCheck": "Verify the statement against the approved change ticket and the deployed configuration."
+          }
+    ],
+    preservationPlan: [
+          {
+                "id": "auth-preserve-logs",
+                "label": "Preserve original authentication and alert records in the approved evidence location.",
+                "rationale": "Keeping the original records unchanged supports later review and helps distinguish source data from analyst notes.",
+                "caution": "Do not edit, truncate or overwrite source logs; follow the organisation's authorised collection and retention process."
+          },
+          {
+                "id": "auth-record-window",
+                "label": "Record the exact time window, timezone, systems and collection method.",
+                "rationale": "A clear collection scope makes it possible to compare authentication, release and session records consistently.",
+                "caution": "A missing timezone or incomplete time window can create misleading event correlations."
+          },
+          {
+                "id": "auth-config-snapshot",
+                "label": "Retain the deployed configuration snapshot and approved change record.",
+                "rationale": "The configuration and release record can be compared with the sign-in timeline without assuming causation.",
+                "caution": "Store snapshots with restricted access and avoid copying secrets or unrelated personal data into a general report."
+          },
+          {
+                "id": "auth-integrity",
+                "label": "Record who collected each copy and preserve integrity metadata where supported.",
+                "rationale": "A collection note and hash of an exported copy can help detect later changes to that copy.",
+                "caution": "A hash supports integrity checking; it does not prove the source record is complete, accurate or authentic."
           }
     ],
     synthesis: [
@@ -327,6 +361,32 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
                 "corroborationCheck": "Verify the statement against the approved design, route configuration and available access records."
           }
     ],
+    preservationPlan: [
+          {
+                "id": "api-preserve-response",
+                "label": "Retain the exact observed response and request context already collected within the authorised scope.",
+                "rationale": "The response, timestamp and test vantage document what was actually observed.",
+                "caution": "Do not perform additional probing or access beyond written permission to gather more material."
+          },
+          {
+                "id": "api-preserve-config",
+                "label": "Preserve the relevant deployment and access-control configuration before any approved change.",
+                "rationale": "A configuration snapshot helps explain how the route became reachable and supports a later comparison.",
+                "caution": "Restrict configuration copies because they may contain internal addresses, tokens or other sensitive values."
+          },
+          {
+                "id": "api-record-scope",
+                "label": "Record the route owner, permission, test boundary and source of each statement.",
+                "rationale": "Separating direct observations from owner reports and analyst hypotheses keeps the evidence chain clear.",
+                "caution": "An owner's statement about intended use is not a substitute for the deployed access-control record."
+          },
+          {
+                "id": "api-integrity",
+                "label": "Document collection time, collector, storage location and integrity metadata for exported copies.",
+                "rationale": "Consistent collection notes make the evidence easier to review and hand over.",
+                "caution": "A checksum can detect changes to a copy but does not establish that the copy represents the full environment."
+          }
+    ],
     synthesis: [
       "Record the observed response without probing beyond the authorised boundary.",
       "Confirm the route owner, intended audience and environment separation.",
@@ -458,6 +518,32 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
                 "whatItSupports": "The owner reports that they did not request a manual export.",
                 "whatItDoesNotProve": "It does not rule out an approved scheduled job, another authorised requester or an automation change.",
                 "corroborationCheck": "Compare the statement with change tickets, job ownership and the scheduled run configuration."
+          }
+    ],
+    preservationPlan: [
+          {
+                "id": "export-preserve-job",
+                "label": "Preserve the job history, run manifest, volume metrics and alert metadata.",
+                "rationale": "Together these records show which job ran, when it ran and why the volume was unusual.",
+                "caution": "Keep the original records unchanged and note any retention or logging gaps."
+          },
+          {
+                "id": "export-preserve-destination",
+                "label": "Retain destination and access audit records within the approved evidence store.",
+                "rationale": "Destination and access records help establish where the output was delivered and what subsequent access is visible.",
+                "caution": "Do not assume an internal destination is safe without confirming its ownership and access boundary."
+          },
+          {
+                "id": "export-record-identity",
+                "label": "Record the service identity, schedule, timezone, data categories and collection scope.",
+                "rationale": "These details help reconcile the scheduled job with the export volume and intended workflow.",
+                "caution": "Avoid copying the full exported dataset when a manifest or metadata record is sufficient for the review."
+          },
+          {
+                "id": "export-integrity",
+                "label": "Document collector, chain-of-custody handoff and integrity metadata for any retained copy.",
+                "rationale": "A clear handoff record and hash of an exported copy support later integrity checks.",
+                "caution": "A hash does not prove that the export was authorised, complete or disclosed externally."
           }
     ],
     synthesis: [
