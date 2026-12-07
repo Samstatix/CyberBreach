@@ -27,6 +27,18 @@ describe("CYRO Guardian Perspective Lab", () => {
     }
   });
 
+  it("provides one observed fact, inference and unestablished claim per scenario", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      expect(scenario.evidenceStatements).toHaveLength(3);
+      expect(scenario.evidenceStatements.map((item) => item.classification).sort())
+        .toEqual(["inference", "not-established", "observed"]);
+      for (const item of scenario.evidenceStatements) {
+        expect(item.statement).toContain(".");
+        expect(item.explanation.length).toBeGreaterThan(35);
+      }
+    }
+  });
+
   it("offers a balanced synthesis without scores or identity changes", () => {
     for (const scenario of guardianPerspectiveScenarios) {
       expect(scenario.synthesis.length).toBeGreaterThanOrEqual(3);
