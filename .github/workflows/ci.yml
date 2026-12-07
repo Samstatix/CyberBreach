@@ -23,6 +23,7 @@ on:
       - phase-127-cyro-learning-coverage-map-final
       - phase-128-guardian-mentor-lenses
       - phase-129-guardian-perspective-lab
+      - phase-130-evidence-classification-workshop
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -162,6 +163,7 @@ on:
       - phase-127-cyro-learning-coverage-map-final
       - phase-128-guardian-mentor-lenses
       - phase-129-guardian-perspective-lab
+      - phase-130-evidence-classification-workshop
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
