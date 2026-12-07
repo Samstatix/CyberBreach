@@ -76,3 +76,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Keep rest days and daily targets advisory, with an explicit review-anyway override.
 - Do not send push notifications, move due dates, create XP or shame learners for taking breaks.
 - Persist account settings privately; keep guest settings in the current browser.
+
+
+## Phase 127 — Full-curriculum learning coverage map
+
+- Group all Academy courses into seven primary skill tracks.
+- Show lesson completion, course status and curriculum coverage across the full catalogue.
+- Link each course back to its existing Academy course page.
+- Keep coverage separate from self-check signals and avoid mastery or competence claims.
+- Use existing guest/account lesson progress; do not add another progress store or award XP.

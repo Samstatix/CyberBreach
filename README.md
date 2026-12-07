@@ -501,3 +501,10 @@ No answers are added to the account revision table, and active-recall sessions d
 Learners can now choose a gentle daily review target (5, 10 or 15) and preferred review days. The active-recall session uses the remaining planned capacity for that local day, while explicit "review anyway" controls preserve learner choice on rest days or after the target is reached. Guest preferences stay in the browser; signed-in preferences are account-owned. No push notifications are sent and due dates are never moved to enforce the plan. See [Phase 126 documentation](docs/phase-126-cyro-learning-rhythm-planner.md).
 
 Apply `supabase/migrations/202612070005_phase126_cyro_revision_rhythm_preferences.sql` after Phase 124's scheduler migration and run `supabase/verification/042_cyro_revision_rhythm_preferences.sql`.
+
+
+## Phase 127 — CYRO Full-Curriculum Learning Coverage Map
+
+The learning plan now includes a coverage map for all Academy courses, grouped into eight skill tracks. It shows recorded lesson completions, course status and curriculum coverage, with direct links back to each course. Coverage reflects recorded activity only; it is not a skill, mastery or certification score. See [Phase 127 documentation](docs/phase-127-cyro-learning-coverage-map.md).
+
+No database migration is required; the map uses the existing authenticated/guest lesson-progress source.
