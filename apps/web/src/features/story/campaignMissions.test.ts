@@ -33,7 +33,7 @@ describe("guided campaign mission system", () => {
       { practiceRoomsCompleted: 1 },
       { labTasksCompleted: 1 },
     ]) {
-      const missions = getCampaignMissions({ ...empty, challengesSolved: 1, ...activity });
+      const missions = getCampaignMissions({ ...empty, lessonsCompleted: 3, challengesSolved: 1, ...activity });
       expect(missions[3].evidenceComplete).toBe(true);
     }
   });
