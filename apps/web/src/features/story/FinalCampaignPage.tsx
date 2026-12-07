@@ -13,6 +13,8 @@ import {
   type CapstoneRecord,
 } from "./finalCampaign";
 
+const EMPTY_CAPSTONE_RECORDS: CapstoneRecord[] = [];
+
 export default function FinalCampaignPage() {
   const { user } = useAuth();
   const storageKey = getCapstoneStorageKey(user?.id);
@@ -27,21 +29,25 @@ export default function FinalCampaignPage() {
     userId: user?.id,
     workspaceKey: "final_campaign",
     storageKey,
-    initialValue: [],
+    initialValue: EMPTY_CAPSTONE_RECORDS,
     validate: validateCapstoneRecords,
   });
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [notes, setNotes] = useState("");
+  const [answerScope, setAnswerScope] = useState(storageKey);
+  const currentAnswers = answerScope === storageKey ? answers : {};
+  const currentNotes = answerScope === storageKey ? notes : "";
   const summary = useMemo(() => getCapstoneSummary(records), [records]);
-  const report = useMemo(() => summary.finished ? buildCapstoneReport(records, notes) : "", [records, notes, summary.finished]);
+  const report = useMemo(() => summary.finished ? buildCapstoneReport(records, currentNotes) : "", [records, currentNotes, summary.finished]);
 
   useEffect(() => {
+    setAnswerScope(storageKey);
     setAnswers({});
     setNotes("");
   }, [storageKey]);
 
   function submit(stageId: string) {
-    const selected = answers[stageId] ?? records.find((record) => record.stageId === stageId)?.selectedOption;
+    const selected = currentAnswers[stageId] ?? records.find((record) => record.stageId === stageId)?.selectedOption;
     if (!selected) return;
     updateRecords((current) => saveCapstoneAnswer(current, stageId, selected));
   }
@@ -63,7 +69,7 @@ export default function FinalCampaignPage() {
         const record = records.find((item) => item.stageId === stage.id);
         const previousComplete = index === 0 || records.some((item) => item.stageId === finalCampaignStages[index-1].id && item.correct);
         const unlocked = previousComplete;
-        const selected = answers[stage.id] ?? record?.selectedOption ?? "";
+        const selected = currentAnswers[stage.id] ?? record?.selectedOption ?? "";
         return <article className={"final-stage" + (record?.correct ? " complete" : unlocked ? " open" : " locked")} key={stage.id}>
           <div className="final-stage-head"><span>STAGE {index+1} / {String(stage.id).toUpperCase()}</span><strong>{record?.correct ? "VERIFIED" : unlocked ? "AVAILABLE" : "LOCKED"}</strong></div>
           <h3>{stage.title}</h3><p>{stage.objective}</p>
