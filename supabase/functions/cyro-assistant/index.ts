@@ -132,10 +132,10 @@ Deno.serve(async (request: Request) => {
   const [
     { data: learnerPreferences },
     { data: onboardingState },
-    { data: adaptivePlanPreferences },
-    { data: skillCheckRows },
-    { data: challengeAttemptRows },
-    { data: guidedLabRows },
+    { data: adaptivePlanPreferences, error: adaptivePlanPreferencesError },
+    { data: skillCheckRows, error: skillCheckHistoryError },
+    { data: challengeAttemptRows, error: challengeAttemptHistoryError },
+    { data: guidedLabRows, error: guidedLabHistoryError },
     { data: learnerWorkspaceRows, error: learnerWorkspaceError },
   ] = await Promise.all([
     authClient.from("cyro_learning_preferences").select("teaching_level, preferred_language").eq("user_id", user.id).maybeSingle(),
@@ -156,7 +156,11 @@ Deno.serve(async (request: Request) => {
     : null;
 
   // Progress is read only for the authenticated learner and remains server-derived.
-  const [{ data: completedRows }, { data: lessonCatalog }, { data: progressSnapshot, error: progressSnapshotError }] = await Promise.all([
+  const [
+    { data: completedRows, error: completedRowsError },
+    { data: lessonCatalog, error: lessonCatalogError },
+    { data: progressSnapshot, error: progressSnapshotError },
+  ] = await Promise.all([
     authClient.from("academy_lesson_progress").select("lesson_id").eq("user_id", user.id),
     authClient.from("academy_lesson_catalog").select("lesson_id, course_id, title").eq("is_active", true),
     authClient.rpc("get_player_progress"),
@@ -177,16 +181,23 @@ Deno.serve(async (request: Request) => {
     const parsed = typeof value === "number" ? value : typeof value === "string" ? Number(value) : Number.NaN;
     return Number.isInteger(parsed) && parsed >= 0 ? parsed : null;
   };
+  const academyProgressAvailable = !completedRowsError && !lessonCatalogError;
   const learningProgress = {
-    completedCount: completedLessons.length,
-    availableLessonCount: (lessonCatalog ?? []).length,
-    completedLessons,
-    suggestedNextLessons: remainingLessons.slice(0, 8),
-    solvedChallengeSlugs: Array.isArray(snapshot.solved_challenge_slugs)
-      ? snapshot.solved_challenge_slugs.filter((item): item is string => typeof item === "string").slice(0, 50)
-      : [],
+    completedCount: academyProgressAvailable ? completedLessons.length : null,
+    availableLessonCount: !lessonCatalogError ? (lessonCatalog ?? []).length : null,
+    completedLessons: academyProgressAvailable ? completedLessons : null,
+    suggestedNextLessons: !lessonCatalogError ? remainingLessons.slice(0, 8) : null,
+    solvedChallengeSlugs: progressSnapshotError
+      ? null
+      : Array.isArray(snapshot.solved_challenge_slugs)
+        ? snapshot.solved_challenge_slugs.filter((item): item is string => typeof item === "string").slice(0, 50)
+        : [],
+    dataAvailability: {
+      academyLessonProgress: academyProgressAvailable,
+      progressionSnapshot: !progressSnapshotError,
+    },
     verifiedActivityCounts: {
-      lessonsCompleted: safeActivityCount(snapshot.lessons_completed) ?? completedLessons.length,
+      lessonsCompleted: safeActivityCount(snapshot.lessons_completed) ?? (academyProgressAvailable ? completedLessons.length : null),
       challengesSolved: safeActivityCount(snapshot.challenges_solved),
       operationsCompleted: safeActivityCount(snapshot.missions_completed),
       labTasksCompleted: safeActivityCount(snapshot.lab_tasks_completed),
@@ -218,7 +229,7 @@ Deno.serve(async (request: Request) => {
     if (records.length < 3) records.push({ isCorrect: item.is_correct, attemptedAt: item.attempted_at });
     skillCheckByCategory.set(item.category, records);
   }
-  const recentSkillCheckSignals = [...skillCheckByCategory.entries()].map(([category, records]) => ({
+  const recentSkillCheckSignals = skillCheckHistoryError ? null : [...skillCheckByCategory.entries()].map(([category, records]) => ({
     category,
     recentSampleCount: records.length,
     recentCorrect: records.filter((item) => item.isCorrect).length,
@@ -257,15 +268,19 @@ Deno.serve(async (request: Request) => {
       : null,
   };
   const adaptiveLearningContext = {
-    learnerSelectedPlan: adaptivePlan,
+    learnerSelectedPlan: adaptivePlanPreferencesError ? null : adaptivePlan,
+    planPreferencesAvailable: !adaptivePlanPreferencesError,
     recentSkillCheckSignals,
+    skillCheckHistoryAvailable: !skillCheckHistoryError,
     recentChallengeAttempts: {
-      sampledRecords: recentChallengeAttempts.length,
-      correctSubmissions: recentChallengeAttempts.filter((item) => item.is_correct === true).length,
-      unsuccessfulSubmissions: recentChallengeAttempts.filter((item) => item.is_correct === false).length,
+      available: !challengeAttemptHistoryError,
+      sampledRecords: challengeAttemptHistoryError ? null : recentChallengeAttempts.length,
+      correctSubmissions: challengeAttemptHistoryError ? null : recentChallengeAttempts.filter((item) => item.is_correct === true).length,
+      unsuccessfulSubmissions: challengeAttemptHistoryError ? null : recentChallengeAttempts.filter((item) => item.is_correct === false).length,
       note: "Up to 50 most recent recorded challenge submissions; attempts indicate activity, not skill or competence.",
     },
-    completedGuidedPracticeActivities: guidedPracticeActivities,
+    completedGuidedPracticeActivities: guidedLabHistoryError ? null : guidedPracticeActivities,
+    guidedPracticeHistoryAvailable: !guidedLabHistoryError,
     personalPracticeRecords,
     practiceRoomProgressNote: "Other practice-room completion may be browser-local and is not available in this server snapshot. Story decisions, evidence review, tabletop and capstone records describe training activity, not mastery or CTF scoring.",
   };
