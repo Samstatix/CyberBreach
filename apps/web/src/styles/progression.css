@@ -625,3 +625,29 @@
 .revision-weekday-picker>small{color:var(--text-2);font-size:8px;line-height:1.5}
 .revision-rhythm-save{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
 @media(max-width:700px){.revision-rhythm-heading{flex-direction:column}.revision-rhythm-target{grid-template-columns:1fr}.revision-rhythm-today{text-align:left}.revision-weekday-picker>div{gap:4px}.revision-weekday-picker button{padding:8px 1px}}
+
+/* Phase 127 — full-curriculum learning coverage map */
+.learning-coverage-panel{display:grid;gap:13px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-1)}
+.learning-coverage-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.learning-coverage-stats>div{display:grid;gap:5px;padding:12px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.learning-coverage-stats strong{color:var(--text-0);font:16px var(--font-mono)}
+.learning-coverage-stats span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.5px}
+.learning-coverage-tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.learning-coverage-track{display:grid;align-content:start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2);min-width:0}
+.learning-coverage-track-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.learning-coverage-track-heading>div{min-width:0}
+.learning-coverage-track-heading strong{color:var(--text-0);font-size:10px}
+.learning-coverage-track-heading p{margin:4px 0 0;color:var(--text-2);font-size:8px;line-height:1.5}
+.learning-coverage-track-heading>span{color:var(--accent-bright);font:8px var(--font-mono);white-space:nowrap}
+.learning-coverage-bar{height:5px;overflow:hidden;border-radius:99px;background:var(--surface-1)}
+.learning-coverage-bar>span{display:block;height:100%;border-radius:99px;background:var(--accent);transition:width .2s ease}
+.learning-coverage-courses{display:grid;gap:4px}
+.learning-coverage-course{display:grid;grid-template-columns:16px minmax(0,1fr) 13px;align-items:center;gap:7px;padding:7px 5px;border-top:1px solid var(--border);color:var(--text-1);text-decoration:none}
+.learning-coverage-course:hover{background:rgba(54,185,237,.06);color:var(--text-0)}
+.learning-coverage-status{display:grid;place-items:center;color:var(--text-2)}
+.learning-coverage-status.complete{color:var(--success)}
+.learning-coverage-course-copy{display:grid;gap:3px;min-width:0}
+.learning-coverage-course-copy strong{overflow:hidden;color:var(--text-0);font-size:8px;text-overflow:ellipsis;white-space:nowrap}
+.learning-coverage-course-copy small{color:var(--text-2);font-size:7px}
+.learning-coverage-course>svg:last-child{color:var(--accent-bright)}
+@media(max-width:700px){.learning-coverage-tracks{grid-template-columns:1fr}.learning-coverage-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.learning-coverage-stats strong{font-size:13px}}
