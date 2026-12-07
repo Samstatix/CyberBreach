@@ -18,7 +18,7 @@ Every choice includes a description, a route consequence and a short personal pe
 - They do not rewrite shared CyberBreach history, decide who caused The Breach, award XP, change progression or restrict access to any learning area.
 - Locked story moments cannot be selected before their chapter is unlocked.
 - CYRO can explain trade-offs but does not choose on the learner's behalf or reveal future story content.
-- Choices are stored in versioned browser local storage. They are not account-wide, cross-device or server synchronized in this phase. The UI states this limitation clearly.
+- Choices are stored in versioned browser local storage, with a separate key for each authenticated account and a separate guest journal. They remain device-local and are not server synchronized or available on other devices. The UI states this limitation clearly.
 - Local data is validated against the known decision and choice catalog when restored. Unknown IDs, malformed records and invalid timestamps are ignored.
 
 ## Implementation
@@ -30,4 +30,4 @@ Every choice includes a description, a route consequence and a short personal pe
 
 ## Validation
 
-Unit tests cover catalog structure, valid saves, reconsideration, invalid identifiers, malformed restored records, stable summaries and unknown decision lookup. The existing CYRO route test covers the new coaching action. CI must pass before this phase is merged.
+Unit tests cover catalog structure, valid saves, reconsideration, invalid identifiers, malformed restored records, account/guest storage isolation, out-of-order timestamps, invalid replacement timestamps, stable summaries and unknown decision lookup. The existing CYRO route test covers the new coaching action. CI must pass before this phase is merged.
