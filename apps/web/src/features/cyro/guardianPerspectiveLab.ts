@@ -18,6 +18,17 @@ export type EvidenceStatement = {
 
 export type TimelineConfidence = "observed" | "reported" | "inferred";
 
+export type EvidenceProvenance = "system-record" | "direct-observation" | "reported-statement" | "analyst-inference";
+
+export type EvidenceSourceReview = {
+  id: string;
+  sourceName: string;
+  provenance: EvidenceProvenance;
+  whatItSupports: string;
+  whatItDoesNotProve: string;
+  corroborationCheck: string;
+};
+
 export type ScenarioTimelineEvent = {
   id: string;
   sequence: number;
@@ -52,6 +63,7 @@ export type GuardianPerspectiveScenario = {
   responseOptions: ResponseOption[];
   timelineEvents: ScenarioTimelineEvent[];
   timelineGaps: string[];
+  evidenceSources: EvidenceSourceReview[];
   synthesis: string[];
   reflectionPrompt: string;
 };
@@ -147,6 +159,40 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
           "Which accounts and sessions are within the affected scope?",
           "Can the configuration change reproduce the failure pattern in a controlled test?",
           "Does any session record require further validation?"
+    ],
+    evidenceSources: [
+          {
+                "id": "auth-source-release",
+                "sourceName": "Release and configuration record",
+                "provenance": "system-record",
+                "whatItSupports": "The configuration change was deployed at the recorded time and shows the settings that were applied.",
+                "whatItDoesNotProve": "It does not prove the change caused the sign-in increase or that the resulting configuration was harmless.",
+                "corroborationCheck": "Compare the approved change record, deployment diff and previous known-good configuration."
+          },
+          {
+                "id": "auth-source-monitoring",
+                "sourceName": "Authentication monitoring events",
+                "provenance": "system-record",
+                "whatItSupports": "The monitoring system recorded an increase in failed sign-ins and the source-region values it observed.",
+                "whatItDoesNotProve": "It does not identify an attacker, prove malicious intent or establish a successful account takeover.",
+                "corroborationCheck": "Check event completeness and compare the identity-provider records for the same accounts and time window."
+          },
+          {
+                "id": "auth-source-session",
+                "sourceName": "Identity-provider session review",
+                "provenance": "system-record",
+                "whatItSupports": "The reviewed session records show whether successful sessions were visible in the checked time window.",
+                "whatItDoesNotProve": "A limited review does not prove that every account, token or retained session record has been examined.",
+                "corroborationCheck": "Confirm the review scope, token/session coverage and any account-owner reports before closing the question."
+          },
+          {
+                "id": "auth-source-owner",
+                "sourceName": "Release owner statement",
+                "provenance": "reported-statement",
+                "whatItSupports": "The owner reports that the configuration change was part of the planned deployment.",
+                "whatItDoesNotProve": "A planned change is not automatically a safe change and does not establish causation.",
+                "corroborationCheck": "Verify the statement against the approved change ticket and the deployed configuration."
+          }
     ],
     synthesis: [
       "Preserve the relevant authentication and release evidence.",
@@ -247,6 +293,40 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
           "What systems or data sources can the staging environment reach?",
           "Has any sensitive information been observed within the explicitly authorised scope?"
     ],
+    evidenceSources: [
+          {
+                "id": "api-source-response",
+                "sourceName": "Captured metadata response",
+                "provenance": "direct-observation",
+                "whatItSupports": "The route returned the recorded environment and version metadata from the test vantage at that time.",
+                "whatItDoesNotProve": "It does not prove that customer records, credentials or production write paths are accessible.",
+                "corroborationCheck": "Preserve the response and compare it with the route owner's approved, read-only test scope."
+          },
+          {
+                "id": "api-source-reachability",
+                "sourceName": "External reachability check",
+                "provenance": "direct-observation",
+                "whatItSupports": "The route responded to a request from the recorded external network location.",
+                "whatItDoesNotProve": "One reachability observation does not establish the complete access boundary or the route's intended audience.",
+                "corroborationCheck": "Confirm the test vantage, time, route identity and written permission before any repeat check."
+          },
+          {
+                "id": "api-source-deploy",
+                "sourceName": "Deployment and access-control record",
+                "provenance": "system-record",
+                "whatItSupports": "The deployment history shows the route version and access settings recorded by the platform.",
+                "whatItDoesNotProve": "It does not by itself prove which setting caused public reachability or what connected systems were exposed.",
+                "corroborationCheck": "Compare the deployment diff with the intended access policy and environment dependency map."
+          },
+          {
+                "id": "api-source-owner",
+                "sourceName": "Route owner statement",
+                "provenance": "reported-statement",
+                "whatItSupports": "The owner reports that the route was intended for internal use only.",
+                "whatItDoesNotProve": "Intent does not prove that the deployed access control matched the design or that no one accessed the route.",
+                "corroborationCheck": "Verify the statement against the approved design, route configuration and available access records."
+          }
+    ],
     synthesis: [
       "Record the observed response without probing beyond the authorised boundary.",
       "Confirm the route owner, intended audience and environment separation.",
@@ -345,6 +425,40 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
           "Which data categories were included in the export?",
           "Where was the output delivered, and was the destination approved?",
           "Did a source, schedule or synchronisation-rule change precede the run?"
+    ],
+    evidenceSources: [
+          {
+                "id": "export-source-job",
+                "sourceName": "Scheduled job history",
+                "provenance": "system-record",
+                "whatItSupports": "The scheduled synchronisation job ran and recorded the job identity and execution window.",
+                "whatItDoesNotProve": "It does not prove who authorised the content, which data categories were included or where the output was delivered.",
+                "corroborationCheck": "Compare the schedule, service identity, approved job configuration and run manifest."
+          },
+          {
+                "id": "export-source-metrics",
+                "sourceName": "Export volume metrics",
+                "provenance": "system-record",
+                "whatItSupports": "The recorded export volume exceeded the recent baseline for the monitored job.",
+                "whatItDoesNotProve": "Volume alone does not establish the sensitivity of the data or prove external disclosure.",
+                "corroborationCheck": "Compare the output manifest, schema, recent baseline and any source-field changes."
+          },
+          {
+                "id": "export-source-destination",
+                "sourceName": "Destination and access audit records",
+                "provenance": "system-record",
+                "whatItSupports": "The records can show the destination recorded by the job and subsequent access events visible to the audit system.",
+                "whatItDoesNotProve": "A destination record alone does not prove who viewed or obtained the information outside that system's logging scope.",
+                "corroborationCheck": "Confirm destination ownership and correlate delivery records with access logs and retention coverage."
+          },
+          {
+                "id": "export-source-owner",
+                "sourceName": "Workspace owner statement",
+                "provenance": "reported-statement",
+                "whatItSupports": "The owner reports that they did not request a manual export.",
+                "whatItDoesNotProve": "It does not rule out an approved scheduled job, another authorised requester or an automation change.",
+                "corroborationCheck": "Compare the statement with change tickets, job ownership and the scheduled run configuration."
+          }
     ],
     synthesis: [
       "Preserve the export event, job history and relevant access records.",
