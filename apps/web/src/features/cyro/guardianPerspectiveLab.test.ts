@@ -100,6 +100,18 @@ describe("CYRO Guardian Perspective Lab", () => {
     }
   });
 
+  it("provides a safe, scenario-specific evidence preservation plan", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      expect(scenario.preservationPlan).toHaveLength(4);
+      expect(new Set(scenario.preservationPlan.map((step) => step.id)).size).toBe(4);
+      for (const step of scenario.preservationPlan) {
+        expect(step.label.length).toBeGreaterThan(25);
+        expect(step.rationale.length).toBeGreaterThan(30);
+        expect(step.caution.length).toBeGreaterThan(30);
+      }
+    }
+  });
+
   it("offers a balanced synthesis without scores or identity changes", () => {
     for (const scenario of guardianPerspectiveScenarios) {
       expect(scenario.synthesis.length).toBeGreaterThanOrEqual(3);
