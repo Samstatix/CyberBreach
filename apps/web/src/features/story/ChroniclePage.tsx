@@ -10,6 +10,8 @@ import type { CyberBreachFactionId } from "./cyberBreachLore";
 import { getLivingStory } from "./livingStory";
 import { getStoryDecisionSummary, getStoryDecisionStorageKey, parseStoryDecisionRecords, saveStoryDecision, storyDecisionCatalog, type StoryDecisionId, type StoryDecisionRecord } from "./storyDecisions";
 
+const EMPTY_STORY_DECISIONS: StoryDecisionRecord[] = [];
+
 function isFactionPath(value: unknown): value is CyberBreachFactionId {
   return value === "sentinel" || value === "phantom" || value === "rogue";
 }
@@ -31,7 +33,7 @@ export default function ChroniclePage() {
     userId: user?.id,
     workspaceKey: "story_decisions",
     storageKey: decisionStorageKey,
-    initialValue: [],
+    initialValue: EMPTY_STORY_DECISIONS,
     validate: parseStoryDecisionRecords,
   });
 
