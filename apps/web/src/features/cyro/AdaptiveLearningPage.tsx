@@ -668,6 +668,28 @@ export default function AdaptiveLearningPage() {
           <div><strong>{revisionLoading ? "…" : upcomingRevisionCards.length}</strong><span>UPCOMING</span></div>
           <div><strong>{revisionLoading ? "…" : pausedRevisionCards.length}</strong><span>PAUSED</span></div>
         </div>
+        <section className="revision-rhythm-settings" aria-labelledby="revision-rhythm-title">
+          <div className="revision-rhythm-heading"><div><span className="eyebrow">YOUR STUDY RHYTHM</span><h3 id="revision-rhythm-title">Choose a comfortable weekly pace.</h3></div><span className="adaptive-account-state">{user ? "ACCOUNT SETTINGS" : "BROWSER SETTINGS"}</span></div>
+          <div className="revision-rhythm-target">
+            <label htmlFor="revision-daily-target">Daily review target
+              <select id="revision-daily-target" value={rhythmPreferences.dailyTarget} disabled={rhythmLoading || savingRhythm} onChange={(event) => setRhythmPreferences((current) => ({ ...current, dailyTarget: Number(event.target.value) as 5 | 10 | 15 }))}>
+                <option value={5}>5 reviews a day</option>
+                <option value={10}>10 reviews a day</option>
+                <option value={15}>15 reviews a day</option>
+              </select>
+            </label>
+            <div className="revision-rhythm-today"><strong>{rhythmLoading ? "…" : reviewedToday + " / " + rhythmPreferences.dailyTarget}</strong><small>REVIEWS COMPLETED TODAY</small></div>
+          </div>
+          <div className="revision-weekday-picker">
+            <span>Preferred review days</span>
+            <div>{REVISION_WEEKDAYS.map((day) => <button key={day.bit} type="button" aria-pressed={(rhythmPreferences.activeDaysMask & day.bit) !== 0} className={(rhythmPreferences.activeDaysMask & day.bit) !== 0 ? "active" : ""} disabled={rhythmLoading || savingRhythm} onClick={() => toggleScheduledReviewDay(day.bit)}>{day.label}</button>)}</div>
+            <small>{selectedReviewDays.join(" · ")} · You can still review on rest days whenever you choose.</small>
+          </div>
+          <div className="revision-rhythm-save">
+            <button className="adaptive-submit" type="button" disabled={rhythmLoading || savingRhythm} onClick={() => void saveRevisionRhythm()}>{savingRhythm ? "SAVING…" : "SAVE MY REVIEW RHYTHM"} <CheckCircle2 size={13}/></button>
+            {rhythmMessage && <p className={rhythmMessageIsError ? "adaptive-inline-message error" : "adaptive-inline-message"} role="status">{rhythmMessage}</p>}
+          </div>
+        </section>
         <div className="revision-add-row">
           <label htmlFor="revision-lesson-select">Add a completed lesson
             <select id="revision-lesson-select" value={selectedRevisionLessonId} disabled={revisionLoading || progressLoading || availableRevisionLessons.length === 0 || Boolean(revisionBusy)} onChange={(event) => setSelectedRevisionLessonId(event.target.value)}>
@@ -685,8 +707,10 @@ export default function AdaptiveLearningPage() {
         {!revisionLoading && !progressLoading && completedLessonOptions.length === 0 && <p className="revision-empty-state">Complete an Academy lesson first. You can then add it here for a future review.</p>}
         {!revisionLoading && dueRevisionCards.length === 0 && <p className="revision-empty-state">Nothing is due right now. Your upcoming reviews will appear here when their scheduled date arrives.</p>}
         {dueRevisionCards.length > 0 && revisionSessionItems.length === 0 && <div className="revision-session-launch">
-          <div><strong>{dueRevisionCards.length} lesson{dueRevisionCards.length === 1 ? "" : "s"} ready for active recall</strong><small>Each session contains up to 10 due lessons and uses the existing Academy question and explanation.</small></div>
-          <button className="adaptive-submit" type="button" disabled={Boolean(revisionBusy)} onClick={startRevisionSession}><BookOpen size={14}/> START REVIEW SESSION</button>
+          <div><strong>{dueRevisionCards.length} lesson{dueRevisionCards.length === 1 ? "" : "s"} ready for active recall</strong><small>{todayIsScheduled && remainingDailyReviews > 0 ? "Today's plan: up to " + Math.min(10, remainingDailyReviews) + " reviews. " : "Today is " + (todayIsScheduled ? "at your daily target." : "a planned rest day.") + " "}{rhythmLoading ? "Loading your study rhythm…" : "Reviewed " + reviewedToday + " of " + rhythmPreferences.dailyTarget + " planned today. Each session contains up to 10 lessons."}</small></div>
+          {todayIsScheduled && remainingDailyReviews > 0
+            ? <button className="adaptive-submit" type="button" disabled={Boolean(revisionBusy) || rhythmLoading} onClick={() => startRevisionSession(false)}><BookOpen size={14}/> START TODAY'S SESSION</button>
+            : <button className="adaptive-submit" type="button" disabled={Boolean(revisionBusy) || rhythmLoading} onClick={() => startRevisionSession(true)}><BookOpen size={14}/> REVIEW DUE ITEMS ANYWAY</button>}
         </div>}
         {revisionSessionItems.length > 0 && !revisionSessionComplete && activeRevisionSessionItem && <section className="revision-session-panel" aria-labelledby="revision-session-title">
           <div className="revision-session-topline"><span>ACTIVE RECALL SESSION</span><button type="button" disabled={Boolean(revisionBusy)} onClick={endRevisionSession}>END SESSION</button></div>
@@ -719,7 +743,9 @@ export default function AdaptiveLearningPage() {
         </section>}
         {revisionSessionItems.length > 0 && revisionSessionComplete && <section className="revision-session-complete">
           <CheckCircle2 size={22}/><div><strong>Review session complete.</strong><p>You finished {revisionSessionItems.length} active-recall review{revisionSessionItems.length === 1 ? "" : "s"}. Your next dates have been updated.</p></div>
-          <div className="revision-session-complete-actions"><button type="button" onClick={endRevisionSession}>CLOSE SESSION</button>{dueRevisionCards.length > 0 && <button type="button" onClick={startRevisionSession}>START NEXT SESSION ({dueRevisionCards.length} DUE)</button>}</div>
+          <div className="revision-session-complete-actions"><button type="button" onClick={endRevisionSession}>CLOSE SESSION</button>{dueRevisionCards.length > 0 && (todayIsScheduled && remainingDailyReviews > 0
+            ? <button type="button" onClick={() => startRevisionSession(false)}>START NEXT SESSION ({dueRevisionCards.length} DUE)</button>
+            : <button type="button" onClick={() => startRevisionSession(true)}>REVIEW REMAINING DUE ITEMS ANYWAY ({dueRevisionCards.length})</button>)}</div>
         </section>}
         {dueRevisionCards.length > 0 && <div className="revision-card-list">
           {dueRevisionCards.map((card) => {
