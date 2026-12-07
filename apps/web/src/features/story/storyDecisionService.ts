@@ -1,5 +1,5 @@
 import { supabase } from "../../lib/supabase";
-import { findStoryDecision } from "./storyDecisions";
+import { findStoryDecision, findStoryDecisionById } from "./storyDecisions";
 
 export type StoryReflectionRecord = {
   campaignId: string;
@@ -27,8 +27,8 @@ function normalizeRecords(value: unknown): StoryReflectionRecord[] {
     const campaignId = typeof raw.campaign_id === "string" ? raw.campaign_id : typeof raw.campaignId === "string" ? raw.campaignId : "";
     const decisionId = typeof raw.decision_id === "string" ? raw.decision_id : typeof raw.decisionId === "string" ? raw.decisionId : "";
     const selectedChoiceId = typeof raw.selected_choice_id === "string" ? raw.selected_choice_id : typeof raw.selectedChoiceId === "string" ? raw.selectedChoiceId : "";
-    const definition = findStoryDecision(campaignId);
-    if (!definition || definition.id !== decisionId || !definition.choices.some((choice) => choice.id === selectedChoiceId)) return [];
+    const definition = findStoryDecisionById(decisionId);
+    if (!definition || definition.campaignId !== campaignId || !definition.choices.some((choice) => choice.id === selectedChoiceId)) return [];
     return [{
       campaignId,
       decisionId,
@@ -86,8 +86,8 @@ export async function saveStoryReflection(
   decisionId: string,
   choiceId: string,
 ): Promise<StoryReflectionRecord> {
-  const definition = findStoryDecision(campaignId);
-  if (!definition || definition.id !== decisionId || !definition.choices.some((choice) => choice.id === choiceId)) {
+  const definition = findStoryDecisionById(decisionId);
+  if (!definition || definition.campaignId !== campaignId || !definition.choices.some((choice) => choice.id === choiceId)) {
     throw new Error("That story choice is not available.");
   }
 
