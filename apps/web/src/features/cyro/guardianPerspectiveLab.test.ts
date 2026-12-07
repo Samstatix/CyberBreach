@@ -72,8 +72,8 @@ describe("CYRO Guardian Perspective Lab", () => {
 
   it("provides a source-labelled chronological timeline and investigation gaps", () => {
     for (const scenario of guardianPerspectiveScenarios) {
-      expect(scenario.timelineEvents).toHaveLength(4);
-      expect(scenario.timelineEvents.map((event) => event.sequence)).toEqual([1, 2, 3, 4]);
+      expect(scenario.timelineEvents).toHaveLength(5);
+      expect(scenario.timelineEvents.map((event) => event.sequence)).toEqual([1, 2, 3, 4, 5]);
       for (const event of scenario.timelineEvents) {
         expect(event.timeLabel).toMatch(/^\d{2}:\d{2}$/);
         expect(event.event.length).toBeGreaterThan(15);
@@ -81,6 +81,8 @@ describe("CYRO Guardian Perspective Lab", () => {
         expect(["observed", "reported", "inferred"]).toContain(event.confidence);
       }
       expect(scenario.timelineGaps.length).toBeGreaterThanOrEqual(3);
+      expect(scenario.timelineEvents.some((event) => event.confidence === "inferred")).toBe(true);
+      expect(scenario.timelineEvents.some((event) => event.confidence === "reported")).toBe(true);
     }
   });
 
