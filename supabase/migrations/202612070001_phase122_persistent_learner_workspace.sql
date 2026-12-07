@@ -56,7 +56,7 @@ declare
   v_previous_correct boolean := true;
   v_reviewed boolean;
 begin
-  if p_workspace_key not in (
+  if p_workspace_key is null or p_workspace_key not in (
     'story_decisions', 'investigation_reviews', 'team_operations', 'final_campaign'
   ) then
     raise exception 'Unsupported learner workspace' using errcode = '22023';
