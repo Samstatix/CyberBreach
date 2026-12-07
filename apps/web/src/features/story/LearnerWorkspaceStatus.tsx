@@ -16,7 +16,7 @@ export function LearnerWorkspaceStatus({
   const message = state === "syncing"
     ? "SYNCING YOUR LEARNER WORKSPACE…"
     : state === "synced"
-      ? "SAVED TO YOUR ACCOUNT · AVAILABLE WHEN YOU SIGN IN ON ANOTHER DEVICE"
+      ? "ACCOUNT WORKSPACE UP TO DATE · CONTINUE WHEN YOU SIGN IN ON ANOTHER DEVICE"
       : state === "error"
         ? "SYNC ISSUE · YOUR CURRENT BROWSER COPY IS PRESERVED"
         : cloudEnabled
