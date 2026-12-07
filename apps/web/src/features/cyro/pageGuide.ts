@@ -265,6 +265,18 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/learning-plan") {
+    return {
+      label: "CYRO ADAPTIVE LEARNING",
+      detail: "A low-stakes six-question check suggests a next revision step. A missed sample question is not proof of a knowledge gap or a measure of mastery.",
+      actions: [
+        action("Explain my revision suggestions", "Explain the learner's displayed revision suggestions in simple steps. Treat the diagnostic as a small sample, not a mastery assessment. Do not infer ability beyond the answers shown."),
+        action("Teach me a missed concept", "Ask which concept the learner wants to revisit, then teach it from first principles with a simple example and a short check for understanding."),
+        action("Build a gentle study sequence", "Suggest a short prerequisite-ordered study sequence using the existing Cyber Academy. Keep it achievable and explain why each step comes next.", "next-step"),
+      ],
+    };
+  }
+
   if (path === "/chronicle") {
     return {
       label: "THE LIVING STORY ARCHIVE",
