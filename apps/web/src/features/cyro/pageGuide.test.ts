@@ -101,9 +101,10 @@ describe("CYRO contextual page guides", () => {
     const guide = getCyroPageGuide("/chronicle");
 
     expect(guide.label).toBe("THE LIVING STORY ARCHIVE");
-    expect(guide.actions).toHaveLength(3);
+    expect(guide.actions).toHaveLength(4);
     expect(guide.actions.some((item) => /Do not invent activities/.test(item.prompt))).toBe(true);
     expect(guide.actions.some((item) => /story-fragment requirements/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => /without choosing on their behalf/.test(item.prompt))).toBe(true);
   });
 
   it("provides a useful fallback for an unknown route", () => {
