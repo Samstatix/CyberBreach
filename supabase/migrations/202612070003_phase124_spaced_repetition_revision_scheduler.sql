@@ -117,7 +117,8 @@ begin
     raise exception 'Authentication required' using errcode = '28000';
   end if;
   if p_lesson_id is null or length(p_lesson_id) > 128
-     or p_lesson_id !~ '^[a-z0-9-]+
+     or p_lesson_id !~ '^[a-z0-9-]+$'
+     or p_rating is null or p_rating not in ('again', 'hard', 'good', 'easy') then
     raise exception 'A valid lesson and revision rating are required' using errcode = '22023';
   end if;
 
