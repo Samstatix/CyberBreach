@@ -1,26 +1,74 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, ClipboardList, Flag, ShieldCheck, Users } from "lucide-react";
-import { getTeamMissionSummary, recordTeamTask, teamRoles, teamTasks, validateTeamTaskRecords, type TeamTaskRecord } from "./teamOperations";
+import { useAuth } from "../auth/AuthProvider";
+import {
+  getTeamMissionSummary,
+  getTeamOperationsStorageKey,
+  recordTeamTask,
+  teamRoles,
+  teamTasks,
+  validateTeamTaskRecords,
+  type TeamTaskRecord,
+} from "./teamOperations";
 
-const STORAGE_KEY = "cyberbreach.team-operations.v1";
-function loadRecords(): TeamTaskRecord[] {
-  try { return validateTeamTaskRecords(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "[]")); }
-  catch { return []; }
+function readRecords(storageKey: string): TeamTaskRecord[] {
+  try {
+    return typeof window === "undefined"
+      ? []
+      : validateTeamTaskRecords(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
+  } catch {
+    return [];
+  }
 }
 
 export default function TeamOperationsPage() {
-  const [records, setRecords] = useState<TeamTaskRecord[]>(loadRecords);
+  const { user } = useAuth();
+  const storageKey = getTeamOperationsStorageKey(user?.id);
+  const [recordJournal, setRecordJournal] = useState(() => ({
+    storageKey,
+    records: readRecords(storageKey),
+  }));
+  const records = recordJournal.storageKey === storageKey ? recordJournal.records : [];
   const [answers, setAnswers] = useState<Record<string,string>>({});
   const [checked, setChecked] = useState<Record<string,boolean>>({});
   const summary = useMemo(() => getTeamMissionSummary(records), [records]);
 
+  useEffect(() => {
+    setRecordJournal({ storageKey, records: readRecords(storageKey) });
+    setAnswers({});
+    setChecked({});
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (recordJournal.storageKey !== storageKey) return;
+    try {
+      window.localStorage.setItem(storageKey, JSON.stringify(recordJournal.records));
+    } catch {
+      // The simulation remains usable if browser storage is unavailable.
+    }
+  }, [recordJournal, storageKey]);
+
+  useEffect(() => {
+    function restoreRecords(event: StorageEvent) {
+      if (event.key !== storageKey) return;
+      setRecordJournal({ storageKey, records: readRecords(storageKey) });
+    }
+    window.addEventListener("storage", restoreRecords);
+    return () => window.removeEventListener("storage", restoreRecords);
+  }, [storageKey]);
+
   function submit(taskId: string) {
     const answer = answers[taskId];
     if (!answer) return;
-    const next = recordTeamTask(records, taskId, answer);
-    setRecords(next);
+    setRecordJournal((current) => ({
+      storageKey,
+      records: recordTeamTask(
+        current.storageKey === storageKey ? current.records : [],
+        taskId,
+        answer,
+      ),
+    }));
     setChecked((current) => ({...current,[taskId]:true}));
-    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* Keep the simulation available without storage. */ }
   }
 
   return (
@@ -28,7 +76,7 @@ export default function TeamOperationsPage() {
       <div className="eyebrow"><Users size={13}/> TEAM OPERATIONS / COOPERATIVE TABLETOP</div>
       <h1>One incident. Three responsibilities. One shared response.</h1>
       <p className="section-description">Work through a simulated incident by taking the perspective of an Incident Commander, Threat Analyst and Evidence Custodian. Each role has a handoff that helps the next role do its work.</p>
-      <div className="team-ops-safety"><ShieldCheck size={16}/> This is a single-player tabletop simulation of a team workflow. It does not create real teams, invite other users or synchronize decisions between accounts. All scenario data is fictional and stored locally in this browser.</div>
+      <div className="team-ops-safety"><ShieldCheck size={16}/> This is a single-player tabletop simulation of a team workflow. It does not create real teams, invite other users or synchronize decisions between accounts. All scenario data is fictional. Decisions are stored locally per account in this browser; they do not sync across devices or create live teams.</div>
       <section className="team-ops-hero"><div><span>SCENARIO / 01</span><h2>The Signal at the Edge</h2><p>A synthetic district reports an unusual sign-in, a DNS burst and an endpoint alert. The cause is unknown. Your team must coordinate a proportionate, evidence-led response.</p></div><div><strong>{summary.completed}/{summary.total}</strong><span>ROLE TASKS COMPLETED</span><div className="team-ops-track"><span style={{width:(summary.completed/summary.total*100)+"%"}}/></div></div></section>
       <div className="team-role-grid">{teamRoles.map((role) => <article key={role.id}><Users size={16}/><span>{role.title.toUpperCase()}</span><p>{role.responsibility}</p></article>)}</div>
       <div className="team-task-list">{teamTasks.map((task,index) => {
