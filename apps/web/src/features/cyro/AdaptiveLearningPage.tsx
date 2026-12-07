@@ -602,6 +602,10 @@ export default function AdaptiveLearningPage() {
             <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateCurrentRevisionSession("easy")}>EASY <small>Very easy</small></button>
           </div>}
         </section>}
+        {revisionSessionItems.length > 0 && !revisionSessionComplete && !activeRevisionSessionItem && <section className="revision-session-complete">
+          <div><strong>This review item is no longer available.</strong><p>Your schedule is unchanged. Close this session and refresh the revision queue.</p></div>
+          <div className="revision-session-complete-actions"><button type="button" onClick={endRevisionSession}>CLOSE SESSION</button></div>
+        </section>}
         {revisionSessionItems.length > 0 && revisionSessionComplete && <section className="revision-session-complete">
           <CheckCircle2 size={22}/><div><strong>Review session complete.</strong><p>You finished {revisionSessionItems.length} active-recall review{revisionSessionItems.length === 1 ? "" : "s"}. Your next dates have been updated.</p></div>
           <div className="revision-session-complete-actions"><button type="button" onClick={endRevisionSession}>CLOSE SESSION</button>{dueRevisionCards.length > 0 && <button type="button" onClick={startRevisionSession}>START NEXT SESSION ({dueRevisionCards.length} DUE)</button>}</div>
