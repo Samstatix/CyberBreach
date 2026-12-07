@@ -1,5 +1,5 @@
 import { supabase } from "../../lib/supabase";
-import { findStoryDecision, findStoryDecisionById } from "./storyDecisions";
+import { findStoryDecisionById } from "./storyDecisions";
 
 export type StoryReflectionRecord = {
   campaignId: string;
