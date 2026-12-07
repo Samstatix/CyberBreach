@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { PlayerProgress } from "./progressionService";
 import { getSkillPortfolio } from "./portfolioModel";
+import { getPublishedChallenges } from "../ctf/challengeCatalog";
 
 const empty: Pick<PlayerProgress, "completedLessonIds" | "solvedChallengeSlugs" | "completedMissionIds" | "completedInteractiveMissionIds" | "completedLabTaskIds" | "achievements"> = {
   completedLessonIds: [], solvedChallengeSlugs: [], completedMissionIds: [], completedInteractiveMissionIds: [], completedLabTaskIds: [], achievements: [],
@@ -18,7 +19,7 @@ describe("evidence-backed skill portfolio", () => {
     const portfolio = getSkillPortfolio({
       ...empty,
       completedLessonIds: ["security-goals"],
-      solvedChallengeSlugs: ["sample-web-challenge"],
+      solvedChallengeSlugs: [getPublishedChallenges()[0].slug],
       completedMissionIds: ["auth-burst"],
       completedInteractiveMissionIds: ["linux"],
       completedLabTaskIds: ["linux-auth-source"],
