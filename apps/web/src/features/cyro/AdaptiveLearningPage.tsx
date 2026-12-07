@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, BookOpen, BrainCircuit, CheckCircle2, Clock3, FlaskConical, RotateCcw, ShieldCheck, Target } from "lucide-react";
+import { ArrowUpRight, BookOpen, BrainCircuit, CalendarClock, CheckCircle2, Clock3, FlaskConical, Pause, Play, Plus, RotateCcw, ShieldCheck, Target, Trash2 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { usePlayerProgress } from "../progression/progressionService";
+import { academyCourses, findLesson } from "../academy/academyContent";
 import { diagnosticQuestions, scoreDiagnostic } from "./diagnosticAssessment";
 import { buildRemediationSuggestions } from "./remediationPlanner";
 import { buildAdaptiveStudyPlan, type CyroSkillCheckSignal } from "./adaptiveLearningEngine";
@@ -16,8 +17,25 @@ import {
   type CyroAdaptivePreferences,
 } from "./cyroLearningService";
 import { learningGoals, type LearningExperience, type LearningGoal, type WeeklyTime } from "../academy/learningPaths";
+import {
+  calculateNextRevision,
+  createRevisionCard,
+  normalizeRevisionCard,
+  pauseRevisionCard,
+  sortRevisionCards,
+  type RevisionCard,
+  type RevisionRating,
+} from "./revisionScheduler";
+import {
+  addCyroRevisionCard,
+  loadCyroRevisionCards,
+  recordCyroRevisionReview,
+  removeCyroRevisionCard,
+  setCyroRevisionPaused,
+} from "./cyroRevisionService";
 
 const GUEST_PLAN_KEY = "cyberbreach.cyro-adaptive-plan.guest.v1";
+const GUEST_REVISION_KEY = "cyberbreach.cyro-revision-cards.guest.v1";
 const EXPERIENCE_OPTIONS: Array<{ id: LearningExperience; label: string }> = [
   { id: "new", label: "I'm completely new" },
   { id: "some", label: "I know a few basics" },
@@ -56,6 +74,55 @@ function writeLocalPlanPreferences(key: string, preferences: CyroAdaptivePrefere
   }
 }
 
+function readGuestRevisionCards(): RevisionCard[] {
+  try {
+    const raw: unknown = JSON.parse(window.localStorage.getItem(GUEST_REVISION_KEY) ?? "[]");
+    if (!Array.isArray(raw)) return [];
+    return raw.flatMap((item) => {
+      if (!item || typeof item !== "object") return [];
+      const card = item as Record<string, unknown>;
+      const normalized = normalizeRevisionCard({
+        lesson_id: card.lessonId,
+        due_at: card.dueAt,
+        interval_days: card.intervalDays,
+        ease_factor: card.easeFactor,
+        repetitions: card.repetitions,
+        lapses: card.lapses,
+        last_reviewed_at: card.lastReviewedAt,
+        last_rating: card.lastRating,
+        status: card.status,
+        created_at: card.createdAt,
+        updated_at: card.updatedAt,
+      });
+      return normalized ? [normalized] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+function writeGuestRevisionCards(cards: RevisionCard[]): boolean {
+  try {
+    window.localStorage.setItem(GUEST_REVISION_KEY, JSON.stringify(cards));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function formatRevisionDate(value: string): string {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return "Date unavailable";
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }).format(date);
+}
+
+function revisionLessonTitle(lessonId: string): { title: string; course: string } {
+  const found = findLesson(lessonId);
+  return found
+    ? { title: found.lesson.title, course: found.course.title }
+    : { title: lessonId, course: "Cyber Academy" };
+}
+
 export default function AdaptiveLearningPage() {
   const { user, loading: authLoading } = useAuth();
   const { progress, loading: progressLoading } = usePlayerProgress(user?.id);
@@ -70,6 +137,12 @@ export default function AdaptiveLearningPage() {
   const [submitted, setSubmitted] = useState(false);
   const [savingCheck, setSavingCheck] = useState(false);
   const [checkMessage, setCheckMessage] = useState("");
+  const [revisionCards, setRevisionCards] = useState<RevisionCard[]>([]);
+  const [revisionLoading, setRevisionLoading] = useState(true);
+  const [revisionBusy, setRevisionBusy] = useState("");
+  const [revisionMessage, setRevisionMessage] = useState("");
+  const [revisionMessageIsError, setRevisionMessageIsError] = useState(false);
+  const [selectedRevisionLessonId, setSelectedRevisionLessonId] = useState("");
   const result = useMemo(() => submitted ? scoreDiagnostic(answers) : null, [answers, submitted]);
   const suggestions = useMemo(() => result ? buildRemediationSuggestions(result.byCategory) : [], [result]);
   const answeredCount = Object.keys(answers).filter((id) => diagnosticQuestions.some((question) => question.id === id)).length;
@@ -80,6 +153,26 @@ export default function AdaptiveLearningPage() {
     progress,
     recentSkillChecks,
   ), [preferences, progress, recentSkillChecks]);
+  const completedLessonOptions = useMemo(() => academyCourses.flatMap((course) =>
+    course.lessons
+      .filter((lesson) => progress.completedLessonIds.includes(lesson.id))
+      .map((lesson) => ({ lessonId: lesson.id, title: lesson.title, courseTitle: course.title }))
+  ), [progress.completedLessonIds]);
+  const queuedRevisionIds = useMemo(() => new Set(revisionCards.map((card) => card.lessonId)), [revisionCards]);
+  const availableRevisionLessons = useMemo(
+    () => completedLessonOptions.filter((lesson) => !queuedRevisionIds.has(lesson.lessonId)),
+    [completedLessonOptions, queuedRevisionIds],
+  );
+  const sortedRevisionCards = useMemo(() => sortRevisionCards(revisionCards), [revisionCards]);
+  const dueRevisionCards = sortedRevisionCards.filter((card) => card.status === "active" && Date.parse(card.dueAt) <= Date.now());
+  const upcomingRevisionCards = sortedRevisionCards.filter((card) => card.status === "active" && Date.parse(card.dueAt) > Date.now());
+  const pausedRevisionCards = sortedRevisionCards.filter((card) => card.status === "paused");
+
+  useEffect(() => {
+    if (!availableRevisionLessons.some((lesson) => lesson.lessonId === selectedRevisionLessonId)) {
+      setSelectedRevisionLessonId(availableRevisionLessons[0]?.lessonId ?? "");
+    }
+  }, [availableRevisionLessons, selectedRevisionLessonId]);
 
   useEffect(() => {
     let active = true;
@@ -126,6 +219,145 @@ export default function AdaptiveLearningPage() {
     void loadLearnerContext();
     return () => { active = false; };
   }, [authLoading, user?.id]);
+
+  useEffect(() => {
+    let active = true;
+    if (authLoading) return;
+    setRevisionLoading(true);
+    setRevisionCards([]);
+    setRevisionMessage("");
+    setRevisionMessageIsError(false);
+
+    if (!user) {
+      setRevisionCards(readGuestRevisionCards());
+      setRevisionLoading(false);
+      return () => { active = false; };
+    }
+
+    void loadCyroRevisionCards(user.id)
+      .then((cards) => {
+        if (active) setRevisionCards(cards);
+      })
+      .catch(() => {
+        if (active) {
+          setRevisionMessage("Your account revision queue could not be loaded. Check that the Phase 124 database migration has been applied.");
+          setRevisionMessageIsError(true);
+        }
+      })
+      .finally(() => {
+        if (active) setRevisionLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [authLoading, user?.id]);
+
+  async function addRevisionLesson() {
+    const lessonId = selectedRevisionLessonId;
+    if (!lessonId || revisionBusy || revisionLoading || progressLoading) return;
+    if (!progress.completedLessonIds.includes(lessonId)) {
+      setRevisionMessage("Only completed Academy lessons can be added to the revision queue.");
+      setRevisionMessageIsError(true);
+      return;
+    }
+    setRevisionBusy("add:" + lessonId);
+    setRevisionMessage("");
+    setRevisionMessageIsError(false);
+    try {
+      if (user) {
+        await addCyroRevisionCard(lessonId);
+        setRevisionCards(await loadCyroRevisionCards(user.id));
+      } else {
+        const next = [...revisionCards, createRevisionCard(lessonId)];
+        if (!writeGuestRevisionCards(next)) throw new Error("Browser storage is unavailable.");
+        setRevisionCards(next);
+      }
+      setRevisionMessage("Added to your revision queue. Your first review is due tomorrow.");
+    } catch (error) {
+      setRevisionMessage(error instanceof Error ? error.message : "The revision card could not be added.");
+      setRevisionMessageIsError(true);
+    } finally {
+      setRevisionBusy("");
+    }
+  }
+
+  async function rateRevisionLesson(card: RevisionCard, rating: RevisionRating) {
+    if (revisionBusy || card.status !== "active" || Date.parse(card.dueAt) > Date.now()) return;
+    setRevisionBusy(card.lessonId);
+    setRevisionMessage("");
+    setRevisionMessageIsError(false);
+    try {
+      if (user) {
+        await recordCyroRevisionReview(card.lessonId, rating);
+        setRevisionCards(await loadCyroRevisionCards(user.id));
+      } else {
+        const next = revisionCards.map((item) =>
+          item.lessonId === card.lessonId ? calculateNextRevision(item, rating) : item
+        );
+        if (!writeGuestRevisionCards(next)) throw new Error("Browser storage is unavailable.");
+        setRevisionCards(next);
+      }
+      const updated = user
+        ? undefined
+        : revisionCards.find((item) => item.lessonId === card.lessonId);
+      const nextInterval = updated ? calculateNextRevision(updated, rating).intervalDays : undefined;
+      setRevisionMessage(nextInterval
+        ? "Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + "."
+        : "Review saved. Your next due date has been updated.");
+    } catch (error) {
+      setRevisionMessage(error instanceof Error ? error.message : "The review could not be saved.");
+      setRevisionMessageIsError(true);
+    } finally {
+      setRevisionBusy("");
+    }
+  }
+
+  async function toggleRevisionPause(card: RevisionCard) {
+    if (revisionBusy) return;
+    setRevisionBusy(card.lessonId);
+    setRevisionMessage("");
+    setRevisionMessageIsError(false);
+    try {
+      if (user) {
+        await setCyroRevisionPaused(card.lessonId, card.status !== "paused");
+        setRevisionCards(await loadCyroRevisionCards(user.id));
+      } else {
+        const next = revisionCards.map((item) =>
+          item.lessonId === card.lessonId ? pauseRevisionCard(item, item.status !== "paused") : item
+        );
+        if (!writeGuestRevisionCards(next)) throw new Error("Browser storage is unavailable.");
+        setRevisionCards(next);
+      }
+      setRevisionMessage(card.status === "paused" ? "Revision resumed." : "Revision paused. You can resume it at any time.");
+    } catch (error) {
+      setRevisionMessage(error instanceof Error ? error.message : "The revision status could not be changed.");
+      setRevisionMessageIsError(true);
+    } finally {
+      setRevisionBusy("");
+    }
+  }
+
+  async function removeRevisionLesson(card: RevisionCard) {
+    if (revisionBusy) return;
+    setRevisionBusy(card.lessonId);
+    setRevisionMessage("");
+    setRevisionMessageIsError(false);
+    try {
+      if (user) {
+        await removeCyroRevisionCard(card.lessonId);
+        setRevisionCards(await loadCyroRevisionCards(user.id));
+      } else {
+        const next = revisionCards.filter((item) => item.lessonId !== card.lessonId);
+        if (!writeGuestRevisionCards(next)) throw new Error("Browser storage is unavailable.");
+        setRevisionCards(next);
+      }
+      setRevisionMessage("Removed from your revision queue.");
+    } catch (error) {
+      setRevisionMessage(error instanceof Error ? error.message : "The revision card could not be removed.");
+      setRevisionMessageIsError(true);
+    } finally {
+      setRevisionBusy("");
+    }
+  }
 
   async function savePlan() {
     if (preferencesLoading || savingPreferences) return;
@@ -252,9 +484,78 @@ export default function AdaptiveLearningPage() {
         {historyMessage && <p className="adaptive-inline-message error" role="status">{historyMessage}</p>}
       </section>
 
+      <section className="revision-scheduler-panel" id="revision-scheduler" aria-labelledby="revision-scheduler-title">
+        <div className="adaptive-panel-heading">
+          <div><span className="eyebrow">03 / SPACED-REPETITION REVISION</span><h2 id="revision-scheduler-title">Keep the important ideas fresh.</h2></div>
+          <span className="adaptive-account-state">{user ? "ACCOUNT QUEUE" : "THIS BROWSER"}</span>
+        </div>
+        <p className="adaptive-plan-summary">Add completed Academy lessons you want to revisit. After each review, choose how recall felt and CYRO schedules the next session. These ratings describe one review, not your ability or mastery.</p>
+        <div className="revision-queue-stats">
+          <div><strong>{revisionLoading ? "…" : dueRevisionCards.length}</strong><span>DUE NOW</span></div>
+          <div><strong>{revisionLoading ? "…" : upcomingRevisionCards.length}</strong><span>UPCOMING</span></div>
+          <div><strong>{revisionLoading ? "…" : pausedRevisionCards.length}</strong><span>PAUSED</span></div>
+        </div>
+        <div className="revision-add-row">
+          <label htmlFor="revision-lesson-select">Add a completed lesson
+            <select id="revision-lesson-select" value={selectedRevisionLessonId} disabled={revisionLoading || progressLoading || availableRevisionLessons.length === 0 || Boolean(revisionBusy)} onChange={(event) => setSelectedRevisionLessonId(event.target.value)}>
+              {availableRevisionLessons.length === 0
+                ? <option value="">No completed lessons available</option>
+                : availableRevisionLessons.map((lesson) => <option key={lesson.lessonId} value={lesson.lessonId}>{lesson.title} · {lesson.courseTitle}</option>)}
+            </select>
+          </label>
+          <button className="adaptive-submit" type="button" disabled={!selectedRevisionLessonId || revisionLoading || progressLoading || Boolean(revisionBusy)} onClick={() => void addRevisionLesson()}>
+            <Plus size={14}/> {revisionBusy.startsWith("add:") ? "ADDING…" : "ADD TO REVISION"}
+          </button>
+        </div>
+        {revisionLoading && <p className="adaptive-submit-note">Loading your revision queue…</p>}
+        {progressLoading && <p className="adaptive-submit-note">Checking completed Academy lessons…</p>}
+        {!revisionLoading && !progressLoading && completedLessonOptions.length === 0 && <p className="revision-empty-state">Complete an Academy lesson first. You can then add it here for a future review.</p>}
+        {!revisionLoading && dueRevisionCards.length === 0 && <p className="revision-empty-state">Nothing is due right now. Your upcoming reviews will appear here when their scheduled date arrives.</p>}
+        {dueRevisionCards.length > 0 && <div className="revision-card-list">
+          {dueRevisionCards.map((card) => {
+            const lesson = revisionLessonTitle(card.lessonId);
+            return <article className="revision-card due" key={card.lessonId}>
+              <div className="revision-card-copy"><span>DUE NOW · {lesson.course}</span><strong>{lesson.title}</strong><small>{card.intervalDays}-day interval · {card.repetitions} successful review{card.repetitions === 1 ? "" : "s"} · {card.lapses} lapse{card.lapses === 1 ? "" : "s"}</small></div>
+              <Link to={"/academy/lessons/" + card.lessonId}>OPEN LESSON <ArrowUpRight size={12}/></Link>
+              <div className="revision-rating-row">
+                <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateRevisionLesson(card, "again")}>AGAIN <small>Forgot</small></button>
+                <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateRevisionLesson(card, "hard")}>HARD <small>Struggled</small></button>
+                <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateRevisionLesson(card, "good")}>GOOD <small>Recalled</small></button>
+                <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void rateRevisionLesson(card, "easy")}>EASY <small>Very easy</small></button>
+              </div>
+            </article>;
+          })}
+        </div>}
+        {upcomingRevisionCards.length > 0 && <div className="revision-secondary-list">
+          <h3><CalendarClock size={14}/> UPCOMING REVIEWS</h3>
+          {upcomingRevisionCards.slice(0, 6).map((card) => {
+            const lesson = revisionLessonTitle(card.lessonId);
+            return <article key={card.lessonId}>
+              <div><strong>{lesson.title}</strong><small>{lesson.course} · Due {formatRevisionDate(card.dueAt)} · {card.intervalDays} days</small></div>
+              <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void toggleRevisionPause(card)}><Pause size={12}/> PAUSE</button>
+              <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void removeRevisionLesson(card)}><Trash2 size={12}/> REMOVE</button>
+            </article>;
+          })}
+          {upcomingRevisionCards.length > 6 && <p className="revision-empty-state">And {upcomingRevisionCards.length - 6} more upcoming reviews.</p>}
+        </div>}
+        {pausedRevisionCards.length > 0 && <div className="revision-secondary-list">
+          <h3><Pause size={14}/> PAUSED REVIEWS</h3>
+          {pausedRevisionCards.map((card) => {
+            const lesson = revisionLessonTitle(card.lessonId);
+            return <article key={card.lessonId}>
+              <div><strong>{lesson.title}</strong><small>{lesson.course} · Paused · {card.intervalDays}-day interval</small></div>
+              <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void toggleRevisionPause(card)}><Play size={12}/> RESUME</button>
+              <button type="button" disabled={Boolean(revisionBusy)} onClick={() => void removeRevisionLesson(card)}><Trash2 size={12}/> REMOVE</button>
+            </article>;
+          })}
+        </div>}
+        {revisionMessage && <p className={revisionMessageIsError ? "adaptive-inline-message error" : "adaptive-inline-message"} role="status">{revisionMessage}</p>}
+        <p className="adaptive-plan-footnote">The schedule is an optional SM-2-inspired reminder. It does not award XP, change Guardian standing, certify knowledge or restrict access. Guest schedules stay in this browser; signed-in schedules sync to your account.</p>
+      </section>
+
       <section className="adaptive-check-panel" aria-labelledby="adaptive-check-title">
         <div className="adaptive-panel-heading">
-          <div><span className="eyebrow">03 / LOW-STAKES KNOWLEDGE CHECK</span><h2 id="adaptive-check-title">Check six cybersecurity foundations.</h2></div>
+          <div><span className="eyebrow">04 / LOW-STAKES KNOWLEDGE CHECK</span><h2 id="adaptive-check-title">Check six cybersecurity foundations.</h2></div>
           <span className="adaptive-account-state">OPTIONAL</span>
         </div>
         <p className="adaptive-plan-summary">Your answers can help choose a revision topic. A single missed sample never changes your chosen goal or labels a topic as a weakness.</p>
