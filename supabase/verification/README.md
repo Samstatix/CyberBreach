@@ -140,3 +140,8 @@ Run `039_persistent_learner_workspace.sql` after applying migration `20261207000
 ## Phase 123 — CYRO adaptive learning engine
 
 Run `040_cyro_adaptive_learning_engine.sql` after applying `202612070002_phase123_cyro_adaptive_learning_engine.sql`. Verify RLS on adaptive preferences and skill-check history, authenticated owner-scoped preference access, read-only category outcomes, and authenticated-only execution of `record_cyro_skill_check(jsonb)`.
+
+
+## Phase 124 — CYRO spaced-repetition revision scheduler
+
+Run `041_cyro_spaced_repetition_scheduler.sql` after applying `202612070003_phase124_spaced_repetition_revision_scheduler.sql`. Verify RLS, owner-scoped read access, no direct client writes, authenticated-only security-definer RPCs, and one revision card per learner/lesson.
