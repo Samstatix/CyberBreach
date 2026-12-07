@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Compass, Crosshair, ShieldCheck, Scale, Eye, CircleHelp } from "lucide-react";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
+import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
 
 type LensSelection = "compare" | CyberBreachFactionId;
 
@@ -81,6 +82,7 @@ export default function GuardianPerspectiveLab() {
         <p>{scenario.reflectionPrompt}</p>
         <small>This is a practice reflection only. It does not change your saved Guardian, story choices, access, XP or leaderboard position.</small>
       </div>
+      <EvidenceClassificationExercise scenario={scenario}/>
     </section>
   );
 }

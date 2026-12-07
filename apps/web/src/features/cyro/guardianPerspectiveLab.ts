@@ -7,6 +7,15 @@ export type GuardianScenarioPerspective = {
   blindSpot: string;
 };
 
+export type EvidenceClassification = "observed" | "inference" | "not-established";
+
+export type EvidenceStatement = {
+  id: string;
+  statement: string;
+  classification: EvidenceClassification;
+  explanation: string;
+};
+
 export type GuardianPerspectiveScenario = {
   id: string;
   title: string;
@@ -14,6 +23,7 @@ export type GuardianPerspectiveScenario = {
   knownFacts: string[];
   notEstablished: string[];
   perspectives: Record<CyberBreachFactionId, GuardianScenarioPerspective>;
+  evidenceStatements: EvidenceStatement[];
   synthesis: string[];
   reflectionPrompt: string;
 };
@@ -53,6 +63,11 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
         blindSpot: "Exploration can continue too long if new evidence begins to justify immediate protective action.",
       },
     },
+    evidenceStatements: [
+      { id: "login-observed", statement: "The monitoring system recorded more failed sign-ins after the configuration change.", classification: "observed", explanation: "The monitoring record directly reports the increase and its timing. It does not establish why the increase happened." },
+      { id: "login-inference", statement: "The configuration change caused the failed sign-ins.", classification: "inference", explanation: "The timing suggests a possible relationship, but correlation alone does not prove the change caused the failures." },
+      { id: "login-unknown", statement: "An attacker successfully accessed an account.", classification: "not-established", explanation: "The scenario says no successful account takeover has been confirmed. This claim needs further evidence." },
+    ],
     synthesis: [
       "Preserve the relevant authentication and release evidence.",
       "Check the affected scope and current account/session impact.",
@@ -95,6 +110,11 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
         blindSpot: "Following the configuration history can delay containment if the endpoint is confirmed to expose sensitive systems.",
       },
     },
+    evidenceStatements: [
+      { id: "endpoint-observed", statement: "The public request returned environment and version metadata.", classification: "observed", explanation: "This is what the test request directly returned and can be recorded as an observation." },
+      { id: "endpoint-inference", statement: "A deployment setting may have made the staging route public.", classification: "inference", explanation: "A deployment setting is one plausible explanation, but the configuration history has not yet confirmed it." },
+      { id: "endpoint-unknown", statement: "Customer records are publicly accessible through the endpoint.", classification: "not-established", explanation: "No customer records have been observed. Do not claim exposure without authorised evidence." },
+    ],
     synthesis: [
       "Record the observed response without probing beyond the authorised boundary.",
       "Confirm the route owner, intended audience and environment separation.",
@@ -137,6 +157,11 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
         blindSpot: "A broad investigation can become unfocused unless it keeps the data owner and potential impact in view.",
       },
     },
+    evidenceStatements: [
+      { id: "export-observed", statement: "The scheduled job produced a larger export than its recent baseline.", classification: "observed", explanation: "The job history and baseline comparison directly support this statement." },
+      { id: "export-inference", statement: "A changed synchronisation rule may explain the increased volume.", classification: "inference", explanation: "A changed rule is a testable explanation, not yet a confirmed cause." },
+      { id: "export-unknown", statement: "The exported information was shared outside the organisation.", classification: "not-established", explanation: "The scenario contains no confirmed external sharing. Check destination and audit evidence before making this claim." },
+    ],
     synthesis: [
       "Preserve the export event, job history and relevant access records.",
       "Identify the data categories, destination and service identity involved.",
@@ -149,4 +174,16 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
 
 export function findGuardianPerspectiveScenario(id: string): GuardianPerspectiveScenario | undefined {
   return guardianPerspectiveScenarios.find((scenario) => scenario.id === id);
+}
+
+export function evaluateEvidenceClassification(
+  statement: EvidenceStatement,
+  selected: EvidenceClassification | null,
+): { isCorrect: boolean; expected: EvidenceClassification; explanation: string } | null {
+  if (!selected) return null;
+  return {
+    isCorrect: selected === statement.classification,
+    expected: statement.classification,
+    explanation: statement.explanation,
+  };
 }
