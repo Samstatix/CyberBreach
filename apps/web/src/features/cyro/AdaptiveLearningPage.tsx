@@ -313,8 +313,8 @@ export default function AdaptiveLearningPage() {
   useEffect(() => {
     let active = true;
     if (authLoading) return;
+    setPreferredGuardianPath(null);
     if (!user) {
-      setPreferredGuardianPath(null);
       return () => { active = false; };
     }
     void loadMyGuardianLearningPath()
