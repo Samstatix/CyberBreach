@@ -7,6 +7,7 @@ import {
 } from "../academy/learningPaths";
 import type { PlayerProgress } from "../progression/progressionService";
 import { buildRemediationSuggestions } from "./remediationPlanner";
+import { getChallengesForCategory } from "../ctf/challengeCatalog";
 import type { DiagnosticCategory } from "./diagnosticAssessment";
 
 export type CyroSkillCheckSignal = {
@@ -114,9 +115,8 @@ export function buildAdaptiveStudyPlan(
   const weeklyMinutes = Number(weeklyTime) * 60;
   const estimatedWeeks = remaining.length === 0 ? 0 : Math.max(1, Math.ceil(remainingMinutes / weeklyMinutes));
 
-  const optionalReviews = repeatedReviewCategories(recentSkillChecks, goal)
+  const reviewCandidates = repeatedReviewCategories(recentSkillChecks, goal)
     .flatMap((category) => buildRemediationSuggestions([{ category, correct: false }]))
-    .filter((suggestion) => !completed.has(suggestion.lessonId))
     .map((suggestion) => ({
       category: suggestion.category,
       courseTitle: suggestion.courseTitle,
@@ -141,8 +141,13 @@ export function buildAdaptiveStudyPlan(
   let solvedChallenges = 0;
   let availableChallenges = 0;
   for (const category of base.challengeCategories) {
+    const published = getChallengesForCategory(category.slug);
     availableChallenges += category.publishedChallengeCount;
+    solvedChallenges += published.filter((challenge) => progress.solvedChallengeSlugs.includes(challenge.slug)).length;
   }
+  const optionalReviews = reviewCandidates.filter((suggestion) =>
+    !nextSteps.some((step) => step.id === suggestion.lessonId)
+  );
 
   if (nextSteps.length === 0 && !practiceComplete) {
     nextSteps.push({
