@@ -3,7 +3,8 @@ import { findStoryChoice, findStoryDecision, storyDecisionCatalog } from "./stor
 
 describe("reflective story decisions", () => {
   it("provides one non-graded reflection after each completed Guardian campaign", () => {
-    expect(storyDecisionCatalog).toHaveLength(3);
+    expect(storyDecisionCatalog.filter((decision) => decision.campaignId !== "convergence" && decision.campaignId !== "finale")).toHaveLength(3);
+    expect(storyDecisionCatalog.filter((decision) => decision.campaignId === "convergence")).toHaveLength(3);
     expect(findStoryDecision("signal-in-the-noise")?.path).toBe("sentinel");
     expect(findStoryDecision("glass-protocol")?.path).toBe("phantom");
     expect(findStoryDecision("cloudfall")?.path).toBe("rogue");
@@ -35,6 +36,13 @@ describe("reflective story decisions", () => {
     const decision = findStoryDecision("cloudfall")!;
     expect(decision.context).toContain("access is not ownership");
     expect(decision.choices.every((choice) => !/claim|control it/i.test(choice.description))).toBe(true);
+  });
+
+  it("keeps convergence choices reflective and distinct from technical campaign answers", () => {
+    const convergence = storyDecisionCatalog.filter((decision) => decision.campaignId === "convergence");
+    expect(convergence.map((decision) => decision.id)).toEqual(["convergence-01", "convergence-02", "convergence-03"]);
+    expect(convergence.every((decision) => decision.path === "convergence" && decision.choices.length === 3)).toBe(true);
+    expect(convergence.every((decision) => !("correctChoiceId" in decision))).toBe(true);
   });
 
   it("returns a choice only when both the decision and choice identifiers match", () => {
