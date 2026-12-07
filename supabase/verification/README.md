@@ -130,3 +130,8 @@ Run `036_company_unified_security_operations.sql` after migration `202612040016_
 ## Phase 101 — Student Battle Arena
 
 Run `037_student_battle_arena.sql` after `202612040017_student_battle_arena.sql`. Validate table RLS, no direct browser write grants, authenticated RPC execution, invitation ownership, fixed team rosters, 1–8 member constraints, rate limiting, one challenge claim per battle, global first-solve XP and opt-in public battle rankings.
+
+
+## Phase 122 — Persistent learner workspace
+
+Run `039_persistent_learner_workspace.sql` after applying migration `202612070001_phase122_persistent_learner_workspace.sql`. Confirm RLS is enabled, browser roles have no direct table privileges, only authenticated users can execute the workspace RPCs, server-side task correctness is derived from the catalog, legacy review records migrate, and skipped capstone stages or unknown story choices are rejected.
