@@ -170,3 +170,33 @@
 @media(max-width:700px){.chronicle-hero{grid-template-columns:1fr;padding:20px}.chronicle-archive-meter{grid-template-columns:1fr auto;align-items:center}.chronicle-meter-track{grid-column:1/-1;grid-row:2}.chronicle-meter-percent{grid-column:2;grid-row:1}.chronicle-archive-meter small{grid-column:1/-1}.chronicle-chapter-grid{grid-template-columns:1fr}.chronicle-chapter-teaser{min-height:0}}
 @media(max-width:520px){.chronicle-evidence-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chronicle-section-heading{align-items:flex-start;flex-direction:column}.chronicle-section-note{text-align:left}.chronicle-path-panel{align-items:flex-start;flex-wrap:wrap}.chronicle-path-panel>a{margin-left:56px}.chronicle-hero-actions{gap:12px}}
 @media(prefers-reduced-motion:reduce){.chronicle-meter-track span,.chronicle-requirement-track span{transition:none}}
+
+
+/* Phase 113 — interactive personal story decisions */
+.chronicle-decisions{margin-top:20px}
+.chronicle-decision-intro{max-width:760px;margin:-2px 0 14px;color:var(--text-1);font-size:10px;line-height:1.75}
+.chronicle-decision-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.chronicle-decision-card{display:flex;flex-direction:column;min-width:0;padding:17px;border:1px solid var(--border);border-radius:var(--radius-md);background:linear-gradient(145deg,rgba(19,31,45,.96),rgba(10,18,28,.96))}
+.chronicle-decision-card.is-available{border-color:color-mix(in srgb,var(--chronicle-accent) 28%,var(--border))}
+.chronicle-decision-card.is-sealed{opacity:.7}
+.chronicle-decision-card h3{margin:14px 0 9px;font-size:16px}
+.chronicle-decision-prompt{color:var(--text-0);font-size:10px;line-height:1.65}
+.chronicle-decision-card>p{margin:7px 0 13px;color:var(--text-1);font-size:9px;line-height:1.7}
+.chronicle-choice-list{display:grid;gap:7px;margin-top:auto}
+.chronicle-choice{display:flex;align-items:flex-start;gap:10px;width:100%;padding:11px;text-align:left;color:var(--text-1);border:1px solid var(--border);border-radius:7px;background:rgba(4,10,17,.35);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.chronicle-choice:hover{border-color:color-mix(in srgb,var(--chronicle-accent) 45%,var(--border))}
+.chronicle-choice.is-selected{border-color:var(--chronicle-accent);background:color-mix(in srgb,var(--chronicle-accent) 9%,transparent)}
+.chronicle-choice:focus-visible{outline:2px solid var(--chronicle-bright);outline-offset:2px}
+.chronicle-choice-radio{display:grid;place-items:center;flex:0 0 17px;width:17px;height:17px;margin-top:1px;border:1px solid var(--text-2);border-radius:50%;color:var(--chronicle-bright);font-size:10px}
+.chronicle-choice.is-selected .chronicle-choice-radio{border-color:var(--chronicle-accent)}
+.chronicle-choice>span:last-child{display:grid;gap:4px;min-width:0}
+.chronicle-choice strong{color:var(--text-0);font-size:9px}
+.chronicle-choice small{color:var(--text-1);font-size:8px;line-height:1.6}
+.chronicle-choice-consequence{margin-top:10px;padding:11px;border:1px solid color-mix(in srgb,var(--chronicle-accent) 24%,var(--border));border-radius:6px;background:color-mix(in srgb,var(--chronicle-accent) 5%,transparent)}
+.chronicle-choice-consequence>span,.chronicle-decision-storage{color:var(--chronicle-bright);font:7px var(--font-mono);letter-spacing:.8px}
+.chronicle-choice-consequence p{margin:6px 0;color:var(--text-0);font-size:9px;line-height:1.65}
+.chronicle-choice-consequence small{color:var(--text-1);font-size:8px;line-height:1.6}
+.chronicle-decision-locked{display:flex;align-items:center;gap:8px;margin-top:auto;padding:11px;border:1px dashed var(--border);border-radius:6px;color:var(--text-2);font-size:9px;line-height:1.6}
+.chronicle-decision-storage{margin:11px 0 0;color:var(--text-2);font-size:7px}
+@media(max-width:700px){.chronicle-decision-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.chronicle-choice{transition:none}}
