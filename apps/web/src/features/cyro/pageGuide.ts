@@ -265,6 +265,30 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/investigation") {
+    return {
+      label: "EVIDENCE BOARD",
+      detail: "The Signal at the Edge · Synthetic records, competing explanations and explicit evidence limitations.",
+      actions: [
+        action("Separate observation from conclusion", "Help me distinguish what each synthetic evidence record directly observes from what it does not establish. Explain source, timestamp, provenance and limitations without inventing facts."),
+        action("Compare the hypotheses", "Compare the three working hypotheses using supporting, challenging and contextual evidence. Do not declare a hypothesis correct, assign guilt or treat an indicator as proof."),
+        action("Plan the next evidence check", "Suggest one safe, proportionate follow-up check that could distinguish the competing explanations. Explain what result would support or weaken each hypothesis, and preserve uncertainty.", "next-step"),
+      ],
+    };
+  }
+
+  if (path === "/campaign") {
+    return {
+      label: "FIELD CAMPAIGN",
+      detail: "The Signal at the Edge · Five connected milestones built from verified learning activity.",
+      actions: [
+        action("Explain the campaign", "Explain the five milestones in The Signal at the Edge. Show how Academy lessons, CTF solves and hands-on activity connect, and distinguish an available mission from an evidence-complete milestone."),
+        action("What can I unlock next?", "Use only the authenticated learner progress snapshot to explain the next campaign milestone and its remaining evidence requirements. Guided practice-room activity may be browser-local and absent from the server snapshot; ask the learner rather than assuming zero. Do not invent completions."),
+        action("Plan my next milestone", "Help me choose one safe, achievable CyberBreach learning activity that contributes to my next campaign milestone. Explain why it helps, and remind me that opening a destination page does not complete a milestone.", "next-step"),
+      ],
+    };
+  }
+
   if (path === "/command-center") {
     return {
       label: "CYBERBREACH COMMAND CENTER",
