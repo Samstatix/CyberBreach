@@ -20,7 +20,7 @@ function newestByTimestamp<T>(
     const key = keyOf(item);
     const existing = latest.get(key);
     const nextTime = Date.parse(timestampOf(item) ?? "");
-    const existingTime = Date.parse(timestampOf(existing as T) ?? "");
+    const existingTime = existing ? Date.parse(timestampOf(existing) ?? "") : 0;
     if (!existing || (Number.isFinite(nextTime) ? nextTime : 0) >= (Number.isFinite(existingTime) ? existingTime : 0)) {
       latest.set(key, item);
     }
