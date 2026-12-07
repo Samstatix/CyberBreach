@@ -7,6 +7,7 @@ import { academyCourses, findLesson } from "../academy/academyContent";
 import { diagnosticQuestions, scoreDiagnostic } from "./diagnosticAssessment";
 import { buildRemediationSuggestions } from "./remediationPlanner";
 import { buildAdaptiveStudyPlan, type CyroSkillCheckSignal } from "./adaptiveLearningEngine";
+import LearningCoverageSection from "./LearningCoverageSection";
 import { buildRevisionSession, evaluateRevisionAnswer, type RevisionSessionItem, type RevisionAnswerResult } from "./revisionSessionEngine";
 import {
   countReviewsToday,
@@ -660,6 +661,8 @@ export default function AdaptiveLearningPage() {
         {recentSkillChecks.length > 0 && <p className="adaptive-history-note">CYRO has up to {recentSkillChecks.length} recent category-level self-check outcomes available. Only outcomes and timestamps are stored; raw answers and chat transcripts are not.</p>}
         {historyMessage && <p className="adaptive-inline-message error" role="status">{historyMessage}</p>}
       </section>
+
+      <LearningCoverageSection completedLessonIds={progress.completedLessonIds}/>
 
       <section className="revision-scheduler-panel" id="revision-scheduler" aria-labelledby="revision-scheduler-title">
         <div className="adaptive-panel-heading">
