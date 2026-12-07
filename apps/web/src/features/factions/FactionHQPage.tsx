@@ -3,6 +3,7 @@ import { ArrowUpRight, BookOpen, BrainCircuit, Compass, Crosshair, Flag, FlaskCo
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { usePlayerProgress } from "../progression/progressionService";
+import StoryBriefingPanel from "../story/StoryBriefingPanel";
 import { supabase } from "../../lib/supabase";
 
 type Faction = "sentinel" | "phantom" | "rogue";
@@ -104,6 +105,8 @@ export default function FactionHQPage() {
    <div className="hq-emblem" aria-hidden="true"><div className="hq-emblem-orbit orbit-one"/><div className="hq-emblem-orbit orbit-two"/><div className="hq-emblem-core">{faction === "sentinel" ? <ShieldCheck size={54}/> : faction === "phantom" ? <Crosshair size={54}/> : <Compass size={54}/>}</div><span>{config.guardian} / ACTIVE</span></div>
    <div className="hq-hero-footer"><span>CYBERBREACH INTELLIGENCE / CYRO</span><span>{config.name} PROTOCOL</span></div>
   </header>
+
+  <StoryBriefingPanel />
 
   {error && <div className="hq-error" role="status">{error} <button type="button" onClick={() => void load()}>RETRY</button></div>}
 
