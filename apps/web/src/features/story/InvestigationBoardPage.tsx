@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { CheckCircle2, ClipboardList, FileSearch, GitBranch, ShieldCheck } from "lucide-react";
 import { useAuth } from "../auth/AuthProvider";
 import { useLearnerWorkspace } from "../../lib/learnerWorkspace";
@@ -10,6 +10,8 @@ import {
   investigationHypotheses,
   validateReviewedEvidence,
 } from "./investigationEvidence";
+
+const EMPTY_REVIEW_RECORDS: ReturnType<typeof validateReviewedEvidence> = [];
 
 export default function InvestigationBoardPage() {
   const { user } = useAuth();
@@ -25,7 +27,7 @@ export default function InvestigationBoardPage() {
     userId: user?.id,
     workspaceKey: "investigation_reviews",
     storageKey: reviewStorageKey,
-    initialValue: [],
+    initialValue: EMPTY_REVIEW_RECORDS,
     validate: validateReviewedEvidence,
   });
   const reviewed = reviewRecords.filter((record) => record.reviewed).map((record) => record.evidenceId);
