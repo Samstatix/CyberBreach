@@ -51,7 +51,10 @@ export function buildGuardianScenarioDebrief(scenario: GuardianPerspectiveScenar
     ...scenario.responseOptions.map((option) =>
       "- **" + option.label + " — " + postureLabels[option.posture] + "**\n  - Action: " + option.action +
       "\n  - Rationale: " + option.rationale +
-      "\n  - Reassess when: " + option.reassessWhen
+      "\n  - Reassess when: " + option.reassessWhen +
+      "\n  - Simulated next beat: " + option.simulatedOutcome +
+      "\n  - New evidence in this branch: " + option.newEvidence +
+      "\n  - Next question: " + option.nextQuestion
     ),
     "",
     "## Balanced next steps",
