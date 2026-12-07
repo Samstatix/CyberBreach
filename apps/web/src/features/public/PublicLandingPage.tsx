@@ -18,7 +18,7 @@ const pillars = [
 
 const guardians = guardianOrder;
 
-type CyroBriefing = "platform" | "breach" | "beginner";
+type CyroBriefing = "platform" | "breach" | "beginner" | "guardians";
 
 const cyroBriefings: { id: CyroBriefing; question: string; response: string; label: string }[] = [
   {
@@ -31,7 +31,13 @@ const cyroBriefings: { id: CyroBriefing; question: string; response: string; lab
     id: "breach",
     question: "What happened to the network?",
     label: "THE BREACH",
-    response: "The Protocol once kept the connected world coordinated and trusted. Then The Breach fractured it. Systems and identities were compromised, and Cloudfall appeared in the aftermath. Sentinel, Phantom and Rogue each have a different explanation for what should happen next. None has the complete truth.",
+    response: "The Protocol once kept the connected world coordinated and trusted. Then The Breach fractured it. Systems and identities were compromised, and Cloudfall appeared in the aftermath. Sentinel leadership also holds a sealed pre-Breach archive record, but its contents and reason for being withheld remain unknown. Sentinel, Phantom and Rogue each have a different explanation for what should happen next. None has the complete truth.",
+  },
+  {
+    id: "guardians",
+    question: "Who are the three Guardians, and how do I choose?",
+    label: "THE THREE PATHS",
+    response: "AEGIS guides Sentinel, which protects the Protocol and believes the Phantoms helped cause The Breach. VEX guides Phantom, which challenges assumptions and searches for evidence rather than destruction. NULL guides Rogue, which follows curiosity toward Cloudfall. Sentinel's sealed pre-Breach archive is one of the questions still waiting to be examined. No Guardian has the complete truth. Your chosen path shapes your story and guidance, never the subjects you can learn.",
   },
   {
     id: "beginner",
@@ -286,7 +292,7 @@ export default function PublicLandingPage() {
                   </div>
                 )}
                 <div className="cb-contact-actions">
-                  <Link to="/account?mode=sign-up" className="cb-button cb-button-primary" onClick={() => setCyroOpen(false)}>ENTER CYBERBREACH <ArrowRight size={15} /></Link>
+                  <Link to="/account?mode=sign-up" className="cb-button cb-button-primary" onClick={() => setCyroOpen(false)}>{cyroBriefing === "guardians" ? "CHOOSE MY GUARDIAN" : "ENTER CYBERBREACH"} <ArrowRight size={15} /></Link>
                   <button type="button" className="cb-contact-dismiss" onClick={() => setCyroOpen(false)}>I'LL EXPLORE A LITTLE MORE</button>
                 </div>
               </div>
