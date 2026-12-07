@@ -518,3 +518,8 @@ CYRO's adaptive learning plan now offers the AEGIS (Sentinel), VEX (Phantom) and
 ## Phase 129 — Guardian Perspective Lab
 
 The CYRO learning plan now includes three neutral hypothetical cybersecurity scenarios. Learners compare AEGIS, VEX and NULL side by side, examining evidence, first questions, safe next steps and blind spots before considering a balanced response. No scores, XP, identity changes or database writes are introduced. See [Phase 129 documentation](docs/phase-129-guardian-perspective-lab.md).
+
+
+## Phase 130 — Evidence Classification Workshop
+
+The Guardian Perspective Lab now includes an unscored evidence exercise. Learners classify scenario statements as observed facts, inferences or claims not yet established, with immediate explanations. Answers remain in page state only; no profile, score or database record is changed. See [Phase 130 documentation](docs/phase-130-evidence-classification-workshop.md).
