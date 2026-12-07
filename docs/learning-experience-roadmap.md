@@ -103,3 +103,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Show each perspective's first question, safe next step and possible blind spot.
 - Provide a balanced synthesis without scoring or changing identity.
 - Keep the exercise local and independent from seasonal faction membership and curriculum access.
+
+
+## Phase 130 — Evidence classification workshop
+
+- Practise separating observed facts, inferences and claims not yet established.
+- Provide immediate explanations and allow answers to be changed or reset.
+- Keep practice unscored and local to the page session.
+- Do not create XP, achievements, profile records or leaderboard changes.
