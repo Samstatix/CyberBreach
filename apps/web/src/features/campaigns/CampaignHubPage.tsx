@@ -5,7 +5,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { campaignCatalog, findCampaign } from "./campaignCatalog";
 import { loadCampaignProgress, submitCampaignDecision } from "./campaignProgress";
 import { supabase } from "../../lib/supabase";
-import { StoryReflectionPanel } from "../story/StoryReflectionPanel";
+import StoryReflectionPanel from "../story/StoryReflectionPanel";
 import type { CyberBreachFactionId } from "../story/cyberBreachLore";
 
 export default function CampaignHubPage() {
