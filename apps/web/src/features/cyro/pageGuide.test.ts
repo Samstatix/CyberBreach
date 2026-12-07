@@ -97,6 +97,16 @@ describe("CYRO contextual page guides", () => {
     expect(getCyroPageGuide("/battles").label).toBe("BATTLE ARENA");
   });
 
+  it("recognises the Evidence Board and keeps hypothesis analysis uncertainty-aware", () => {
+    const guide = getCyroPageGuide("/investigation");
+
+    expect(guide.label).toBe("EVIDENCE BOARD");
+    expect(guide.actions).toHaveLength(3);
+    expect(guide.actions.some((item) => /Do not declare a hypothesis correct/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => /without inventing facts/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => item.mode === "next-step")).toBe(true);
+  });
+
   it("recognises the Field Campaign and keeps milestone coaching evidence-led", () => {
     const guide = getCyroPageGuide("/campaign");
 
