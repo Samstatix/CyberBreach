@@ -67,7 +67,25 @@ on:
       - phase-53-malware-analysis-reverse-engineering
       - phase-54-digital-forensics-incident-investigation
       - phase-55-enterprise-incident-response-soc
+      - phase-112-living-story-system
+      - phase-113-interactive-story-decisions
+      - phase-114-campaign-mission-system
+      - phase-115-investigation-evidence-board
+      - phase-116-guardian-skill-portfolio
+      - phase-117-adaptive-cyro
+      - phase-118-team-operations
+      - phase-119-final-campaign
+      - phase-120-integration-release-readiness
       - phase-56-advanced-threat-intelligence
+      - phase-112-living-story-system
+      - phase-113-interactive-story-decisions
+      - phase-114-campaign-mission-system
+      - phase-115-investigation-evidence-board
+      - phase-116-guardian-skill-portfolio
+      - phase-117-adaptive-cyro
+      - phase-118-team-operations
+      - phase-119-final-campaign
+      - phase-120-integration-release-readiness
       - phase-57-identity-zero-trust
       - phase-58-cloud-security-zero-trust-infrastructure
       - phase-59-security-automation-detection-soar
