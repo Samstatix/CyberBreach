@@ -456,3 +456,8 @@ CYRO's floating panel now adapts its optional quick actions to the current Acade
 ## Phase 111 — Guardian-aware CYRO
 
 CYRO now uses the learner's saved personal path to offer an optional AEGIS, VEX or NULL learning lens while remaining the neutral central guide. The assistant distinguishes the personal onboarding path from optional seasonal competition membership and adds dedicated guidance for Factions, Faction HQ and the Battle Arena. The server derives the path from the authenticated onboarding RPC rather than trusting a browser-supplied faction. No database migration is added. The updated `cyro-assistant` Edge Function must be deployed separately for server-side path grounding to take effect. See [Phase 111 documentation](docs/phase-111-guardian-aware-cyro.md).
+
+
+## Phase 112 — The Living Story System
+
+The Story Chronicle at `/chronicle` connects the shared CyberBreach history to the learner's recorded Academy, CTF, Operations, browser-lab and guided-practice progress. Story fragments unlock from the existing progression snapshot; the learner's saved personal path selects an optional AEGIS, VEX or NULL interpretation while the shared record stays the same. The cause of The Breach remains unresolved and every curriculum area stays open. This is a narrative layer only: it adds no XP, scores, faction contribution, database migration or new tracking table. See [Phase 112 documentation](docs/phase-112-living-story-system.md).

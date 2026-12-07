@@ -32,7 +32,7 @@ function LearnerProgressCard({ userId }: { userId?: string }) {
     <section className="learner-progress-card" aria-label="Your learning progress">
       <div className="learner-progress-heading">
         <div><span className="eyebrow">YOUR OPERATOR PROFILE</span><h2>{userId ? "Your progress, in one place." : "Start your learning journey."}</h2></div>
-        <Link to={userId ? "/progression" : "/account"}>{userId ? "VIEW FULL PROFILE" : "CREATE FREE ACCOUNT"} <ArrowUpRight size={14}/></Link>
+        <div className="learner-progress-actions"><Link to="/chronicle">FOLLOW THE STORY <ArrowUpRight size={14}/></Link><Link to={userId ? "/progression" : "/account"}>{userId ? "VIEW FULL PROFILE" : "CREATE FREE ACCOUNT"} <ArrowUpRight size={14}/></Link></div>
       </div>
       <div className="learner-progress-summary">
         <div><strong>{loading ? "—" : progress.totalXp.toLocaleString()}</strong><span>TOTAL XP</span></div>

@@ -97,6 +97,15 @@ describe("CYRO contextual page guides", () => {
     expect(getCyroPageGuide("/battles").label).toBe("BATTLE ARENA");
   });
 
+  it("recognises the Living Story Chronicle and keeps its guidance evidence-led", () => {
+    const guide = getCyroPageGuide("/chronicle");
+
+    expect(guide.label).toBe("THE LIVING STORY ARCHIVE");
+    expect(guide.actions).toHaveLength(3);
+    expect(guide.actions.some((item) => /Do not invent activities/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => /story-fragment requirements/.test(item.prompt))).toBe(true);
+  });
+
   it("provides a useful fallback for an unknown route", () => {
     const guide = getCyroPageGuide("/not-a-real-page");
     expect(guide.label).toBe("CYBERBREACH");
