@@ -377,3 +377,46 @@
 .adaptive-recommendations article p{margin:5px 0 0;color:var(--text-1);font-size:8px;line-height:1.6}
 .adaptive-recommendations article>a{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;color:var(--accent-bright);font:7px var(--font-mono)}
 @media(max-width:650px){.adaptive-review-list{grid-template-columns:1fr}.adaptive-recommendations article{align-items:flex-start;flex-direction:column}}
+
+
+/* Phase 118 — cooperative team operations tabletop */
+.team-ops-page{display:grid;gap:15px}
+.team-ops-page>.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent-bright)}
+.team-ops-safety{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border:1px solid rgba(72,190,142,.2);border-radius:var(--radius-md);background:rgba(72,190,142,.04);color:var(--text-1);font-size:9px;line-height:1.7}
+.team-ops-safety svg{flex:0 0 auto;color:var(--success)}
+.team-ops-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,.3fr);gap:20px;align-items:center;padding:21px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:var(--radius-lg);background:linear-gradient(135deg,#111e2c,#0d1722)}
+.team-ops-hero>div:first-child>span,.team-ops-hero>div:last-child>span{font:7px var(--font-mono);letter-spacing:.9px;color:var(--text-2)}
+.team-ops-hero h2{margin:8px 0;font-size:22px}
+.team-ops-hero p{margin:0;color:var(--text-1);font-size:9px;line-height:1.7}
+.team-ops-hero>div:last-child{display:grid;gap:8px;padding:13px;border:1px solid var(--border);border-radius:var(--radius-md);background:rgba(4,10,17,.4)}
+.team-ops-hero>div:last-child>strong{font:23px var(--font-mono);color:var(--accent-bright)}
+.team-ops-track{height:5px;overflow:hidden;border-radius:99px;background:var(--surface-3)}
+.team-ops-track span{display:block;height:100%;background:var(--accent-bright)}
+.team-role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.team-role-grid article{display:grid;gap:6px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-1);color:var(--accent-bright)}
+.team-role-grid span{font:7px var(--font-mono);letter-spacing:.7px;color:var(--text-0)}
+.team-role-grid p{margin:0;color:var(--text-1);font-size:8px;line-height:1.6}
+.team-task-list{display:grid;gap:11px}
+.team-task{padding:15px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-1)}
+.team-task.is-complete{border-color:rgba(72,190,142,.28)}
+.team-task-top{display:flex;justify-content:space-between;gap:10px;font:7px var(--font-mono);letter-spacing:.8px;color:var(--text-2)}
+.team-task-top strong{color:var(--accent-bright)}
+.team-task h3{margin:10px 0 6px;font-size:14px}
+.team-task>p{color:var(--text-1);font-size:9px;line-height:1.7}
+.team-task-options{display:grid;gap:7px;margin:12px 0}
+.team-task-options label{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--border);border-radius:6px;color:var(--text-1);font-size:8px;line-height:1.65;cursor:pointer}
+.team-task-options label.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.team-task-options input{margin:2px 0 0;accent-color:var(--accent)}
+.team-task-submit{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:#07111a;font:7px var(--font-mono);letter-spacing:.7px;cursor:pointer}
+.team-task-submit:disabled{opacity:.4;cursor:not-allowed}
+.team-task-feedback{display:grid;gap:6px;margin-top:12px;padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2)}
+.team-task-feedback>strong{display:flex;align-items:center;gap:6px;font:7px var(--font-mono);letter-spacing:.7px}
+.team-task-feedback.correct>strong{color:var(--success)}.team-task-feedback.incorrect>strong{color:var(--warning)}
+.team-task-feedback p{margin:0;color:var(--text-1);font-size:8px;line-height:1.7}
+.team-task-feedback small{color:var(--accent-bright);font-size:8px;line-height:1.6}
+.team-ops-footer{display:flex;align-items:flex-start;gap:11px;padding:14px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-1);color:var(--accent-bright)}
+.team-ops-footer>svg{flex:0 0 auto}
+.team-ops-footer strong{color:var(--text-0);font-size:9px}
+.team-ops-footer p{margin:5px 0;color:var(--text-1);font-size:8px;line-height:1.7}
+.team-ops-footer small{font:7px var(--font-mono);letter-spacing:.5px;color:var(--text-2)}
+@media(max-width:700px){.team-ops-hero{grid-template-columns:1fr}.team-role-grid{grid-template-columns:1fr}}

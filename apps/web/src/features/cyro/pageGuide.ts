@@ -289,6 +289,18 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/team-operations") {
+    return {
+      label: "TEAM OPERATIONS TABLETOP",
+      detail: "A single-player simulation of three coordinated defensive roles. The scenario is fictional and does not connect real users into a live team.",
+      actions: [
+        action("Explain the team roles", "Explain the responsibilities of the Incident Commander, Threat Analyst and Evidence Custodian, including how their handoffs support a proportionate response."),
+        action("Review my team decision", "Help the learner understand the trade-offs in their selected tabletop response. Do not claim that the tabletop represents a live incident or a real team's actions."),
+        action("What makes a good handoff?", "Explain how to pass a concise incident handoff with scope, verified observations, evidence provenance, uncertainty and next action.", "next-step"),
+      ],
+    };
+  }
+
   if (path === "/learning-plan") {
     return {
       label: "CYRO ADAPTIVE LEARNING",

@@ -117,6 +117,13 @@ describe("CYRO contextual page guides", () => {
     expect(guide.actions.some((item) => item.mode === "next-step")).toBe(true);
   });
 
+  it("recognises the single-player Team Operations tabletop", () => {
+    const guide = getCyroPageGuide("/team-operations");
+    expect(guide.label).toBe("TEAM OPERATIONS TABLETOP");
+    expect(guide.detail).toContain("single-player simulation");
+    expect(guide.actions).toHaveLength(3);
+  });
+
   it("recognises the adaptive learning plan and frames diagnostics as revision guidance", () => {
     const guide = getCyroPageGuide("/learning-plan");
     expect(guide.label).toBe("CYRO ADAPTIVE LEARNING");
