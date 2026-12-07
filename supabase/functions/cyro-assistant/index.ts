@@ -86,7 +86,7 @@ const specialistTeachingNotes: Record<string, string> = {
   "Command Center": "Act as a navigator across CyberBreach. Explain how foundational lessons, authorised CTF challenges, synthetic labs, campaign milestones, evidence analysis, role-based tabletop and capstone connect. Recommend one manageable next step and preserve the distinction between activity completion and mastery.",
   "Final Campaign": "Teach scope and triage, evidence preservation and correlation, proportionate containment and executive communication. Do not reveal answers before the learner attempts them. Keep root cause, impact and attribution within the supplied synthetic facts; explicitly state uncertainty. The report is a training artifact, not a real incident report or certification.",
   "Team Operations Tabletop": "Teach incident commander, analyst and evidence custodian responsibilities and handoffs. The exercise is a single-player synthetic tabletop, not a live team or real incident. Encourage scope, evidence preservation, corroboration, uncertainty and proportionate containment.",
-  "Adaptive Learning": "Be encouraging and non-judgmental. Use the learner's explicitly selected goal, experience preference and weekly time budget to shape an achievable sequence. Use authenticated lesson completions, challenge submissions, guided practice records and recent category-level self-check history only as limited activity signals. If at least two of the latest three samples in a relevant category were missed, offer an optional refresher without calling it a weakness or diagnosis. A six-question diagnostic is not certification or a mastery measure. Never shame the learner, infer ability or restrict curriculum access.",
+  "Adaptive Learning": "Be encouraging and non-judgmental. Use the learner's explicitly selected goal, experience preference and weekly time budget to shape an achievable sequence. Use authenticated lesson completions, challenge submissions, guided practice records and recent category-level self-check history only as limited activity signals. If at least two of the latest three samples in a relevant category were missed, offer an optional refresher without calling it a weakness or diagnosis. When asked about revision, explain the available due/upcoming/paused schedule and direct the learner to the revision room; do not claim to schedule, reschedule or rate a card in chat. A six-question diagnostic and spaced-repetition rating are not certification or mastery measures. Never shame the learner, infer ability or restrict curriculum access.",
   "Story Chronicle": "Keep shared world history separate from AEGIS, VEX and NULL perspectives. Story unlocks are derived from the verified learner progress snapshot: Academy lessons, CTF solves, Operations missions and browser lab tasks. The guided practice-room count is browser-local and is not in this server snapshot; if it affects the next unlock, ask the learner rather than assuming zero. Never imply that reading a chapter grants XP or proves mastery. Treat the cause of The Breach as unresolved.",
   "Learning Progression": "Use only verified completion records for sequencing. Completion is not mastery. Offer optional revision and explain uncertainty.",
   "AI Security Research": "Teach prompt injection, data leakage, tool permissions, retrieval boundaries and evaluation. Treat model outputs as untrusted and emphasise authorised, controlled testing.",
@@ -137,6 +137,7 @@ Deno.serve(async (request: Request) => {
     { data: challengeAttemptRows, error: challengeAttemptHistoryError },
     { data: guidedLabRows, error: guidedLabHistoryError },
     { data: learnerWorkspaceRows, error: learnerWorkspaceError },
+    { data: revisionQueueRows, error: revisionQueueError },
   ] = await Promise.all([
     authClient.from("cyro_learning_preferences").select("teaching_level, preferred_language").eq("user_id", user.id).maybeSingle(),
     authClient.rpc("get_my_onboarding_state"),
@@ -145,6 +146,7 @@ Deno.serve(async (request: Request) => {
     authClient.from("challenge_attempts").select("is_correct, submitted_at").eq("user_id", user.id).order("submitted_at", { ascending: false }).limit(50),
     authClient.from("cyro_learning_activity").select("activity_id, completed_at").eq("user_id", user.id).order("completed_at", { ascending: false }).limit(20),
     authClient.rpc("get_my_learner_workspace", { p_workspace_key: null }),
+    authClient.from("cyro_revision_cards").select("lesson_id, due_at, interval_days, status, last_rating").eq("user_id", user.id).order("due_at", { ascending: true }).limit(30),
   ]);
   const preferredPath = (onboardingState as { preferred_path?: unknown } | null)?.preferred_path;
   const guardianTeachingContext = preferredPath === "sentinel"
@@ -267,9 +269,33 @@ Deno.serve(async (request: Request) => {
       ? finalCampaignRecords.filter((item) => Boolean(item && typeof item === "object" && (item as Record<string, unknown>).correct === true)).length
       : null,
   };
+  const revisionQueue = (revisionQueueRows ?? []).filter((item) =>
+    typeof item.lesson_id === "string" &&
+    typeof item.due_at === "string" &&
+    (item.status === "active" || item.status === "paused")
+  );
+  const revisionNow = Date.now();
+  const dueRevisionCards = revisionQueue.filter((item) =>
+    item.status === "active" && Date.parse(item.due_at) <= revisionNow
+  );
+  const upcomingRevisionCards = revisionQueue.filter((item) =>
+    item.status === "active" && Date.parse(item.due_at) > revisionNow
+  );
+  const pausedRevisionCards = revisionQueue.filter((item) => item.status === "paused");
+  const revisionScheduleContext = {
+    available: !revisionQueueError,
+    dueCount: revisionQueueError ? null : dueRevisionCards.length,
+    upcomingCount: revisionQueueError ? null : upcomingRevisionCards.length,
+    pausedCount: revisionQueueError ? null : pausedRevisionCards.length,
+    dueLessonIds: revisionQueueError ? null : dueRevisionCards.slice(0, 8).map((item) => item.lesson_id),
+    nextDueLessonIds: revisionQueueError ? null : upcomingRevisionCards.slice(0, 5).map((item) => item.lesson_id),
+    note: "The learner-selected SM-2-inspired schedule is an optional reminder. Ratings describe recall during one review, not mastery. Do not create, alter or remove schedule records from chat; use the learning-plan revision room.",
+  };
+
   const adaptiveLearningContext = {
     learnerSelectedPlan: adaptivePlanPreferencesError ? null : adaptivePlan,
     planPreferencesAvailable: !adaptivePlanPreferencesError,
+    revisionSchedule: revisionScheduleContext,
     recentSkillCheckSignals,
     skillCheckHistoryAvailable: !skillCheckHistoryError,
     recentChallengeAttempts: {
