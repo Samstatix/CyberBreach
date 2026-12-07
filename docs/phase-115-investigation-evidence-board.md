@@ -20,8 +20,9 @@ Each hypothesis links to records as supporting, challenging or contextual eviden
 - The `/investigation` route provides an evidence register and hypothesis workspace.
 - Learners can mark source records reviewed.
 - Learners can compare the evidence links for each hypothesis.
-- Review marks persist in local browser storage only.
+- Review marks persist in local browser storage under separate guest and authenticated-account keys.
 - The interface explains that the case is unresolved and that evidence requires corroboration, provenance and context.
+- CYRO provides investigation-specific guidance for separating observations from conclusions, comparing hypotheses and choosing safe follow-up checks.
 
 ## Safety and integrity
 
@@ -29,4 +30,4 @@ All records are fictional, fixed training data. No real people, accounts, organi
 
 ## Validation
 
-Unit tests validate unique evidence IDs, complete hypothesis references, local review-ID sanitization and evidence-link resolution. CI must pass before merge.
+Unit tests validate unique evidence IDs, complete hypothesis references, local review-ID sanitization, account/guest storage isolation and evidence-link resolution. CYRO route tests cover uncertainty-aware evidence coaching. CI must pass before merge.

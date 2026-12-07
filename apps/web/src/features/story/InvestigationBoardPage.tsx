@@ -1,25 +1,74 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, ClipboardList, FileSearch, GitBranch, ShieldCheck } from "lucide-react";
-import { getHypothesisEvidence, investigationEvidence, investigationHypotheses, validateReviewedEvidence } from "./investigationEvidence";
+import { useAuth } from "../auth/AuthProvider";
+import {
+  getHypothesisEvidence,
+  getInvestigationReviewStorageKey,
+  investigationEvidence,
+  investigationHypotheses,
+  validateReviewedEvidence,
+} from "./investigationEvidence";
 
-const REVIEW_KEY = "cyberbreach.investigation.reviewed.v1";
-
-function loadReviewed(): string[] {
-  try { return validateReviewedEvidence(JSON.parse(window.localStorage.getItem(REVIEW_KEY) ?? "[]")); }
-  catch { return []; }
+function readReviewed(storageKey: string): string[] {
+  try {
+    return typeof window === "undefined"
+      ? []
+      : validateReviewedEvidence(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
+  } catch {
+    return [];
+  }
 }
 
 export default function InvestigationBoardPage() {
-  const [reviewed, setReviewed] = useState<string[]>(loadReviewed);
+  const { user } = useAuth();
+  const reviewStorageKey = getInvestigationReviewStorageKey(user?.id);
+  const [reviewJournal, setReviewJournal] = useState(() => ({
+    storageKey: reviewStorageKey,
+    records: readReviewed(reviewStorageKey),
+  }));
+  const reviewed = reviewJournal.storageKey === reviewStorageKey ? reviewJournal.records : [];
   const [activeHypothesis, setActiveHypothesis] = useState(investigationHypotheses[0].id);
   const selectedLinks = useMemo(() => getHypothesisEvidence(activeHypothesis), [activeHypothesis]);
 
-  function toggleReviewed(id: string) {
-    setReviewed((current) => {
-      const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
-      try { window.localStorage.setItem(REVIEW_KEY, JSON.stringify(next)); } catch { /* Keep the board usable without storage. */ }
-      return next;
+  useEffect(() => {
+    setReviewJournal({
+      storageKey: reviewStorageKey,
+      records: readReviewed(reviewStorageKey),
     });
+  }, [reviewStorageKey]);
+
+  useEffect(() => {
+    if (reviewJournal.storageKey !== reviewStorageKey) return;
+    try {
+      window.localStorage.setItem(reviewStorageKey, JSON.stringify(reviewJournal.records));
+    } catch {
+      // The evidence board remains usable if browser storage is unavailable.
+    }
+  }, [reviewJournal, reviewStorageKey]);
+
+  useEffect(() => {
+    function restoreReviewMarks(event: StorageEvent) {
+      if (event.key !== reviewStorageKey) return;
+      setReviewJournal({
+        storageKey: reviewStorageKey,
+        records: readReviewed(reviewStorageKey),
+      });
+    }
+    window.addEventListener("storage", restoreReviewMarks);
+    return () => window.removeEventListener("storage", restoreReviewMarks);
+  }, [reviewStorageKey]);
+
+  function toggleReviewed(id: string) {
+    setReviewJournal((current) => ({
+      storageKey: reviewStorageKey,
+      records: validateReviewedEvidence(
+        current.storageKey === reviewStorageKey
+          ? current.records.includes(id)
+            ? current.records.filter((item) => item !== id)
+            : [...current.records, id]
+          : [id],
+      ),
+    }));
   }
 
   return (
@@ -53,7 +102,7 @@ export default function InvestigationBoardPage() {
           <div className="investigation-caution"><ShieldCheck size={16}/><span>No hypothesis is declared correct. A sound conclusion needs corroboration, provenance, context and a record of what remains unknown.</span></div>
         </section>
       </div>
-      <p className="investigation-local-note">REVIEW MARKS ARE STORED LOCALLY IN THIS BROWSER. THEY DO NOT CHANGE CASE EVIDENCE OR CREATE A SERVER-SIDE INVESTIGATION RECORD.</p>
+      <p className="investigation-local-note">REVIEW MARKS ARE STORED LOCALLY PER ACCOUNT IN THIS BROWSER. THEY DO NOT SYNC ACROSS DEVICES, CHANGE CASE EVIDENCE OR CREATE A SERVER-SIDE INVESTIGATION RECORD.</p>
     </section>
   );
 }
