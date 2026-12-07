@@ -143,3 +143,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Label each entry as observed, reported or inferred and show its source.
 - Let learners filter by provenance.
 - Highlight unresolved investigation gaps and include them in the debrief export.
+
+
+## Phase 135 — Stakeholder briefing composer
+
+- Generate technical and leadership updates from the same hypothetical scenario.
+- Keep verified facts, unknowns, next steps and escalation triggers distinct.
+- Include a next-update condition and avoid unsupported compromise claims.
+- Provide preview and clipboard copy without storing learner data.

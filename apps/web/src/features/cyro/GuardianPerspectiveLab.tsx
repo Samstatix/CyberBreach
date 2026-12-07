@@ -7,6 +7,7 @@ import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
 import ProportionateResponseSimulator from "./ProportionateResponseSimulator";
 import ScenarioDebriefExport from "./ScenarioDebriefExport";
 import ScenarioEvidenceTimeline from "./ScenarioEvidenceTimeline";
+import ScenarioBriefingComposer from "./ScenarioBriefingComposer";
 
 type LensSelection = "compare" | CyberBreachFactionId;
 
@@ -90,6 +91,7 @@ export default function GuardianPerspectiveLab() {
       <EvidenceClassificationExercise scenario={scenario}/>
       <ProportionateResponseSimulator scenario={scenario}/>
       <ScenarioDebriefExport scenario={scenario}/>
+      <ScenarioBriefingComposer scenario={scenario}/>
     </section>
   );
 }

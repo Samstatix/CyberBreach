@@ -543,3 +543,8 @@ Each response option in the Guardian scenario lab now reveals a fictional next b
 ## Phase 134 — Evidence Timeline & Gap Analysis
 
 The Guardian scenario lab now displays a filterable five-step timeline with source and provenance labels, plus unresolved investigation gaps. The debrief export includes the timeline. All timestamps are fictional; no live systems or learner records are affected. See [Phase 134 documentation](docs/phase-134-evidence-timeline-analysis.md).
+
+
+## Phase 135 — Stakeholder Briefing Composer
+
+The scenario lab can generate a technical-team or leadership update from the current fictional evidence. Both versions distinguish facts from unknowns, avoid unsupported compromise claims and include reassessment triggers. Preview and copy are local; no learner data is included. See [Phase 135 documentation](docs/phase-135-stakeholder-briefing-composer.md).
