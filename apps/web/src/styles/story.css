@@ -23,3 +23,19 @@
 .story-reflection-feedback{color:var(--success);font-size:10px;line-height:1.6}
 @media(max-width:600px){.story-reflection-panel{padding:15px}.story-reflection-heading h2{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.story-reflection-choice{transition:none}}
+
+/* Phase 114 — personal story consequence view */
+.chronicle-consequences{margin-top:16px;padding:17px;border:1px solid color-mix(in srgb,var(--accent) 24%,var(--border));border-radius:var(--radius-md);background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 5%,var(--surface-1)),var(--surface-1))}
+.chronicle-consequences .chronicle-section-heading{margin-bottom:8px}
+.chronicle-consequences .chronicle-section-heading>a{display:flex;align-items:center;gap:6px;color:var(--accent);font:8px var(--font-mono);letter-spacing:.6px}
+.chronicle-consequence-intro{margin:0 0 13px;color:var(--text-1);font-size:10px;line-height:1.8}
+.chronicle-consequence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.chronicle-consequence-card{display:flex;flex-direction:column;gap:8px;min-width:0;padding:13px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2)}
+.chronicle-consequence-card>span,.chronicle-consequence-card>small{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.65px}
+.chronicle-consequence-card>strong{color:var(--text-0);font-size:11px}
+.chronicle-consequence-card>p{margin:0;color:var(--text-1);font-size:9px;line-height:1.7}
+.chronicle-consequence-card>small{margin-top:auto;color:var(--accent)}
+.chronicle-no-consequences{display:flex;align-items:center;gap:10px;padding:13px;border:1px dashed var(--border);border-radius:8px;color:var(--accent)}
+.chronicle-no-consequences p{margin:0;color:var(--text-1);font-size:9px;line-height:1.7}
+.chronicle-consequence-boundary{margin:12px 0 0;color:var(--text-2);font-size:8px;line-height:1.7}
+@media(max-width:760px){.chronicle-consequence-grid{grid-template-columns:1fr}}
