@@ -538,3 +538,8 @@ Learners can preview and copy a structured Markdown debrief for the selected hyp
 ## Phase 133 — Branching Scenario Outcomes
 
 Each response option in the Guardian scenario lab now reveals a fictional next beat, new evidence and a follow-up question. Branches show trade-offs without predicting real incidents, assigning scores or changing learner identity. See [Phase 133 documentation](docs/phase-133-branching-scenario-outcomes.md).
+
+
+## Phase 134 — Evidence Timeline & Gap Analysis
+
+The Guardian scenario lab now displays a filterable five-step timeline with source and provenance labels, plus unresolved investigation gaps. The debrief export includes the timeline. All timestamps are fictional; no live systems or learner records are affected. See [Phase 134 documentation](docs/phase-134-evidence-timeline-analysis.md).
