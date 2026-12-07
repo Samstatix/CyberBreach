@@ -408,7 +408,11 @@ export default function AdaptiveLearningPage() {
           setRevisionCards(await loadCyroRevisionCards(user.id));
           setRevisionMessage("Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + ".");
         } catch {
-          setRevisionMessage("Review saved to your account. Reload the page to refresh the updated due date.");
+          const optimistic = revisionCards.map((item) =>
+            item.lessonId === card.lessonId ? calculateNextRevision(item, rating) : item
+          );
+          setRevisionCards(optimistic);
+          setRevisionMessage("Review saved to your account. Showing a temporary local schedule until the account queue refreshes.");
           setRevisionMessageIsError(true);
         }
       } else {
