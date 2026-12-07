@@ -1,0 +1,41 @@
+import { describe, expect, it } from "vitest";
+import { guardianPerspectiveScenarios, findGuardianPerspectiveScenario } from "./guardianPerspectiveLab";
+
+describe("CYRO Guardian Perspective Lab", () => {
+  it("provides three distinct neutral scenarios", () => {
+    expect(guardianPerspectiveScenarios).toHaveLength(3);
+    expect(new Set(guardianPerspectiveScenarios.map((scenario) => scenario.id)).size).toBe(3);
+  });
+
+  it("includes all three Guardian perspectives in every scenario", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      expect(Object.keys(scenario.perspectives).sort()).toEqual(["phantom", "rogue", "sentinel"]);
+      for (const perspective of Object.values(scenario.perspectives)) {
+        expect(perspective.focus.length).toBeGreaterThan(20);
+        expect(perspective.firstQuestion).toContain("?");
+        expect(perspective.safeNextStep.length).toBeGreaterThan(30);
+        expect(perspective.blindSpot.length).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  it("separates known facts from unproven assumptions", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      expect(scenario.knownFacts.length).toBeGreaterThanOrEqual(3);
+      expect(scenario.notEstablished.length).toBeGreaterThanOrEqual(3);
+      expect(scenario.reflectionPrompt).toContain("?");
+    }
+  });
+
+  it("offers a balanced synthesis without scores or identity changes", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      expect(scenario.synthesis.length).toBeGreaterThanOrEqual(3);
+      expect(JSON.stringify(scenario)).not.toMatch(/\b(?:xp|score|rank|faction membership)\b/i);
+    }
+  });
+
+  it("returns a scenario only for a known identifier", () => {
+    expect(findGuardianPerspectiveScenario("authentication-anomaly")?.title).toBe("Unusual authentication activity");
+    expect(findGuardianPerspectiveScenario("unknown-scenario")).toBeUndefined();
+  });
+});

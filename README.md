@@ -513,3 +513,8 @@ No database migration is required; the map uses the existing authenticated/guest
 ## Phase 128 — CYRO Guardian Mentor Lenses
 
 CYRO's adaptive learning plan now offers the AEGIS (Sentinel), VEX (Phantom) and NULL (Rogue) teaching perspectives, each with a learning approach, reflection questions, practice prompt and safety boundary. A temporary lens never changes the saved personal path, seasonal membership or curriculum access. No database migration is required. See [Phase 128 documentation](docs/phase-128-cyro-guardian-mentor-lenses.md).
+
+
+## Phase 129 — Guardian Perspective Lab
+
+The CYRO learning plan now includes three neutral hypothetical cybersecurity scenarios. Learners compare AEGIS, VEX and NULL side by side, examining evidence, first questions, safe next steps and blind spots before considering a balanced response. No scores, XP, identity changes or database writes are introduced. See [Phase 129 documentation](docs/phase-129-guardian-perspective-lab.md).

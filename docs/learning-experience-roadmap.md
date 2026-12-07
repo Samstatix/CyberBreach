@@ -94,3 +94,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Keep the saved onboarding path separate from the temporary URL-selected lens.
 - Derive Guardian teaching context on the server from a fixed allowlist; do not accept client-authored instructions.
 - Keep CYRO neutral and preserve full learning access regardless of Guardian choice.
+
+
+## Phase 129 — Guardian Perspective Lab
+
+- Add three hypothetical security scenarios for evidence-led reasoning.
+- Compare all three Guardian approaches against the same known facts and unknowns.
+- Show each perspective's first question, safe next step and possible blind spot.
+- Provide a balanced synthesis without scoring or changing identity.
+- Keep the exercise local and independent from seasonal faction membership and curriculum access.
