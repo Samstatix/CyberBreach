@@ -480,3 +480,10 @@ Apply `supabase/migrations/202612070001_phase122_persistent_learner_workspace.sq
 CYRO now uses the learner's explicit study goal, starting experience and weekly time budget together with verified Academy progress, recent CTF submissions, guided practice activity, personal training journals and private category-level self-check signals. The `/learning-plan` page builds a progress-aware route from the existing Academy catalogue, offers optional refreshers after repeated relevant sample misses, and keeps the learner in control. See [Phase 123 documentation](docs/phase-123-cyro-intelligence-engine.md).
 
 Apply the Phase 122 migration first, then `supabase/migrations/202612070002_phase123_cyro_adaptive_learning_engine.sql`, and run `supabase/verification/040_cyro_adaptive_learning_engine.sql`. The Phase 123 migration is authored in this branch and has not been applied to production.
+
+
+## Phase 124 — CYRO Spaced-Repetition Revision Scheduler
+
+The adaptive learning page now includes a learner-controlled revision room. Learners can add completed Academy lessons, review due cards with Again / Hard / Good / Easy recall ratings, and pause, resume or remove cards. A bounded SM-2-inspired schedule updates intervals from one to at most 180 days. Guest queues remain in the current browser; signed-in queues are account-owned and use authenticated server RPCs. Ratings are reminders about one review experience, not mastery or competence scores. See [Phase 124 documentation](docs/phase-124-spaced-repetition-revision-scheduler.md).
+
+Apply the Phase 123 migration first, then `supabase/migrations/202612070003_phase124_spaced_repetition_revision_scheduler.sql`, and run `supabase/verification/041_cyro_spaced_repetition_scheduler.sql`. Deploy the updated `cyro-assistant` Edge Function and frontend after verification.
