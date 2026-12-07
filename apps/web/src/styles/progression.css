@@ -605,3 +605,23 @@
 .revision-session-complete-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px}
 .revision-session-complete-actions button:last-child{border-color:var(--accent-dim);color:var(--accent-bright)}
 @media(max-width:700px){.revision-session-launch{align-items:stretch;flex-direction:column}.revision-session-launch .adaptive-submit{width:100%}}
+
+/* Phase 126 — learner-controlled CYRO study rhythm */
+.revision-rhythm-settings{display:grid;gap:12px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.revision-rhythm-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.revision-rhythm-heading h3{margin:5px 0 0;color:var(--text-0);font-size:12px}
+.revision-rhythm-target{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+.revision-rhythm-target label{display:grid;gap:7px;color:var(--text-1);font:8px var(--font-mono);letter-spacing:.4px}
+.revision-rhythm-target select{width:100%;min-width:0;padding:9px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-0);font:9px var(--font-ui)}
+.revision-rhythm-today{display:grid;gap:4px;text-align:right}
+.revision-rhythm-today strong{color:var(--accent-bright);font:15px var(--font-mono)}
+.revision-rhythm-today small{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.5px}
+.revision-weekday-picker{display:grid;gap:8px}
+.revision-weekday-picker>span{color:var(--text-1);font:8px var(--font-mono);letter-spacing:.5px}
+.revision-weekday-picker>div{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.revision-weekday-picker button{min-width:0;padding:8px 3px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);color:var(--text-2);font:8px var(--font-mono);cursor:pointer}
+.revision-weekday-picker button.active{border-color:var(--accent-dim);background:rgba(54,185,237,.1);color:var(--accent-bright)}
+.revision-weekday-picker button:disabled{opacity:.5;cursor:not-allowed}
+.revision-weekday-picker>small{color:var(--text-2);font-size:8px;line-height:1.5}
+.revision-rhythm-save{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.revision-rhythm-heading{flex-direction:column}.revision-rhythm-target{grid-template-columns:1fr}.revision-rhythm-today{text-align:left}.revision-weekday-picker>div{gap:4px}.revision-weekday-picker button{padding:8px 1px}}
