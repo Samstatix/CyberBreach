@@ -45,3 +45,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Let CYRO explain why a recommendation follows from the learner's selected goal and recorded activity.
 - Persist only selected plan preferences and server-derived category outcomes. Do not store raw self-check answers, chat transcripts or inferred personal traits.
 - Keep every curriculum area and CTF category accessible; adaptive recommendations never become access gates or XP awards.
+
+
+## Phase 124 — Spaced-repetition revision scheduler
+
+- Let learners add only completed Academy lessons to a personal revision queue.
+- Use Again, Hard, Good and Easy recall ratings to calculate a transparent SM-2-inspired interval, bounded between 1 and 180 days.
+- Show due, upcoming and paused cards; allow learners to pause, resume or remove any card.
+- Keep guest schedules in the current browser and signed-in schedules in account-owned Supabase records.
+- Treat recall ratings as one-session feedback, never as a mastery score, certification, XP event or curriculum gate.
+- Let CYRO explain the read-only revision context while the learner makes schedule changes in the revision room.
