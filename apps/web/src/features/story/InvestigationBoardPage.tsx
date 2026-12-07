@@ -71,7 +71,7 @@ export default function InvestigationBoardPage() {
           {investigationHypotheses.filter((item) => item.id === activeHypothesis).map((item) => <div className="investigation-hypothesis" key={item.id}>
             <h3>{item.title}</h3><p>{item.statement}</p><div className="investigation-confidence"><b>CONFIDENCE NOTE</b><span>{item.confidenceNote}</span></div>
           </div>)}
-          <div className="investigation-links">{selectedLinks.map((link) => <article key={link.evidenceId}><span className={"investigation-relation relation-" + link.relation}>{link.relation.toUpperCase()}</span><strong>{link.evidence.title}</strong><p>{link.explanation}</p><small>{reviewed.includes(link.evidenceId) ? "REVIEWED IN THIS BROWSER" : "NOT YET MARKED REVIEWED"}</small></article>)}</div>
+          <div className="investigation-links">{selectedLinks.map((link) => <article key={link.evidenceId}><span className={"investigation-relation relation-" + link.relation}>{link.relation.toUpperCase()}</span><strong>{link.evidence.title}</strong><p>{link.explanation}</p><small>{reviewed.includes(link.evidenceId) ? "MARKED REVIEWED" : "NOT YET MARKED REVIEWED"}</small></article>)}</div>
           <div className="investigation-caution"><ShieldCheck size={16}/><span>No hypothesis is declared correct. A sound conclusion needs corroboration, provenance, context and a record of what remains unknown.</span></div>
         </section>
       </div>
