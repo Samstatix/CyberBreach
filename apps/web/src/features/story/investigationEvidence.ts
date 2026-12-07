@@ -64,6 +64,15 @@ export const investigationHypotheses: InvestigationHypothesis[] = [
   },
 ];
 
+export const INVESTIGATION_REVIEW_STORAGE_KEY = "cyberbreach.investigation.reviewed.v1";
+
+export function getInvestigationReviewStorageKey(userId?: string | null): string {
+  const accountId = typeof userId === "string" ? userId.trim() : "";
+  return accountId
+    ? `${INVESTIGATION_REVIEW_STORAGE_KEY}:account:${accountId}`
+    : `${INVESTIGATION_REVIEW_STORAGE_KEY}:guest`;
+}
+
 const evidenceIds = new Set(investigationEvidence.map((item) => item.id));
 
 export function validateReviewedEvidence(value: unknown): string[] {
