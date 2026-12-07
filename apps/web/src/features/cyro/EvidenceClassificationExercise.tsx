@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
-import type { EvidenceClassification, GuardianPerspectiveScenario } from "./guardianPerspectiveLab";
+import { evaluateEvidenceClassification, type EvidenceClassification, type GuardianPerspectiveScenario } from "./guardianPerspectiveLab";
 
 const choices: { value: EvidenceClassification; label: string }[] = [
   { value: "observed", label: "Observed fact" },
@@ -27,8 +27,9 @@ export default function EvidenceClassificationExercise({ scenario }: Props) {
       <div className="evidence-classification-items">
         {scenario.evidenceStatements.map((item, index) => {
           const selected = answers[item.id];
-          const hasAnswer = Boolean(selected);
-          const isCorrect = selected === item.classification;
+          const feedback = evaluateEvidenceClassification(item, selected ?? null);
+          const hasAnswer = feedback !== null;
+          const isCorrect = feedback?.isCorrect ?? false;
           return <article className="evidence-classification-item" key={item.id}>
             <span className="evidence-classification-number">STATEMENT 0{index + 1}</span>
             <strong>{item.statement}</strong>
@@ -37,8 +38,8 @@ export default function EvidenceClassificationExercise({ scenario }: Props) {
             </div>
             {hasAnswer && <div className={"evidence-classification-feedback " + (isCorrect ? "aligned" : "reconsider")} role="status">
               <strong>{isCorrect ? "Good distinction." : "Revisit the evidence boundary."}</strong>
-              <span>Best classification: {choices.find((choice) => choice.value === item.classification)?.label}.</span>
-              <p>{item.explanation}</p>
+              <span>Best classification: {choices.find((choice) => choice.value === feedback?.expected)?.label}.</span>
+              <p>{feedback?.explanation}</p>
             </div>}
           </article>;
         })}
