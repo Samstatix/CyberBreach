@@ -97,6 +97,17 @@ describe("CYRO contextual page guides", () => {
     expect(getCyroPageGuide("/battles").label).toBe("BATTLE ARENA");
   });
 
+  it("recognises story campaigns and offers safe chapter-specific CYRO guidance", () => {
+    const hub = getCyroPageGuide("/campaigns");
+    expect(hub.label).toBe("CYBERBREACH STORY CAMPAIGNS");
+    expect(hub.actions).toHaveLength(3);
+
+    const chapter = getCyroPageGuide("/campaigns", "?campaign=signal-in-the-noise&chapter=signal-01-triage");
+    expect(chapter.label).toBe("STORY CAMPAIGN / SENTINEL");
+    expect(chapter.detail).toContain("The First Signal");
+    expect(chapter.actions.some((item) => /Do not reveal the correct choice/.test(item.prompt))).toBe(true);
+  });
+
   it("recognises the Living Story Chronicle and keeps its guidance evidence-led", () => {
     const guide = getCyroPageGuide("/chronicle");
 
