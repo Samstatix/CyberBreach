@@ -1,4 +1,5 @@
 import { findCourse, findLesson } from "../academy/academyContent";
+import { findCampaign } from "../campaigns/campaignCatalog";
 import { findChallenge } from "../ctf/challengeCatalog";
 import { getMissionStages, practicalMissions } from "../labs/interactiveMissions";
 import { findProfessionalMission } from "../labs/professionalMissionEngine";
@@ -261,6 +262,43 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
         action("Triage the situation", "Walk me through a safe defensive alert-triage process, one step at a time."),
         action("Explain the evidence", "Help me distinguish observed evidence, assumptions and unanswered questions."),
         action("Plan a response", "Help me outline a proportionate defensive response and explain the trade-offs.", "next-step"),
+      ],
+    };
+  }
+
+  if (path === "/campaigns") {
+    const campaign = findCampaign(params.get("campaign") ?? undefined);
+    const chapterId = params.get("chapter");
+    const chapter = campaign?.chapters.find((item) => item.id === chapterId);
+    if (!campaign) {
+      return {
+        label: "CYBERBREACH STORY CAMPAIGNS",
+        detail: "Three evidence-led routes explore the same fractured world from different perspectives. Your saved path recommends where to begin; all three campaigns remain available.",
+        actions: [
+          action("Recommend my first route", "Use my saved personal Guardian path to recommend the campaign I should complete first. Explain that all three campaigns and every learning subject remain open.", "next-step"),
+          action("Explain the three routes", "Compare Signal in the Noise, The Glass Protocol and Cloudfall without portraying Phantom as a villain or treating any faction's account as proven."),
+          action("Prepare for a campaign", "Explain how to read synthetic evidence, separate observation from inference and make a proportionate decision."),
+        ],
+      };
+    }
+    if (chapter) {
+      return {
+        label: "STORY CAMPAIGN / " + campaign.path,
+        detail: campaign.title + " · " + chapter.title,
+        actions: [
+          action("Understand the briefing", "Explain the objective and scope of the current fictional campaign chapter: " + chapter.title + ". Do not select an answer for me."),
+          action("Give me a progressive hint", "Give one progressive hint for the current chapter using its published hint. Do not reveal the correct choice, private answer or final response.", "hint"),
+          action("Review the evidence", "Help me separate observed facts, reasonable hypotheses and unanswered questions in the current chapter. Do not infer more than the synthetic evidence supports."),
+        ],
+      };
+    }
+    return {
+      label: "STORY CAMPAIGN / " + campaign.path,
+      detail: campaign.title + " · " + campaign.chapters.length + " evidence-led chapters",
+      actions: [
+        action("Explain this campaign", "Explain the objectives and safe scope of " + campaign.title + "."),
+        action("Prepare for the first chapter", "Help me prepare to examine the first chapter of " + campaign.title + " without revealing its answer."),
+        action("Compare Guardian perspectives", "Explain how AEGIS, VEX and NULL may interpret this campaign differently while keeping the shared evidence unchanged."),
       ],
     };
   }
