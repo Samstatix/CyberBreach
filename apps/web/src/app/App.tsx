@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import AppShell from "../components/layout/AppShell";
 import CyroAssistant from "../components/cyro/CyroAssistant";
 import { useAuth } from "../features/auth/AuthProvider";
@@ -86,7 +86,8 @@ const FactionHQPage=lazy(()=>import("../features/factions/FactionHQPage"));
 function PageLoading(){return <section className="section-page"><div className="eyebrow">CYBERBREACH</div><p>Loading this learning area…</p></section>;}
 
 export default function App(){
- return <><Suspense fallback={<PageLoading/>}><Routes>
+ const location=useLocation();
+ return <><div className="cb-route-transition" key={location.pathname}><Suspense fallback={<PageLoading/>}><Routes>
   <Route index element={<PublicEntry/>}/>
   <Route element={<OnboardingGate><AppShell/></OnboardingGate>}>
   <Route path="dashboard" element={<DashboardPage/>}/>
@@ -164,5 +165,5 @@ export default function App(){
   <Route path="community/events" element={<CommunityEventsPage/>}/>
   <Route path="research" element={<ResearchPage/>}/>
   <Route path="*" element={<Navigate to="/" replace/>}/>
- </Route></Routes></Suspense><CyroAssistant /></>;
+ </Route></Routes></Suspense></div><CyroAssistant /></>;
 }
