@@ -494,3 +494,10 @@ Apply the Phase 123 migration first, then `supabase/migrations/202612070003_phas
 The revision room now turns due cards into focused active-recall sessions. Each session contains up to ten due Academy lessons, asks the learner the original lesson question before revealing its explanation, then asks for an Again / Hard / Good / Easy recall rating. The session advances only after the schedule update succeeds. See [Phase 125 documentation](docs/phase-125-cyro-active-recall-review-sessions.md).
 
 No answers are added to the account revision table, and active-recall sessions do not award XP or alter CTF scoring. The session uses existing Academy questions and feedback.
+
+
+## Phase 126 — CYRO Learning Rhythm & Daily Review Planner
+
+Learners can now choose a gentle daily review target (5, 10 or 15) and preferred review days. The active-recall session uses the remaining planned capacity for that local day, while explicit "review anyway" controls preserve learner choice on rest days or after the target is reached. Guest preferences stay in the browser; signed-in preferences are account-owned. No push notifications are sent and due dates are never moved to enforce the plan. See [Phase 126 documentation](docs/phase-126-cyro-learning-rhythm-planner.md).
+
+Apply `supabase/migrations/202612070005_phase126_cyro_revision_rhythm_preferences.sql` after Phase 124's scheduler migration and run `supabase/verification/042_cyro_revision_rhythm_preferences.sql`.

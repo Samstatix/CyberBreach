@@ -9,6 +9,18 @@ import { buildRemediationSuggestions } from "./remediationPlanner";
 import { buildAdaptiveStudyPlan, type CyroSkillCheckSignal } from "./adaptiveLearningEngine";
 import { buildRevisionSession, evaluateRevisionAnswer, type RevisionSessionItem, type RevisionAnswerResult } from "./revisionSessionEngine";
 import {
+  countReviewsToday,
+  DEFAULT_REVISION_RHYTHM_PREFERENCES,
+  getRemainingDailyReviews,
+  getSelectedWeekdays,
+  isScheduledReviewDay,
+  normalizeRevisionRhythmPreferences,
+  REVISION_WEEKDAYS,
+  toggleReviewDay,
+  type RevisionRhythmPreferences,
+} from "./revisionRhythm";
+import { loadCyroRevisionRhythmPreferences, saveCyroRevisionRhythmPreferences } from "./cyroRevisionRhythmService";
+import {
   DEFAULT_CYRO_ADAPTIVE_PREFERENCES,
   loadCyroAdaptivePreferences,
   loadCyroSkillCheckHistory,
@@ -37,6 +49,7 @@ import {
 
 const GUEST_PLAN_KEY = "cyberbreach.cyro-adaptive-plan.guest.v1";
 const GUEST_REVISION_KEY = "cyberbreach.cyro-revision-cards.guest.v1";
+const GUEST_RHYTHM_KEY = "cyberbreach.cyro-revision-rhythm.guest.v1";
 const EXPERIENCE_OPTIONS: Array<{ id: LearningExperience; label: string }> = [
   { id: "new", label: "I'm completely new" },
   { id: "some", label: "I know a few basics" },
@@ -110,6 +123,22 @@ function writeGuestRevisionCards(cards: RevisionCard[]): boolean {
     return false;
   }
 }
+function readGuestRevisionRhythm(): RevisionRhythmPreferences {
+  try {
+    return normalizeRevisionRhythmPreferences(JSON.parse(window.localStorage.getItem(GUEST_RHYTHM_KEY) ?? "null"));
+  } catch {
+    return DEFAULT_REVISION_RHYTHM_PREFERENCES;
+  }
+}
+
+function writeGuestRevisionRhythm(preferences: RevisionRhythmPreferences): boolean {
+  try {
+    window.localStorage.setItem(GUEST_RHYTHM_KEY, JSON.stringify(preferences));
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 function formatRevisionDate(value: string): string {
   const date = new Date(value);
@@ -149,6 +178,11 @@ export default function AdaptiveLearningPage() {
   const [revisionSessionIndex, setRevisionSessionIndex] = useState(0);
   const [revisionSessionAnswer, setRevisionSessionAnswer] = useState("");
   const [revisionSessionResult, setRevisionSessionResult] = useState<RevisionAnswerResult | null>(null);
+  const [rhythmPreferences, setRhythmPreferences] = useState<RevisionRhythmPreferences>(DEFAULT_REVISION_RHYTHM_PREFERENCES);
+  const [rhythmLoading, setRhythmLoading] = useState(true);
+  const [savingRhythm, setSavingRhythm] = useState(false);
+  const [rhythmMessage, setRhythmMessage] = useState("");
+  const [rhythmMessageIsError, setRhythmMessageIsError] = useState(false);
   const result = useMemo(() => submitted ? scoreDiagnostic(answers) : null, [answers, submitted]);
   const suggestions = useMemo(() => result ? buildRemediationSuggestions(result.byCategory) : [], [result]);
   const answeredCount = Object.keys(answers).filter((id) => diagnosticQuestions.some((question) => question.id === id)).length;
@@ -178,6 +212,10 @@ export default function AdaptiveLearningPage() {
     ? revisionCards.find((card) => card.lessonId === activeRevisionSessionItem.lessonId) ?? null
     : null;
   const revisionSessionComplete = revisionSessionItems.length > 0 && revisionSessionIndex >= revisionSessionItems.length;
+  const reviewedToday = countReviewsToday(revisionCards, new Date(revisionClock));
+  const remainingDailyReviews = getRemainingDailyReviews(rhythmPreferences, revisionCards, new Date(revisionClock));
+  const todayIsScheduled = isScheduledReviewDay(rhythmPreferences.activeDaysMask, new Date(revisionClock));
+  const selectedReviewDays = getSelectedWeekdays(rhythmPreferences.activeDaysMask);
 
   useEffect(() => {
     const timer = window.setInterval(() => setRevisionClock(Date.now()), 60_000);
@@ -267,6 +305,67 @@ export default function AdaptiveLearningPage() {
     return () => { active = false; };
   }, [authLoading, user?.id]);
 
+  useEffect(() => {
+    let active = true;
+    if (authLoading) return;
+    setRhythmLoading(true);
+    setRhythmMessage("");
+    setRhythmMessageIsError(false);
+
+    if (!user) {
+      setRhythmPreferences(readGuestRevisionRhythm());
+      setRhythmLoading(false);
+      return () => { active = false; };
+    }
+
+    void loadCyroRevisionRhythmPreferences(user.id)
+      .then((preferences) => {
+        if (active) setRhythmPreferences(preferences);
+      })
+      .catch(() => {
+        if (active) {
+          setRhythmPreferences(DEFAULT_REVISION_RHYTHM_PREFERENCES);
+          setRhythmMessage("Your account rhythm settings could not be loaded. Check that the Phase 126 migration has been applied.");
+          setRhythmMessageIsError(true);
+        }
+      })
+      .finally(() => {
+        if (active) setRhythmLoading(false);
+      });
+
+    return () => { active = false; };
+  }, [authLoading, user?.id]);
+
+  async function saveRevisionRhythm() {
+    if (rhythmLoading || savingRhythm) return;
+    setSavingRhythm(true);
+    setRhythmMessage("");
+    setRhythmMessageIsError(false);
+    try {
+      if (user) {
+        await saveCyroRevisionRhythmPreferences(rhythmPreferences);
+        setRhythmMessage("Your daily target and preferred review days are saved to your account.");
+      } else if (writeGuestRevisionRhythm(rhythmPreferences)) {
+        setRhythmMessage("Your review rhythm is saved in this browser.");
+      } else {
+        throw new Error("Browser storage is unavailable.");
+      }
+    } catch (error) {
+      setRhythmMessage(error instanceof Error ? error.message : "Your review rhythm could not be saved.");
+      setRhythmMessageIsError(true);
+    } finally {
+      setSavingRhythm(false);
+    }
+  }
+
+  function toggleScheduledReviewDay(bit: number) {
+    setRhythmPreferences((current) => ({
+      ...current,
+      activeDaysMask: toggleReviewDay(current.activeDaysMask, bit),
+    }));
+    setRhythmMessage("");
+  }
+
   async function addRevisionLesson() {
     const lessonId = selectedRevisionLessonId;
     if (!lessonId || revisionBusy || revisionLoading || progressLoading) return;
@@ -309,7 +408,11 @@ export default function AdaptiveLearningPage() {
           setRevisionCards(await loadCyroRevisionCards(user.id));
           setRevisionMessage("Review saved. Your next interval is " + nextInterval + " day" + (nextInterval === 1 ? "" : "s") + ".");
         } catch {
-          setRevisionMessage("Review saved to your account. Reload the page to refresh the updated due date.");
+          const optimistic = revisionCards.map((item) =>
+            item.lessonId === card.lessonId ? calculateNextRevision(item, rating) : item
+          );
+          setRevisionCards(optimistic);
+          setRevisionMessage("Review saved to your account. Showing a temporary local schedule until the account queue refreshes.");
           setRevisionMessageIsError(true);
         }
       } else {
@@ -330,8 +433,20 @@ export default function AdaptiveLearningPage() {
     }
   }
 
-  function startRevisionSession() {
-    const items = buildRevisionSession(revisionCards, revisionClock, 10);
+  function startRevisionSession(ignoreRhythm = false) {
+    if (rhythmLoading) return;
+    if (!ignoreRhythm && !todayIsScheduled) {
+      setRevisionMessage("Today is a planned rest day. You can still choose to review due cards now.");
+      setRevisionMessageIsError(false);
+      return;
+    }
+    if (!ignoreRhythm && remainingDailyReviews <= 0) {
+      setRevisionMessage("You have reached today's planned review target. You can still choose to continue.");
+      setRevisionMessageIsError(false);
+      return;
+    }
+    const limit = ignoreRhythm ? 10 : Math.min(10, remainingDailyReviews);
+    const items = buildRevisionSession(revisionCards, revisionClock, limit);
     if (items.length === 0) {
       setRevisionMessage("There are no due lessons with an available Academy review question.");
       setRevisionMessageIsError(false);
@@ -557,6 +672,28 @@ export default function AdaptiveLearningPage() {
           <div><strong>{revisionLoading ? "…" : upcomingRevisionCards.length}</strong><span>UPCOMING</span></div>
           <div><strong>{revisionLoading ? "…" : pausedRevisionCards.length}</strong><span>PAUSED</span></div>
         </div>
+        <section className="revision-rhythm-settings" aria-labelledby="revision-rhythm-title">
+          <div className="revision-rhythm-heading"><div><span className="eyebrow">YOUR STUDY RHYTHM</span><h3 id="revision-rhythm-title">Choose a comfortable weekly pace.</h3></div><span className="adaptive-account-state">{user ? "ACCOUNT SETTINGS" : "BROWSER SETTINGS"}</span></div>
+          <div className="revision-rhythm-target">
+            <label htmlFor="revision-daily-target">Daily review target
+              <select id="revision-daily-target" value={rhythmPreferences.dailyTarget} disabled={rhythmLoading || savingRhythm} onChange={(event) => setRhythmPreferences((current) => ({ ...current, dailyTarget: Number(event.target.value) as 5 | 10 | 15 }))}>
+                <option value={5}>5 reviews a day</option>
+                <option value={10}>10 reviews a day</option>
+                <option value={15}>15 reviews a day</option>
+              </select>
+            </label>
+            <div className="revision-rhythm-today"><strong>{rhythmLoading ? "…" : reviewedToday + " / " + rhythmPreferences.dailyTarget}</strong><small>REVIEWS COMPLETED TODAY</small></div>
+          </div>
+          <div className="revision-weekday-picker">
+            <span>Preferred review days</span>
+            <div>{REVISION_WEEKDAYS.map((day) => <button key={day.bit} type="button" aria-pressed={(rhythmPreferences.activeDaysMask & day.bit) !== 0} className={(rhythmPreferences.activeDaysMask & day.bit) !== 0 ? "active" : ""} disabled={rhythmLoading || savingRhythm} onClick={() => toggleScheduledReviewDay(day.bit)}>{day.label}</button>)}</div>
+            <small>{selectedReviewDays.join(" · ")} · You can still review on rest days whenever you choose.</small>
+          </div>
+          <div className="revision-rhythm-save">
+            <button className="adaptive-submit" type="button" disabled={rhythmLoading || savingRhythm} onClick={() => void saveRevisionRhythm()}>{savingRhythm ? "SAVING…" : "SAVE MY REVIEW RHYTHM"} <CheckCircle2 size={13}/></button>
+            {rhythmMessage && <p className={rhythmMessageIsError ? "adaptive-inline-message error" : "adaptive-inline-message"} role="status">{rhythmMessage}</p>}
+          </div>
+        </section>
         <div className="revision-add-row">
           <label htmlFor="revision-lesson-select">Add a completed lesson
             <select id="revision-lesson-select" value={selectedRevisionLessonId} disabled={revisionLoading || progressLoading || availableRevisionLessons.length === 0 || Boolean(revisionBusy)} onChange={(event) => setSelectedRevisionLessonId(event.target.value)}>
@@ -574,8 +711,10 @@ export default function AdaptiveLearningPage() {
         {!revisionLoading && !progressLoading && completedLessonOptions.length === 0 && <p className="revision-empty-state">Complete an Academy lesson first. You can then add it here for a future review.</p>}
         {!revisionLoading && dueRevisionCards.length === 0 && <p className="revision-empty-state">Nothing is due right now. Your upcoming reviews will appear here when their scheduled date arrives.</p>}
         {dueRevisionCards.length > 0 && revisionSessionItems.length === 0 && <div className="revision-session-launch">
-          <div><strong>{dueRevisionCards.length} lesson{dueRevisionCards.length === 1 ? "" : "s"} ready for active recall</strong><small>Each session contains up to 10 due lessons and uses the existing Academy question and explanation.</small></div>
-          <button className="adaptive-submit" type="button" disabled={Boolean(revisionBusy)} onClick={startRevisionSession}><BookOpen size={14}/> START REVIEW SESSION</button>
+          <div><strong>{dueRevisionCards.length} lesson{dueRevisionCards.length === 1 ? "" : "s"} ready for active recall</strong><small>{todayIsScheduled && remainingDailyReviews > 0 ? "Today's plan: up to " + Math.min(10, remainingDailyReviews) + " reviews. " : "Today is " + (todayIsScheduled ? "at your daily target." : "a planned rest day.") + " "}{rhythmLoading ? "Loading your study rhythm…" : "Reviewed " + reviewedToday + " of " + rhythmPreferences.dailyTarget + " planned today. Each session contains up to 10 lessons."}</small></div>
+          {todayIsScheduled && remainingDailyReviews > 0
+            ? <button className="adaptive-submit" type="button" disabled={Boolean(revisionBusy) || rhythmLoading} onClick={() => startRevisionSession(false)}><BookOpen size={14}/> START TODAY'S SESSION</button>
+            : <button className="adaptive-submit" type="button" disabled={Boolean(revisionBusy) || rhythmLoading} onClick={() => startRevisionSession(true)}><BookOpen size={14}/> REVIEW DUE ITEMS ANYWAY</button>}
         </div>}
         {revisionSessionItems.length > 0 && !revisionSessionComplete && activeRevisionSessionItem && <section className="revision-session-panel" aria-labelledby="revision-session-title">
           <div className="revision-session-topline"><span>ACTIVE RECALL SESSION</span><button type="button" disabled={Boolean(revisionBusy)} onClick={endRevisionSession}>END SESSION</button></div>
@@ -608,7 +747,9 @@ export default function AdaptiveLearningPage() {
         </section>}
         {revisionSessionItems.length > 0 && revisionSessionComplete && <section className="revision-session-complete">
           <CheckCircle2 size={22}/><div><strong>Review session complete.</strong><p>You finished {revisionSessionItems.length} active-recall review{revisionSessionItems.length === 1 ? "" : "s"}. Your next dates have been updated.</p></div>
-          <div className="revision-session-complete-actions"><button type="button" onClick={endRevisionSession}>CLOSE SESSION</button>{dueRevisionCards.length > 0 && <button type="button" onClick={startRevisionSession}>START NEXT SESSION ({dueRevisionCards.length} DUE)</button>}</div>
+          <div className="revision-session-complete-actions"><button type="button" onClick={endRevisionSession}>CLOSE SESSION</button>{dueRevisionCards.length > 0 && (todayIsScheduled && remainingDailyReviews > 0
+            ? <button type="button" onClick={() => startRevisionSession(false)}>START NEXT SESSION ({dueRevisionCards.length} DUE)</button>
+            : <button type="button" onClick={() => startRevisionSession(true)}>REVIEW REMAINING DUE ITEMS ANYWAY ({dueRevisionCards.length})</button>)}</div>
         </section>}
         {dueRevisionCards.length > 0 && <div className="revision-card-list">
           {dueRevisionCards.map((card) => {
