@@ -858,3 +858,24 @@
 .evidence-corroboration-next{padding-top:7px;border-top:1px solid var(--border)}
 .evidence-corroboration-workbench>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:560px){.evidence-corroboration-workbench{padding:10px}.evidence-corroboration-source-heading{flex-direction:column}.evidence-corroboration-source-heading button{align-self:flex-start}}
+
+/* Phase 137 — evidence preservation planning checklist */
+.evidence-preservation-planner{display:grid;gap:11px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.evidence-preservation-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.evidence-preservation-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.evidence-preservation-planner>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.55}
+.evidence-preservation-steps{display:grid;gap:8px}
+.evidence-preservation-step{display:grid;gap:8px;padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1)}
+.evidence-preservation-step.reviewed{border-color:color-mix(in srgb,var(--success) 28%,var(--border))}
+.evidence-preservation-step-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.evidence-preservation-step-top>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.65px}
+.evidence-preservation-step-top label{display:inline-flex;align-items:center;gap:5px;color:var(--text-2);font:6px var(--font-mono);letter-spacing:.4px;cursor:pointer}
+.evidence-preservation-step-top input{width:13px;height:13px;margin:0;accent-color:var(--success)}
+.evidence-preservation-step>strong{color:var(--text-0);font-size:9px;line-height:1.5}
+.evidence-preservation-step>div:not(.evidence-preservation-step-top){display:grid;gap:4px}
+.evidence-preservation-step>div>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.55px}
+.evidence-preservation-step p{margin:0;color:var(--text-1);font-size:8px;line-height:1.55}
+.evidence-preservation-caution{padding-top:7px;border-top:1px solid var(--border)}
+.evidence-preservation-caution>span{display:flex;align-items:center;gap:4px;color:var(--warning)}
+.evidence-preservation-planner>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:560px){.evidence-preservation-planner{padding:10px}}

@@ -30,6 +30,7 @@ on:
       - phase-134-evidence-timeline-analysis
       - phase-135-stakeholder-briefing-composer
       - phase-136-evidence-corroboration-workbench
+      - phase-137-evidence-preservation-planner
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -176,6 +177,7 @@ on:
       - phase-134-evidence-timeline-analysis
       - phase-135-stakeholder-briefing-composer
       - phase-136-evidence-corroboration-workbench
+      - phase-137-evidence-preservation-planner
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
