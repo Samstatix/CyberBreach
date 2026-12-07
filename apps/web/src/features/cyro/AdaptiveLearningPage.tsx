@@ -9,6 +9,7 @@ import { buildRemediationSuggestions } from "./remediationPlanner";
 import { buildAdaptiveStudyPlan, type CyroSkillCheckSignal } from "./adaptiveLearningEngine";
 import LearningCoverageSection from "./LearningCoverageSection";
 import GuardianMentorSection from "./GuardianMentorSection";
+import GuardianPerspectiveLab from "./GuardianPerspectiveLab";
 import { loadMyGuardianLearningPath } from "./guardianPathService";
 import type { CyberBreachFactionId } from "../story/cyberBreachLore";
 import { buildRevisionSession, evaluateRevisionAnswer, type RevisionSessionItem, type RevisionAnswerResult } from "./revisionSessionEngine";
@@ -681,6 +682,7 @@ export default function AdaptiveLearningPage() {
 
       <LearningCoverageSection completedLessonIds={progress.completedLessonIds}/>
       <GuardianMentorSection preferredPath={preferredGuardianPath}/>
+      <GuardianPerspectiveLab/>
 
       <section className="revision-scheduler-panel" id="revision-scheduler" aria-labelledby="revision-scheduler-title">
         <div className="adaptive-panel-heading">
