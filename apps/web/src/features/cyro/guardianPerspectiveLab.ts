@@ -16,6 +16,17 @@ export type EvidenceStatement = {
   explanation: string;
 };
 
+export type ResponsePosture = "proportionate" | "premature" | "insufficient";
+
+export type ResponseOption = {
+  id: string;
+  label: string;
+  action: string;
+  posture: ResponsePosture;
+  rationale: string;
+  reassessWhen: string;
+};
+
 export type GuardianPerspectiveScenario = {
   id: string;
   title: string;
@@ -24,6 +35,7 @@ export type GuardianPerspectiveScenario = {
   notEstablished: string[];
   perspectives: Record<CyberBreachFactionId, GuardianScenarioPerspective>;
   evidenceStatements: EvidenceStatement[];
+  responseOptions: ResponseOption[];
   synthesis: string[];
   reflectionPrompt: string;
 };
@@ -67,6 +79,11 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
       { id: "login-observed", statement: "The monitoring system recorded more failed sign-ins after the configuration change.", classification: "observed", explanation: "The monitoring record directly reports the increase and its timing. It does not establish why the increase happened." },
       { id: "login-inference", statement: "The configuration change caused the failed sign-ins.", classification: "inference", explanation: "The timing suggests a possible relationship, but correlation alone does not prove the change caused the failures." },
       { id: "login-unknown", statement: "An attacker successfully accessed an account.", classification: "not-established", explanation: "The scenario says no successful account takeover has been confirmed. This claim needs further evidence." },
+    ],
+    responseOptions: [
+      { id: "login-scope-first", label: "Preserve evidence and scope the risk", action: "Keep the relevant records, verify the release configuration, identify affected accounts and review active sessions. Apply narrow protective controls if evidence supports them.", posture: "proportionate", rationale: "This protects the service while keeping the assessment tied to what the records show. It avoids assuming either a confirmed compromise or a harmless alert.", reassessWhen: "Confirmed unauthorised sessions, credible account takeover indicators or evidence of ongoing abuse would justify stronger containment." },
+      { id: "login-lock-all", label: "Lock every account immediately", action: "Apply a platform-wide account lockout before checking the affected scope.", posture: "premature", rationale: "The scenario has no confirmed successful takeover. A broad lockout could disrupt legitimate users and may be disproportionate before the scope is known.", reassessWhen: "Evidence of widespread account compromise or active abuse across the service could make broad containment necessary." },
+      { id: "login-dismiss", label: "Dismiss the alert because no takeover is confirmed", action: "Close the alert without checking the configuration, affected accounts or session records.", posture: "insufficient", rationale: "No confirmed takeover is not the same as no risk. The failed sign-ins and recent configuration change still need a proportionate review.", reassessWhen: "A verified benign cause, documented baseline comparison and normal session records could support closing the alert." },
     ],
     synthesis: [
       "Preserve the relevant authentication and release evidence.",
@@ -114,6 +131,16 @@ export const guardianPerspectiveScenarios: GuardianPerspectiveScenario[] = [
       { id: "endpoint-observed", statement: "The public request returned environment and version metadata.", classification: "observed", explanation: "This is what the test request directly returned and can be recorded as an observation." },
       { id: "endpoint-inference", statement: "A deployment setting may have made the staging route public.", classification: "inference", explanation: "A deployment setting is one plausible explanation, but the configuration history has not yet confirmed it." },
       { id: "endpoint-unknown", statement: "Customer records are publicly accessible through the endpoint.", classification: "not-established", explanation: "No customer records have been observed. Do not claim exposure without authorised evidence." },
+    ],
+    responseOptions: [
+      { id: "endpoint-verify", label: "Confirm ownership and authorised scope", action: "Preserve the observed response, confirm the route owner and environment boundary, then use a written read-only test scope. Restrict public access if the owner confirms it is unintended.", posture: "proportionate", rationale: "This validates the exposure without probing beyond permission and keeps any restriction tied to the route's actual purpose and dependencies.", reassessWhen: "Evidence of sensitive data exposure, production connectivity or unintended write access would justify immediate, targeted containment." },
+      { id: "endpoint-probe", label: "Start broad active testing immediately", action: "Run broad tests against the public route before confirming ownership or permission.", posture: "premature", rationale: "Public reachability is not permission to test. Unscoped activity could affect a system or environment outside the learner's authority.", reassessWhen: "Written authorisation, a defined test window and an agreed non-production scope would allow a controlled assessment." },
+      { id: "endpoint-ignore", label: "Ignore it because only metadata is visible", action: "Close the finding without checking who owns the route or what environment it connects to.", posture: "insufficient", rationale: "Environment and version details may still reveal useful operational information. The route's purpose and boundaries have not been confirmed.", reassessWhen: "The owner can verify that the route is intentionally public, contains only approved metadata and is isolated from sensitive systems." },
+    ],
+    responseOptions: [
+      { id: "export-trace", label: "Trace the export and preserve audit evidence", action: "Preserve the job history, identify data categories and destination, check the service identity, and pause only the affected job if evidence shows ongoing exposure.", posture: "proportionate", rationale: "This establishes what moved and where before making a wider operational change. It also leaves room for targeted containment if the evidence warrants it.", reassessWhen: "Confirmed external disclosure, sensitive data movement or an ongoing unauthorised export would justify immediate targeted containment and escalation." },
+      { id: "export-stop-all", label: "Disable every synchronisation job", action: "Stop all organisation-wide synchronisation before checking which job or data set is affected.", posture: "premature", rationale: "The available evidence points to one unusual job. A broad shutdown may disrupt unrelated business processes without improving the understanding of this event.", reassessWhen: "Evidence of a shared compromised service identity or widespread uncontrolled transfers could justify a broader shutdown." },
+      { id: "export-close", label: "Close it as routine because it was scheduled", action: "Treat the event as normal automation without checking the changed volume or destination.", posture: "insufficient", rationale: "A scheduled job can still behave unexpectedly. The unusual volume and the owner's lack of recognition need to be reconciled with the audit trail.", reassessWhen: "The owner, expected data volume, destination and job history all match an approved routine run." },
     ],
     synthesis: [
       "Record the observed response without probing beyond the authorised boundary.",
