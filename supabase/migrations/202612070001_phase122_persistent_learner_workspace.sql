@@ -244,7 +244,7 @@ begin
   end if;
 
   return query
-  select record.workspace_key, record.payload, record.revision, record.updated_at
+  select workspace_row.workspace_key, workspace_row.payload, workspace_row.revision, workspace_row.updated_at
   from public.learner_workspace_records as workspace_row
   where workspace_row.user_id = v_user_id
     and (p_workspace_key is null or workspace_row.workspace_key = p_workspace_key)
