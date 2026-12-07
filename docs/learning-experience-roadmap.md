@@ -35,3 +35,13 @@ CyberBreach is learner-first. Company operations, enterprise workspaces and comm
 ## Content governance
 
 All lessons should be original CyberBreach-authored explanations informed by authoritative public references. Do not copy proprietary lesson text, paid room walkthroughs, answer keys or flags from other training providers. Review technical instructions for authorization boundaries and safe execution before publishing.
+
+
+## Phase 123 — Adaptive learning with learner control
+
+- Use explicit learning goals, starting experience and weekly time to shape a practical sequence from the existing Academy.
+- Reorder the next step from verified completed lessons and solved CTF challenges; treat guided practice records according to their actual storage boundary.
+- Use recent short self-check outcomes only as optional revision signals. A repeated sample miss is not a diagnosis, skill rating or mastery judgement.
+- Let CYRO explain why a recommendation follows from the learner's selected goal and recorded activity.
+- Persist only selected plan preferences and server-derived category outcomes. Do not store raw self-check answers, chat transcripts or inferred personal traits.
+- Keep every curriculum area and CTF category accessible; adaptive recommendations never become access gates or XP awards.

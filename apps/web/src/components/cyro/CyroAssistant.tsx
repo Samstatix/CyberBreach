@@ -7,6 +7,7 @@ import { getCyroLessonContext } from "../../features/academy/academyContent";
 import { getPracticalLabContext } from "../../features/labs/interactiveMissions";
 import { getProfessionalMissionContext } from "../../features/labs/professionalMissionEngine";
 import { diagnosticQuestions, scoreDiagnostic } from "../../features/cyro/diagnosticAssessment";
+import { recordCyroSkillCheck } from "../../features/cyro/cyroLearningService";
 import { buildRemediationSuggestions } from "../../features/cyro/remediationPlanner";
 import { getCyroPageGuide } from "../../features/cyro/pageGuide";
 import type { CyberBreachFactionId } from "../../features/story/cyberBreachLore";
@@ -126,7 +127,7 @@ export default function CyroAssistant() {
 
   function startDiagnostic() { setDiagnosticAnswers({}); setDiagnosticIndex(0); setDiagnosticActive(true); }
 
-  function submitDiagnosticAnswer(optionId: string) {
+  async function submitDiagnosticAnswer(optionId: string) {
     const question = diagnosticQuestions[diagnosticIndex];
     const answers = { ...diagnosticAnswers, [question.id]: optionId };
     setDiagnosticAnswers(answers);
@@ -135,7 +136,16 @@ export default function CyroAssistant() {
     setDiagnosticActive(false);
     const summary = result.byCategory.map((item) => `${item.category}: ${item.correct ? "sample answer correct" : "sample answer missed"}`).join("; ");
     const revision = buildRemediationSuggestions(result.byCategory).map((item) => `${item.category}: ${item.courseTitle} → ${item.lessonTitle} (${item.reason})`).join("\n");
-    void sendMessage(`I completed an informal six-question self-check. My score was ${result.correct}/${result.total} (${result.percentage}%). Sample outcomes: ${summary}. Possible revision starting points (not diagnoses): ${revision || "No missed categories in this small sample."}. Please explain what this sample suggests, what it cannot prove, and recommend a beginner-friendly next step. Do not treat this as certification or a definitive measure of ability.`, "explain");
+    let persistenceWarning = "";
+    if (user && supabase) {
+      try {
+        await recordCyroSkillCheck(answers);
+      } catch {
+        persistenceWarning = "Your self-check result is still available in this conversation, but its category history could not be saved to your account.";
+      }
+    }
+    await sendMessage(`I completed an informal six-question self-check. My score was ${result.correct}/${result.total} (${result.percentage}%). Sample outcomes: ${summary}. Possible revision starting points (not diagnoses): ${revision || "No missed categories in this small sample."}. Please explain what this sample suggests, what it cannot prove, and recommend a beginner-friendly next step. Do not treat this as certification or a definitive measure of ability.`, "explain");
+    if (persistenceWarning) setError(persistenceWarning);
   }
 
   async function sendMessage(text = input, mode: TeachingMode = activeMode, requestedHintLevel = hintLevel) {
@@ -181,7 +191,7 @@ export default function CyroAssistant() {
         {user && <>
           <div className="cyro-preferences"><label>Teaching level<select aria-label="CYRO teaching level" value={teachingLevel} disabled={!preferencesReady || preferencesSaving} onChange={(event) => void savePreferences(event.target.value as TeachingLevel, preferredLanguage)}><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label><label>Language<select aria-label="CYRO preferred language" value={preferredLanguage} disabled={!preferencesReady || preferencesSaving} onChange={(event) => void savePreferences(teachingLevel, event.target.value as PreferredLanguage)}><option value="auto">Auto detect</option><option value="en">English</option><option value="bn">বাংলা</option></select></label></div>
           <section className="cyro-page-guide" aria-label="CYRO suggestions for the current area">
-            <div className="cyro-page-guide-heading"><div><span>CURRENT AREA</span><strong>{pageGuide.label}</strong></div><button type="button" className="cyro-skill-check" disabled={busy} onClick={startDiagnostic}>SKILL CHECK</button></div>
+            <div className="cyro-page-guide-heading"><div><span>CURRENT AREA</span><strong>{pageGuide.label}</strong></div><div className="cyro-guide-actions"><Link to="/learning-plan" className="cyro-plan-link">MY PLAN</Link><button type="button" className="cyro-skill-check" disabled={busy} onClick={startDiagnostic}>SKILL CHECK</button></div></div>
             <p>{pageGuide.detail}</p>
             {pageGuide.guardianContext && <div className="cyro-guardian-lens"><span>YOUR PERSONAL PATH</span><strong>{pageGuide.guardianContext.name} · {pageGuide.guardianContext.title}</strong><small>{pageGuide.guardianContext.motto}</small></div>}
             <div className="cyro-page-actions" role="group" aria-label="Suggested questions for this page">

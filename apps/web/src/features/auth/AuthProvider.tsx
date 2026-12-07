@@ -105,6 +105,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       "cyberbreach.investigation.reviewed.v1:account:" + userId,
       "cyberbreach.team-operations.v1:account:" + userId,
       "cyberbreach.final-campaign.v1:account:" + userId,
+      "cyberbreach.cyro-adaptive-plan.v1:" + userId,
     ];
     try {
       for (const key of accountCacheKeys) window.localStorage.removeItem(key);
