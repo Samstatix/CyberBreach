@@ -6,6 +6,8 @@ import { usePlayerProgress } from "../progression/progressionService";
 import { supabase } from "../../lib/supabase";
 import type { CyberBreachFactionId } from "./cyberBreachLore";
 import { getLivingStory } from "./livingStory";
+import { getStoryConsequenceSummary } from "./storyConsequences";
+import { loadStoryReflections, STORY_REFLECTIONS_UPDATED_EVENT, type StoryReflectionRecord } from "./storyDecisionService";
 
 function isFactionPath(value: unknown): value is CyberBreachFactionId {
   return value === "sentinel" || value === "phantom" || value === "rogue";
@@ -16,6 +18,8 @@ export default function ChroniclePage() {
   const { progress, loading: progressLoading } = usePlayerProgress(user?.id);
   const [preferredPath, setPreferredPath] = useState<CyberBreachFactionId | null>(null);
   const [pathLoading, setPathLoading] = useState(true);
+  const [reflections, setReflections] = useState<StoryReflectionRecord[]>([]);
+  const [reflectionWarning, setReflectionWarning] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -48,7 +52,25 @@ export default function ChroniclePage() {
     return () => { active = false; };
   }, [authLoading, user?.id]);
 
+  useEffect(() => {
+    let active = true;
+    async function refreshReflections() {
+      const snapshot = await loadStoryReflections(user?.id);
+      if (!active) return;
+      setReflections(snapshot.records);
+      setReflectionWarning(snapshot.warning);
+    }
+    const handleUpdate = () => { void refreshReflections(); };
+    void refreshReflections();
+    window.addEventListener(STORY_REFLECTIONS_UPDATED_EVENT, handleUpdate);
+    return () => {
+      active = false;
+      window.removeEventListener(STORY_REFLECTIONS_UPDATED_EVENT, handleUpdate);
+    };
+  }, [user?.id]);
+
   const story = useMemo(() => getLivingStory(progress, preferredPath), [progress, preferredPath]);
+  const consequences = useMemo(() => getStoryConsequenceSummary(reflections), [reflections]);
   const recordStatus = progressLoading
     ? "SYNCING YOUR FIELD RECORD"
     : progress.synced
@@ -93,6 +115,30 @@ export default function ChroniclePage() {
             : "Choose a personal path to see its Guardian's perspective. You can still read every chapter and use every learning area without selecting one."}</p>
         </div>
         {!pathLoading && !story.guardian && <Link to="/factions">EXPLORE PATHS <ArrowUpRight size={13}/></Link>}
+      </section>
+
+      <section className="chronicle-consequences" aria-label="Your personal story consequences">
+        <div className="chronicle-section-heading">
+          <div><span className="eyebrow">YOUR STORY / REFLECTIVE DECISIONS</span><h2>{consequences.headline}</h2></div>
+          <Link to="/campaigns">OPEN STORY CAMPAIGNS <ArrowUpRight size={13}/></Link>
+        </div>
+        <p className="chronicle-consequence-intro">{consequences.narrative}</p>
+        {consequences.records.length > 0 ? (
+          <div className="chronicle-consequence-grid">
+            {consequences.records.map((record) => (
+              <article className="chronicle-consequence-card" key={record.decisionId}>
+                <span>{record.path.toUpperCase()} / {record.decisionTitle.toUpperCase()}</span>
+                <strong>{record.choiceTitle}</strong>
+                <p>{record.description}</p>
+                <small>STORY THREAD / {record.threadLabel.toUpperCase()}</small>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="chronicle-no-consequences"><Compass size={18}/><p>Complete your first Guardian campaign to unlock a reflective choice. These decisions have no right or wrong answer and never change your learning access.</p></div>
+        )}
+        {reflectionWarning && <p className="chronicle-sync-warning" role="status">{reflectionWarning}</p>}
+        <p className="chronicle-consequence-boundary">Your choices change which questions and relationships are foregrounded. They do not rewrite shared history, prove a faction responsible or alter competitive scores.</p>
       </section>
 
       <section className="chronicle-evidence" aria-label="Recorded learning activity">
