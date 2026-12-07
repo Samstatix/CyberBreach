@@ -70,6 +70,15 @@ export const finalCampaignStages: CapstoneStage[] = [
 
 export type CapstoneRecord = { stageId: string; selectedOption: string; correct: boolean };
 
+export const FINAL_CAMPAIGN_STORAGE_KEY = "cyberbreach.final-campaign.v1";
+
+export function getFinalCampaignStorageKey(userId?: string | null): string {
+  const accountId = typeof userId === "string" ? userId.trim() : "";
+  return accountId
+    ? `${FINAL_CAMPAIGN_STORAGE_KEY}:account:${accountId}`
+    : `${FINAL_CAMPAIGN_STORAGE_KEY}:guest`;
+}
+
 export function validateCapstoneRecords(value: unknown): CapstoneRecord[] {
   if (!Array.isArray(value)) return [];
   const latest = new Map<string, CapstoneRecord>();
