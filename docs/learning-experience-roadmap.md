@@ -85,3 +85,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Link each course back to its existing Academy course page.
 - Keep coverage separate from self-check signals and avoid mastery or competence claims.
 - Use existing guest/account lesson progress; do not add another progress store or award XP.
+
+
+## Phase 128 — Guardian mentor lenses
+
+- Give AEGIS, VEX and NULL distinct, safe teaching approaches and reflection prompts.
+- Let learners temporarily switch the teaching perspective on the adaptive learning plan.
+- Keep the saved onboarding path separate from the temporary URL-selected lens.
+- Derive Guardian teaching context on the server from a fixed allowlist; do not accept client-authored instructions.
+- Keep CYRO neutral and preserve full learning access regardless of Guardian choice.
