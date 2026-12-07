@@ -14,19 +14,16 @@ const classificationLabels = {
 
 export function buildGuardianScenarioDebrief(scenario: GuardianPerspectiveScenario): string {
   const perspectiveSections = [
-    ["AEGIS / SENTINEL", scenario.perspectives.sentinel],
-    ["VEX / PHANTOM", scenario.perspectives.phantom],
-    ["NULL / ROGUE", scenario.perspectives.rogue],
-  ].map(([name, perspective]) => {
-    const lens = perspective as GuardianPerspectiveScenario["perspectives"]["sentinel"];
-    return [
-      "### " + name,
-      "- Focus: " + lens.focus,
-      "- First question: " + lens.firstQuestion,
-      "- Safe next step: " + lens.safeNextStep,
-      "- Possible blind spot: " + lens.blindSpot,
-    ].join("\n");
-  });
+    { name: "AEGIS / SENTINEL", perspective: scenario.perspectives.sentinel },
+    { name: "VEX / PHANTOM", perspective: scenario.perspectives.phantom },
+    { name: "NULL / ROGUE", perspective: scenario.perspectives.rogue },
+  ].map(({ name, perspective }) => [
+    "### " + name,
+    "- Focus: " + perspective.focus,
+    "- First question: " + perspective.firstQuestion,
+    "- Safe next step: " + perspective.safeNextStep,
+    "- Possible blind spot: " + perspective.blindSpot,
+  ].join("\n"));
 
   return [
     "# CyberBreach Scenario Debrief",
