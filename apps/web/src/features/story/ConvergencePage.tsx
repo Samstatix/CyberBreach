@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Compass, GitMerge, ShieldCheck, Signal, Users } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Compass, GitMerge, ShieldCheck, Signal, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { loadCampaignProgress } from "../campaigns/campaignProgress";
