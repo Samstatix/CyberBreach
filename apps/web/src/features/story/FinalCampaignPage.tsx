@@ -53,7 +53,7 @@ export default function FinalCampaignPage() {
   }
 
   function reset() {
-    setRecordJournal({ storageKey, records: [] });
+    updateRecords(() => []);
     setAnswers({});
     setNotes("");
   }
