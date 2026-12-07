@@ -335,3 +335,45 @@
 @media(max-width:850px){.portfolio-activity-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:650px){.portfolio-hero{grid-template-columns:1fr}.portfolio-path-grid,.portfolio-achievement-grid{grid-template-columns:1fr}.portfolio-path>p{min-height:0}}
 @media(max-width:430px){.portfolio-activity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Phase 117 — adaptive CYRO learning plan */
+.adaptive-page{display:grid;gap:15px}
+.adaptive-page>.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent-bright)}
+.adaptive-safety{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border:1px solid rgba(72,190,142,.2);border-radius:var(--radius-md);background:rgba(72,190,142,.04);color:var(--text-1);font-size:9px;line-height:1.7}
+.adaptive-safety svg{flex:0 0 auto;color:var(--success)}
+.adaptive-progress{display:grid;gap:7px;color:var(--text-2);font:7px var(--font-mono);letter-spacing:.8px}
+.adaptive-progress>div{height:5px;overflow:hidden;border-radius:99px;background:var(--surface-3)}
+.adaptive-progress>div>span{display:block;height:100%;background:linear-gradient(90deg,#167aa6,#64d0fa)}
+.adaptive-question-list{display:grid;gap:10px}
+.adaptive-question{padding:15px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-1)}
+.adaptive-question>div:first-child{display:flex;justify-content:space-between;gap:10px;color:var(--text-2);font:7px var(--font-mono);letter-spacing:.8px}
+.adaptive-question>div:first-child b{color:var(--accent-bright)}
+.adaptive-question h3{margin:12px 0;font-size:12px;line-height:1.65}
+.adaptive-options{display:grid;gap:7px}
+.adaptive-options label{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--border);border-radius:6px;color:var(--text-1);font-size:9px;line-height:1.6;cursor:pointer}
+.adaptive-options label.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.adaptive-options input{margin:2px 0 0;accent-color:var(--accent)}
+.adaptive-submit{display:inline-flex;align-items:center;justify-content:center;gap:8px;justify-self:start;padding:11px 15px;border:1px solid var(--accent);border-radius:6px;background:var(--accent);color:#07111a;font:8px var(--font-mono);letter-spacing:.8px;cursor:pointer}
+.adaptive-submit:disabled{opacity:.4;cursor:not-allowed}
+.adaptive-submit-note{color:var(--text-2);font-size:8px}
+.adaptive-result{display:grid;justify-items:center;gap:7px;padding:22px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));border-radius:var(--radius-lg);background:var(--surface-1);text-align:center}
+.adaptive-result>span{font:7px var(--font-mono);letter-spacing:1px;color:var(--text-2)}
+.adaptive-result>strong{font:38px var(--font-mono);color:var(--accent-bright)}
+.adaptive-result>b{font-size:10px;color:var(--text-0)}
+.adaptive-result p{max-width:620px;margin:3px 0 0;color:var(--text-1);font-size:9px;line-height:1.7}
+.adaptive-review-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.adaptive-review-list article{display:grid;gap:6px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-1)}
+.adaptive-review-list article>span{display:flex;align-items:center;gap:5px;font:7px var(--font-mono);letter-spacing:.8px}
+.adaptive-review-list .correct{color:var(--success)}.adaptive-review-list .review{color:var(--warning)}
+.adaptive-review-list strong{font-size:9px}
+.adaptive-review-list p{margin:0;color:var(--text-1);font-size:8px;line-height:1.7}
+.adaptive-recommendations{display:grid;gap:10px;padding:15px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-1)}
+.adaptive-recommendations h2{margin:5px 0 0;font-size:18px}
+.adaptive-recommendations>p{color:var(--text-1);font-size:9px;line-height:1.7}
+.adaptive-recommendations article{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2)}
+.adaptive-recommendations article>div{min-width:0}
+.adaptive-recommendations article strong{font-size:9px}
+.adaptive-recommendations article p{margin:5px 0 0;color:var(--text-1);font-size:8px;line-height:1.6}
+.adaptive-recommendations article>a{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;color:var(--accent-bright);font:7px var(--font-mono)}
+@media(max-width:650px){.adaptive-review-list{grid-template-columns:1fr}.adaptive-recommendations article{align-items:flex-start;flex-direction:column}}
