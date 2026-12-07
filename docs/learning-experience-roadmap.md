@@ -127,3 +127,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Include known facts, unknowns, Guardian perspectives, evidence classifications and response trade-offs.
 - Provide preview and clipboard copy with a manual-copy fallback.
 - Keep the report local and exclude learner answers or personal information.
+
+
+## Phase 133 — Branching scenario outcomes
+
+- Reveal a fictional next beat for each response choice.
+- Show new evidence and a follow-up question.
+- Explain proportionate, premature and insufficient response consequences without moralising.
+- Keep branches explicitly hypothetical and unscored.

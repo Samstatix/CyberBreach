@@ -27,7 +27,7 @@ export default function ProportionateResponseSimulator({ scenario }: Props) {
         <div><span className="eyebrow"><Scale size={13}/> 07 / RESPONSE TRADE-OFF SIMULATOR</span><h3 id="response-simulator-title">What would you do next?</h3></div>
         <button type="button" onClick={() => setSelectedOptionId(null)}><RotateCcw size={12}/> RESET</button>
       </div>
-      <p>Choose a response to examine its trade-offs against the current evidence. This is not a score or a universal rule; new evidence can change what is proportionate.</p>
+      <p>Choose a response to examine its trade-offs against the current evidence. The follow-up is a fictional learning branch, not a prediction or a universal rule; new evidence can change what is proportionate.</p>
       <div className="response-simulator-options" role="group" aria-label="Choose a possible response">
         {scenario.responseOptions.map((option) => <button key={option.id} type="button" aria-pressed={selectedOptionId === option.id} className={selectedOptionId === option.id ? "active" : ""} onClick={() => setSelectedOptionId(option.id)}>
           <strong>{option.label}</strong><span>{option.action}</span>
@@ -38,6 +38,12 @@ export default function ProportionateResponseSimulator({ scenario }: Props) {
         <strong>{postureLabels[selectedOption.posture]}</strong>
         <p>{selectedOption.rationale}</p>
         <div><span>WHAT COULD CHANGE THIS ASSESSMENT?</span><p>{selectedOption.reassessWhen}</p></div>
+        <div className="response-simulator-branch">
+          <span>SIMULATED NEXT BEAT · FICTIONAL BRANCH</span>
+          <p>{selectedOption.simulatedOutcome}</p>
+          <div><span>NEW EVIDENCE IN THIS BRANCH</span><p>{selectedOption.newEvidence}</p></div>
+          <div><span>NEXT QUESTION</span><p>{selectedOption.nextQuestion}</p></div>
+        </div>
       </div>}
       <small className="response-simulator-boundary">Practice only: no real account, endpoint, data export or system is changed. The exercise does not record a decision or update your Guardian identity.</small>
     </section>

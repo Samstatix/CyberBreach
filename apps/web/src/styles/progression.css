@@ -784,3 +784,11 @@
 .scenario-debrief-preview summary{padding:9px 10px;color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.6px;cursor:pointer}
 .scenario-debrief-preview pre{max-height:420px;overflow:auto;margin:0;padding:11px;border-top:1px solid var(--border);color:var(--text-1);font:8px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .scenario-debrief-export>small{color:var(--text-2);font-size:7px;line-height:1.5}
+
+/* Phase 133 — fictional branching scenario follow-up */
+.response-simulator-branch{display:grid;gap:7px;margin-top:2px;padding:10px;border:1px solid var(--accent-dim);border-radius:6px;background:rgba(54,185,237,.055)}
+.response-simulator-branch>span{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.65px}
+.response-simulator-branch>p{margin:0;color:var(--text-1);font-size:8px;line-height:1.6}
+.response-simulator-branch>div{display:grid;gap:4px;padding-top:7px;border-top:1px solid var(--border)}
+.response-simulator-branch>div>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.55px}
+.response-simulator-branch>div>p{margin:0;color:var(--text-1);font-size:8px;line-height:1.55}
