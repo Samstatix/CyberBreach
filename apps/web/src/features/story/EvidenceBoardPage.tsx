@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, BookOpen, CheckCircle2, ClipboardList, FileSearch, LockKeyhole, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, BookOpen, CheckCircle2, ClipboardList, FileSearch, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { loadCampaignProgress } from "../campaigns/campaignProgress";
-import { campaignCatalog } from "../campaigns/campaignCatalog";
 import { getEvidenceArchive, getEvidenceTimestamp } from "./evidenceArchive";
 import { loadHypothesisAssessments, saveHypothesisAssessment, storyHypotheses, type HypothesisStatus } from "./evidenceAssessments";
 
@@ -35,7 +34,6 @@ export default function EvidenceBoardPage() {
   const archive = useMemo(() => getEvidenceArchive(completedIds), [completedIds]);
   const visibleChapters = filter === "all" ? archive.chapters : archive.chapters.filter((chapter) => chapter.path === filter);
   const visibleCollected = visibleChapters.filter((chapter) => chapter.completed);
-  const visibleLocked = visibleChapters.filter((chapter) => !chapter.completed);
 
   function updateAssessment(id: string, status: HypothesisStatus) {
     setAssessments((current) => ({ ...current, [id]: status }));
