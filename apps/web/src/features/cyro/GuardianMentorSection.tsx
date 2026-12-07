@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Compass, Crosshair, ShieldCheck } from "lucide-react";
 import { Link, useSearchParams } from "react-router-dom";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
@@ -40,12 +41,12 @@ export default function GuardianMentorSection({ preferredPath }: Props) {
       <div className="guardian-lens-picker" role="group" aria-label="Choose a Guardian teaching lens">
         {guardianOrder.map((guardian) => {
           const Icon = icons[guardian.id];
-          return <button key={guardian.id} type="button" aria-pressed={activePath === guardian.id} className={activePath === guardian.id ? "active" : ""} style={{ "--guardian-accent": guardian.color } as React.CSSProperties} onClick={() => chooseLens(guardian.id)}>
+          return <button key={guardian.id} type="button" aria-pressed={activePath === guardian.id} className={activePath === guardian.id ? "active" : ""} style={{ "--guardian-accent": guardian.color } as CSSProperties} onClick={() => chooseLens(guardian.id)}>
             <Icon size={17}/><strong>{guardian.name}</strong><small>{guardian.title}</small>
           </button>;
         })}
       </div>
-      <article className="guardian-lens-detail" style={{ "--guardian-accent": lens.color } as React.CSSProperties}>
+      <article className="guardian-lens-detail" style={{ "--guardian-accent": lens.color } as CSSProperties}>
         <div className="guardian-lens-kicker">{lens.faction} · {lens.role}</div>
         <h3>{lens.name} — {lens.title}</h3>
         <strong className="guardian-lens-motto">{lens.motto}</strong>
