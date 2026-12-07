@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { guardianPerspectiveScenarios, findGuardianPerspectiveScenario } from "./guardianPerspectiveLab";
+import { evaluateEvidenceClassification, guardianPerspectiveScenarios, findGuardianPerspectiveScenario } from "./guardianPerspectiveLab";
 
 describe("CYRO Guardian Perspective Lab", () => {
   it("provides three distinct neutral scenarios", () => {
@@ -37,6 +37,13 @@ describe("CYRO Guardian Perspective Lab", () => {
         expect(item.explanation.length).toBeGreaterThan(35);
       }
     }
+  });
+
+  it("returns immediate, non-scored feedback for correct and incorrect evidence labels", () => {
+    const statement = guardianPerspectiveScenarios[0].evidenceStatements[0];
+    expect(evaluateEvidenceClassification(statement, null)).toBeNull();
+    expect(evaluateEvidenceClassification(statement, "observed")).toMatchObject({ isCorrect: true, expected: "observed" });
+    expect(evaluateEvidenceClassification(statement, "inference")).toMatchObject({ isCorrect: false, expected: "observed" });
   });
 
   it("offers a balanced synthesis without scores or identity changes", () => {
