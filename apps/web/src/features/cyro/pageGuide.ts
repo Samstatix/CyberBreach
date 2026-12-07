@@ -265,6 +265,18 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
     };
   }
 
+  if (path === "/campaign") {
+    return {
+      label: "FIELD CAMPAIGN",
+      detail: "The Signal at the Edge · Five connected milestones built from verified learning activity.",
+      actions: [
+        action("Explain the campaign", "Explain the five milestones in The Signal at the Edge. Show how Academy lessons, CTF solves and hands-on activity connect, and distinguish an available mission from an evidence-complete milestone."),
+        action("What can I unlock next?", "Use only the authenticated learner progress snapshot to explain the next campaign milestone and its remaining evidence requirements. Guided practice-room activity may be browser-local and absent from the server snapshot; ask the learner rather than assuming zero. Do not invent completions."),
+        action("Plan my next milestone", "Help me choose one safe, achievable CyberBreach learning activity that contributes to my next campaign milestone. Explain why it helps, and remind me that opening a destination page does not complete a milestone.", "next-step"),
+      ],
+    };
+  }
+
   if (path === "/chronicle") {
     return {
       label: "THE LIVING STORY ARCHIVE",
