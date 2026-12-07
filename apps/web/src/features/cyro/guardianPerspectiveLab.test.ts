@@ -46,6 +46,20 @@ describe("CYRO Guardian Perspective Lab", () => {
     expect(evaluateEvidenceClassification(statement, "inference")).toMatchObject({ isCorrect: false, expected: "observed" });
   });
 
+  it("provides proportionate, premature and insufficient response trade-offs for every scenario", () => {
+    for (const scenario of guardianPerspectiveScenarios) {
+      expect(scenario.responseOptions).toHaveLength(3);
+      expect(scenario.responseOptions.map((option) => option.posture).sort())
+        .toEqual(["insufficient", "premature", "proportionate"]);
+      for (const option of scenario.responseOptions) {
+        expect(option.label.length).toBeGreaterThan(8);
+        expect(option.action.length).toBeGreaterThan(30);
+        expect(option.rationale.length).toBeGreaterThan(35);
+        expect(option.reassessWhen.length).toBeGreaterThan(30);
+      }
+    }
+  });
+
   it("offers a balanced synthesis without scores or identity changes", () => {
     for (const scenario of guardianPerspectiveScenarios) {
       expect(scenario.synthesis.length).toBeGreaterThanOrEqual(3);

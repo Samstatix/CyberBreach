@@ -744,3 +744,28 @@
 .evidence-classification-feedback p{margin:0;color:var(--text-1);font-size:8px;line-height:1.55}
 .evidence-classification-privacy{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:560px){.evidence-classification-workshop{padding:10px}.evidence-classification-heading{align-items:flex-start}.evidence-classification-choices button{flex:1 1 30%}}
+
+/* Phase 131 — evidence-led proportionate response simulator */
+.proportionate-response-simulator{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.response-simulator-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.response-simulator-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.response-simulator-heading button{display:inline-flex;align-items:center;gap:5px;min-height:27px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);color:var(--text-2);font:7px var(--font-mono);cursor:pointer}
+.response-simulator-heading button:hover{border-color:var(--accent-dim);color:var(--accent-bright)}
+.proportionate-response-simulator>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.55}
+.response-simulator-options{display:grid;gap:7px}
+.response-simulator-options button{display:grid;gap:6px;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1);color:var(--text-1);text-align:left;cursor:pointer;transition:border-color .18s ease,background .18s ease}
+.response-simulator-options button:hover{border-color:var(--accent-dim)}
+.response-simulator-options button.active{border-color:var(--accent-dim);background:rgba(54,185,237,.08);box-shadow:inset 0 0 0 1px rgba(54,185,237,.12)}
+.response-simulator-options button:focus-visible,.response-simulator-heading button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.response-simulator-options button strong{color:var(--text-0);font-size:9px}
+.response-simulator-options button span{color:var(--text-2);font-size:8px;line-height:1.5}
+.response-simulator-feedback{display:grid;gap:7px;padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1)}
+.response-simulator-feedback>span,.response-simulator-feedback>div>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.65px}
+.response-simulator-feedback>strong{font-size:9px;color:var(--text-0)}
+.response-simulator-feedback.proportionate{border-color:color-mix(in srgb,var(--success) 38%,var(--border))}
+.response-simulator-feedback.premature{border-color:color-mix(in srgb,var(--warning) 38%,var(--border))}
+.response-simulator-feedback.insufficient{border-color:color-mix(in srgb,var(--danger) 32%,var(--border))}
+.response-simulator-feedback p{margin:0;color:var(--text-1);font-size:8px;line-height:1.55}
+.response-simulator-feedback>div{display:grid;gap:5px;padding-top:7px;border-top:1px solid var(--border)}
+.response-simulator-boundary{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.response-simulator-options button{transition:none}}
