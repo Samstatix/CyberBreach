@@ -9,6 +9,8 @@ describe("CYRO scenario debrief export", () => {
     expect(report).toContain(scenario.title);
     for (const fact of scenario.knownFacts) expect(report).toContain(fact);
     for (const unknown of scenario.notEstablished) expect(report).toContain(unknown);
+    for (const event of scenario.timelineEvents) expect(report).toContain(event.event);
+    for (const gap of scenario.timelineGaps) expect(report).toContain(gap);
     for (const perspective of Object.values(scenario.perspectives)) {
       expect(report).toContain(perspective.focus);
       expect(report).toContain(perspective.safeNextStep);

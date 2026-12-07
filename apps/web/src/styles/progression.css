@@ -792,3 +792,29 @@
 .response-simulator-branch>div{display:grid;gap:4px;padding-top:7px;border-top:1px solid var(--border)}
 .response-simulator-branch>div>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.55px}
 .response-simulator-branch>div>p{margin:0;color:var(--text-1);font-size:8px;line-height:1.55}
+
+/* Phase 134 — source-labelled scenario evidence timeline */
+.scenario-evidence-timeline{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.scenario-timeline-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.scenario-timeline-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.scenario-evidence-timeline>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.55}
+.scenario-timeline-filters{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.scenario-timeline-filters>span{display:inline-flex;align-items:center;gap:4px;margin-right:3px;color:var(--text-2);font:7px var(--font-mono);letter-spacing:.5px}
+.scenario-timeline-filters button{min-height:26px;padding:5px 8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);color:var(--text-2);font:7px var(--font-mono);cursor:pointer}
+.scenario-timeline-filters button.active{border-color:var(--accent-dim);background:rgba(54,185,237,.1);color:var(--accent-bright)}
+.scenario-timeline-filters button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.scenario-timeline-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.scenario-timeline-event{display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:start;gap:9px;padding:10px 0;border-bottom:1px solid var(--border)}
+.scenario-timeline-time{color:var(--accent-bright);font:9px var(--font-mono);padding-top:1px}
+.scenario-timeline-event>div{display:grid;gap:4px;min-width:0}
+.scenario-timeline-event>div strong{color:var(--text-1);font-size:8px;line-height:1.5;font-weight:500}
+.scenario-timeline-event>div small{color:var(--text-2);font-size:7px}
+.scenario-timeline-confidence{padding:4px 5px;border:1px solid var(--border);border-radius:4px;color:var(--text-2);font:6px var(--font-mono);letter-spacing:.4px;white-space:nowrap}
+.scenario-timeline-confidence.observed{border-color:color-mix(in srgb,var(--success) 30%,var(--border));color:var(--success)}
+.scenario-timeline-confidence.reported{border-color:color-mix(in srgb,var(--warning) 30%,var(--border));color:var(--warning)}
+.scenario-timeline-confidence.inferred{border-color:color-mix(in srgb,var(--accent) 30%,var(--border));color:var(--accent-bright)}
+.scenario-timeline-empty{margin:0;color:var(--text-2);font-size:8px}
+.scenario-timeline-gaps{display:grid;gap:7px;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1)}
+.scenario-timeline-gaps>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.6px}
+.scenario-timeline-gaps ul{display:grid;gap:5px;margin:0;padding-left:17px;color:var(--text-1);font-size:8px;line-height:1.5}
+@media(max-width:560px){.scenario-timeline-event{grid-template-columns:48px minmax(0,1fr);gap:7px}.scenario-timeline-confidence{grid-column:2;justify-self:start}}

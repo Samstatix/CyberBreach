@@ -40,6 +40,14 @@ export function buildGuardianScenarioDebrief(scenario: GuardianPerspectiveScenar
     "## Not established",
     ...scenario.notEstablished.map((fact) => "- " + fact),
     "",
+    "## Evidence timeline",
+    ...scenario.timelineEvents.map((event) =>
+      "- " + event.timeLabel + " — " + event.event + " (" + event.confidence + "; source: " + event.source + ")"
+    ),
+    "",
+    "## Investigation gaps",
+    ...scenario.timelineGaps.map((gap) => "- " + gap),
+    "",
     "## Guardian perspectives",
     ...perspectiveSections.flatMap((section) => [section, ""]),
     "## Evidence classification",
