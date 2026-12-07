@@ -3,6 +3,7 @@ import { findChallenge } from "../ctf/challengeCatalog";
 import { getMissionStages, practicalMissions } from "../labs/interactiveMissions";
 import { findProfessionalMission } from "../labs/professionalMissionEngine";
 import { guardianProfiles, type CyberBreachFactionId } from "../story/cyberBreachLore";
+import { isGuardianMentorPath } from "./guardianMentorLenses";
 
 export type CyroTeachingMode = "explain" | "hint" | "quiz" | "next-step";
 export type CyroQuickAction = { label: string; prompt: string; mode: CyroTeachingMode };
@@ -23,6 +24,7 @@ export type CyroGuardianContext = {
   motto: string;
   philosophy: string;
   objective: string;
+  isTemporary: boolean;
 };
 export type CyroPageGuide = {
   label: string;
@@ -410,22 +412,27 @@ export function getCyroPageGuide(
   preferredPath: CyberBreachFactionId | null = null,
 ): CyroPageGuide {
   const guide = getBaseCyroPageGuide(pathname, search);
-  if (!preferredPath) return guide;
+  const requestedLens = new URLSearchParams(search).get("mentor");
+  const temporaryPath = isGuardianMentorPath(requestedLens) ? requestedLens : null;
+  const activePath = temporaryPath ?? preferredPath;
+  if (!activePath) return guide;
 
-  const guardian = guardianProfiles[preferredPath];
+  const guardian = guardianProfiles[activePath];
   const guardianContext: CyroGuardianContext = {
-    path: preferredPath,
+    path: activePath,
     faction: guardian.faction,
     name: guardian.name,
     title: guardian.title,
     motto: guardian.motto,
     philosophy: guardian.philosophy,
     objective: guardian.objective,
+    isTemporary: temporaryPath !== null && temporaryPath !== preferredPath,
   };
   const guardianAction = action(
     "Use " + guardian.name + "'s lens",
     "Help me examine the current topic through " + guardian.name + "'s " + guardian.title +
       " perspective: " + guardian.philosophy +
+      (guardianContext.isTemporary ? " This is a temporary teaching lens selected for this page and does not change my saved Guardian identity or seasonal membership." : "") +
       " Keep CYRO neutral. Treat this as one optional perspective, not an established fact or a rule for what I must believe. Never restrict my learning options.",
   );
 
