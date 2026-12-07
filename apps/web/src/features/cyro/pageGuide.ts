@@ -328,11 +328,11 @@ function getBaseCyroPageGuide(pathname: string, search = ""): CyroPageGuide {
   if (path === "/learning-plan") {
     return {
       label: "CYRO ADAPTIVE LEARNING",
-      detail: "A low-stakes six-question check suggests a next revision step. A missed sample question is not proof of a knowledge gap or a measure of mastery.",
+      detail: "Your study route combines your chosen goal and weekly pace with verified lesson progress and recent low-stakes self-check signals. A missed sample question is not proof of a knowledge gap or a measure of mastery.",
       actions: [
-        action("Explain my revision suggestions", "Explain the learner's displayed revision suggestions in simple steps. Treat the diagnostic as a small sample, not a mastery assessment. Do not infer ability beyond the answers shown."),
-        action("Teach me a missed concept", "Ask which concept the learner wants to revisit, then teach it from first principles with a simple example and a short check for understanding."),
-        action("Build a gentle study sequence", "Suggest a short prerequisite-ordered study sequence using the existing Cyber Academy. Keep it achievable and explain why each step comes next.", "next-step"),
+        action("Explain my next learning step", "Use my saved learning goal, weekly time, verified completed lessons and available recent self-check signals to explain why the displayed next step fits. Treat completion as activity, not mastery, and treat self-checks as small samples.", "next-step"),
+        action("Teach me a topic to revisit", "Ask which topic I want to revisit, then teach it from first principles with a simple example and one gentle check for understanding. Do not label it as a weakness."),
+        action("Adjust my learning route", "Help me compare the existing Cyber Academy learning goals and weekly study paces. Keep the learner in control and recommend one manageable adjustment only if requested."),
       ],
     };
   }
