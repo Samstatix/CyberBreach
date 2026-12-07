@@ -25,6 +25,9 @@ describe("CYRO scenario debrief export", () => {
     for (const option of guardianPerspectiveScenarios[1].responseOptions) {
       expect(report).toContain(option.label);
       expect(report).toContain(option.reassessWhen);
+      expect(report).toContain(option.simulatedOutcome);
+      expect(report).toContain(option.newEvidence);
+      expect(report).toContain(option.nextQuestion);
     }
   });
 
