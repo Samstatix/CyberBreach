@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   getStoryDecision,
+  getStoryDecisionStorageKey,
   getStoryDecisionSummary,
+  STORY_DECISIONS_STORAGE_KEY,
   parseStoryDecisionRecords,
   saveStoryDecision,
   storyDecisionCatalog,
@@ -70,6 +72,34 @@ describe("interactive story decisions", () => {
     expect(summary.total).toBe(3);
     expect(summary.choices[0].decision.id).toBe("signal-response");
     expect(summary.choices[1].choice.label).toBe("Build a shared investigation");
+  });
+
+  it("keeps guest and signed-in decision journals in separate browser storage scopes", () => {
+    const guestKey = getStoryDecisionStorageKey();
+    const firstAccountKey = getStoryDecisionStorageKey("user-one");
+    const secondAccountKey = getStoryDecisionStorageKey("user-two");
+
+    expect(guestKey).toBe(`${STORY_DECISIONS_STORAGE_KEY}:guest`);
+    expect(firstAccountKey).toBe(`${STORY_DECISIONS_STORAGE_KEY}:account:user-one`);
+    expect(secondAccountKey).toBe(`${STORY_DECISIONS_STORAGE_KEY}:account:user-two`);
+    expect(new Set([guestKey, firstAccountKey, secondAccountKey]).size).toBe(3);
+  });
+
+  it("keeps the chronologically latest valid record when restored records are out of order", () => {
+    const parsed = parseStoryDecisionRecords([
+      { decisionId: "signal-response", choiceId: "explore", decidedAt: "2026-12-07T10:02:00.000Z" },
+      { decisionId: "signal-response", choiceId: "protect", decidedAt: "2026-12-07T10:00:00.000Z" },
+    ]);
+
+    expect(parsed).toHaveLength(1);
+    expect(parsed[0].choiceId).toBe("explore");
+  });
+
+  it("does not erase a saved decision when a replacement timestamp is invalid", () => {
+    const original = saveStoryDecision([], "signal-response", "protect", "2026-12-07T10:00:00.000Z");
+    const unchanged = saveStoryDecision(original, "signal-response", "explore", "not-a-date");
+
+    expect(unchanged).toEqual(original);
   });
 
   it("returns undefined for unknown decision lookups", () => {

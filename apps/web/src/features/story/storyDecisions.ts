@@ -26,6 +26,13 @@ export type StoryDecisionRecord = {
 
 export const STORY_DECISIONS_STORAGE_KEY = "cyberbreach.story-decisions.v1";
 
+export function getStoryDecisionStorageKey(userId?: string | null): string {
+  const accountId = typeof userId === "string" ? userId.trim() : "";
+  return accountId
+    ? `${STORY_DECISIONS_STORAGE_KEY}:account:${accountId}`
+    : `${STORY_DECISIONS_STORAGE_KEY}:guest`;
+}
+
 export const storyDecisionCatalog: StoryDecision[] = [
   {
     id: "signal-response",
@@ -88,11 +95,15 @@ export function parseStoryDecisionRecords(value: unknown): StoryDecisionRecord[]
       ? record.decidedAt
       : "";
     if (!decidedAt) continue;
-    latest.set(record.decisionId as StoryDecisionId, {
+    const nextRecord: StoryDecisionRecord = {
       decisionId: record.decisionId as StoryDecisionId,
       choiceId: record.choiceId as StoryChoiceId,
       decidedAt,
-    });
+    };
+    const existing = latest.get(nextRecord.decisionId);
+    if (!existing || Date.parse(nextRecord.decidedAt) >= Date.parse(existing.decidedAt)) {
+      latest.set(nextRecord.decisionId, nextRecord);
+    }
   }
 
   return storyDecisionCatalog
@@ -107,7 +118,10 @@ export function saveStoryDecision(
   decidedAt = new Date().toISOString(),
 ): StoryDecisionRecord[] {
   const decision = getStoryDecision(decisionId);
-  if (!decision?.choices.some((choice) => choice.id === choiceId)) return records;
+  if (
+    !decision?.choices.some((choice) => choice.id === choiceId) ||
+    !Number.isFinite(Date.parse(decidedAt))
+  ) return records;
   const next = records.filter((record) => record.decisionId !== decisionId);
   next.push({ decisionId, choiceId, decidedAt });
   return parseStoryDecisionRecords(next);

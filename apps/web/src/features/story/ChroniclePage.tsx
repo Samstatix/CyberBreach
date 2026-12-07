@@ -6,10 +6,20 @@ import { usePlayerProgress } from "../progression/progressionService";
 import { supabase } from "../../lib/supabase";
 import type { CyberBreachFactionId } from "./cyberBreachLore";
 import { getLivingStory } from "./livingStory";
-import { getStoryDecisionSummary, parseStoryDecisionRecords, saveStoryDecision, STORY_DECISIONS_STORAGE_KEY, storyDecisionCatalog, type StoryDecisionId, type StoryDecisionRecord } from "./storyDecisions";
+import { getStoryDecisionSummary, getStoryDecisionStorageKey, parseStoryDecisionRecords, saveStoryDecision, storyDecisionCatalog, type StoryDecisionId, type StoryDecisionRecord } from "./storyDecisions";
 
 function isFactionPath(value: unknown): value is CyberBreachFactionId {
   return value === "sentinel" || value === "phantom" || value === "rogue";
+}
+
+function readStoryDecisionRecords(storageKey: string): StoryDecisionRecord[] {
+  try {
+    return typeof window === "undefined"
+      ? []
+      : parseStoryDecisionRecords(JSON.parse(window.localStorage.getItem(storageKey) ?? "[]"));
+  } catch {
+    return [];
+  }
 }
 
 export default function ChroniclePage() {
@@ -17,13 +27,14 @@ export default function ChroniclePage() {
   const { progress, loading: progressLoading } = usePlayerProgress(user?.id);
   const [preferredPath, setPreferredPath] = useState<CyberBreachFactionId | null>(null);
   const [pathLoading, setPathLoading] = useState(true);
-  const [decisionRecords, setDecisionRecords] = useState<StoryDecisionRecord[]>(() => {
-    try {
-      return typeof window === "undefined" ? [] : parseStoryDecisionRecords(JSON.parse(window.localStorage.getItem(STORY_DECISIONS_STORAGE_KEY) ?? "[]"));
-    } catch {
-      return [];
-    }
-  });
+  const decisionStorageKey = getStoryDecisionStorageKey(user?.id);
+  const [decisionJournal, setDecisionJournal] = useState(() => ({
+    storageKey: decisionStorageKey,
+    records: readStoryDecisionRecords(decisionStorageKey),
+  }));
+  const decisionRecords = decisionJournal.storageKey === decisionStorageKey
+    ? decisionJournal.records
+    : [];
 
   useEffect(() => {
     let active = true;
@@ -57,28 +68,42 @@ export default function ChroniclePage() {
   }, [authLoading, user?.id]);
 
   useEffect(() => {
+    setDecisionJournal({
+      storageKey: decisionStorageKey,
+      records: readStoryDecisionRecords(decisionStorageKey),
+    });
+  }, [decisionStorageKey]);
+
+  useEffect(() => {
+    if (decisionJournal.storageKey !== decisionStorageKey) return;
     try {
-      window.localStorage.setItem(STORY_DECISIONS_STORAGE_KEY, JSON.stringify(decisionRecords));
+      window.localStorage.setItem(decisionStorageKey, JSON.stringify(decisionJournal.records));
     } catch {
       // The Chronicle remains usable if browser storage is unavailable.
     }
-  }, [decisionRecords]);
+  }, [decisionJournal, decisionStorageKey]);
 
   useEffect(() => {
     function restoreDecisions(event: StorageEvent) {
-      if (event.key !== STORY_DECISIONS_STORAGE_KEY) return;
-      try {
-        setDecisionRecords(parseStoryDecisionRecords(JSON.parse(event.newValue ?? "[]")));
-      } catch {
-        setDecisionRecords([]);
-      }
+      if (event.key !== decisionStorageKey) return;
+      setDecisionJournal({
+        storageKey: decisionStorageKey,
+        records: readStoryDecisionRecords(decisionStorageKey),
+      });
     }
     window.addEventListener("storage", restoreDecisions);
     return () => window.removeEventListener("storage", restoreDecisions);
-  }, []);
+  }, [decisionStorageKey]);
 
   const chooseStoryDecision = (decisionId: StoryDecisionId, choiceId: StoryDecisionRecord["choiceId"]) => {
-    setDecisionRecords((current) => saveStoryDecision(current, decisionId, choiceId));
+    setDecisionJournal((current) => ({
+      storageKey: decisionStorageKey,
+      records: saveStoryDecision(
+        current.storageKey === decisionStorageKey ? current.records : [],
+        decisionId,
+        choiceId,
+      ),
+    }));
   };
   const decisionSummary = useMemo(() => getStoryDecisionSummary(decisionRecords), [decisionRecords]);
   const story = useMemo(() => getLivingStory(progress, preferredPath), [progress, preferredPath]);
@@ -225,7 +250,7 @@ export default function ChroniclePage() {
             );
           })}
         </div>
-        <p className="chronicle-decision-storage">DECISION HISTORY IS SAVED LOCALLY IN THIS BROWSER. ACCOUNT-WIDE AND CROSS-DEVICE STORY SAVES ARE NOT ENABLED YET.</p>
+        <p className="chronicle-decision-storage">DECISION HISTORY IS SAVED LOCALLY IN THIS BROWSER, SEPARATELY FOR EACH ACCOUNT. IT DOES NOT SYNC ACROSS DEVICES.</p>
       </section>
 
       <section className="chronicle-principle">
