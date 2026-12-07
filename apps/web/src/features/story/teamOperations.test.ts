@@ -1,17 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { getTeamMissionSummary, getTeamOperationsStorageKey, recordTeamTask, teamRoles, teamTasks, validateTeamTaskRecords, TEAM_OPERATIONS_STORAGE_KEY } from "./teamOperations";
+import { getTeamMissionSummary, getTeamOperationsStorageKey, TEAM_OPERATIONS_STORAGE_KEY, recordTeamTask, teamRoles, teamTasks, validateTeamTaskRecords } from "./teamOperations";
 
 describe("cooperative team operations tabletop", () => {
-  it("isolates guest and authenticated-account tabletop records", () => {
-    const guestKey = getTeamOperationsStorageKey();
-    const firstAccountKey = getTeamOperationsStorageKey("user-one");
-    const secondAccountKey = getTeamOperationsStorageKey("user-two");
-
-    expect(guestKey).toBe(`${TEAM_OPERATIONS_STORAGE_KEY}:guest`);
-    expect(firstAccountKey).toBe(`${TEAM_OPERATIONS_STORAGE_KEY}:account:user-one`);
-    expect(secondAccountKey).toBe(`${TEAM_OPERATIONS_STORAGE_KEY}:account:user-two`);
-    expect(new Set([guestKey, firstAccountKey, secondAccountKey]).size).toBe(3);
-  });
   it("assigns one distinct responsibility to each simulated role", () => {
     expect(teamRoles).toHaveLength(3);
     expect(new Set(teamTasks.map((task) => task.role)).size).toBe(3);
@@ -37,6 +27,17 @@ describe("cooperative team operations tabletop", () => {
     ]);
     expect(records).toHaveLength(1);
     expect(records[0].correct).toBe(true);
+  });
+
+  it("keeps guest and signed-in tabletop records in separate browser storage scopes", () => {
+    const guestKey = getTeamOperationsStorageKey();
+    const firstAccountKey = getTeamOperationsStorageKey("user-one");
+    const secondAccountKey = getTeamOperationsStorageKey("user-two");
+
+    expect(guestKey).toBe(`${TEAM_OPERATIONS_STORAGE_KEY}:guest`);
+    expect(firstAccountKey).toBe(`${TEAM_OPERATIONS_STORAGE_KEY}:account:user-one`);
+    expect(secondAccountKey).toBe(`${TEAM_OPERATIONS_STORAGE_KEY}:account:user-two`);
+    expect(new Set([guestKey, firstAccountKey, secondAccountKey]).size).toBe(3);
   });
 
   it("allows a team role to reconsider its answer", () => {

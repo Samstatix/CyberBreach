@@ -68,16 +68,16 @@ export const finalCampaignStages: CapstoneStage[] = [
   },
 ];
 
-export type CapstoneRecord = { stageId: string; selectedOption: string; correct: boolean };
+export const CAPSTONE_STORAGE_KEY = "cyberbreach.final-campaign.v1";
 
-export const FINAL_CAMPAIGN_STORAGE_KEY = "cyberbreach.final-campaign.v1";
-
-export function getFinalCampaignStorageKey(userId?: string | null): string {
+export function getCapstoneStorageKey(userId?: string | null): string {
   const accountId = typeof userId === "string" ? userId.trim() : "";
   return accountId
-    ? `${FINAL_CAMPAIGN_STORAGE_KEY}:account:${accountId}`
-    : `${FINAL_CAMPAIGN_STORAGE_KEY}:guest`;
+    ? `${CAPSTONE_STORAGE_KEY}:account:${accountId}`
+    : `${CAPSTONE_STORAGE_KEY}:guest`;
 }
+
+export type CapstoneRecord = { stageId: string; selectedOption: string; correct: boolean };
 
 export function validateCapstoneRecords(value: unknown): CapstoneRecord[] {
   if (!Array.isArray(value)) return [];
@@ -90,7 +90,19 @@ export function validateCapstoneRecords(value: unknown): CapstoneRecord[] {
     if (!stage || !option) continue;
     latest.set(stage.id, { stageId: stage.id, selectedOption: option.id, correct: option.id === stage.correctOption });
   }
-  return finalCampaignStages.flatMap((stage) => latest.has(stage.id) ? [latest.get(stage.id)!] : []);
+  const ordered: CapstoneRecord[] = [];
+  let previousComplete = true;
+  for (const stage of finalCampaignStages) {
+    const record = latest.get(stage.id);
+    if (!record) {
+      previousComplete = false;
+      continue;
+    }
+    if (!previousComplete) continue;
+    ordered.push(record);
+    previousComplete = record.correct;
+  }
+  return ordered;
 }
 
 export function saveCapstoneAnswer(records: CapstoneRecord[], stageId: string, optionId: string): CapstoneRecord[] {

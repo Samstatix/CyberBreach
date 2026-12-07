@@ -1,17 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { buildCapstoneReport, finalCampaignStages, getCapstoneSummary, getFinalCampaignStorageKey, saveCapstoneAnswer, validateCapstoneRecords, type CapstoneRecord, FINAL_CAMPAIGN_STORAGE_KEY } from "./finalCampaign";
+import { buildCapstoneReport, CAPSTONE_STORAGE_KEY, finalCampaignStages, getCapstoneStorageKey, getCapstoneSummary, saveCapstoneAnswer, validateCapstoneRecords, type CapstoneRecord } from "./finalCampaign";
 
 describe("The Breach final campaign", () => {
-  it("isolates guest and authenticated-account capstone records", () => {
-    const guestKey = getFinalCampaignStorageKey();
-    const firstAccountKey = getFinalCampaignStorageKey("user-one");
-    const secondAccountKey = getFinalCampaignStorageKey("user-two");
-
-    expect(guestKey).toBe(`${FINAL_CAMPAIGN_STORAGE_KEY}:guest`);
-    expect(firstAccountKey).toBe(`${FINAL_CAMPAIGN_STORAGE_KEY}:account:user-one`);
-    expect(secondAccountKey).toBe(`${FINAL_CAMPAIGN_STORAGE_KEY}:account:user-two`);
-    expect(new Set([guestKey, firstAccountKey, secondAccountKey]).size).toBe(3);
-  });
   it("contains four ordered defensive incident-response stages", () => {
     expect(finalCampaignStages).toHaveLength(4);
     expect(finalCampaignStages.map((stage) => stage.id)).toEqual(["scope-and-triage", "preserve-and-correlate", "contain-and-recover", "report-and-lessons"]);
@@ -38,6 +28,32 @@ describe("The Breach final campaign", () => {
     const records = validateCapstoneRecords([{ stageId: "fake", selectedOption: "a" }, { stageId: "scope-and-triage", selectedOption: "scoped-investigation" }]);
     expect(records).toHaveLength(1);
     expect(records[0].correct).toBe(true);
+  });
+
+  it("keeps guest and signed-in capstone records in separate browser storage scopes", () => {
+    const guestKey = getCapstoneStorageKey();
+    const firstAccountKey = getCapstoneStorageKey("user-one");
+    const secondAccountKey = getCapstoneStorageKey("user-two");
+
+    expect(guestKey).toBe(`${CAPSTONE_STORAGE_KEY}:guest`);
+    expect(firstAccountKey).toBe(`${CAPSTONE_STORAGE_KEY}:account:user-one`);
+    expect(secondAccountKey).toBe(`${CAPSTONE_STORAGE_KEY}:account:user-two`);
+    expect(new Set([guestKey, firstAccountKey, secondAccountKey]).size).toBe(3);
+  });
+
+  it("drops restored stages that skip an earlier stage or follow an incorrect response", () => {
+    const skipped = validateCapstoneRecords([
+      { stageId: "preserve-and-correlate", selectedOption: "preserve-correlate" },
+    ]);
+    expect(skipped).toEqual([]);
+
+    const afterIncorrect = validateCapstoneRecords([
+      { stageId: "scope-and-triage", selectedOption: "confirmed-breach" },
+      { stageId: "preserve-and-correlate", selectedOption: "preserve-correlate" },
+    ]);
+    expect(afterIncorrect).toHaveLength(1);
+    expect(afterIncorrect[0].stageId).toBe("scope-and-triage");
+    expect(afterIncorrect[0].correct).toBe(false);
   });
 
   it("generates a transparent report that distinguishes simulation from real incidents", () => {

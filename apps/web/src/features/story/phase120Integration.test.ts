@@ -4,7 +4,7 @@ import { getLivingStory } from "./livingStory";
 import { getStoryDecisionStorageKey, getStoryDecisionSummary, saveStoryDecision } from "./storyDecisions";
 import { getInvestigationReviewStorageKey, investigationEvidence, investigationHypotheses, validateReviewedEvidence } from "./investigationEvidence";
 import { getTeamMissionSummary, getTeamOperationsStorageKey, recordTeamTask } from "./teamOperations";
-import { finalCampaignStages, getCapstoneSummary, getFinalCampaignStorageKey, saveCapstoneAnswer } from "./finalCampaign";
+import { finalCampaignStages, getCapstoneStorageKey, getCapstoneSummary, saveCapstoneAnswer } from "./finalCampaign";
 import { getSkillPortfolio } from "../progression/portfolioModel";
 import type { PlayerProgress } from "../progression/progressionService";
 
@@ -25,25 +25,25 @@ const empty = {
   "completedLessonIds" | "solvedChallengeSlugs" | "completedMissionIds" | "completedInteractiveMissionIds" | "completedLabTaskIds" | "achievements"
 >;
 
-describe("Phase 120 cross-feature integration", () => {
+describe("Phase 120–121 cross-feature integration", () => {
   it("isolates every browser-local learner journal by account", () => {
     const firstAccount = [
       getStoryDecisionStorageKey("user-one"),
       getInvestigationReviewStorageKey("user-one"),
       getTeamOperationsStorageKey("user-one"),
-      getFinalCampaignStorageKey("user-one"),
+      getCapstoneStorageKey("user-one"),
     ];
     const secondAccount = [
       getStoryDecisionStorageKey("user-two"),
       getInvestigationReviewStorageKey("user-two"),
       getTeamOperationsStorageKey("user-two"),
-      getFinalCampaignStorageKey("user-two"),
+      getCapstoneStorageKey("user-two"),
     ];
     const guest = [
       getStoryDecisionStorageKey(),
       getInvestigationReviewStorageKey(),
       getTeamOperationsStorageKey(),
-      getFinalCampaignStorageKey(),
+      getCapstoneStorageKey(),
     ];
 
     expect(firstAccount.every((key) => key.endsWith(":account:user-one"))).toBe(true);
