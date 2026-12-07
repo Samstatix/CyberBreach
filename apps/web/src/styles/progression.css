@@ -420,3 +420,51 @@
 .team-ops-footer p{margin:5px 0;color:var(--text-1);font-size:8px;line-height:1.7}
 .team-ops-footer small{font:7px var(--font-mono);letter-spacing:.5px;color:var(--text-2)}
 @media(max-width:700px){.team-ops-hero{grid-template-columns:1fr}.team-role-grid{grid-template-columns:1fr}}
+
+
+/* Phase 119 — The Breach final campaign capstone */
+.final-campaign-page{display:grid;gap:15px}
+.final-campaign-page>.eyebrow{display:flex;align-items:center;gap:8px;color:var(--accent-bright)}
+.final-campaign-safety{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border:1px solid rgba(72,190,142,.2);border-radius:var(--radius-md);background:rgba(72,190,142,.04);color:var(--text-1);font-size:9px;line-height:1.7}
+.final-campaign-safety svg{flex:0 0 auto;color:var(--success)}
+.final-campaign-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.28fr);gap:20px;align-items:center;padding:21px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));border-radius:var(--radius-lg);background:radial-gradient(ellipse at 90% 5%,rgba(39,158,207,.13),transparent 45%),linear-gradient(135deg,#111e2c,#0d1722)}
+.final-campaign-hero>div:first-child>span,.final-campaign-hero>div:last-child>span{font:7px var(--font-mono);letter-spacing:.9px;color:var(--text-2)}
+.final-campaign-hero h2{margin:9px 0;font-size:22px}
+.final-campaign-hero p{margin:0;color:var(--text-1);font-size:9px;line-height:1.75}
+.final-campaign-hero>div:last-child{display:grid;gap:8px;padding:13px;border:1px solid var(--border);border-radius:var(--radius-md);background:rgba(4,10,17,.4)}
+.final-campaign-hero>div:last-child>strong{font:24px var(--font-mono);color:var(--accent-bright)}
+.final-campaign-track{height:5px;overflow:hidden;border-radius:99px;background:var(--surface-3)}
+.final-campaign-track span{display:block;height:100%;background:var(--accent-bright)}
+.final-stage-list{display:grid;gap:11px}
+.final-stage{padding:15px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--surface-1)}
+.final-stage.complete{border-color:rgba(72,190,142,.28)}
+.final-stage.locked{opacity:.65}
+.final-stage-head{display:flex;justify-content:space-between;gap:10px;font:7px var(--font-mono);letter-spacing:.8px;color:var(--text-2)}
+.final-stage-head strong{color:var(--accent-bright)}
+.final-stage.complete .final-stage-head strong{color:var(--success)}
+.final-stage h3{margin:10px 0 6px;font-size:14px}
+.final-stage>p{margin:0 0 12px;color:var(--text-1);font-size:9px;line-height:1.7}
+.final-stage-evidence{display:grid;gap:6px;margin-bottom:12px;padding:11px;border:1px solid var(--border);border-radius:6px;background:rgba(4,10,17,.28)}
+.final-stage-evidence b,.final-report>div>div>span,.final-report>label,.final-report>small{font:7px var(--font-mono);letter-spacing:.8px;color:var(--text-2)}
+.final-stage-evidence span{color:var(--text-1);font-size:8px;line-height:1.6}
+.final-stage-question{display:block;margin-bottom:9px;color:var(--text-0);font-size:10px}
+.final-stage-options{display:grid;gap:7px}
+.final-stage-options label{display:flex;align-items:flex-start;gap:9px;padding:10px;border:1px solid var(--border);border-radius:6px;color:var(--text-1);font-size:8px;line-height:1.65;cursor:pointer}
+.final-stage-options label.selected{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.final-stage-options input{margin:2px 0 0;accent-color:var(--accent)}
+.final-stage-submit{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:9px 12px;border:1px solid var(--accent);border-radius:5px;background:var(--accent);color:#07111a;font:7px var(--font-mono);letter-spacing:.7px;cursor:pointer}
+.final-stage-submit:disabled{opacity:.4;cursor:not-allowed}
+.final-stage-feedback{display:grid;gap:5px;margin-top:11px;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2)}
+.final-stage-feedback strong{display:flex;align-items:center;gap:5px;font:7px var(--font-mono);letter-spacing:.7px}
+.final-stage-feedback.correct strong{color:var(--success)}.final-stage-feedback.review strong{color:var(--warning)}
+.final-stage-feedback p{margin:0;color:var(--text-1);font-size:8px;line-height:1.7}
+.final-report{display:grid;gap:10px;padding:16px;border:1px solid color-mix(in srgb,var(--accent) 25%,var(--border));border-radius:var(--radius-lg);background:var(--surface-1)}
+.final-report>div:first-child{display:flex;align-items:center;gap:10px;color:var(--accent-bright)}
+.final-report h2{margin:4px 0 0;font-size:17px;color:var(--text-0)}
+.final-report>p{margin:0;color:var(--text-1);font-size:9px;line-height:1.7}
+.final-report textarea{width:100%;padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);color:var(--text-0);font:9px/1.7 var(--font-mono);resize:vertical}
+.final-report .final-report-output{background:rgba(4,10,17,.4);white-space:pre-wrap}
+.final-report>small{font-size:7px}
+.final-campaign-foot{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);color:var(--text-1);font-size:8px;line-height:1.7}
+.final-campaign-foot svg{flex:0 0 auto;color:var(--accent-bright)}
+@media(max-width:650px){.final-campaign-hero{grid-template-columns:1fr}.final-report textarea{font-size:8px}}
