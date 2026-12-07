@@ -7,6 +7,8 @@ export type GuardianMentorLens = {
   title: string;
   motto: string;
   philosophy: string;
+  role: string;
+  color: string;
   learningApproach: string;
   reflectionQuestions: [string, string, string];
   practicePrompt: string;
@@ -14,7 +16,7 @@ export type GuardianMentorLens = {
 };
 
 const teachingApproaches: Record<CyberBreachFactionId, Omit<GuardianMentorLens,
-  "id" | "name" | "faction" | "title" | "motto" | "philosophy"
+  "id" | "name" | "faction" | "title" | "motto" | "philosophy" | "role" | "color"
 >> = {
   sentinel: {
     learningApproach: "Start with the asset and the people who depend on it. Build a clear picture of risk, preserve evidence and choose proportionate controls that improve resilience.",
