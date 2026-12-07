@@ -138,6 +138,7 @@ Deno.serve(async (request: Request) => {
     { data: guidedLabRows, error: guidedLabHistoryError },
     { data: learnerWorkspaceRows, error: learnerWorkspaceError },
     { data: revisionQueueRows, error: revisionQueueError },
+    { data: revisionRhythmPreferences, error: revisionRhythmError },
   ] = await Promise.all([
     authClient.from("cyro_learning_preferences").select("teaching_level, preferred_language").eq("user_id", user.id).maybeSingle(),
     authClient.rpc("get_my_onboarding_state"),
@@ -147,6 +148,7 @@ Deno.serve(async (request: Request) => {
     authClient.from("cyro_learning_activity").select("activity_id, completed_at").eq("user_id", user.id).order("completed_at", { ascending: false }).limit(20),
     authClient.rpc("get_my_learner_workspace", { p_workspace_key: null }),
     authClient.from("cyro_revision_cards").select("lesson_id, due_at, interval_days, status, last_rating").eq("user_id", user.id).order("due_at", { ascending: true }).limit(30),
+    authClient.from("cyro_revision_rhythm_preferences").select("daily_target, active_days_mask").eq("user_id", user.id).maybeSingle(),
   ]);
   const preferredPath = (onboardingState as { preferred_path?: unknown } | null)?.preferred_path;
   const guardianTeachingContext = preferredPath === "sentinel"
@@ -282,6 +284,18 @@ Deno.serve(async (request: Request) => {
     item.status === "active" && Date.parse(item.due_at) > revisionNow
   );
   const pausedRevisionCards = revisionQueue.filter((item) => item.status === "paused");
+  const rawRevisionRhythm = revisionRhythmPreferences as Record<string, unknown> | null;
+  const revisionRhythmPlan = revisionRhythmError ? null : {
+    dailyTarget: [5, 10, 15].includes(Number(rawRevisionRhythm?.daily_target))
+      ? Number(rawRevisionRhythm?.daily_target)
+      : 5,
+    activeDaysMask: Number.isInteger(Number(rawRevisionRhythm?.active_days_mask)) &&
+      Number(rawRevisionRhythm?.active_days_mask) >= 1 &&
+      Number(rawRevisionRhythm?.active_days_mask) <= 127
+        ? Number(rawRevisionRhythm?.active_days_mask)
+        : 127,
+    note: "The day mask uses Monday-first bits. This is a learner-selected routine, not a hard restriction or a push notification schedule. A learner may review on a rest day or continue beyond the daily target.",
+  };
   const revisionScheduleContext = {
     available: !revisionQueueError,
     dueCount: revisionQueueError ? null : dueRevisionCards.length,
@@ -289,7 +303,9 @@ Deno.serve(async (request: Request) => {
     pausedCount: revisionQueueError ? null : pausedRevisionCards.length,
     dueLessonIds: revisionQueueError ? null : dueRevisionCards.slice(0, 8).map((item) => item.lesson_id),
     nextDueLessonIds: revisionQueueError ? null : upcomingRevisionCards.slice(0, 5).map((item) => item.lesson_id),
-    note: "The learner-selected SM-2-inspired schedule is an optional reminder. Ratings describe recall during one review, not mastery. Do not create, alter or remove schedule records from chat; use the learning-plan revision room.",
+    learnerSelectedRhythm: revisionRhythmPlan,
+    rhythmPreferencesAvailable: !revisionRhythmError,
+    note: "The learner-selected SM-2-inspired schedule is an optional reminder. Ratings describe recall during one review, not mastery. Respect rest days and daily targets without guilt; the learner can override them. Do not create, alter or remove schedule records from chat; use the learning-plan revision room.",
   };
 
   const adaptiveLearningContext = {
