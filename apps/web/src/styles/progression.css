@@ -996,3 +996,20 @@
 .threat-intelligence-matches article button{justify-self:start;padding:5px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:7px var(--font-mono);cursor:pointer}
 .threat-intelligence-correlation>small{display:flex;gap:5px;color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:560px){.threat-intelligence-correlation{padding:10px}.threat-intelligence-indicators{grid-template-columns:1fr}}
+
+/* Phase 142 — qualitative incident impact assessment */
+.incident-impact-assessment{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.incident-impact-heading{display:flex;justify-content:space-between;gap:10px}.incident-impact-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.incident-impact-assessment>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.incident-impact-legend{display:flex;align-items:flex-start;gap:6px;padding:8px;border:1px solid var(--border);border-radius:5px;color:var(--text-2);font-size:7px;line-height:1.5}
+.incident-impact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.incident-impact-list article{display:grid;align-content:start;gap:7px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.incident-impact-card-heading>span,.incident-impact-list article>div>span,.incident-impact-list article>label{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.4px}
+.incident-impact-card-heading h4{margin:4px 0 0;color:var(--text-0);font-size:9px}
+.incident-impact-list article p{margin:3px 0 0;color:var(--text-1);font-size:7px;line-height:1.5}
+.incident-impact-list article>strong{color:var(--text-1);font-size:8px;line-height:1.45}
+.incident-impact-list article>label{display:grid;gap:4px}
+.incident-impact-list select,.incident-impact-list textarea{width:100%;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text-1);font:8px inherit}
+.incident-impact-list textarea{resize:vertical;font:8px/1.45 var(--font-sans)}
+.incident-impact-assessment>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:620px){.incident-impact-assessment{padding:10px}.incident-impact-list{grid-template-columns:1fr}}
