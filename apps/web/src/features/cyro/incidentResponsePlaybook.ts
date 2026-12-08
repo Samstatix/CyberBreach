@@ -1,7 +1,6 @@
 export type PlaybookStageId="prepare"|"identify"|"contain"|"preserve"|"eradicate"|"recover"|"learn";
 export type PlaybookTask={id:string;title:string;owner:string;action:string;approval:string;evidenceOfCompletion:string;caution:string;};
 export type PlaybookStage={id:PlaybookStageId;name:string;purpose:string;tasks:PlaybookTask[];exitGate:string;};
-type ScenarioPlaybook={scenarioId:string;stages:PlaybookStage[]};
 const baseStages:Record<string,PlaybookStage[]> = {
 "authentication-anomaly":[
 {id:"prepare",name:"Prepare & coordinate",purpose:"Establish authority, ownership and a safe review boundary.",tasks:[{id:"auth-owner",title:"Confirm incident lead and identity-service owner",owner:"Incident lead",action:"Record the accountable incident lead, identity owner, approved scope and communication channel.",approval:"Use the organisation's incident assignment process.",evidenceOfCompletion:"Named role owners and an approved scope record.",caution:"Do not infer authority from access to a system."},{id:"auth-baseline",title:"Preserve the relevant baseline and change record",owner:"Identity Operations",action:"Identify the approved authentication baseline, release record and relevant monitoring window.",approval:"Use approved read-only records and access controls.",evidenceOfCompletion:"References to the baseline and change record.",caution:"Do not copy credentials, tokens or unnecessary account data."}],exitGate:"An accountable owner and bounded review scope are recorded."},
