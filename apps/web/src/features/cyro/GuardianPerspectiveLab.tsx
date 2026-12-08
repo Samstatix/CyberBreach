@@ -16,6 +16,7 @@ import ThreatIntelligenceCorrelation from "./ThreatIntelligenceCorrelation";
 import IncidentImpactAssessment from "./IncidentImpactAssessment";
 import RootCauseAnalysisWorkspace from "./RootCauseAnalysisWorkspace";
 import AutomatedInvestigationReport from "./AutomatedInvestigationReport";
+import IncidentResponsePlaybookBuilder from "./IncidentResponsePlaybookBuilder";
 import ScenarioBriefingComposer from "./ScenarioBriefingComposer";
 
 type LensSelection = "compare" | CyberBreachFactionId;
@@ -72,6 +73,7 @@ export default function GuardianPerspectiveLab() {
       <IncidentImpactAssessment scenario={scenario}/>
       <RootCauseAnalysisWorkspace scenario={scenario}/>
       <AutomatedInvestigationReport scenario={scenario}/>
+      <IncidentResponsePlaybookBuilder scenario={scenario}/>
 
       <div className="guardian-perspective-tabs" role="group" aria-label="Compare all Guardians or focus on one">
         <button type="button" aria-pressed={lensSelection === "compare"} className={lensSelection === "compare" ? "active" : ""} onClick={() => setLensSelection("compare")}>COMPARE ALL THREE</button>
