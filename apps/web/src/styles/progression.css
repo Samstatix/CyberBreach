@@ -975,3 +975,24 @@
 .attack-surface-feedback p{margin:0;color:var(--text-1);font-size:8px;line-height:1.5}
 .attack-surface-boundary{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:620px){.attack-surface-investigation{padding:10px}.attack-surface-layout{grid-template-columns:1fr}.attack-surface-assets{grid-template-columns:repeat(2,minmax(0,1fr))}.attack-surface-scope{grid-template-columns:auto 1fr}.attack-surface-scope strong{grid-column:2}.attack-surface-scope small{grid-column:2}}
+
+/* Phase 141 — offline threat intelligence correlation */
+.threat-intelligence-correlation{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.threat-intelligence-heading{display:flex;justify-content:space-between;gap:10px}.threat-intelligence-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.threat-intelligence-correlation>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.threat-intelligence-expired{display:flex;align-items:center;gap:6px;color:var(--text-2);font-size:8px}.threat-intelligence-expired input{accent-color:var(--accent-bright)}
+.threat-intelligence-indicators{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.threat-intelligence-indicators button{display:grid;gap:4px;min-width:0;padding:8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);text-align:left;cursor:pointer}
+.threat-intelligence-indicators button.active{border-color:var(--accent-bright)}
+.threat-intelligence-indicators span,.threat-intelligence-indicators small{color:var(--text-2);font-size:7px}
+.threat-intelligence-indicators strong{overflow-wrap:anywhere;color:var(--text-0);font:8px var(--font-mono)}
+.threat-intelligence-detail{display:grid;gap:8px;padding:10px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.threat-intelligence-detail>div>span,.threat-intelligence-matches>span{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.5px}
+.threat-intelligence-detail p{margin:4px 0 0;color:var(--text-1);font-size:8px;line-height:1.5}
+.threat-intelligence-matches{display:grid;gap:7px;padding-top:8px;border-top:1px solid var(--border)}
+.threat-intelligence-matches article{display:grid;gap:5px;padding:8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-2)}
+.threat-intelligence-matches article strong{color:var(--text-0);font:8px var(--font-mono)}
+.threat-intelligence-matches article small{color:var(--text-2);font-size:7px;line-height:1.45}
+.threat-intelligence-matches article button{justify-self:start;padding:5px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:7px var(--font-mono);cursor:pointer}
+.threat-intelligence-correlation>small{display:flex;gap:5px;color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:560px){.threat-intelligence-correlation{padding:10px}.threat-intelligence-indicators{grid-template-columns:1fr}}
