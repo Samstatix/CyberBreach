@@ -935,3 +935,43 @@
 .investigation-decision-finished{color:var(--success);font:7px var(--font-mono);letter-spacing:.45px}
 .investigation-decision-tree>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:560px){.investigation-decision-tree{padding:10px}.investigation-decision-heading{align-items:flex-start}.investigation-decision-progress>small{font-size:6px}}
+
+
+/* Phase 140 — fictional attack-surface investigation simulator */
+.attack-surface-investigation{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.attack-surface-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.attack-surface-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.attack-surface-intro{margin:0;color:var(--text-2);font-size:8px;line-height:1.55}
+.attack-surface-scope{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:6px;padding:8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);color:var(--accent-bright)}
+.attack-surface-scope>span{font:7px var(--font-mono);letter-spacing:.5px}
+.attack-surface-scope strong{color:var(--text-0);font-size:8px}
+.attack-surface-scope small{grid-column:3;color:var(--text-2);font-size:7px}
+.attack-surface-toolbar{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.attack-surface-toolbar button{padding:5px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-2);font-size:7px;cursor:pointer}
+.attack-surface-toolbar button.active{border-color:var(--accent-bright);color:var(--accent-bright)}
+.attack-surface-toolbar button.attack-surface-reset{margin-left:auto}
+.attack-surface-layout{display:grid;grid-template-columns:minmax(135px,.75fr) minmax(0,1.6fr);gap:8px;align-items:start}
+.attack-surface-assets{display:grid;gap:5px}
+.attack-surface-assets>button{display:grid;gap:4px;padding:8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);text-align:left;cursor:pointer}
+.attack-surface-assets>button.active{border-color:var(--accent-bright);background:color-mix(in srgb,var(--accent-bright) 6%,var(--surface-1))}
+.attack-surface-assets>button>span,.attack-surface-assets>button>small{color:var(--text-2);font-size:7px}
+.attack-surface-assets>button>strong{color:var(--text-0);font-size:8px}
+.attack-surface-assets>button>em{display:flex;align-items:center;gap:4px;color:var(--success);font:6px var(--font-mono);font-style:normal}
+.attack-surface-assets>p{color:var(--text-2);font-size:8px}
+.attack-surface-detail{display:grid;gap:9px;padding:10px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.attack-surface-detail-heading{display:flex;justify-content:space-between;align-items:center;color:var(--accent-bright)}
+.attack-surface-detail-heading>div>span,.attack-surface-choice-group>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.5px}
+.attack-surface-detail-heading h4{margin:4px 0 0;color:var(--text-0);font-size:10px}
+.attack-surface-detail dl{display:grid;gap:7px;margin:0}
+.attack-surface-detail dl>div{display:grid;gap:3px}
+.attack-surface-detail dt{color:var(--text-2);font:6px var(--font-mono);letter-spacing:.5px}
+.attack-surface-detail dd{margin:0;color:var(--text-1);font-size:8px;line-height:1.5}
+.attack-surface-choice-group{display:grid;gap:5px;padding-top:8px;border-top:1px solid var(--border)}
+.attack-surface-choice-group>button{padding:7px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text-1);font-size:7px;line-height:1.4;text-align:left;cursor:pointer}
+.attack-surface-choice-group>button.active{border-color:var(--accent-bright);color:var(--text-0)}
+.attack-surface-feedback{display:grid;gap:7px;padding:8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-2)}
+.attack-surface-feedback>div{display:grid;gap:3px}
+.attack-surface-feedback span{color:var(--accent-bright);font:6px var(--font-mono);letter-spacing:.5px}
+.attack-surface-feedback p{margin:0;color:var(--text-1);font-size:8px;line-height:1.5}
+.attack-surface-boundary{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:620px){.attack-surface-investigation{padding:10px}.attack-surface-layout{grid-template-columns:1fr}.attack-surface-assets{grid-template-columns:repeat(2,minmax(0,1fr))}.attack-surface-scope{grid-template-columns:auto 1fr}.attack-surface-scope strong{grid-column:2}.attack-surface-scope small{grid-column:2}}

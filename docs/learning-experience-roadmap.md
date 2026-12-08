@@ -186,3 +186,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Let learners move back, continue, or reset without saving their choices.
 - Keep the paths hypothetical, unscored and bounded by authorisation and data minimisation.
 - Avoid universal correctness labels, probabilities, XP or Guardian identity changes.
+
+
+## Phase 140 — Attack surface investigation simulator
+
+- Provide four fictional asset records for each Guardian investigation scenario.
+- Show asset owner, authorised scope, observed exposure, available evidence and unresolved questions.
+- Let learners choose a proportionate review action and see its rationale and authorised next step.
+- Provide all / to-review / reviewed filters with local session-only state.
+- Do not perform live discovery, scanning, probing or exploitation.
+- Do not create scores, XP, achievements or persistent learner records.
