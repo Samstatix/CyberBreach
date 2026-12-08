@@ -1,0 +1,9 @@
+import{describe,it,expect}from"vitest";
+import{guardianPerspectiveScenarios}from"./guardianPerspectiveLab";
+import{buildAutomatedInvestigationReport}from"./automatedInvestigationReport";
+describe("automated investigation report",()=>{
+ it("creates a comprehensive technical report for each scenario",()=>{for(const scenario of guardianPerspectiveScenarios){const report=buildAutomatedInvestigationReport(scenario);for(const section of ["Known facts","Not established","Evidence timeline","Evidence source review","Preservation considerations","Threat intelligence correlation","Impact assessment prompts","Investigation hypotheses","Root cause candidates","Structured why questions","Response trade-offs","Balanced next steps","Investigation gaps"])expect(report).toContain(section);expect(report).toContain("Fictional training case");}});
+ it("creates a concise leadership summary without analyst notes",()=>{const report=buildAutomatedInvestigationReport(guardianPerspectiveScenarios[0],"leadership");expect(report).toContain("Leadership situation summary");expect(report).toContain("Impact areas requiring owner assessment");expect(report).not.toContain("Root cause candidates");expect(report).not.toContain("Learner selections");});
+ it("excludes personal data and learner input fields",()=>{const report=buildAutomatedInvestigationReport(guardianPerspectiveScenarios[2]);expect(report).not.toMatch(/password|access token|learner note|free-text learner|email address/i);expect(report).toContain("Learner answers, review markers, free-text notes and personal information are not included.");});
+ it("keeps candidate indicators and hypotheses explicitly non-conclusive",()=>{const report=buildAutomatedInvestigationReport(guardianPerspectiveScenarios[1]);expect(report).toContain("not proof of malicious activity");expect(report).toContain("not confirmed findings");});
+});
