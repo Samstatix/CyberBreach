@@ -20,6 +20,12 @@ export default function AttackSurfaceInvestigationSimulator({ scenario }: Props)
   }, [scenario.id]);
 
   const visibleAssets = assets.filter((asset) => filter === "all" || (filter === "reviewed" ? Boolean(reviews[asset.id]) : !reviews[asset.id]));
+
+  useEffect(() => {
+    if (visibleAssets.length > 0 && !visibleAssets.some((asset) => asset.id === selectedAssetId)) {
+      setSelectedAssetId(visibleAssets[0].id);
+    }
+  }, [filter, selectedAssetId, reviews]);
   const selectedAsset = assets.find((asset) => asset.id === selectedAssetId);
   const selectedReview = selectedAsset ? reviews[selectedAsset.id] : undefined;
   const selectedOption = selectedAsset?.options.find((option) => option.id === selectedReview?.optionId);
