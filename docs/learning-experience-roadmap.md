@@ -238,3 +238,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Provide preview, clipboard copy and manual-copy fallback.
 - Exclude learner choices, review markers, free-text notes and personal information.
 - Label outputs as fictional learning artifacts, not real incident findings or compliance determinations.
+
+
+
+## Phase 145 — Incident response playbook builder
+
+- Provide seven guided stages: prepare, identify, contain, preserve, eradicate, recover and learn.
+- Tailor response tasks to each fictional Guardian scenario.
+- Show owner, planned action, required approval, evidence of completion, caution and stage exit gate.
+- Keep review markers local and distinguish reviewing a plan from executing it.
+- Do not add live-system controls, automated containment, data deletion or external communications.
