@@ -177,3 +177,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Keep review markers local to the current page session.
 - Include the full hypothesis register in the local Markdown debrief.
 - Provide CYRO coaching that preserves uncertainty and does not turn hypotheses into findings.
+
+
+## Phase 139 — Investigation decision tree
+
+- Guide learners through three scenario-specific investigation decisions.
+- Present three possible actions at each decision point with reasoning, trade-offs and next evidence.
+- Let learners move back, continue, or reset without saving their choices.
+- Keep the paths hypothetical, unscored and bounded by authorisation and data minimisation.
+- Avoid universal correctness labels, probabilities, XP or Guardian identity changes.
