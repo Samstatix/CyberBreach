@@ -37,6 +37,7 @@ on:
       - phase-141-threat-intelligence-correlation
       - phase-142-incident-impact-assessment
       - phase-143-root-cause-analysis
+      - phase-144-automated-investigation-report
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -190,6 +191,7 @@ on:
       - phase-141-threat-intelligence-correlation
       - phase-142-incident-impact-assessment
       - phase-143-root-cause-analysis
+      - phase-144-automated-investigation-report
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
