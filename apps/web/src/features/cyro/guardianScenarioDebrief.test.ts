@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildGuardianScenarioDebrief } from "./guardianScenarioDebrief";
 import { guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
+import { getScenarioHypotheses } from "./investigationHypotheses";
 
 describe("CYRO scenario debrief export", () => {
   it("includes the scenario facts, unknowns, three perspectives and balanced sequence", () => {
@@ -18,6 +19,12 @@ describe("CYRO scenario debrief export", () => {
     for (const step of scenario.preservationPlan) {
       expect(report).toContain(step.label);
       expect(report).toContain(step.caution);
+    }
+    for (const hypothesis of getScenarioHypotheses(scenario.id)) {
+      expect(report).toContain(hypothesis.title);
+      expect(report).toContain(hypothesis.alternativeExplanation);
+      expect(report).toContain(hypothesis.disconfirmingEvidence);
+      expect(report).toContain(hypothesis.nextValidation);
     }
     for (const perspective of Object.values(scenario.perspectives)) {
       expect(report).toContain(perspective.focus);
