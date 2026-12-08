@@ -34,6 +34,7 @@ on:
       - phase-138-investigation-hypothesis-register
       - phase-139-investigation-decision-tree
       - phase-140-attack-surface-investigation
+      - phase-141-threat-intelligence-correlation
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -184,6 +185,7 @@ on:
       - phase-138-investigation-hypothesis-register
       - phase-139-investigation-decision-tree
       - phase-140-attack-surface-investigation
+      - phase-141-threat-intelligence-correlation
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine

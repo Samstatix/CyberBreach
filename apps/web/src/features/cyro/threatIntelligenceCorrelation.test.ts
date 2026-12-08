@@ -1,0 +1,8 @@
+import {describe,it,expect} from "vitest";
+import {classifyIndicatorFreshness,getThreatCorrelations,getThreatIndicators} from "./threatIntelligenceCorrelation";
+describe("fictional threat intelligence correlation",()=>{
+ it("uses reserved example addresses and synthetic indicators only",()=>{const values=getThreatIndicators();expect(values).toHaveLength(5);expect(values.find(x=>x.id==="ioc-ip-01")?.value).toBe("192.0.2.44");expect(values.find(x=>x.id==="ioc-domain-01")?.value.endsWith(".example")).toBe(true);expect(values.find(x=>x.id==="ioc-url-01")?.value).toContain(".example/");});
+ it("keeps correlations scoped to the selected scenario",()=>{expect(getThreatCorrelations("authentication-anomaly").every(x=>["auth-vpn","auth-idp","auth-log"].includes(x.assetId))).toBe(true);expect(getThreatCorrelations("public-test-endpoint").every(x=>x.assetId==="endpoint-stage")).toBe(true);expect(getThreatCorrelations("unexpected-data-export").every(x=>x.assetId==="export-job")).toBe(true);});
+ it("classifies expiry against a supplied clock and handles invalid dates",()=>{expect(classifyIndicatorFreshness("2026-12-07T00:00:00Z","2026-12-08T00:00:00Z")).toBe("expired");expect(classifyIndicatorFreshness("2026-12-09T00:00:00Z","2026-12-08T00:00:00Z")).toBe("within-window");expect(classifyIndicatorFreshness("bad","now")).toBe("unknown");});
+ it("does not expose executable network or enforcement actions",()=>{const text=JSON.stringify(getThreatIndicators())+JSON.stringify(getThreatCorrelations("authentication-anomaly"));expect(text).not.toMatch(/fetch\(|https?:\/\/[^\s"]+\.(?!example)/i);expect(text).not.toMatch(/blockIp|quarantine|execute|payload/i);});
+});
