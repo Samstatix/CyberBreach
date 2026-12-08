@@ -161,7 +161,7 @@ describe("CYRO contextual page guides", () => {
   it("recognises the adaptive learning plan and frames diagnostics as revision guidance", () => {
     const guide = getCyroPageGuide("/learning-plan");
     expect(guide.label).toBe("CYRO ADAPTIVE LEARNING");
-    expect(guide.actions).toHaveLength(11);
+    expect(guide.actions).toHaveLength(12);
     expect(guide.detail).toContain("not proof of a knowledge gap");
     expect(guide.actions.some((item) => /spaced-repetition revision queue/.test(item.prompt))).toBe(true);
     expect(guide.actions.some((item) => /full-curriculum coverage map/.test(item.prompt))).toBe(true);
@@ -171,6 +171,7 @@ describe("CYRO contextual page guides", () => {
     expect(guide.actions.some((item) => /technical-team or leadership update/.test(item.prompt))).toBe(true);
     expect(guide.actions.some((item) => /what each source directly supports/.test(item.prompt))).toBe(true);
     expect(guide.actions.some((item) => /Distinguish a plan from evidence/.test(item.prompt))).toBe(true);
+    expect(guide.actions.some((item) => /Do not assign probabilities or confidence scores/.test(item.prompt))).toBe(true);
   });
 
   it("recognises the Living Story Chronicle and keeps its guidance evidence-led", () => {

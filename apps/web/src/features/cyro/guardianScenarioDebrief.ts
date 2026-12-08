@@ -1,4 +1,5 @@
 import type { GuardianPerspectiveScenario } from "./guardianPerspectiveLab";
+import { getScenarioHypotheses } from "./investigationHypotheses";
 
 const postureLabels = {
   proportionate: "Proportionate with current evidence",
@@ -61,6 +62,15 @@ export function buildGuardianScenarioDebrief(scenario: GuardianPerspectiveScenar
       (index + 1) + ". " + step.label +
       "\n  - Why it matters: " + step.rationale +
       "\n  - Caution: " + step.caution
+    ),
+    "",
+    "## Investigation hypotheses",
+    ...getScenarioHypotheses(scenario.id).map((item, index) =>
+      (index + 1) + ". **" + item.title + "**" +
+      "\\n  - Supporting context: " + item.supportingEvidence +
+      "\\n  - Alternative explanation: " + item.alternativeExplanation +
+      "\\n  - Evidence that could challenge it: " + item.disconfirmingEvidence +
+      "\\n  - Next authorised validation: " + item.nextValidation
     ),
     "",
     "## Guardian perspectives",

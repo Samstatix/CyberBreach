@@ -167,3 +167,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Distinguish reading a checklist from actually collecting or preserving evidence.
 - Include integrity, access-control, minimisation and handoff considerations.
 - Keep checklist markers local and include the plan in the debrief export.
+
+
+## Phase 138 — Investigation hypothesis register
+
+- Present three plausible, scenario-specific explanations for each Guardian case.
+- Separate supporting context, alternative explanations, disconfirming evidence and next authorised validation.
+- Avoid probability, confidence, correctness or ranking scores.
+- Keep review markers local to the current page session.
+- Include the full hypothesis register in the local Markdown debrief.
+- Provide CYRO coaching that preserves uncertainty and does not turn hypotheses into findings.

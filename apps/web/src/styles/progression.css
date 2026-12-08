@@ -879,3 +879,26 @@
 .evidence-preservation-caution>span{display:flex;align-items:center;gap:4px;color:var(--warning)}
 .evidence-preservation-planner>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:560px){.evidence-preservation-planner{padding:10px}}
+
+
+/* Phase 138 — uncertainty-aware investigation hypothesis register */
+.investigation-hypothesis-register{display:grid;gap:11px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.investigation-hypothesis-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.investigation-hypothesis-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.investigation-hypothesis-register>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.55}
+.investigation-hypothesis-list{display:grid;gap:8px}
+.investigation-hypothesis-card{display:grid;gap:8px;padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--surface-1)}
+.investigation-hypothesis-card.reviewed{border-color:color-mix(in srgb,var(--success) 28%,var(--border))}
+.investigation-hypothesis-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.investigation-hypothesis-card-top>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.65px}
+.investigation-hypothesis-card-top button{display:inline-flex;align-items:center;gap:5px;min-height:25px;padding:5px 7px;border:1px solid var(--border);border-radius:5px;background:var(--surface-2);color:var(--text-2);font:6px var(--font-mono);cursor:pointer}
+.investigation-hypothesis-card-top button[aria-pressed="true"]{border-color:color-mix(in srgb,var(--success) 35%,var(--border));color:var(--success)}
+.investigation-hypothesis-card-top button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+.investigation-hypothesis-card h4{margin:0;color:var(--text-0);font-size:9px;line-height:1.5}
+.investigation-hypothesis-card>div:not(.investigation-hypothesis-card-top){display:grid;gap:4px}
+.investigation-hypothesis-card>div>span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.55px}
+.investigation-hypothesis-card p{margin:0;color:var(--text-1);font-size:8px;line-height:1.55}
+.investigation-hypothesis-next{padding-top:7px;border-top:1px solid var(--border)}
+.investigation-hypothesis-next>span{color:var(--accent-bright)!important}
+.investigation-hypothesis-register>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:560px){.investigation-hypothesis-register{padding:10px}.investigation-hypothesis-heading{flex-direction:column}}
