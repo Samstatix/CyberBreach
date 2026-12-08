@@ -207,3 +207,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Show supporting evidence, alternative explanations and next authorised validation.
 - Include expired-indicator filtering and local review markers.
 - Do not resolve, visit, enrich, block or quarantine indicators; do not infer attribution.
+
+
+
+## Phase 142 — Incident impact assessment
+
+- Guide provisional assessment across confidentiality, integrity, availability and scenario-relevant operational dimensions.
+- Show evidence, uncertainty and analyst questions for each dimension.
+- Use qualitative bands only; do not calculate numeric severity or make breach determinations.
+- Keep assessment notes local to the current page session.
+- Leave regulatory notification, escalation and business-impact decisions to authorised owners.
