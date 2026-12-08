@@ -1013,3 +1013,24 @@
 .incident-impact-list textarea{resize:vertical;font:8px/1.45 var(--font-sans)}
 .incident-impact-assessment>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:620px){.incident-impact-assessment{padding:10px}.incident-impact-list{grid-template-columns:1fr}}
+
+/* Phase 143 — evidence-led root cause analysis */
+.root-cause-workspace{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.root-cause-heading{display:flex;justify-content:space-between;gap:10px}.root-cause-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.root-cause-workspace>p,.root-cause-five-whys>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.root-cause-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.root-cause-categories>div{display:grid;align-content:start;gap:5px;padding:8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.root-cause-categories>div>span,.root-cause-detail>div>span,.root-cause-detail>label,.root-cause-five-whys>span{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.5px}
+.root-cause-categories button{padding:6px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text-1);font-size:7px;text-align:left;cursor:pointer}
+.root-cause-categories button.active{border-color:var(--accent-bright);color:var(--text-0)}
+.root-cause-detail{display:grid;gap:8px;padding:10px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.root-cause-detail h4{margin:0;color:var(--text-0);font-size:9px}
+.root-cause-detail p{margin:3px 0 0;color:var(--text-1);font-size:8px;line-height:1.5}
+.root-cause-detail label{display:grid;gap:5px}
+.root-cause-detail textarea{width:100%;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text-1);font:8px/1.45 var(--font-sans);resize:vertical}
+.root-cause-detail>button{justify-self:start;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text-1);font:7px var(--font-mono);cursor:pointer}
+.root-cause-five-whys{display:grid;gap:7px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.root-cause-five-whys article{display:grid;gap:3px;padding:7px;border-left:2px solid var(--border);background:var(--surface-2)}
+.root-cause-five-whys article strong{color:var(--text-1);font-size:8px;line-height:1.4}
+.root-cause-five-whys article small,.root-cause-workspace>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:560px){.root-cause-workspace{padding:10px}.root-cause-categories{grid-template-columns:1fr}}
