@@ -217,3 +217,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Use qualitative bands only; do not calculate numeric severity or make breach determinations.
 - Keep assessment notes local to the current page session.
 - Leave regulatory notification, escalation and business-impact decisions to authorised owners.
+
+
+
+## Phase 143 — Root cause analysis workspace
+
+- Present competing contributing-cause candidates for each fictional scenario.
+- Separate possible mechanisms, supporting evidence, counter-evidence, missing evidence and validation steps.
+- Group causes into change, process, technology and relevant contextual categories.
+- Provide structured why-questions with guardrails and permission to stop when evidence runs out.
+- Keep notes local; do not declare root cause, assign blame or generate confidence scores.
