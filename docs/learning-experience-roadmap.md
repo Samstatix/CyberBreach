@@ -227,3 +227,14 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Group causes into change, process, technology and relevant contextual categories.
 - Provide structured why-questions with guardrails and permission to stop when evidence runs out.
 - Keep notes local; do not declare root cause, assign blame or generate confidence scores.
+
+
+
+## Phase 144 — Automated investigation report
+
+- Generate a local Markdown technical report from the scenario's authored evidence and learning modules.
+- Include a separate concise leadership summary.
+- Consolidate timeline, provenance, preservation, threat correlation, impact prompts, hypotheses, cause candidates and response trade-offs.
+- Provide preview, clipboard copy and manual-copy fallback.
+- Exclude learner choices, review markers, free-text notes and personal information.
+- Label outputs as fictional learning artifacts, not real incident findings or compliance determinations.

@@ -1034,3 +1034,19 @@
 .root-cause-five-whys article strong{color:var(--text-1);font-size:8px;line-height:1.4}
 .root-cause-five-whys article small,.root-cause-workspace>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:560px){.root-cause-workspace{padding:10px}.root-cause-categories{grid-template-columns:1fr}}
+
+/* Phase 144 — locally generated investigation reports */
+.automated-investigation-report{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.automated-report-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.automated-report-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.automated-report-heading>button{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:7px var(--font-mono);cursor:pointer}
+.automated-investigation-report>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.automated-report-audience{display:flex;gap:5px;flex-wrap:wrap}
+.automated-report-audience button{padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-2);font:7px var(--font-mono);cursor:pointer}
+.automated-report-audience button.active{border-color:var(--accent-bright);color:var(--accent-bright)}
+.automated-report-status{padding:7px;border:1px solid var(--border);border-radius:4px;color:var(--text-1);font-size:8px}
+.automated-report-preview{border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.automated-report-preview summary{padding:9px;color:var(--accent-bright);font:7px var(--font-mono);cursor:pointer}
+.automated-report-preview pre{max-height:440px;overflow:auto;margin:0;padding:10px;border-top:1px solid var(--border);color:var(--text-1);font:7px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.automated-investigation-report>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:560px){.automated-investigation-report{padding:10px}.automated-report-heading{flex-direction:column}}
