@@ -196,3 +196,14 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Provide all / to-review / reviewed filters with local session-only state.
 - Do not perform live discovery, scanning, probing or exploitation.
 - Do not create scores, XP, achievements or persistent learner records.
+
+
+
+## Phase 141 — Threat intelligence correlation
+
+- Add an offline fictional feed with reserved IP ranges, .example domains and synthetic hash-shaped indicators.
+- Track source provenance, observation time, expiry, context and interpretation caveats.
+- Correlate indicators only with the selected scenario's fictional asset inventory.
+- Show supporting evidence, alternative explanations and next authorised validation.
+- Include expired-indicator filtering and local review markers.
+- Do not resolve, visit, enrich, block or quarantine indicators; do not infer attribution.
