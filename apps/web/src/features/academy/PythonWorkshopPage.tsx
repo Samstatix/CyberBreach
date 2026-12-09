@@ -51,11 +51,23 @@ candidate = ipaddress.ip_address("192.168.10.42")
 print("Address:", candidate)
 print("Inside training network:", candidate in training_network)`,expected:"Inside training network: True"},
 ];
-const runnerDocument = `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js"></script><script>
-let runtime=null;let busy=false;
+const runnerDocument = `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><script>
 const send=(type,payload={})=>parent.postMessage({channel:"cyberbreach-python",type,...payload},"*");
-(async()=>{try{runtime=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});send("READY");}catch(error){send("BOOT_ERROR",{message:String(error)});}})();
-window.addEventListener("message",async(event)=>{if(event.source!==parent||!event.data||event.data.channel!=="cyberbreach-python"||event.data.type!=="RUN"||!runtime||busy)return;busy=true;let output="",errors="";runtime.setStdout({batched:(line)=>{output+=line+"\\n";}});runtime.setStderr({batched:(line)=>{errors+=line+"\\n";}});send("STARTED");try{const result=await runtime.runPythonAsync(event.data.code);if(result!==undefined&&String(result)!=="None")output+=String(result)+"\\n";send("RESULT",{output:output.trimEnd(),errors:errors.trimEnd()});}catch(error){send("RESULT",{output:output.trimEnd(),errors:(errors+"\\n"+String(error)).trim()});}finally{busy=false;}});
+const workerSource = `
+importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js");
+let runtime=null;
+(async()=>{try{runtime=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});self.postMessage({type:"READY"});}catch(error){self.postMessage({type:"BOOT_ERROR",message:String(error)});}})();
+self.onmessage=async(event)=>{if(!runtime||event.data?.type!=="RUN")return;let output="",errors="";runtime.setStdout({batched:(line)=>{output+=line+"\\n";}});runtime.setStderr({batched:(line)=>{errors+=line+"\\n";}});try{const result=await runtime.runPythonAsync(event.data.code);if(result!==undefined&&String(result)!=="None")output+=String(result)+"\\n";self.postMessage({type:"RESULT",output:output.trimEnd(),errors:errors.trimEnd()});}catch(error){self.postMessage({type:"RESULT",output:output.trimEnd(),errors:(errors+"\\n"+String(error)).trim()});}};
+`;
+const workerUrl=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
+let worker=null, timeout=null, busy=false;
+function startWorker(){
+ worker=new Worker(workerUrl);
+ worker.onmessage=(event)=>{const data=event.data||{};if(data.type==="READY")send("READY");else if(data.type==="BOOT_ERROR")send("BOOT_ERROR",{message:data.message});else if(data.type==="RESULT"){clearTimeout(timeout);busy=false;send("RESULT",{output:data.output,errors:data.errors});}};
+ worker.onerror=(event)=>send("BOOT_ERROR",{message:event.message||"Python worker failed to start."});
+}
+startWorker();
+window.addEventListener("message",(event)=>{if(event.source!==parent||!event.data||event.data.channel!=="cyberbreach-python"||event.data.type!=="RUN"||!worker||busy)return;busy=true;send("STARTED");worker.postMessage({type:"RUN",code:event.data.code});timeout=setTimeout(()=>{worker.terminate();busy=false;send("RESULT",{output:"",errors:"Execution exceeded 10 seconds. The isolated Python worker was terminated."});startWorker();},10000);});
 </script></body></html>`;
 
 const moduleGroups = [
@@ -89,7 +101,7 @@ export default function PythonWorkshopPage(){
   };
   window.addEventListener("message",onMessage);return()=>window.removeEventListener("message",onMessage);
  },[]);
- useEffect(()=>{if(runState!=="running")return;const timer=window.setTimeout(()=>{setRunnerVersion(v=>v+1);setRunnerReady(false);setRunState("timeout");setErrorOutput("Execution exceeded 12 seconds. The isolated Python runner was restarted.");},12000);return()=>window.clearTimeout(timer);},[runState]);
+ useEffect(()=>{if(runState!=="running")return;const timer=window.setTimeout(()=>{setRunnerVersion(v=>v+1);setRunnerReady(false);setRunState("timeout");setErrorOutput("The Python worker did not respond. The isolated runner was restarted.");},15000);return()=>window.clearTimeout(timer);},[runState]);
  const runCode=useCallback(()=>{if(!runnerReady||!frameRef.current?.contentWindow)return;setOutput("");setErrorOutput("");setRunState("running");frameRef.current.contentWindow.postMessage({channel:"cyberbreach-python",type:"RUN",code},"*");},[runnerReady,code]);
  const resetRunner=useCallback(()=>{setRunnerReady(false);setRunState("idle");setOutput("");setErrorOutput("");setRunnerVersion(v=>v+1);},[]);
  return <section className="section-page python-workshop-page">
