@@ -1,4 +1,4 @@
-import{detectionRules,evaluateDetectionRule,type DetectionRule}from"./detectionEngineering";
+import{detectionRules}from"./detectionEngineering";
 export type PurpleTeamCase={id:string;title:string;purpose:string;safeMethod:string;ruleId:string;windowId:string;};
 export const purpleTeamCases:PurpleTeamCase[]=[
 {id:"PT-A1",title:"Routine sign-in noise",purpose:"Confirm normal sign-in variation does not create an unnecessary alert.",safeMethod:"Review the labelled synthetic identity event window.",ruleId:"auth-burst",windowId:"A1"},
