@@ -52,13 +52,13 @@ export const advancedTracks:{id:TrackId;name:string;description:string;steps:Tra
 {id:"cloud",name:"Cloud & Identity Defence",description:"Threat-informed cloud control review, identity telemetry and endpoint visibility.",steps:[{id:"cloud-1",title:"Threat and control mapping",caseIds:[],resourceIds:["attack","d3fend"],objective:"Connect observed behaviours to defensive controls."},{id:"cloud-2",title:"Endpoint and runtime evidence",caseIds:["case-evtx-01"],resourceIds:["velociraptor","wazuh"],objective:"Build a host evidence collection and triage plan."},{id:"cloud-3",title:"Adversary emulation governance",caseIds:[],resourceIds:["caldera","atomic-red-team"],objective:"Define a scoped, approved and reversible validation exercise."}]},
 {id:"supply-chain",name:"Software Supply Chain Security",description:"SBOM analysis, vulnerability intelligence and remediation prioritisation.",steps:[{id:"sc-1",title:"SBOM and advisory matching",caseIds:["case-osv-01"],resourceIds:["osv"],objective:"Identify affected packages and version ranges."},{id:"sc-2",title:"Exploitation context",caseIds:["case-kev-01"],resourceIds:["cisa-kev"],objective:"Prioritise KEV findings using real asset context."},{id:"sc-3",title:"CTF and secure workflow",caseIds:[],resourceIds:["ctfd"],objective:"Turn remediation knowledge into scored learning tasks."}]}
 ];
-export type ChallengeSubmission={challengeId:string;answers:Record<string,string>;evidence:string[];};
+export type ChallengeSubmission={challengeId:string;answers:Record<string,string>;evidence:string[];reflectionReviewed:boolean;};
 export function scoreChallenge(challenge:DatasetCase,submission:ChallengeSubmission){
  const answers=Object.values(submission.answers).filter(x=>x.trim()).length;
  const evidence=submission.evidence.filter(x=>x.trim()).length;
  const taskScore=Math.round(60*Math.min(1,answers/Math.max(1,challenge.tasks.length)));
  const evidenceScore=Math.round(20*Math.min(1,evidence/Math.max(1,challenge.deliverables.length)));
- const reflectionScore=challenge.caveats.length?20:20;
+ const reflectionScore=submission.reflectionReviewed?20:0;
  const score=taskScore+evidenceScore+reflectionScore;
  return{score,passed:score>=70,taskScore,evidenceScore,reflectionScore,answeredTasks:answers,evidenceCount:evidence,feedback:score>=85?"Strong submission: review the limitations and improve reproducibility.":score>=70?"Baseline achieved: strengthen evidence links and explain remaining uncertainty.":"Continue: answer more investigation tasks and attach concrete evidence references."};
 }
