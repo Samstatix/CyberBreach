@@ -68,6 +68,10 @@ on:
       - phase-181-190-open-resource-integration
       - phase-191-200-dataset-intelligence-open-range
       - phase-201-210-lab-as-code-blueprints
+      - phase-211-220-range-lifecycle-governance
+      - phase-221-230-telemetry-detection-pipeline
+      - phase-231-240-purple-team-exercises
+      - phase-241-250-incident-intelligence-reporting
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
