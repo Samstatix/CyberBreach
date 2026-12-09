@@ -7,4 +7,5 @@ describe("open resource expansion",()=>{
  it("scores written answers and evidence references",()=>{const c=datasetCases[0];const low=scoreChallenge(c,{challengeId:c.id,answers:{},evidence:[],reflectionReviewed:false});const high=scoreChallenge(c,{challengeId:c.id,answers:Object.fromEntries(c.tasks.map((_,i)=>[String(i),"analysis"])),evidence:c.deliverables,reflectionReviewed:true});expect(high.score).toBeGreaterThan(low.score);expect(high.passed).toBe(true);});
  it("builds source attribution cards and validates required licence caveats",()=>{const r=extendedResources[0];expect(buildResourceCitation(r,"2026-12-09").attribution).toContain("OTRF");expect(validateResourceEntry({...r,attribution:""})).toContain("Attribution information is required.");});
  it("provides six specialist learning tracks",()=>expect(advancedTracks).toHaveLength(6));
+ it("resolves every resource referenced by every specialist track",()=>{const ids=new Set(extendedResources.map(x=>x.id));expect(advancedTracks.flatMap(track=>track.steps.flatMap(step=>step.resourceIds)).every(id=>ids.has(id))).toBe(true);});
 });
