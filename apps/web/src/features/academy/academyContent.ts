@@ -1395,6 +1395,8 @@ const foundationAcademyCourses: AcademyCourse[] = [
     "outcomes": [
       "Read and write simple Python scripts.",
       "Process text, files and structured data.",
+      "Understand Python built-ins and the standard library, including when no external package is needed.",
+      "Build command-line tools, data processors, integrity checkers and safe local automation.",
       "Parse synthetic logs and summarize security events."
     ],
     "lessons": [
@@ -1740,6 +1742,764 @@ const foundationAcademyCourses: AcademyCourse[] = [
           {
             "label": "Python re documentation",
             "url": "https://docs.python.org/3/library/re.html"
+          }
+        ]
+      }
+    ,
+      {
+        "id": "python-standard-library-filesystem",
+        "title": "Filesystem automation with pathlib, os and shutil",
+        "duration": "12–15 min",
+        "summary": "Use pathlib for portable paths; os for environment and filesystem metadata; shutil for controlled copying. Build a safe evidence-folder organiser.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Use pathlib for portable paths; os for environment and filesystem metadata; shutil for controlled copying. Build a safe evidence-folder organiser. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "pathlib",
+            "definition": "Portable object-oriented path handling."
+          },
+          {
+            "term": "os",
+            "definition": "Operating-system interfaces and environment information."
+          },
+          {
+            "term": "shutil",
+            "definition": "High-level file operations."
+          }
+        ],
+        "workedExample": {
+          "title": "Organise a synthetic evidence folder",
+          "steps": [
+            "Set one fixed exercise directory.",
+            "List files with pathlib.",
+            "Copy selected synthetic logs into a reports folder.",
+            "Record file sizes and missing inputs.",
+            "Avoid broad deletion operations."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "Which module provides portable path objects?",
+        "options": [
+          {
+            "id": "0",
+            "label": "pathlib"
+          },
+          {
+            "id": "1",
+            "label": "hashlib"
+          },
+          {
+            "id": "2",
+            "label": "socket"
+          }
+        ],
+        "correctOption": "0",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "pathlib",
+            "url": "https://docs.python.org/3/library/pathlib.html"
+          },
+          {
+            "label": "os",
+            "url": "https://docs.python.org/3/library/os.html"
+          },
+          {
+            "label": "shutil",
+            "url": "https://docs.python.org/3/library/shutil.html"
+          }
+        ]
+      },
+      {
+        "id": "python-command-line-logging",
+        "title": "Build command-line tools with argparse, sys and logging",
+        "duration": "12–15 min",
+        "summary": "Define command-line options, validate inputs, use exit codes and record useful logs without exposing secrets.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Define command-line options, validate inputs, use exit codes and record useful logs without exposing secrets. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "argparse",
+            "definition": "Command-line argument parsing."
+          },
+          {
+            "term": "sys",
+            "definition": "Interpreter and standard-stream interfaces."
+          },
+          {
+            "term": "logging",
+            "definition": "Configurable program event recording."
+          }
+        ],
+        "workedExample": {
+          "title": "Create a log-summary command",
+          "steps": [
+            "Define an --input option.",
+            "Validate the input path.",
+            "Log start, completion and validation failures.",
+            "Print a concise summary.",
+            "Keep credentials out of logs."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "Which module parses user-friendly command-line options?",
+        "options": [
+          {
+            "id": "0",
+            "label": "argparse"
+          },
+          {
+            "id": "1",
+            "label": "datetime"
+          },
+          {
+            "id": "2",
+            "label": "zipfile"
+          }
+        ],
+        "correctOption": "0",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "argparse",
+            "url": "https://docs.python.org/3/library/argparse.html"
+          },
+          {
+            "label": "logging",
+            "url": "https://docs.python.org/3/library/logging.html"
+          }
+        ]
+      },
+      {
+        "id": "python-json-csv-data",
+        "title": "Process JSON and CSV with json and csv",
+        "duration": "12–15 min",
+        "summary": "Parse JSON and CSV, validate required fields, report malformed records and export sanitised summaries.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Parse JSON and CSV, validate required fields, report malformed records and export sanitised summaries. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "JSON",
+            "definition": "Structured objects and arrays in text form."
+          },
+          {
+            "term": "CSV",
+            "definition": "Tabular text data."
+          },
+          {
+            "term": "schema validation",
+            "definition": "Checking that data has the required structure."
+          }
+        ],
+        "workedExample": {
+          "title": "Normalise a synthetic event file",
+          "steps": [
+            "Load a JSON fixture.",
+            "Check timestamp, source and event_type fields.",
+            "Read a CSV fixture with DictReader.",
+            "Count incomplete rows separately.",
+            "Write a sanitised summary."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "Which standard module reads and writes JSON?",
+        "options": [
+          {
+            "id": "0",
+            "label": "json"
+          },
+          {
+            "id": "1",
+            "label": "re"
+          },
+          {
+            "id": "2",
+            "label": "secrets"
+          }
+        ],
+        "correctOption": "0",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "json",
+            "url": "https://docs.python.org/3/library/json.html"
+          },
+          {
+            "label": "csv",
+            "url": "https://docs.python.org/3/library/csv.html"
+          }
+        ]
+      },
+      {
+        "id": "python-text-time-analysis",
+        "title": "Text and time analysis with re, collections and datetime",
+        "duration": "12–15 min",
+        "summary": "Extract known patterns, aggregate event counts and build timezone-aware timelines.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Extract known patterns, aggregate event counts and build timezone-aware timelines. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "regular expression",
+            "definition": "A pattern language for matching text."
+          },
+          {
+            "term": "Counter",
+            "definition": "A collection type for counting items."
+          },
+          {
+            "term": "datetime",
+            "definition": "Date and time handling."
+          }
+        ],
+        "workedExample": {
+          "title": "Build a synthetic incident timeline",
+          "steps": [
+            "Parse event timestamps.",
+            "Extract known event codes with a documented pattern.",
+            "Aggregate categories with Counter.",
+            "Sort records by parsed time.",
+            "List invalid timestamps separately."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "Why preserve timezone information in an incident timeline?",
+        "options": [
+          {
+            "id": "0",
+            "label": "To make timestamps longer"
+          },
+          {
+            "id": "1",
+            "label": "To avoid incorrect ordering across time zones"
+          },
+          {
+            "id": "2",
+            "label": "To hide malformed records"
+          }
+        ],
+        "correctOption": "1",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "re",
+            "url": "https://docs.python.org/3/library/re.html"
+          },
+          {
+            "label": "collections",
+            "url": "https://docs.python.org/3/library/collections.html"
+          },
+          {
+            "label": "datetime",
+            "url": "https://docs.python.org/3/library/datetime.html"
+          }
+        ]
+      },
+      {
+        "id": "python-hashing-secrets",
+        "title": "Hashes, HMAC and secure randomness",
+        "duration": "12–15 min",
+        "summary": "Use hashlib for SHA-256, hmac for message authentication and secrets for security-sensitive random tokens.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Use hashlib for SHA-256, hmac for message authentication and secrets for security-sensitive random tokens. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "hashlib",
+            "definition": "Cryptographic hash functions."
+          },
+          {
+            "term": "SHA-256",
+            "definition": "A cryptographic hash algorithm."
+          },
+          {
+            "term": "HMAC",
+            "definition": "A message authentication code."
+          },
+          {
+            "term": "secrets",
+            "definition": "Cryptographically strong random values."
+          }
+        ],
+        "workedExample": {
+          "title": "Create an evidence hash manifest",
+          "steps": [
+            "Hash a sample file in binary chunks.",
+            "Record its SHA-256 digest and filename.",
+            "Recalculate and compare the digest.",
+            "Explain that hashes support integrity, not safety.",
+            "Generate a disposable practice token with secrets."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "Which module generates security-sensitive random tokens?",
+        "options": [
+          {
+            "id": "0",
+            "label": "random"
+          },
+          {
+            "id": "1",
+            "label": "secrets"
+          },
+          {
+            "id": "2",
+            "label": "string"
+          }
+        ],
+        "correctOption": "1",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "hashlib",
+            "url": "https://docs.python.org/3/library/hashlib.html"
+          },
+          {
+            "label": "hmac",
+            "url": "https://docs.python.org/3/library/hmac.html"
+          },
+          {
+            "label": "secrets",
+            "url": "https://docs.python.org/3/library/secrets.html"
+          }
+        ]
+      },
+      {
+        "id": "python-networking-standard-library",
+        "title": "Network utilities with ipaddress, socket, ssl and urllib",
+        "duration": "12–15 min",
+        "summary": "Validate IPs and subnets, understand sockets and TLS, and build localhost-only diagnostics.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Validate IPs and subnets, understand sockets and TLS, and build localhost-only diagnostics. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "ipaddress",
+            "definition": "IPv4 and IPv6 address and network handling."
+          },
+          {
+            "term": "socket",
+            "definition": "A low-level network communication interface."
+          },
+          {
+            "term": "SSLContext",
+            "definition": "TLS connection configuration."
+          },
+          {
+            "term": "urllib",
+            "definition": "URL parsing and opening utilities."
+          }
+        ],
+        "workedExample": {
+          "title": "Build a subnet validator",
+          "steps": [
+            "Parse a supplied training subnet.",
+            "Validate example IP addresses.",
+            "Check subnet membership.",
+            "Explain a socket endpoint.",
+            "Do not scan arbitrary public hosts."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "Which module validates whether an IP belongs to a network?",
+        "options": [
+          {
+            "id": "0",
+            "label": "ipaddress"
+          },
+          {
+            "id": "1",
+            "label": "sqlite3"
+          },
+          {
+            "id": "2",
+            "label": "pickle"
+          }
+        ],
+        "correctOption": "0",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "ipaddress",
+            "url": "https://docs.python.org/3/library/ipaddress.html"
+          },
+          {
+            "label": "socket",
+            "url": "https://docs.python.org/3/library/socket.html"
+          },
+          {
+            "label": "ssl",
+            "url": "https://docs.python.org/3/library/ssl.html"
+          }
+        ]
+      },
+      {
+        "id": "python-subprocess-safe-automation",
+        "title": "Run external tools safely with subprocess",
+        "duration": "12–15 min",
+        "summary": "Run approved local tools with argument lists, timeouts, output checks and no shell-built untrusted commands.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Run approved local tools with argument lists, timeouts, output checks and no shell-built untrusted commands. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "subprocess",
+            "definition": "Starting and interacting with local child processes."
+          },
+          {
+            "term": "argument list",
+            "definition": "Separate executable arguments."
+          },
+          {
+            "term": "timeout",
+            "definition": "A maximum allowed operation duration."
+          }
+        ],
+        "workedExample": {
+          "title": "Create an approved local tool wrapper",
+          "steps": [
+            "Choose a harmless approved local utility.",
+            "Pass executable and arguments as a list.",
+            "Set a timeout and capture output.",
+            "Check the return code.",
+            "Reject unexpected options and arbitrary input."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "What is the safer subprocess default?",
+        "options": [
+          {
+            "id": "0",
+            "label": "Build one shell command from untrusted text"
+          },
+          {
+            "id": "1",
+            "label": "Pass an argument list and avoid shell=True"
+          },
+          {
+            "id": "2",
+            "label": "Disable timeouts"
+          }
+        ],
+        "correctOption": "1",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "subprocess",
+            "url": "https://docs.python.org/3/library/subprocess.html"
+          }
+        ]
+      },
+      {
+        "id": "python-databases-archives",
+        "title": "Use sqlite3, zipfile and tempfile for evidence workflows",
+        "duration": "12–15 min",
+        "summary": "Build a local case index, inspect archive members and use temporary workspaces safely.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Build a local case index, inspect archive members and use temporary workspaces safely. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "sqlite3",
+            "definition": "SQLite database access."
+          },
+          {
+            "term": "zipfile",
+            "definition": "ZIP archive inspection and creation."
+          },
+          {
+            "term": "tempfile",
+            "definition": "Temporary files and directories."
+          }
+        ],
+        "workedExample": {
+          "title": "Create a local case evidence index",
+          "steps": [
+            "Create a temporary SQLite database.",
+            "Store event IDs, timestamps and source labels.",
+            "Inspect ZIP member paths before extraction.",
+            "Reject unsafe archive paths.",
+            "Clean up only the exercise's temporary directory."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "What should happen before extracting an untrusted ZIP?",
+        "options": [
+          {
+            "id": "0",
+            "label": "Extract every entry immediately"
+          },
+          {
+            "id": "1",
+            "label": "Inspect paths and reject unsafe entries"
+          },
+          {
+            "id": "2",
+            "label": "Run executables found inside"
+          }
+        ],
+        "correctOption": "1",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "sqlite3",
+            "url": "https://docs.python.org/3/library/sqlite3.html"
+          },
+          {
+            "label": "zipfile",
+            "url": "https://docs.python.org/3/library/zipfile.html"
+          },
+          {
+            "label": "tempfile",
+            "url": "https://docs.python.org/3/library/tempfile.html"
+          }
+        ]
+      },
+      {
+        "id": "python-testing-concurrency",
+        "title": "Test, schedule and scale automation with unittest, time and concurrent.futures",
+        "duration": "12–15 min",
+        "summary": "Test parsers, measure execution time and use bounded concurrency for independent read-only tasks.",
+        "objectives": [
+          "Understand what the modules provide and when to use them.",
+          "Apply the tools to a safe, local cybersecurity task.",
+          "Explain limitations, errors and security considerations."
+        ],
+        "blocks": [
+          {
+            "heading": "What these modules do",
+            "paragraphs": [
+              "Test parsers, measure execution time and use bounded concurrency for independent read-only tasks. These modules are part of Python's Standard Library, so they are included with Python rather than installed as separate third-party packages. Check version-specific documentation before relying on an API."
+            ]
+          },
+          {
+            "heading": "Practical workflow",
+            "bullets": [
+              "Validate input and keep the exercise scope explicit.",
+              "Prefer read-only processing and write results to a separate output directory.",
+              "Report errors and incomplete records rather than silently ignoring them.",
+              "Document the method so another learner can reproduce the result."
+            ],
+            "callout": "Use synthetic or explicitly authorised local data. For network exercises, use localhost or an explicitly approved training endpoint only."
+          }
+        ],
+        "keyTerms": [
+          {
+            "term": "unittest",
+            "definition": "Automated test framework."
+          },
+          {
+            "term": "concurrent.futures",
+            "definition": "High-level concurrent execution interface."
+          },
+          {
+            "term": "regression test",
+            "definition": "A test guarding against reintroduced defects."
+          }
+        ],
+        "workedExample": {
+          "title": "Test a log parser",
+          "steps": [
+            "Test a valid synthetic event.",
+            "Test missing fields and malformed timestamps.",
+            "Run tests before processing a larger fixture.",
+            "Measure elapsed time.",
+            "Compare sequential and bounded read-only processing."
+          ],
+          "takeaway": "Build small, repeatable tools that explain their inputs, outputs and limitations."
+        },
+        "question": "Why test malformed input?",
+        "options": [
+          {
+            "id": "0",
+            "label": "Ensure errors are handled predictably"
+          },
+          {
+            "id": "1",
+            "label": "Guarantee every input is valid"
+          },
+          {
+            "id": "2",
+            "label": "Avoid documenting limitations"
+          }
+        ],
+        "correctOption": "0",
+        "feedback": "The correct choice reflects the intended purpose of the Python standard-library module. Consult the official documentation for exact behaviour and version details.",
+        "sources": [
+          {
+            "label": "unittest",
+            "url": "https://docs.python.org/3/library/unittest.html"
+          },
+          {
+            "label": "concurrent.futures",
+            "url": "https://docs.python.org/3/library/concurrent.futures.html"
+          },
+          {
+            "label": "time",
+            "url": "https://docs.python.org/3/library/time.html"
           }
         ]
       }
