@@ -1109,3 +1109,27 @@
 .security-control-cards textarea{resize:vertical;line-height:1.45}
 .security-control-review>small{display:flex;gap:5px;color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:600px){.security-control-review{padding:10px}.security-control-cards{grid-template-columns:1fr}}
+
+/* Phase 148 — digital forensics and chain of custody */
+.digital-forensics-workspace{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.digital-forensics-heading{display:flex;justify-content:space-between;gap:10px}.digital-forensics-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.digital-forensics-workspace>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.digital-forensics-artifacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.digital-forensics-artifacts article,.digital-forensics-custody article{display:grid;align-content:start;gap:7px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.digital-forensics-artifacts article>span,.digital-forensics-custody article>span{color:var(--accent-bright);font:7px var(--font-mono)}
+.digital-forensics-artifacts h4,.digital-forensics-custody h4{margin:0;color:var(--text-0);font-size:9px}
+.digital-forensics-artifacts b,.digital-forensics-custody b{color:var(--text-2);font:7px var(--font-mono)}
+.digital-forensics-artifacts p,.digital-forensics-custody p{margin:3px 0 0;color:var(--text-1);font-size:7px;line-height:1.5}
+.digital-forensics-artifacts label,.digital-forensics-custody label{display:flex;align-items:flex-start;gap:6px;color:var(--text-2);font-size:7px}
+.digital-forensics-workspace input{accent-color:var(--accent-bright)}
+.digital-forensics-custody{display:grid;gap:7px}
+.digital-forensics-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.digital-forensics-tabs button,.digital-forensics-nav button{padding:6px 7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-2);font:7px var(--font-mono);cursor:pointer}
+.digital-forensics-tabs button.active{border-color:var(--accent-bright);color:var(--accent-bright)}
+.digital-forensics-warning{padding:7px;border-left:2px solid var(--warning,#d69b43);background:var(--surface-2)}
+.digital-forensics-note{display:grid!important;gap:4px!important;color:var(--accent-bright)!important;font:7px var(--font-mono)!important}
+.digital-forensics-note textarea{width:100%;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text-1);font:8px var(--font-sans);resize:vertical}
+.digital-forensics-nav{display:flex;justify-content:space-between}
+.digital-forensics-nav button:disabled{opacity:.4;cursor:not-allowed}
+.digital-forensics-workspace>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:600px){.digital-forensics-workspace{padding:10px}.digital-forensics-artifacts{grid-template-columns:1fr}}

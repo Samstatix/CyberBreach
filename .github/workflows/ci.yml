@@ -41,6 +41,7 @@ on:
       - phase-145-incident-response-playbook-builder
       - phase-146-recovery-operations-simulator
       - phase-147-security-control-effectiveness-review
+      - phase-148-digital-forensics-workspace
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -198,6 +199,7 @@ on:
       - phase-145-incident-response-playbook-builder
       - phase-146-recovery-operations-simulator
       - phase-147-security-control-effectiveness-review
+      - phase-148-digital-forensics-workspace
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine

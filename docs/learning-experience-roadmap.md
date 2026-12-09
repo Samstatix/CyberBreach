@@ -266,3 +266,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Capture qualitative outcomes and local evidence notes.
 - Distinguish control design from demonstrated operation.
 - Avoid audit certification, compliance opinions and automated scoring.
+
+
+
+## Phase 148 — Digital forensics workspace
+
+- Provide scenario-specific fictional evidence artifacts with source and preservation context.
+- Guide a six-step chain of custody from authority through retention.
+- Explain integrity metadata, original protection, working copies and collection boundaries.
+- Do not access devices or accounts, acquire files, compute hashes or upload evidence.
