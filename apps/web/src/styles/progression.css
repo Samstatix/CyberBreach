@@ -1368,3 +1368,29 @@
 .ueba-signals b{color:var(--accent-bright);font:9px var(--font-mono)}.ueba-signals p{margin:0}
 .ueba-behaviour-analytics>small{display:flex;gap:5px;color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:620px){.ueba-behaviour-analytics{padding:10px}.ueba-controls{grid-template-columns:1fr}.ueba-signals{grid-template-columns:1fr}}
+
+/* Phase 159 — incident escalation and crisis coordination */
+.incident-crisis-coordination{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.crisis-coordination-heading{display:flex;justify-content:space-between;gap:10px}.crisis-coordination-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.incident-crisis-coordination>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.crisis-scenario-picker{display:grid;gap:5px;color:var(--accent-bright);font:7px var(--font-mono)}
+.crisis-scenario-picker select{padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:8px var(--font-sans)}
+.crisis-scenario-summary{display:grid;gap:5px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.crisis-scenario-summary span,.crisis-stakeholders>strong,.crisis-readiness>span{color:var(--accent-bright);font:7px var(--font-mono)}
+.crisis-scenario-summary strong{color:var(--text-0);font-size:9px}
+.crisis-scenario-summary p{margin:0;color:var(--text-1);font-size:7px;line-height:1.5}
+.crisis-coordination-checks{display:grid;gap:6px}
+.crisis-coordination-checks label,.crisis-stakeholders label{display:flex;gap:7px;align-items:flex-start;padding:8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font-size:7px}
+.crisis-coordination-checks input,.crisis-stakeholders input{accent-color:var(--accent-bright)}
+.crisis-stakeholders{display:grid;gap:6px}
+.crisis-stakeholders label span{display:grid;gap:3px}
+.crisis-stakeholders b{color:var(--text-0);font-size:8px}
+.crisis-stakeholders small{color:var(--text-2);font-size:7px;line-height:1.4}
+.crisis-readiness{display:grid;gap:5px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.crisis-readiness strong{color:var(--text-0);font-size:10px}
+.crisis-readiness small{color:var(--text-2);font-size:7px}
+.crisis-brief-preview{border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.crisis-brief-preview summary{display:flex;gap:6px;align-items:center;padding:8px;color:var(--accent-bright);font:7px var(--font-mono);cursor:pointer}
+.crisis-brief-preview pre{max-height:300px;overflow:auto;margin:0;padding:9px;border-top:1px solid var(--border);color:var(--text-1);font:7px/1.5 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.incident-crisis-coordination>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:620px){.incident-crisis-coordination{padding:10px}}
