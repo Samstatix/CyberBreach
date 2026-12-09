@@ -482,3 +482,30 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Export a CyberBreach JSON blueprint with explicit no-public-ingress, no-host-network, no-privileged-container, no-Docker-socket and no-auto-execution defaults.
 - Review open-source range projects for architecture inspiration and attribution; do not copy code or assume their licences permit reuse.
 - Defer actual provisioning until server-side isolation, quotas, leases, cleanup, audit and integration tests exist.
+
+
+## Phases 211–220 — Lab Lifecycle & Network Governance
+
+- Add simulated lease lifecycle with TTL, owner, blueprint association and cleanup transitions.
+- Add explicit network-zone policy review for student, target, monitoring, management and internet segments.
+- Flag target egress and management-plane exposure as blocking policy violations.
+- Keep actual runtime provisioning disabled until backend isolation, quotas, audit and cleanup enforcement exist.
+
+## Phases 221–230 — Telemetry Ingestion & Detection
+
+- Parse newline-delimited JSON with line-level errors.
+- Normalise common Zeek, Suricata EVE and Falco-style telemetry into one event schema.
+- Add transparent training heuristics for authentication anomalies, suspicious egress alerts and container shell events.
+- Ground schema handling in official OpenTelemetry, Zeek, Suricata and Falco documentation.
+
+## Phases 231–240 — Purple-Team Exercises
+
+- Add synthetic identity, network egress and container runtime scenarios.
+- Include expected signals, MITRE ATT&CK references, analyst tasks and proportionate response guidance.
+- Do not generate exploit traffic or target external systems.
+
+## Phases 241–250 — Incident Intelligence & Reporting
+
+- Generate evidence-linked Markdown incident reports from submitted telemetry and training detections.
+- Include analyst summary, event references, rationale, recommendations and explicit limitations.
+- Do not claim automated containment, external enrichment, or forensic certainty.
