@@ -1394,3 +1394,31 @@
 .crisis-brief-preview pre{max-height:300px;overflow:auto;margin:0;padding:9px;border-top:1px solid var(--border);color:var(--text-1);font:7px/1.5 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .incident-crisis-coordination>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:620px){.incident-crisis-coordination{padding:10px}}
+
+/* Phase 160 — SOC performance and maturity assessment */
+.soc-maturity-assessment{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.soc-maturity-heading{display:flex;justify-content:space-between;gap:10px}.soc-maturity-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.soc-maturity-assessment>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.soc-maturity-score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.soc-maturity-score>div{display:grid;gap:4px;padding:8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.soc-maturity-score span,.soc-maturity-priorities>strong{color:var(--accent-bright);font:7px var(--font-mono)}
+.soc-maturity-score strong{color:var(--text-0);font-size:18px}.soc-maturity-score strong small{color:var(--text-2);font-size:8px}
+.soc-maturity-score b{color:var(--text-0);font-size:10px}
+.soc-maturity-domains{display:grid;gap:7px}
+.soc-maturity-domains article{display:grid;grid-template-columns:1fr minmax(145px,.6fr);gap:9px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.soc-maturity-domains article>div{display:grid;gap:4px}
+.soc-maturity-domains strong{color:var(--text-0);font-size:8px}
+.soc-maturity-domains p{margin:0;color:var(--text-1);font-size:7px;line-height:1.5}
+.soc-maturity-domains small{color:var(--text-2);font-size:7px;line-height:1.4}
+.soc-maturity-domains label{display:grid;align-content:center;gap:6px;color:var(--accent-bright);font:7px var(--font-mono)}
+.soc-maturity-domains input{width:100%;accent-color:var(--accent-bright)}
+.soc-maturity-scale{display:flex;justify-content:space-between;color:var(--text-2);font-size:6px}
+.soc-maturity-priorities{display:grid;gap:6px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.soc-maturity-priorities article{display:grid;gap:4px;padding-top:6px;border-top:1px solid var(--border)}
+.soc-maturity-priorities b{color:var(--text-0);font:7px var(--font-mono)}
+.soc-maturity-priorities p{margin:0;color:var(--text-1);font-size:7px;line-height:1.5}
+.soc-maturity-report{border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.soc-maturity-report summary{display:flex;gap:6px;align-items:center;padding:8px;color:var(--accent-bright);font:7px var(--font-mono);cursor:pointer}
+.soc-maturity-report pre{max-height:340px;overflow:auto;margin:0;padding:9px;border-top:1px solid var(--border);color:var(--text-1);font:7px/1.5 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.soc-maturity-assessment>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:620px){.soc-maturity-assessment{padding:10px}.soc-maturity-domains article{grid-template-columns:1fr}.soc-maturity-score{grid-template-columns:1fr}}
