@@ -275,3 +275,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Guide a six-step chain of custody from authority through retention.
 - Explain integrity metadata, original protection, working copies and collection boundaries.
 - Do not access devices or accounts, acquire files, compute hashes or upload evidence.
+
+
+
+## Phase 149 — SOC analyst skills portfolio
+
+- Connect practical competencies to existing Guardian exercises.
+- Cover triage, correlation, forensics, impact, response, controls, communication and recovery.
+- Provide descriptive self-assessment and private reflection prompts.
+- Keep entries local; do not create scores, certifications or employment claims.

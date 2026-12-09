@@ -1133,3 +1133,22 @@
 .digital-forensics-nav button:disabled{opacity:.4;cursor:not-allowed}
 .digital-forensics-workspace>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:600px){.digital-forensics-workspace{padding:10px}.digital-forensics-artifacts{grid-template-columns:1fr}}
+
+/* Phase 149 — SOC analyst skills portfolio */
+.soc-skills-portfolio{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.soc-skills-heading{display:flex;justify-content:space-between;gap:10px}.soc-skills-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.soc-skills-portfolio>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.soc-skills-list{display:grid;gap:5px}
+.soc-skills-list>article{border:1px solid var(--border);border-radius:5px;background:var(--surface-1);overflow:hidden}
+.soc-skills-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px;border:0;background:transparent;text-align:left;cursor:pointer}
+.soc-skills-toggle>span:first-child{display:grid;gap:3px}.soc-skills-toggle small{color:var(--accent-bright);font:7px var(--font-mono)}
+.soc-skills-toggle strong{color:var(--text-0);font-size:8px}.soc-skills-toggle>span:last-child{color:var(--text-2);font:7px var(--font-mono);text-align:right}
+.soc-skills-detail{display:grid;gap:8px;padding:9px;border-top:1px solid var(--border)}
+.soc-skills-detail p{margin:3px 0 0;color:var(--text-1);font-size:8px;line-height:1.5}
+.soc-skills-detail b,.soc-skills-detail label{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.4px}
+.soc-skills-detail label{display:grid;gap:4px}
+.soc-skills-detail select,.soc-skills-detail textarea{width:100%;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text-1);font:8px var(--font-sans)}
+.soc-skills-detail textarea{resize:vertical;line-height:1.45}
+.soc-skills-note{display:flex;align-items:flex-start;gap:7px;padding:8px;border:1px solid var(--border);border-radius:4px;color:var(--accent-bright)}
+.soc-skills-note p{margin:0;color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:560px){.soc-skills-portfolio{padding:10px}}
