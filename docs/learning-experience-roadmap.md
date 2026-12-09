@@ -372,3 +372,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Track local readiness checks and produce an internal coordination brief.
 - Reinforce factual communication, unknowns and approved escalation paths.
 - No actual notifications, approvals or external communications.
+
+
+
+## Phase 160 — SOC performance and maturity assessment
+
+- Rate governance, visibility, detection, response and continuous-improvement capabilities.
+- Calculate an indicative maturity score and surface low-rated improvement priorities.
+- Preview a local assessment report with evidence and reassessment caveats.
+- Not an audit, certification or industry benchmark.
