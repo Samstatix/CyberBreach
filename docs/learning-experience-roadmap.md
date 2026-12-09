@@ -420,3 +420,9 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 
 - Map evidence review cases to ATT&CK techniques T1059, T1547 and T1078.
 - Define expected telemetry and validation outcomes using synthetic evidence.
+
+
+## Phase 167 — Multi-Tenant SOC Workspaces
+
+- Provide three fictional customer workspaces with tenant-scoped case lists.
+- Demonstrate cross-tenant access denial and document backend enforcement requirements.
