@@ -284,3 +284,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Cover triage, correlation, forensics, impact, response, controls, communication and recovery.
 - Provide descriptive self-assessment and private reflection prompts.
 - Keep entries local; do not create scores, certifications or employment claims.
+
+
+
+## Phase 150 — Integrated cyber incident capstone
+
+- Connect investigation, forensics, control review, response, recovery and communication into six assessed-by-criteria milestones.
+- Provide deliverables and acceptance criteria rather than a numeric score.
+- Generate a local Markdown checklist and reuse the technical investigation report.
+- Reset progress on scenario change and exclude learner notes from generated artifacts.
+- Do not claim certification, professional competency or real incident closure.
