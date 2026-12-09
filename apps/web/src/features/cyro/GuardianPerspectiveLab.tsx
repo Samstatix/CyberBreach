@@ -19,6 +19,7 @@ import SoarApprovalWorkflow from "./SoarApprovalWorkflow";
 import DataBackedLabSuite from "./DataBackedLabSuite";
 import OpenResourceIntegrationHub from "./OpenResourceIntegrationHub";
 import OpenRangeIntegrationConsole from "./OpenRangeIntegrationConsole";
+import RangeBlueprintDesigner from "./RangeBlueprintDesigner";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
@@ -168,6 +169,7 @@ export default function GuardianPerspectiveLab() {
       <DataBackedLabSuite/>
       <OpenResourceIntegrationHub/>
       <OpenRangeIntegrationConsole/>
+      <RangeBlueprintDesigner/>
     </section>
   );
 }
