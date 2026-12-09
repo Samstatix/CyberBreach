@@ -1,0 +1,1 @@
+import{it,expect}from"vitest";import{canAccessTenant,tenantCases}from"./multiTenantSoc";it("isolates tenant cases",()=>{expect(tenantCases("northwind")).toEqual(["NW-101","NW-102"]);expect(canAccessTenant("northwind","contoso")).toBe(false);});
