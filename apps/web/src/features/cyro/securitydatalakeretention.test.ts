@@ -1,1 +1,1 @@
-import{it,expect}from"vitest";import{estimateLake}from"./securityDataLake";it("estimates selected source retention",()=>{expect(estimateLake(["identity","cloud"],30).retained).toBe(360);});
+import{it,expect}from"vitest";import{estimateLake}from"./securitydatalakeretention";it("estimates selected source retention",()=>{expect(estimateLake(["identity","cloud"],30).retained).toBe(360);});
