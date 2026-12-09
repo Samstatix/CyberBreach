@@ -339,3 +339,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Reprioritise cases and assign accountable training roles.
 - Generate a local shift handover with case status and next steps.
 - Keep optional notes out of generated handovers; no persistence or external ticketing integration.
+
+
+
+## Phase 156 — Enterprise SIEM architecture simulator
+
+- Select synthetic telemetry sources and map them into an illustrative six-stage SIEM pipeline.
+- Calculate simple source coverage and highlight onboarding gaps.
+- Keep the exercise conceptual; no vendor integrations, cost modelling or deployment.
