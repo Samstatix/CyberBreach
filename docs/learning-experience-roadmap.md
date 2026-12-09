@@ -402,3 +402,9 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Plan synthetic source volumes and retention windows.
 - Surface privacy and legal review requirements for extended retention.
 - Document capacity assumptions and limitations.
+
+
+## Phase 164 — Threat Intelligence Enrichment
+
+- Search local reserved synthetic indicators and show provenance/confidence.
+- Provide official abuse.ch reference links without connecting to indicators.
