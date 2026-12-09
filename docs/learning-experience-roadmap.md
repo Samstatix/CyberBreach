@@ -330,3 +330,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Compare expected and observed outcomes; surface false positives and missed detections.
 - Record local review markers and guidance for rule-owner follow-up.
 - No exploit payloads, live adversary emulation or production control changes.
+
+
+
+## Phase 155 — Advanced SOC operations simulation
+
+- Coordinate a synthetic SOC case queue across triage, investigation, escalation, monitoring and closure states.
+- Reprioritise cases and assign accountable training roles.
+- Generate a local shift handover with case status and next steps.
+- Keep optional notes out of generated handovers; no persistence or external ticketing integration.
