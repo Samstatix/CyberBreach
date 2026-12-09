@@ -24,7 +24,7 @@ export function validateDatasetManifest(manifest:DatasetManifest):ManifestIssue[
  for(const field of required)if(!String(manifest[field]??"").trim())issues.push({field,message:"This field is required."});
  if(!validUrl(manifest.sourceUrl))issues.push({field:"sourceUrl",message:"Use the original provider's HTTPS source URL."});
  if(!validUrl(manifest.termsUrl))issues.push({field:"termsUrl",message:"Provide an HTTPS terms or licence page. If unknown, link to the provider's terms page and mark the decision unknown."});
- if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(manifest.retrievedAt)||Number.isNaN(Date.parse(manifest.retrievedAt)))issues.push({field:"retrievedAt",message:"Use a valid YYYY-MM-DD retrieval date."});
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(manifest.retrievedAt)||Number.isNaN(Date.parse(manifest.retrievedAt)))issues.push({field:"retrievedAt",message:"Use a valid YYYY-MM-DD retrieval date."});
  if(manifest.sha256&&!sha256Pattern.test(manifest.sha256))issues.push({field:"sha256",message:"SHA-256 must contain exactly 64 hexadecimal characters."});
  if(manifest.licenceDecision==="verified-redistribution-allowed"&&!manifest.redistributionEvidence.trim())issues.push({field:"redistributionEvidence",message:"Cite the exact licence clause or written permission supporting redistribution."});
  if(manifest.licenceDecision!=="verified-redistribution-allowed"&&manifest.redistributionEvidence.trim()&&manifest.licenceDecision==="unknown")issues.push({field:"licenceDecision",message:"Do not mark redistribution as permitted while the licence decision is unknown."});
