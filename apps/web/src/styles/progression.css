@@ -1173,3 +1173,27 @@
 .incident-capstone-preview pre{max-height:350px;overflow:auto;margin:0;padding:9px;border-top:1px solid var(--border);color:var(--text-1);font:7px/1.5 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .integrated-incident-capstone>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:600px){.integrated-incident-capstone{padding:10px}.incident-capstone-milestones{grid-template-columns:1fr}}
+
+/* Phase 151 — interactive SIEM investigation lab */
+.siem-investigation-lab{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.siem-lab-heading{display:flex;justify-content:space-between;gap:10px}.siem-lab-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.siem-investigation-lab>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.siem-lab-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
+.siem-lab-filters label{display:grid;gap:4px;color:var(--accent-bright);font:7px var(--font-mono)}
+.siem-lab-filters label svg{display:inline}
+.siem-lab-filters input,.siem-lab-filters select{min-width:0;width:100%;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:8px var(--font-sans)}
+.siem-lab-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:7px}
+.siem-event-list{display:grid;gap:4px;max-height:330px;overflow:auto}
+.siem-event-list>button{position:relative;display:grid;gap:4px;padding:8px 55px 8px 9px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);text-align:left;cursor:pointer}
+.siem-event-list>button.active{border-color:var(--accent-bright)}
+.siem-event-list>button>span,.siem-event-detail>span{color:var(--text-2);font:7px var(--font-mono)}
+.siem-event-list>button strong{color:var(--text-0);font-size:8px}.siem-event-list>button small{color:var(--text-2);font-size:7px}
+.siem-event-list>button em{position:absolute;right:7px;top:9px;font:7px var(--font-mono);font-style:normal}
+.siem-event-list .severity-critical{color:#ef7777}.siem-event-list .severity-high{color:#e5a45f}.siem-event-list .severity-medium{color:#d5c06b}.siem-event-list .severity-low{color:var(--text-2)}
+.siem-event-detail{display:grid;align-content:start;gap:8px;padding:10px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.siem-event-detail h4{margin:0;color:var(--text-0);font-size:9px}
+.siem-event-detail b{color:var(--accent-bright);font:7px var(--font-mono)}
+.siem-event-detail p{margin:3px 0 0;color:var(--text-1);font-size:7px;line-height:1.5}
+.siem-event-detail>small,.siem-investigation-lab>small{color:var(--text-2);font-size:7px;line-height:1.5}
+.siem-empty{padding:10px;color:var(--text-2);font-size:8px}
+@media(max-width:620px){.siem-investigation-lab{padding:10px}.siem-lab-filters{grid-template-columns:1fr 1fr}.siem-lab-filters label:first-child{grid-column:1/-1}.siem-lab-layout{grid-template-columns:1fr}.siem-event-list{max-height:230px}}
