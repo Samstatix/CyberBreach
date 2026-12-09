@@ -1298,3 +1298,26 @@
 .advanced-soc-preview pre{max-height:300px;overflow:auto;margin:0;padding:9px;border-top:1px solid var(--border);color:var(--text-1);font:7px/1.5 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .advanced-soc-operations>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:620px){.advanced-soc-operations{padding:10px}.advanced-soc-fields{grid-template-columns:1fr}.advanced-soc-handover{align-items:flex-start;flex-direction:column}}
+
+/* Phase 156 — enterprise SIEM architecture simulator */
+.enterprise-siem-architecture{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.enterprise-siem-heading{display:flex;justify-content:space-between;gap:10px}.enterprise-siem-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.enterprise-siem-architecture>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.enterprise-siem-source-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.enterprise-siem-source-grid label{display:grid;gap:5px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1);cursor:pointer}
+.enterprise-siem-source-grid label.selected{border-color:var(--accent-bright)}
+.enterprise-siem-source-grid input{accent-color:var(--accent-bright)}
+.enterprise-siem-source-grid strong{color:var(--text-0);font-size:8px}
+.enterprise-siem-source-grid span,.enterprise-siem-source-grid small{color:var(--text-2);font-size:7px;line-height:1.4}
+.enterprise-siem-pipeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.enterprise-siem-pipeline>div{display:grid;justify-items:center;align-content:center;gap:5px;min-height:58px;padding:5px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);text-align:center}
+.enterprise-siem-pipeline span,.enterprise-siem-assessment span,.enterprise-siem-gaps>strong{color:var(--accent-bright);font:7px var(--font-mono)}
+.enterprise-siem-pipeline strong{color:var(--text-0);font-size:7px}
+.enterprise-siem-pipeline svg{color:var(--text-2)}
+.enterprise-siem-assessment{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.enterprise-siem-assessment>div{display:grid;gap:4px;padding:8px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.enterprise-siem-assessment strong{color:var(--text-0);font-size:10px}
+.enterprise-siem-gaps{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.enterprise-siem-gaps>span{padding:5px 7px;border:1px solid var(--border);border-radius:4px;color:var(--text-1);font-size:7px}
+.enterprise-siem-architecture>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:620px){.enterprise-siem-architecture{padding:10px}.enterprise-siem-source-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.enterprise-siem-pipeline{grid-template-columns:repeat(3,minmax(0,1fr))}}
