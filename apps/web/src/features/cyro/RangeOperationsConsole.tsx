@@ -1,13 +1,13 @@
 import {useMemo,useState} from "react";
 import {labBlueprints} from "./rangeBlueprintEngine";
-import {buildIncidentReport,correlateDetections,createLease,defaultNetworkRules,parseTelemetryLines,purpleScenarios,transitionLease,type LabLease,type NetworkRule} from "./rangeOperationsEngine";
+import {buildIncidentReport,correlateDetections,createLease,defaultNetworkRules,parseTelemetryLines,purpleScenarios,transitionLease,validateNetworkRules,type LabLease,type NetworkRule} from "./rangeOperationsEngine";
 import "./rangeOperationsConsole.css";
 const sample=String.raw`{"timestamp":"2026-12-09T09:00:00Z","kind":"auth_failure","user":"training.user","src_ip":"198.51.100.24","message":"Failed authentication"}
 {"timestamp":"2026-12-09T09:00:12Z","kind":"auth_failure","user":"training.user","src_ip":"198.51.100.24","message":"Invalid password"}
 {"timestamp":"2026-12-09T09:00:24Z","kind":"auth_failure","user":"training.user","src_ip":"198.51.100.24","message":"Authentication denied"}
 {"timestamp":"2026-12-09T09:01:02Z","kind":"auth_success","user":"training.user","src_ip":"198.51.100.24","message":"Successful authentication"}`;
 export default function RangeOperationsConsole(){
- const [owner,setOwner]=useState("learner-01"),[blueprint,setBlueprint]=useState(labBlueprints[0].id),[ttl,setTtl]=useState(90),[lease,setLease]=useState<LabLease|null>(null),[rules,setRules]=useState<NetworkRule[]>(defaultNetworkRules),[scenario,setScenario]=useState(purpleScenarios[0].id),[raw,setRaw]=useState(sample),[analyst,setAnalyst]=useState("CyberBreach learner"),[summary,setSummary]=useState("Synthetic exercise: investigate the supplied security telemetry."),[report,setReport]=useState<string|null>(null);
+ const [owner,setOwner]=useState("learner-01"),[blueprint,setBlueprint]=useState(labBlueprints[0].id),[ttl,setTtl]=useState(90),[lease,setLease]=useState<LabLease|null>(null),[rules,setRules]=useState<NetworkRule[]>(defaultNetworkRules),[scenario,setScenario]=useState(purpleScenarios[0].id),[raw,setRaw]=useState(sample),[analyst,setAnalyst]=useState("CyberBreach learner"),[summary,setSummary]=useState("Synthetic exercise: investigate the supplied security telemetry."),[report,setReport]=useState<string|null>(null),[operationError,setOperationError]=useState<string|null>(null);
  const parsed=useMemo(()=>parseTelemetryLines(raw),[raw]),detections=useMemo(()=>correlateDetections(parsed.events),[parsed.events]),policy=useMemo(()=>validateNetworkRules(rules),[rules]);
  const selectedScenario=purpleScenarios.find(x=>x.id===scenario)??purpleScenarios[0];
  function loadScenario(){setRaw(selectedScenario.events.map(x=>JSON.stringify(x)).join("\n"));setSummary(selectedScenario.objective);setReport(null);}
