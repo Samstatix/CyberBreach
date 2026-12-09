@@ -8,6 +8,7 @@ import IncidentEscalationCrisisCoordination from "./IncidentEscalationCrisisCoor
 import SocPerformanceMaturityAssessment from "./SocPerformanceMaturityAssessment";
 import OpenDataChallengeForge from "./OpenDataChallengeForge";
 import SecurityDataLakeRetention from "./SecurityDataLakeRetention";
+import ThreatIntelligenceEnrichment from "./ThreatIntelligenceEnrichment";
 import SoarApprovalWorkflow from "./SoarApprovalWorkflow";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
@@ -147,6 +148,7 @@ export default function GuardianPerspectiveLab() {
       <SocPerformanceMaturityAssessment/>
       <OpenDataChallengeForge/>
       <SecurityDataLakeRetention/>
+      <ThreatIntelligenceEnrichment/>
       <SoarApprovalWorkflow/>
     </section>
   );
