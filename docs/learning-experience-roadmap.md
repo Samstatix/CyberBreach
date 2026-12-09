@@ -453,3 +453,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Add PCAP-export/flow investigation, field-scoped evidence search and ten exact investigation briefs.
 - Add authorised local OWASP Juice Shop exercises, a demo-only answer validator and an integrated SOC capstone.
 - Document raw PCAP/EVTX parser limitations, safe static-only malware analysis and server-side flag requirements.
+
+
+## Phases 181–190 — Open Resource Integration
+
+- Index 20+ free/open cybersecurity resources with provider links, access labels, setup notes and CyberBreach learning uses.
+- Add searchable categories for SOC/DFIR, detection engineering, network security, web/API, CTF/fundamentals and research datasets.
+- Create ten structured companion lab packs using KC7, Loghub, Sigma, YARA, MITRE ATT&CK, Atomic Red Team, Velociraptor, NIST CFReDS, Zeek, Suricata, Wazuh, Security Onion, PortSwigger, OWASP, picoCTF and OverTheWire.
+- Preserve source attribution and terms; do not mirror or redistribute third-party content without permission.
+- Restrict adversary emulation to authorised disposable labs, malware exercises to harmless fixtures, and network tests to offline/isolated captures.
