@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, BookOpen, Check, ChevronDown, Code2, ExternalLink, Play, RotateCcw, ShieldCheck, Terminal, TimerReset } from "lucide-react";
+import { ArrowLeft, BookOpen, ChevronDown, Code2, ExternalLink, Play, RotateCcw, ShieldCheck, Terminal, TimerReset } from "lucide-react";
 import { Link } from "react-router-dom";
 
 type Exercise = { id:string; title:string; level:string; objective:string; task:string; starter:string; expected:string; };
