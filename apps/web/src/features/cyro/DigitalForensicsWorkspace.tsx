@@ -1,5 +1,5 @@
 import{useEffect,useMemo,useState}from"react";
-import{FileSearch,GitBranch}from"lucide-react";
+import{FileSearch}from"lucide-react";
 import type{GuardianPerspectiveScenario}from"./guardianPerspectiveLab";
 import{custodyStages,getForensicArtifacts}from"./digitalForensics";
 type Props={scenario:GuardianPerspectiveScenario};
