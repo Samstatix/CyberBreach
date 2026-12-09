@@ -6,6 +6,7 @@ import AdvancedLogCorrelationEngine from "./AdvancedLogCorrelationEngine";
 import UebaBehaviourAnalytics from "./UebaBehaviourAnalytics";
 import IncidentEscalationCrisisCoordination from "./IncidentEscalationCrisisCoordination";
 import SocPerformanceMaturityAssessment from "./SocPerformanceMaturityAssessment";
+import OpenDataChallengeForge from "./OpenDataChallengeForge";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
@@ -142,6 +143,7 @@ export default function GuardianPerspectiveLab() {
       <UebaBehaviourAnalytics/>
       <IncidentEscalationCrisisCoordination/>
       <SocPerformanceMaturityAssessment/>
+      <OpenDataChallengeForge/>
     </section>
   );
 }

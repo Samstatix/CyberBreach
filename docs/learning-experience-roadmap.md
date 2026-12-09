@@ -381,3 +381,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Calculate an indicative maturity score and surface low-rated improvement priorities.
 - Preview a local assessment report with evidence and reassessment caveats.
 - Not an audit, certification or industry benchmark.
+
+
+
+## Phase 161 — Open-data advanced challenge forge
+
+- Publish ten original hard-to-master investigations using public dataset references and synthetic starter evidence.
+- Provide exact objectives, hints, deliverables, difficulty, time estimates and a transparent scoring rubric.
+- Credit dataset authors and display source-specific licensing constraints.
+- Link to free TryHackMe, Hack The Box and PicoCTF entry points without copying their proprietary challenges.
