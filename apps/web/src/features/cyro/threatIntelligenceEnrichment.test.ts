@@ -1,0 +1,1 @@
+import{it,expect}from"vitest";import{enrichIndicator}from"./threatIntelligenceEnrichment";it("matches a synthetic indicator without network access",()=>{expect(enrichIndicator("example.invalid")?.type).toBe("Domain");expect(enrichIndicator("unknown.example")).toBeNull();});
