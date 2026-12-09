@@ -438,3 +438,9 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 
 - Show synthetic SOC KPIs for triage, visibility, detection validation and overdue actions.
 - Compare metrics with targets and clearly distinguish sample data from production telemetry.
+
+
+## Phase 170 — Enterprise SOC Capstone & Release Readiness
+
+- Integrate evidence, detection, threat intelligence, vulnerability, response, tenant, audit and executive readiness gates.
+- Provide local completion status and outstanding items; not an independent audit or production release approval.
