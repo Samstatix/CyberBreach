@@ -432,3 +432,9 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 
 - Define least-privilege roles and permissions for core SOC operations.
 - Review audit gaps and reinforce backend-enforced authorisation.
+
+
+## Phase 169 — Executive Security Dashboard
+
+- Show synthetic SOC KPIs for triage, visibility, detection validation and overdue actions.
+- Compare metrics with targets and clearly distinguish sample data from production telemetry.
