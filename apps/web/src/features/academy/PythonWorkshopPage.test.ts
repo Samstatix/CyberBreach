@@ -11,6 +11,7 @@ describe("Python programming workshop", () => {
     expect(source).toContain("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/");
     expect(source).toContain("default-src \'none\'");
     expect(source).toContain("connect-src https://cdn.jsdelivr.net");
+    expect(source).toContain("new Worker(workerUrl)");
   });
 
   it("provides beginner-to-intermediate practical exercises", () => {
@@ -21,8 +22,9 @@ describe("Python programming workshop", () => {
   });
 
   it("restarts a runner when code exceeds the execution timeout", () => {
-    expect(source).toContain("12000");
-    expect(source).toContain("Execution exceeded 12 seconds");
+    expect(source).toContain("10000");
+    expect(source).toContain("worker.terminate()");
+    expect(source).toContain("Execution exceeded 10 seconds");
     expect(source).toContain("setRunnerVersion");
   });
 });
