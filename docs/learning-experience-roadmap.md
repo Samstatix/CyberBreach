@@ -257,3 +257,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Require accountable owner, validation, success signal and rollback/hold condition.
 - Keep review state and optional handoff note local to the page session.
 - Do not execute restoration, service restarts, access changes or workflow resumption.
+
+
+
+## Phase 147 — Security control effectiveness review
+
+- Map scenario-relevant controls to objectives, expected evidence, safe tests, limitations and owners.
+- Capture qualitative outcomes and local evidence notes.
+- Distinguish control design from demonstrated operation.
+- Avoid audit certification, compliance opinions and automated scoring.

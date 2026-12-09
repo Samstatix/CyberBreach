@@ -1094,3 +1094,18 @@
 .recovery-operations-note{display:grid;gap:5px}.recovery-operations-note textarea{width:100%;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:8px/1.5 var(--font-sans);resize:vertical}
 .recovery-operations>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:600px){.recovery-operations{padding:10px}.recovery-operations-checks{grid-template-columns:1fr}}
+
+/* Phase 147 — security control effectiveness review */
+.security-control-review{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.security-control-heading{display:flex;justify-content:space-between;gap:10px}.security-control-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.security-control-review>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.security-control-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.security-control-cards article{display:grid;align-content:start;gap:7px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.security-control-card-heading{display:grid;gap:4px}.security-control-card-heading span,.security-control-cards article>div>span,.security-control-cards article>label{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.4px}
+.security-control-card-heading strong{color:var(--text-0);font-size:9px}
+.security-control-cards article p{margin:3px 0 0;color:var(--text-1);font-size:7px;line-height:1.5}
+.security-control-cards article>label{display:grid;gap:4px}
+.security-control-cards select,.security-control-cards textarea{width:100%;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text-1);font:8px var(--font-sans)}
+.security-control-cards textarea{resize:vertical;line-height:1.45}
+.security-control-review>small{display:flex;gap:5px;color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:600px){.security-control-review{padding:10px}.security-control-cards{grid-template-columns:1fr}}
