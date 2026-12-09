@@ -321,3 +321,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Classify evidence as supporting, weakening or unknown while documenting alternatives.
 - Surface mixed evidence and unknowns without automated incident confirmation.
 - Keep all assessments local and qualitative.
+
+
+
+## Phase 154 — Purple team detection validation
+
+- Validate three detection rules against six safe tabletop fixtures.
+- Compare expected and observed outcomes; surface false positives and missed detections.
+- Record local review markers and guidance for rule-owner follow-up.
+- No exploit payloads, live adversary emulation or production control changes.
