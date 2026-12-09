@@ -312,3 +312,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Explore precision, recall, false positives and missed signals.
 - Reinforce contextual tuning and the limitations of small labelled samples.
 - No live rule deployment or production performance claims.
+
+
+
+## Phase 153 — Threat hunting hypothesis engine
+
+- Guide analysts through identity, privilege and export hypotheses.
+- Classify evidence as supporting, weakening or unknown while documenting alternatives.
+- Surface mixed evidence and unknowns without automated incident confirmation.
+- Keep all assessments local and qualitative.
