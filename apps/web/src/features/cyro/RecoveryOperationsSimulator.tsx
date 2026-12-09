@@ -1,5 +1,5 @@
 import{useEffect,useMemo,useState}from"react";
-import{RefreshCw,CheckCircle2}from"lucide-react";
+import{RefreshCw}from"lucide-react";
 import type{GuardianPerspectiveScenario}from"./guardianPerspectiveLab";
 import{getRecoveryScenario}from"./recoveryOperations";
 type Props={scenario:GuardianPerspectiveScenario};
