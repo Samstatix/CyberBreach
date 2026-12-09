@@ -1078,3 +1078,19 @@
 .response-playbook-controls>span{color:var(--text-2);font:7px var(--font-mono)}
 .incident-response-playbook>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:560px){.incident-response-playbook{padding:10px}.response-playbook-progress{grid-template-columns:repeat(4,minmax(0,1fr))}.response-playbook-progress button strong{font-size:7px}}
+
+/* Phase 146 — recovery operations simulator */
+.recovery-operations{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.recovery-operations-heading{display:flex;justify-content:space-between;gap:10px}.recovery-operations-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.recovery-operations>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.recovery-operations-gates{display:grid;gap:5px}.recovery-operations-gates>div{display:flex;align-items:center;gap:7px;padding:6px;border:1px solid var(--border);border-radius:4px;color:var(--text-2);font-size:7px}
+.recovery-operations-gates>div>span{display:grid;place-items:center;width:17px;height:17px;border:1px solid var(--border);border-radius:50%;font:7px var(--font-mono)}
+.recovery-operations-gates>div.done{border-color:var(--accent-bright);color:var(--text-1)}.recovery-operations-gates>div.done>span{color:var(--accent-bright)}
+.recovery-operations-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.recovery-operations-checks article{display:grid;align-content:start;gap:7px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.recovery-operations-checks article>label{display:flex;gap:6px;align-items:flex-start;color:var(--text-0);font-size:8px}.recovery-operations-checks input{accent-color:var(--accent-bright)}
+.recovery-operations-checks article>div>span,.recovery-operations-note{color:var(--accent-bright);font:7px var(--font-mono);letter-spacing:.4px}
+.recovery-operations-checks article p{margin:3px 0 0;color:var(--text-1);font-size:7px;line-height:1.5}
+.recovery-operations-note{display:grid;gap:5px}.recovery-operations-note textarea{width:100%;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:8px/1.5 var(--font-sans);resize:vertical}
+.recovery-operations>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:600px){.recovery-operations{padding:10px}.recovery-operations-checks{grid-template-columns:1fr}}
