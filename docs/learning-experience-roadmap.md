@@ -248,3 +248,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Show owner, planned action, required approval, evidence of completion, caution and stage exit gate.
 - Keep review markers local and distinguish reviewing a plan from executing it.
 - Do not add live-system controls, automated containment, data deletion or external communications.
+
+
+
+## Phase 146 — Recovery operations simulator
+
+- Add four scenario-specific recovery checks and staged recovery gates.
+- Require accountable owner, validation, success signal and rollback/hold condition.
+- Keep review state and optional handoff note local to the page session.
+- Do not execute restoration, service restarts, access changes or workflow resumption.
