@@ -278,3 +278,152 @@ Projects: a file inventory and SHA-256 manifest; CSV/JSON log parser; failed-log
 After Python, introduce Bash and PowerShell for operating-system automation, JavaScript/TypeScript for browser and web security tooling, SQL for investigation data, and C fundamentals for memory and binary concepts. Teach third-party packages separately from the standard library, with version pinning and dependency provenance.
 
 All automation labs default to synthetic or learner-provided local data, explicit network allowlists, non-destructive operations, protected credentials, timeouts, audit logs and a reset path.
+
+
+---
+
+# CyberBreach Phases 401–500 — Programming, Automation & Open Learning Ecosystem
+
+## Purpose
+
+Complete the bridge from beginner programming to professional security automation. Every external learning resource is linked to its original publisher and credited. CyberBreach does not redistribute paid courses, gated labs, proprietary challenge answers or datasets without permission. Hosted exercises use synthetic data or explicitly isolated and authorized targets.
+
+## Detailed phase plan
+
+### 401–410 — Programming foundations
+- 401 Computational thinking, decomposition and pseudocode
+- 402 Variables, types, expressions and input validation
+- 403 Branches, loops, iteration and boundary checks
+- 404 Functions, parameters, return values and modules
+- 405 Collections, data structures, sorting and searching
+- 406 Debugging, stack traces, logging and reproducible bugs
+- 407 Unit tests, fixtures and edge-case design
+- 408 Git, branches, commits, pull requests and code review
+- 409 Algorithm complexity and data-structure selection
+- 410 Project: tested command-line evidence summariser
+
+### 411–420 — Python engineering
+- 411 Environments, interpreter versions, venv and package hygiene
+- 412 Type hints, dataclasses, exceptions and module boundaries
+- 413 pathlib, os, shutil and safe filesystem workflows
+- 414 argparse, configuration files and CLI design
+- 415 logging, structured logs and diagnostics
+- 416 CSV, JSON, XML and robust data validation
+- 417 HTTP clients, REST APIs, pagination, retries and rate limits
+- 418 SQLite, parameterized SQL and persistence
+- 419 Unit tests, mocking and deterministic fixtures
+- 420 Project: defensive log triage CLI with tests and JSON output
+
+### 421–430 — Bash and Linux automation
+- 421 Shell execution, quoting, variables and exit status
+- 422 Pipes, redirection, grep, sed, awk, sort, uniq and cut
+- 423 Safe file traversal, globbing and temporary directories
+- 424 Functions, arguments, getopts and reusable scripts
+- 425 Permissions, users, groups and least-privilege automation
+- 426 Processes, signals, services and systemd
+- 427 Cron, timers, idempotence and safeguards
+- 428 ShellCheck, formatting, tests and failure handling
+- 429 Parse synthetic auth/system logs into a timeline
+- 430 Project: read-only Linux security baseline checker
+
+### 431–440 — PowerShell and Windows automation
+- 431 PowerShell pipeline, objects, cmdlets and help
+- 432 Variables, arrays, hashtables, functions and modules
+- 433 Filter and export structured CSV/JSON
+- 434 Filesystem, ACL and integrity review
+- 435 Process, service and scheduled-task inventory
+- 436 Event Log queries and timestamp normalization
+- 437 Defender, firewall and update posture inspection
+- 438 Error handling, transcripts and signing concepts
+- 439 Pester tests, mocks and reusable functions
+- 440 Project: read-only endpoint triage report
+
+### 441–450 — JavaScript and TypeScript
+- 441 JavaScript foundations and browser execution
+- 442 Objects, arrays, functions, modules and transformations
+- 443 Promises, async/await, event loop and errors
+- 444 HTTP, fetch, JSON and safe API clients
+- 445 DOM, browser storage and security boundaries
+- 446 TypeScript types, interfaces, narrowing and generics
+- 447 Validation, output encoding and secure error handling
+- 448 Node.js filesystem, streams and test runner
+- 449 Unit tests, dependencies and npm audit concepts
+- 450 Project: typed security findings viewer
+
+### 451–460 — C and computer systems
+- 451 Compilation, linking, source files and build tools
+- 452 C types, arrays, strings and functions
+- 453 Pointers, addresses, stack and heap
+- 454 Allocation, ownership and lifetime
+- 455 Undefined behaviour, bounds and safe strings
+- 456 Structures, binary data and file formats
+- 457 Compiler warnings and GDB debugging
+- 458 AddressSanitizer, UBSan and static analysis
+- 459 Introductory assembly and execution flow
+- 460 Project: safe binary metadata inspector
+
+### 461–470 — SQL and data engineering
+- 461 Relational data, schemas, keys and constraints
+- 462 SELECT, WHERE, ORDER BY, LIMIT and NULL
+- 463 Joins, grouping, aggregation and subqueries
+- 464 INSERT, UPDATE, DELETE and transaction safety
+- 465 Parameterized queries and SQL injection prevention
+- 466 Indexes, query plans and performance
+- 467 SQLite and PostgreSQL application differences
+- 468 CSV/JSON import with schema and quality checks
+- 469 Model findings, assets, events and evidence
+- 470 Project: incident evidence database and analyst queries
+
+### 471–480 — DevOps, APIs and infrastructure automation
+- 471 REST API design, authentication, authorization and rate limiting
+- 472 API schemas, OpenAPI, validation and error contracts
+- 473 GitHub Actions: lint, test, build and artifacts
+- 474 Dependency pinning, lockfiles and composition analysis
+- 475 SBOM concepts, CycloneDX/SPDX and provenance
+- 476 Docker images, non-root execution and minimal images
+- 477 Container scanning, secrets and image hygiene
+- 478 Infrastructure-as-code planning and review
+- 479 Kubernetes architecture and security baselines
+- 480 Project: CI pipeline with tests and security scans
+
+### 481–490 — Open-source learning and datasets
+- 481 Evaluate official documentation versus community tutorials
+- 482 Understand licences for code, documentation, media and datasets
+- 483 Review dataset terms, privacy and permitted use
+- 484 Network datasets: CIC-IDS2017, UNSW-NB15, CTU-13 and MAWI
+- 485 Forensic datasets: NIST CFReDS and public evidence samples
+- 486 Detection material: Sigma, ATT&CK, D3FEND and telemetry
+- 487 Open tools: Wireshark, Zeek, Suricata, Wazuh, Volatility, Autopsy and Ghidra
+- 488 Free learning: OverTheWire, picoCTF, pwn.college, PortSwigger, Root-Me and CryptoHack
+- 489 Resource freshness, version notes, links and attribution
+- 490 Project: resource manifest with URL, publisher, access and licence notes
+
+### 491–500 — Security automation capstone
+- 491 Define problem, stakeholder and authorised data boundary
+- 492 Design modular multi-language tool architecture
+- 493 Ingest synthetic JSON, CSV and text evidence
+- 494 Normalize timestamps, identities, hosts and event categories
+- 495 Add integrity hashes, provenance and reproducible transformations
+- 496 Add validation, tests, error handling and performance limits
+- 497 Generate prioritised findings with evidence and limitations
+- 498 Add CI, dependency review, SBOM and secure release docs
+- 499 Complete peer review, demonstration and technical handover
+- 500 Final capstone: defensive automation portfolio with code, tests, sample data, threat model, limitations and demo
+
+## Resource ecosystem
+
+The in-product Open Resource Library indexes original publishers for Python, Bash/Linux, PowerShell/Windows, JavaScript/TypeScript, C, SQL, Git/DevOps, web/API security, cryptography, networking, CTF practice, reverse engineering, DFIR, threat intelligence and public datasets. Representative primary sources include Python docs, Harvard CS50, GNU Bash, Microsoft Learn, MDN, TypeScript, OWASP, PortSwigger, OverTheWire, picoCTF, pwn.college, Wireshark, Zeek, Suricata, Git, Docker, Kubernetes, SQLite, PostgreSQL, MITRE ATT&CK, NIST CFReDS, CIC-IDS2017 and UNSW-NB15.
+
+## Quality and licensing gates
+
+- Every lesson needs objectives, explanation, worked example, glossary, knowledge check and source links.
+- Every project needs an input/output contract, tests, safe defaults and documentation.
+- Source links must resolve to original publishers/projects and display attribution.
+- Free access is not equivalent to an open-source licence or redistribution permission.
+- Dataset terms, privacy and sensitive-data handling must be reviewed per dataset/version.
+- Freemium services must be labelled honestly; no paid-tier availability is assumed.
+- Do not mirror proprietary lessons, gated rooms, flags, answers or walkthroughs.
+- Browser code execution must not be represented as unrestricted host execution.
+- Real system access belongs in separately isolated, disposable infrastructure with quotas and egress controls.
+- Offensive practice is restricted to owned or explicitly authorized environments.
+- Merge only after typecheck, tests, build and CI pass; a commit is not a deployment.
