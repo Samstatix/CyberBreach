@@ -1,0 +1,1 @@
+import{it,expect}from"vitest";import{hasPermission,auditReview}from"./rbacAudit";it("limits analyst privileges and counts audit gaps",()=>{expect(hasPermission("Analyst","manage_users")).toBe(false);expect(auditReview([{actor:"a",action:"export",approved:false}]).unapproved).toBe(1);});
