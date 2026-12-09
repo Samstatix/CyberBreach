@@ -1,0 +1,1 @@
+import{it,expect}from"vitest";import{capstoneGates,capstoneReadiness}from"./enterpriseCapstone";it("requires all eight release-readiness gates",()=>{expect(capstoneGates).toHaveLength(8);expect(capstoneReadiness([]).score).toBe(0);expect(capstoneReadiness(capstoneGates.map(x=>x.id)).ready).toBe(true);});
