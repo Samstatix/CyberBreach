@@ -509,3 +509,24 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Generate evidence-linked Markdown incident reports from submitted telemetry and training detections.
 - Include analyst summary, event references, rationale, recommendations and explicit limitations.
 - Do not claim automated containment, external enrichment, or forensic certainty.
+
+
+## Phases 251–300 — Open Ecosystem Expansion
+
+- Curate 25+ public tools and resources across detection, DFIR, network security, application security, cloud, identity and supply chain.
+- Record provider domain, access class, use case, attribution and licence caveats for each resource.
+- Add search, category filters and source-credit export.
+- Link to original providers; do not scrape gated content or mirror third-party resources.
+
+## Phases 301–350 — Real Dataset Challenge Forge
+
+- Create ten original challenges based on public dataset sources including CIC-IDS2017, UNSW-NB15, CTU-13, MAWI, Wireshark captures, NIST CFReDS, EVTX-ATTACK-SAMPLES, BOTS, CISA KEV and OSV.
+- Require source/version provenance, reproducible analysis, evidence references and limitations.
+- Add answer capture, evidence references, transparent rubric scoring and JSON submission export.
+- Dataset files and third-party challenge solutions are not copied into CyberBreach; learners retrieve data under provider terms.
+
+## Phases 351–400 — Specialist Competency Pathways
+
+- Add six learning tracks: SOC & Detection Engineering, DFIR, Network Security Analytics, Application/API Security, Cloud & Identity Defence, and Software Supply Chain Security.
+- Map each module to public tools, datasets, original tasks and evidence-led deliverables.
+- Add practice scoring and source citation export; do not present local scores as certifications or external platform completions.
