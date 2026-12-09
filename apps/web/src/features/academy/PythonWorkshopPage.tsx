@@ -53,12 +53,12 @@ print("Inside training network:", candidate in training_network)`,expected:"Insi
 ];
 const runnerDocument = `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data:; font-src data:; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><script>
 const send=(type,payload={})=>parent.postMessage({channel:"cyberbreach-python",type,...payload},"*");
-const workerSource = `
-importScripts("https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js");
-let runtime=null;
-(async()=>{try{runtime=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"});self.postMessage({type:"READY"});}catch(error){self.postMessage({type:"BOOT_ERROR",message:String(error)});}})();
-self.onmessage=async(event)=>{if(!runtime||event.data?.type!=="RUN")return;let output="",errors="";runtime.setStdout({batched:(line)=>{output+=line+"\\n";}});runtime.setStderr({batched:(line)=>{errors+=line+"\\n";}});try{const result=await runtime.runPythonAsync(event.data.code);if(result!==undefined&&String(result)!=="None")output+=String(result)+"\\n";self.postMessage({type:"RESULT",output:output.trimEnd(),errors:errors.trimEnd()});}catch(error){self.postMessage({type:"RESULT",output:output.trimEnd(),errors:(errors+"\\n"+String(error)).trim()});}};
-`;
+const workerSource = [
+"importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');",
+"let runtime=null;",
+"(async()=>{try{runtime=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});self.postMessage({type:'READY'});}catch(error){self.postMessage({type:'BOOT_ERROR',message:String(error)});}})();",
+"self.onmessage=async(event)=>{if(!runtime||event.data?.type!=='RUN')return;let output='',errors='';runtime.setStdout({batched:(line)=>{output+=line+'\\n';}});runtime.setStderr({batched:(line)=>{errors+=line+'\\n';}});try{const result=await runtime.runPythonAsync(event.data.code);if(result!==undefined&&String(result)!=='None')output+=String(result)+'\\n';self.postMessage({type:'RESULT',output:output.trimEnd(),errors:errors.trimEnd()});}catch(error){self.postMessage({type:'RESULT',output:output.trimEnd(),errors:(errors+'\\n'+String(error)).trim()});}};"
+].join('\\n');
 const workerUrl=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
 let worker=null, timeout=null, busy=false;
 function startWorker(){
