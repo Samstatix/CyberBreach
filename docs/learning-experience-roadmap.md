@@ -347,3 +347,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Select synthetic telemetry sources and map them into an illustrative six-stage SIEM pipeline.
 - Calculate simple source coverage and highlight onboarding gaps.
 - Keep the exercise conceptual; no vendor integrations, cost modelling or deployment.
+
+
+
+## Phase 157 — Advanced log correlation engine
+
+- Correlate synthetic identity, cloud change and data-export events by entity and time window.
+- Explain matched event types and contributing source records.
+- Keep rules deterministic and transparent; no live log ingestion or automated incident attribution.

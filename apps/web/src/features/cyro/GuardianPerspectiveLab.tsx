@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { useMemo, useState } from "react";
 import { Compass, Crosshair, ShieldCheck, Scale, Eye, CircleHelp } from "lucide-react";
 import EnterpriseSiemArchitectureSimulator from "./EnterpriseSiemArchitectureSimulator";
+import AdvancedLogCorrelationEngine from "./AdvancedLogCorrelationEngine";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
@@ -134,6 +135,7 @@ export default function GuardianPerspectiveLab() {
       <ScenarioDebriefExport scenario={scenario}/>
       <ScenarioBriefingComposer scenario={scenario}/>
       <EnterpriseSiemArchitectureSimulator/>
+      <AdvancedLogCorrelationEngine/>
     </section>
   );
 }
