@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Search } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const groups=[
