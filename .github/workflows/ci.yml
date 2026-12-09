@@ -66,6 +66,7 @@ on:
       - phase-170-enterprise-soc-capstone-release-readiness
       - phase-171-180-data-backed-advanced-lab-suite
       - phase-181-190-open-resource-integration
+      - phase-191-200-dataset-intelligence-open-range
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -248,6 +249,7 @@ on:
       - phase-170-enterprise-soc-capstone-release-readiness
       - phase-171-180-data-backed-advanced-lab-suite
       - phase-181-190-open-resource-integration
+      - phase-191-200-dataset-intelligence-open-range
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
