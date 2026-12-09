@@ -7,6 +7,7 @@ import UebaBehaviourAnalytics from "./UebaBehaviourAnalytics";
 import IncidentEscalationCrisisCoordination from "./IncidentEscalationCrisisCoordination";
 import SocPerformanceMaturityAssessment from "./SocPerformanceMaturityAssessment";
 import OpenDataChallengeForge from "./OpenDataChallengeForge";
+import SecurityDataLakeRetention from "./SecurityDataLakeRetention";
 import SoarApprovalWorkflow from "./SoarApprovalWorkflow";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
@@ -145,6 +146,7 @@ export default function GuardianPerspectiveLab() {
       <IncidentEscalationCrisisCoordination/>
       <SocPerformanceMaturityAssessment/>
       <OpenDataChallengeForge/>
+      <SecurityDataLakeRetention/>
       <SoarApprovalWorkflow/>
     </section>
   );

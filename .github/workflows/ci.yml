@@ -56,6 +56,7 @@ on:
       - phase-160-soc-performance-maturity-assessment
       - phase-161-open-data-advanced-challenge-forge
       - phase-162-soar-approval-workflow
+      - phase-163-security-data-lake-retention
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -228,6 +229,7 @@ on:
       - phase-160-soc-performance-maturity-assessment
       - phase-161-open-data-advanced-challenge-forge
       - phase-162-soar-approval-workflow
+      - phase-163-security-data-lake-retention
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
