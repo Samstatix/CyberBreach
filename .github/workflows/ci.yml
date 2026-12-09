@@ -51,6 +51,7 @@ on:
       - phase-155-advanced-soc-operations-simulation
       - phase-156-enterprise-siem-architecture-simulator
       - phase-157-advanced-log-correlation-engine
+      - phase-158-ueba-behaviour-analytics
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -218,6 +219,7 @@ on:
       - phase-155-advanced-soc-operations-simulation
       - phase-156-enterprise-siem-architecture-simulator
       - phase-157-advanced-log-correlation-engine
+      - phase-158-ueba-behaviour-analytics
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
