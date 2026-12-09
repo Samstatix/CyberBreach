@@ -11,7 +11,7 @@
 ## 301–350 — Real public dataset challenge forge
 - Add ten original investigation challenges linked to CIC-IDS2017, UNSW-NB15, CTU-13, MAWI, Wireshark Sample Captures, Malware-Traffic-Analysis.net, NIST CFReDS, EVTX-ATTACK-SAMPLES, Splunk BOTS and CISA KEV / OSV.
 - Tasks require source/version provenance, repeatable analysis, evidence references and explicit limitations.
-- Add learner answer fields, evidence reference collection, transparent rubric scoring and JSON submission export.
+- Add learner answer fields, evidence reference collection, explicit limitations-reflection criterion, transparent rubric scoring and JSON submission export.
 - Do not copy upstream challenge answers or bundle datasets; learners retrieve source files under provider terms.
 - Dataset labels are not absolute ground truth; benchmark results do not imply production detection performance.
 
