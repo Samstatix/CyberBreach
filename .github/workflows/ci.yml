@@ -61,6 +61,7 @@ on:
       - phase-165-vulnerability-risk-prioritisation
       - phase-166-detection-validation-lab
       - phase-167-multi-tenant-soc-workspaces
+      - phase-168-rbac-audit-governance
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -238,6 +239,7 @@ on:
       - phase-165-vulnerability-risk-prioritisation
       - phase-166-detection-validation-lab
       - phase-167-multi-tenant-soc-workspaces
+      - phase-168-rbac-audit-governance
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine

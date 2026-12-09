@@ -426,3 +426,9 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 
 - Provide three fictional customer workspaces with tenant-scoped case lists.
 - Demonstrate cross-tenant access denial and document backend enforcement requirements.
+
+
+## Phase 168 — RBAC & Audit Governance
+
+- Define least-privilege roles and permissions for core SOC operations.
+- Review audit gaps and reinforce backend-enforced authorisation.
