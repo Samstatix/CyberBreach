@@ -23,6 +23,7 @@ import DigitalForensicsWorkspace from "./DigitalForensicsWorkspace";
 import SocAnalystSkillsPortfolio from "./SocAnalystSkillsPortfolio";
 import IntegratedIncidentCapstone from "./IntegratedIncidentCapstone";
 import SiemInvestigationLab from "./SiemInvestigationLab";
+import DetectionEngineeringWorkbench from "./DetectionEngineeringWorkbench";
 import ScenarioBriefingComposer from "./ScenarioBriefingComposer";
 
 type LensSelection = "compare" | CyberBreachFactionId;
@@ -86,6 +87,7 @@ export default function GuardianPerspectiveLab() {
       <SocAnalystSkillsPortfolio/>
       <IntegratedIncidentCapstone scenario={scenario}/>
       <SiemInvestigationLab/>
+      <DetectionEngineeringWorkbench/>
 
       <div className="guardian-perspective-tabs" role="group" aria-label="Compare all Guardians or focus on one">
         <button type="button" aria-pressed={lensSelection === "compare"} className={lensSelection === "compare" ? "active" : ""} onClick={() => setLensSelection("compare")}>COMPARE ALL THREE</button>
