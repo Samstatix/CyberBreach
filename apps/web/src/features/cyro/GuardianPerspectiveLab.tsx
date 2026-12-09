@@ -4,6 +4,7 @@ import { Compass, Crosshair, ShieldCheck, Scale, Eye, CircleHelp } from "lucide-
 import EnterpriseSiemArchitectureSimulator from "./EnterpriseSiemArchitectureSimulator";
 import AdvancedLogCorrelationEngine from "./AdvancedLogCorrelationEngine";
 import UebaBehaviourAnalytics from "./UebaBehaviourAnalytics";
+import IncidentEscalationCrisisCoordination from "./IncidentEscalationCrisisCoordination";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
@@ -138,6 +139,7 @@ export default function GuardianPerspectiveLab() {
       <EnterpriseSiemArchitectureSimulator/>
       <AdvancedLogCorrelationEngine/>
       <UebaBehaviourAnalytics/>
+      <IncidentEscalationCrisisCoordination/>
     </section>
   );
 }
