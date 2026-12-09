@@ -11,6 +11,7 @@ import SecurityDataLakeRetention from "./SecurityDataLakeRetention";
 import ThreatIntelligenceEnrichment from "./ThreatIntelligenceEnrichment";
 import VulnerabilityRiskPrioritisation from "./VulnerabilityRiskPrioritisation";
 import DetectionValidationLab from "./DetectionValidationLab";
+import MultiTenantSocWorkspaces from "./MultiTenantSocWorkspaces";
 import SoarApprovalWorkflow from "./SoarApprovalWorkflow";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
@@ -153,6 +154,7 @@ export default function GuardianPerspectiveLab() {
       <ThreatIntelligenceEnrichment/>
       <VulnerabilityRiskPrioritisation/>
       <DetectionValidationLab/>
+      <MultiTenantSocWorkspaces/>
       <SoarApprovalWorkflow/>
     </section>
   );
