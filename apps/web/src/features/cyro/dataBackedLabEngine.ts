@@ -21,18 +21,18 @@ export const labChallenges = [
 {id:"CB-180",title:"Enterprise SOC Capstone: Multi-Source Incident",level:"Master",time:"2–3 hours",source:"CIC-IDS2017 + OTRF + authored synthetic identity events",objective:"Combine network, endpoint, identity and analyst evidence into a defensible enterprise incident assessment.",tasks:["Establish evidence provenance and integrity.","Reconstruct network and DNS timeline.","Correlate endpoint and identity records.","Assess impact, affected assets and confidence.","Propose proportionate containment and recovery.","Submit executive summary, technical appendix and unresolved questions."],deliverable:"Incident report with chronology, evidence citations, confidence, impact and lessons learned."}
 ] as const;
 export function parseCsv(input:string):EvidenceRecord[]{
- const lines=input.replace(/^\\uFEFF/,"").split(/\\r?\\n/).filter(Boolean);if(lines.length<2)return [];
+ const lines=input.replace(/^\uFEFF/,"").split(/\r?\n/).filter(Boolean);if(lines.length<2)return [];
  const row=(line:string)=>{const cells:string[]=[];let cell="",quoted=false;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'&&line[i+1]==='"'&&quoted){cell+='"';i++;}else if(ch==='"')quoted=!quoted;else if(ch===","&&!quoted){cells.push(cell);cell="";}else cell+=ch;}cells.push(cell);return cells;};
  const headers=row(lines[0]).map(x=>x.trim());return lines.slice(1).map(line=>{const values=row(line);return Object.fromEntries(headers.map((h,i)=>[h,values[i]??""]));});
 }
 export function parseWindowsEventXml(input:string):EvidenceRecord[]{
- return [...input.matchAll(/<Event\\b[\\s\\S]*?<\\/Event>/g)].map(match=>{const xml=match[0],get=(re:RegExp)=>xml.match(re)?.[1]??"";const record:EvidenceRecord={event_id:get(/<EventID[^>]*>(\\d+)<\\/EventID>/),provider:get(/<Provider[^>]*Name="([^"]+)"/),computer:get(/<Computer>([^<]+)<\\/Computer>/),time:get(/<TimeCreated[^>]*SystemTime="([^"]+)"/)};for(const m of xml.matchAll(/<Data[^>]*Name="([^"]+)"[^>]*>([^<]*)<\\/Data>/g))record[m[1]]=m[2];return record;});
+ return [...input.matchAll(/<Event\b[\s\S]*?<\/Event>/g)].map(match=>{const xml=match[0],get=(re:RegExp)=>xml.match(re)?.[1]??"";const record:EvidenceRecord={event_id:get(/<EventID[^>]*>(\d+)<\/EventID>/),provider:get(/<Provider[^>]*Name="([^"]+)"/),computer:get(/<Computer>([^<]+)<\/Computer>/),time:get(/<TimeCreated[^>]*SystemTime="([^"]+)"/)};for(const m of xml.matchAll(/<Data[^>]*Name="([^"]+)"[^>]*>([^<]*)<\/Data>/g))record[m[1]]=m[2];return record;});
 }
 export function parseLinuxAuth(input:string):EvidenceRecord[]{
- return input.split(/\\r?\\n/).filter(Boolean).map(line=>{const ssh=line.match(/(Failed|Accepted) (?:password|publickey) for (invalid user )?(\\S+) from ([\\d.:[a-fA-F]]+) port (\\d+)/);const sudo=line.match(/sudo:\\s+(\\S+)\\s+:.*COMMAND=(.*)$/);const ts=line.match(/^([A-Z][a-z]{2}\\s+\\d+\\s+\\d{2}:\\d{2}:\\d{2})\\s+(\\S+)/);return{timestamp:ts?.[1]??"",host:ts?.[2]??"",event:ssh?.[1]??(sudo?"sudo":"other"),account:ssh?.[3]??sudo?.[1]??"",source_ip:ssh?.[4]??"",source_port:ssh?.[5]??"",command:sudo?.[2]??"",raw:line};});
+ return input.split(/\r?\n/).filter(Boolean).map(line=>{const ssh=line.match(/(Failed|Accepted) (?:password|publickey) for (invalid user )?(\S+) from ([\d.:[a-fA-F]]+) port (\d+)/);const sudo=line.match(/sudo:\s+(\S+)\s+:.*COMMAND=(.*)$/);const ts=line.match(/^([A-Z][a-z]{2}\s+\d+\s+\d{2}:\d{2}:\d{2})\s+(\S+)/);return{timestamp:ts?.[1]??"",host:ts?.[2]??"",event:ssh?.[1]??(sudo?"sudo":"other"),account:ssh?.[3]??sudo?.[1]??"",source_ip:ssh?.[4]??"",source_port:ssh?.[5]??"",command:sudo?.[2]??"",raw:line};});
 }
 export function searchEvidence(records:EvidenceRecord[],query:string):EvidenceRecord[]{
- const q=query.trim();if(!q)return records;const terms=q.match(/(?:[^\\s"]+|"[^"]*")+/g)??[];
+ const q=query.trim();if(!q)return records;const terms=q.match(/(?:[^\s"]+|"[^"]*")+/g)??[];
  return records.filter(record=>terms.every(term=>{const colon=term.indexOf(":");if(colon>0){const field=term.slice(0,colon).toLowerCase(),value=term.slice(colon+1).replace(/^"|"$/g,"").toLowerCase();return Object.entries(record).some(([k,v])=>k.toLowerCase()===field&&v.toLowerCase().includes(value));}const value=term.replace(/^"|"$/g,"").toLowerCase();return Object.values(record).some(v=>v.toLowerCase().includes(value));}));
 }
 export function scoreEvidenceSubmission(expected:string,submitted:string,refs:string[]){
