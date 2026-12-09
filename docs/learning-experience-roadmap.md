@@ -444,3 +444,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 
 - Integrate evidence, detection, threat intelligence, vulnerability, response, tenant, audit and executive readiness gates.
 - Provide local completion status and outstanding items; not an independent audit or production release approval.
+
+
+## Phases 171–180 — Data-Backed Advanced Lab Suite
+
+- Add public dataset provenance, publisher attribution and per-source licence checks.
+- Build browser-local CSV, Windows Event XML and Linux auth-log intake with SHA-256 integrity metadata.
+- Add PCAP-export/flow investigation, field-scoped evidence search and ten exact investigation briefs.
+- Add authorised local OWASP Juice Shop exercises, a demo-only answer validator and an integrated SOC capstone.
+- Document raw PCAP/EVTX parser limitations, safe static-only malware analysis and server-side flag requirements.
