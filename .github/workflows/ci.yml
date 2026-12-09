@@ -54,6 +54,7 @@ on:
       - phase-158-ueba-behaviour-analytics
       - phase-159-incident-escalation-crisis-coordination
       - phase-160-soc-performance-maturity-assessment
+      - phase-161-open-data-advanced-challenge-forge
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -224,6 +225,7 @@ on:
       - phase-158-ueba-behaviour-analytics
       - phase-159-incident-escalation-crisis-coordination
       - phase-160-soc-performance-maturity-assessment
+      - phase-161-open-data-advanced-challenge-forge
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
