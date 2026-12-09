@@ -1,11 +1,10 @@
-import{useEffect,useState}from"react";
+import{useState}from"react";
 import{BriefcaseBusiness,GraduationCap}from"lucide-react";
 import{skillStageLabels,skillStages,socSkills,type SkillStage}from"./socSkillsPortfolio";
 export default function SocAnalystSkillsPortfolio(){
  const[stages,setStages]=useState<Record<string,SkillStage>>({});
  const[reflections,setReflections]=useState<Record<string,string>>({});
  const[open,setOpen]=useState("triage");
- useEffect(()=>{setStages({});setReflections({});setOpen("triage");},[]);
  const reviewed=socSkills.filter(s=>stages[s.id]).length;
  return <section className="soc-skills-portfolio" aria-labelledby="soc-skills-title">
  <div className="soc-skills-heading"><div><span className="eyebrow"><BriefcaseBusiness size={13}/> 23 / SOC ANALYST SKILLS PORTFOLIO</span><h3 id="soc-skills-title">Make your learning evidence visible.</h3></div><span className="adaptive-account-state">{reviewed}/{socSkills.length} REFLECTED</span></div>
