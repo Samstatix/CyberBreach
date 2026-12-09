@@ -17,6 +17,7 @@ import ExecutiveSecurityDashboard from "./ExecutiveSecurityDashboard";
 import EnterpriseSocCapstone from "./EnterpriseSocCapstone";
 import SoarApprovalWorkflow from "./SoarApprovalWorkflow";
 import DataBackedLabSuite from "./DataBackedLabSuite";
+import OpenResourceIntegrationHub from "./OpenResourceIntegrationHub";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
@@ -164,6 +165,7 @@ export default function GuardianPerspectiveLab() {
       <EnterpriseSocCapstone/>
       <SoarApprovalWorkflow/>
       <DataBackedLabSuite/>
+      <OpenResourceIntegrationHub/>
     </section>
   );
 }
