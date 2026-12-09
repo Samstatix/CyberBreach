@@ -303,3 +303,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Filter by severity, source and keyword; inspect event context and investigation guidance.
 - Reinforce alert triage and evidence corroboration without asserting compromise from an alert alone.
 - Keep all telemetry synthetic and static; no live SIEM or response integration.
+
+
+
+## Phase 152 — Detection engineering and rule tuning
+
+- Add synthetic threshold-based detection examples.
+- Explore precision, recall, false positives and missed signals.
+- Reinforce contextual tuning and the limitations of small labelled samples.
+- No live rule deployment or production performance claims.
