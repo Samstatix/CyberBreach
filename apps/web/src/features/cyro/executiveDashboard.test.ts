@@ -1,0 +1,1 @@
+import{it,expect}from"vitest";import{executiveMetrics,metricStatus}from"./executiveDashboard";it("compares each synthetic KPI with its target direction",()=>{expect(executiveMetrics).toHaveLength(4);expect(metricStatus(executiveMetrics[0])).toBe("Needs attention");});
