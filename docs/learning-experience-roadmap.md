@@ -408,3 +408,9 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 
 - Search local reserved synthetic indicators and show provenance/confidence.
 - Provide official abuse.ch reference links without connecting to indicators.
+
+
+## Phase 165 — Vulnerability Risk Prioritisation
+
+- Combine severity, exploit evidence, exposure, asset criticality and compensating controls.
+- Show a transparent rationale and clearly label the score as an instructional heuristic.
