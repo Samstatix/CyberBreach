@@ -12,6 +12,7 @@ const DashboardPage=lazy(()=>import("../features/dashboard/DashboardPage"));
 const CTFArenaPage=lazy(()=>import("../features/ctf/CTFArenaPage"));
 const AcademyPage=lazy(()=>import("../features/academy/AcademyPage"));
 const PythonWorkshopPage=lazy(()=>import("../features/academy/PythonWorkshopPage"));
+const OpenResourceLibraryPage=lazy(()=>import("../features/academy/OpenResourceLibraryPage"));
 const LearningPathFinderPage=lazy(()=>import("../features/academy/LearningPathFinderPage"));
 const CTFCategoryPage=lazy(()=>import("../features/ctf/CTFCategoryPage"));
 const ChallengePage=lazy(()=>import("../features/ctf/ChallengePage"));
@@ -122,6 +123,7 @@ export default function App(){
   <Route path="academy" element={<AcademyPage/>}/>
   <Route path="academy/starting-point" element={<LearningPathFinderPage/>}/>
   <Route path="academy/python-workshop" element={<PythonWorkshopPage/>}/>
+  <Route path="academy/open-resources" element={<OpenResourceLibraryPage/>}/>
   <Route path="academy/courses/:courseId" element={<AcademyCoursePage/>}/>
   <Route path="academy/lessons/:lessonId" element={<AcademyLessonPage/>}/>
   <Route path="academy/phishing-hunter" element={<PhishingHunterPage/>}/>
