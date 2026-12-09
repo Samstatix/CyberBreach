@@ -1447,3 +1447,15 @@
 .open-data-source-directory>div{display:grid;gap:3px;padding-top:5px;border-top:1px solid var(--border)}
 .open-data-source-directory small,.open-data-challenge-forge>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:620px){.open-data-challenge-forge{padding:10px}.open-data-forge-controls{grid-template-columns:1fr}}
+
+/* Phase 162 — SOAR Approval Workflow */
+.cyber-phase-tool{display:grid;gap:8px;margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.cyber-phase-tool h3{margin:0;color:var(--text-0);font-size:11px}
+.cyber-phase-tool p,.cyber-phase-tool small{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.cyber-phase-tool article{display:grid;gap:5px;padding:8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1)}
+.cyber-phase-tool label{display:flex;gap:7px;align-items:center;color:var(--text-1);font-size:8px}
+.cyber-phase-tool input[type=checkbox]{accent-color:var(--accent-bright)}
+.cyber-phase-tool input:not([type=checkbox]),.cyber-phase-tool select{min-width:0;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:8px var(--font-sans)}
+.cyber-phase-tool button{justify-self:start;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--accent-bright);font:7px var(--font-mono);cursor:pointer}
+.cyber-phase-tool strong,.cyber-phase-tool b{color:var(--text-0);font-size:8px}
+.cyber-phase-tool ul{margin:0;padding-left:18px;color:var(--text-1);font-size:8px}

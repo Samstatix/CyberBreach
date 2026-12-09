@@ -390,3 +390,8 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Provide exact objectives, hints, deliverables, difficulty, time estimates and a transparent scoring rubric.
 - Credit dataset authors and display source-specific licensing constraints.
 - Link to free TryHackMe, Hack The Box and PicoCTF entry points without copying their proprietary challenges.
+
+
+## Phase 162 — SOAR Approval Workflow
+
+- Adds a dry-run SOAR playbook designer with named owners, ordered steps, explicit approval gates and readiness checks. It never executes external actions.

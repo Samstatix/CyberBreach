@@ -1,0 +1,1 @@
+import{it,expect}from"vitest";import{assessPlaybook,playbookSteps}from"./soarPlaybook";it("requires every step and both approvals",()=>{expect(assessPlaybook([],[]).ready).toBe(false);const ids=playbookSteps.map(s=>s.id);expect(assessPlaybook(ids,playbookSteps.filter(s=>s.approval).map(s=>s.id)).ready).toBe(true);});
