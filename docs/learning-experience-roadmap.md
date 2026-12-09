@@ -355,3 +355,11 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Correlate synthetic identity, cloud change and data-export events by entity and time window.
 - Explain matched event types and contributing source records.
 - Keep rules deterministic and transparent; no live log ingestion or automated incident attribution.
+
+
+
+## Phase 158 — UEBA behaviour analytics
+
+- Compare fabricated workforce and service-account activity with illustrative baselines.
+- Tune deviation thresholds and inspect per-signal review indicators.
+- Reinforce contextual validation and avoid automated compromise conclusions.
