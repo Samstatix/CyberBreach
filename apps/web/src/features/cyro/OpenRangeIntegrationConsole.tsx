@@ -1,8 +1,10 @@
 import { useMemo,useState } from "react";
 import { datasetSources } from "./dataBackedLabEngine";
+import { openCyberResources } from "./OpenResourceIntegrationHub";
 import { createDatasetManifest,gradeLabEvidence,getLearningTrack,validateDatasetManifest,type LicenceDecision,type LearningTrack,type DatasetManifest } from "./openRangeIntegrationEngine";
 import "./openRangeIntegrationConsole.css";
 const sourceById=Object.fromEntries(datasetSources.map(x=>[x.id,x]));
+const resourceNameById=Object.fromEntries(openCyberResources.map(x=>[x.id,x.name]));
 const initial=datasetSources[0];
 export default function OpenRangeIntegrationConsole(){
  const [sourceId,setSourceId]=useState(initial.id),[version,setVersion]=useState(""),[retrievedAt,setRetrievedAt]=useState(new Date().toISOString().slice(0,10)),[hash,setHash]=useState(""),[termsUrl,setTermsUrl]=useState(initial.url),[licence,setLicence]=useState<LicenceDecision>("unknown"),[permission,setPermission]=useState(""),[notes,setNotes]=useState(""),[manifest,setManifest]=useState<DatasetManifest|null>(null),[track,setTrack]=useState<LearningTrack>("SOC & DFIR"),[rubric,setRubric]=useState({objectiveMet:false,methodExplained:false,outputsAttached:false,limitationsDiscussed:false,remediationProvided:false}),[refs,setRefs]=useState("");
@@ -33,7 +35,7 @@ export default function OpenRangeIntegrationConsole(){
  <div className="cb-openrange-score"><strong>{grade.score}/100</strong><span>{grade.passed?"Baseline passed":"Baseline not yet passed"}</span><small>{grade.feedback}</small>{grade.criteria.map(x=><div key={x.key}><span>{x.label}</span><b>{x.met?x.points:0}/{x.points}</b></div>)}</div>
  </article>
  </div>
- <article className="cb-openrange-panel"><h4>Build a practical learning path</h4><label>Choose a track<select value={track} onChange={e=>setTrack(e.target.value as LearningTrack)}>{["SOC & DFIR","Detection Engineering","Network Security","Web & API","CTF & Fundamentals"].map(x=><option key={x}>{x}</option>)}</select></label><p>{selectedTrack.description}</p><div className="cb-openrange-path">{selectedTrack.steps.map(step=><div key={step.phase+step.title}><span>PHASE {step.phase}</span><b>{step.title}</b><small>Resources: {step.resourceIds.map(id=>sourceById[id]?.name??id).join(" · ")}</small><small>Submission: {step.deliverable}</small></div>)}</div></article>
+ <article className="cb-openrange-panel"><h4>Build a practical learning path</h4><label>Choose a track<select value={track} onChange={e=>setTrack(e.target.value as LearningTrack)}>{["SOC & DFIR","Detection Engineering","Network Security","Web & API","CTF & Fundamentals"].map(x=><option key={x}>{x}</option>)}</select></label><p>{selectedTrack.description}</p><div className="cb-openrange-path">{selectedTrack.steps.map(step=><div key={step.phase+step.title}><span>PHASE {step.phase}</span><b>{step.title}</b><small>Resources: {step.resourceIds.map(id=>resourceNameById[id]??sourceById[id]?.name??id).join(" · ")}</small><small>Submission: {step.deliverable}</small></div>)}</div></article>
  <footer>Third-party resources remain owned and hosted by their original providers. A manifest is a record of analyst review, not proof that a licence is valid. Confirm terms, attribution, dataset integrity and authorisation before use.</footer>
  </section>;
 }
