@@ -11,6 +11,10 @@ CyberBreach is developed independently in this personal repository. It is design
 ## What learners can do
 
 - **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking.
+
+- **Programming & Automation Workshop** — browser-based Python practice with isolated WebAssembly execution, timed worker termination, guided exercises and standard-library reference material.
+- **Open Resource Library** — searchable, source-credited links to 64 public learning resources, official documentation, open-source tools, datasets and practice platforms. Access labels and licensing caveats are displayed separately.
+
 - **CTF Arena** — solve original challenges across Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and Network Forensics, and OSINT & Misc.
 - **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises, including web/API, infrastructure, identity, cloud, wireless, mobile and IoT security.
 - **Incident Response Operations** — investigate fictional security incidents, interpret evidence, and choose proportionate defensive actions.
