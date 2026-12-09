@@ -472,3 +472,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Add a transparent evidence rubric for objective, method, outputs, uncertainty and remediation.
 - Add guided SOC/DFIR, detection engineering, network security, web/API and CTF learning tracks mapped to the open-resource catalogue.
 - Keep external completion learner-submitted; do not assume provider APIs or sync accounts without authorisation.
+
+
+## Phases 201–210 — Lab-as-Code & Open Cyber Range Design
+
+- Add four reviewed blueprint templates: Mini SOC, Web/API, Enterprise Identity and Kubernetes Detection.
+- Add resource estimation, network segmentation declarations and structural preflight checks.
+- Require image version pinning review and flag resource-heavy profiles.
+- Export a CyberBreach JSON blueprint with explicit no-public-ingress, no-host-network, no-privileged-container, no-Docker-socket and no-auto-execution defaults.
+- Review open-source range projects for architecture inspiration and attribution; do not copy code or assume their licences permit reuse.
+- Defer actual provisioning until server-side isolation, quotas, leases, cleanup, audit and integration tests exist.
