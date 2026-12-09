@@ -24,7 +24,6 @@ export const labBlueprints:LabBlueprint[]=[
 {id:"siem",name:"Cloud detection console",role:"siem",segment:"monitoring",image:"ghcr.io/cyberbreach-labs/siem-practice:1.0",cpu:2,memoryGb:4,purpose:"Investigate synthetic cluster audit events."}],networks:["student","target","monitoring"],learningOutcomes:["Interpret Kubernetes audit events","Review RBAC and namespace boundaries","Build runtime detection hypotheses"]}
 ];
 export type BlueprintIssue={severity:"error"|"warning";code:string;message:string;nodeId?:string};
-const digest=/^[a-f0-9]{64}$/i;
 export function validateLabBlueprint(blueprint:LabBlueprint){
  const issues:BlueprintIssue[]=[];
  if(!blueprint.nodes.length)issues.push({severity:"error",code:"EMPTY_RANGE",message:"A range must contain at least one node."});
