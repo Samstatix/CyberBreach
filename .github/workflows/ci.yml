@@ -72,6 +72,9 @@ on:
       - phase-221-230-telemetry-detection-pipeline
       - phase-231-240-purple-team-exercises
       - phase-241-250-incident-intelligence-reporting
+      - phase-251-300-open-ecosystem-expansion
+      - phase-301-350-real-dataset-challenge-forge
+      - phase-351-400-specialist-competency-pathways
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
