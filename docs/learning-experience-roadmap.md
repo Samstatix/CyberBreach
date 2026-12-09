@@ -462,3 +462,13 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Create ten structured companion lab packs using KC7, Loghub, Sigma, YARA, MITRE ATT&CK, Atomic Red Team, Velociraptor, NIST CFReDS, Zeek, Suricata, Wazuh, Security Onion, PortSwigger, OWASP, picoCTF and OverTheWire.
 - Preserve source attribution and terms; do not mirror or redistribute third-party content without permission.
 - Restrict adversary emulation to authorised disposable labs, malware exercises to harmless fixtures, and network tests to offline/isolated captures.
+
+
+## Phases 191–200 — Automated Dataset Intelligence & Open Cyber Range
+
+- Add dataset provenance intake with publisher, release, retrieval date, original URL, terms URL, attribution, SHA-256 and analyst notes.
+- Require explicit evidence before a redistribution-permitted decision; preserve unknown, link-only and permission-required states.
+- Export a portable JSON provenance manifest without mirroring third-party datasets.
+- Add a transparent evidence rubric for objective, method, outputs, uncertainty and remediation.
+- Add guided SOC/DFIR, detection engineering, network security, web/API and CTF learning tracks mapped to the open-resource catalogue.
+- Keep external completion learner-submitted; do not assume provider APIs or sync accounts without authorisation.
