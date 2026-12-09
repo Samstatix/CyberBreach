@@ -1422,3 +1422,28 @@
 .soc-maturity-report pre{max-height:340px;overflow:auto;margin:0;padding:9px;border-top:1px solid var(--border);color:var(--text-1);font:7px/1.5 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .soc-maturity-assessment>small{color:var(--text-2);font-size:7px;line-height:1.5}
 @media(max-width:620px){.soc-maturity-assessment{padding:10px}.soc-maturity-domains article{grid-template-columns:1fr}.soc-maturity-score{grid-template-columns:1fr}}
+
+/* Phase 161 — open-data advanced challenge forge */
+.open-data-challenge-forge{display:grid;gap:10px;padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--surface-2)}
+.open-data-forge-heading{display:flex;justify-content:space-between;gap:10px}.open-data-forge-heading h3{margin:5px 0 0;color:var(--text-0);font-size:11px}
+.open-data-challenge-forge>p{margin:0;color:var(--text-2);font-size:8px;line-height:1.5}
+.open-data-forge-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.open-data-forge-controls label{display:grid;gap:4px;color:var(--accent-bright);font:7px var(--font-mono)}
+.open-data-forge-controls select{min-width:0;padding:7px;border:1px solid var(--border);border-radius:4px;background:var(--surface-1);color:var(--text-1);font:8px var(--font-sans)}
+.open-data-challenge-detail{display:grid;gap:9px;padding:10px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.open-data-challenge-title{display:grid;gap:4px}.open-data-challenge-title span,.open-data-challenge-title em{color:var(--accent-bright);font:7px var(--font-mono);font-style:normal}
+.open-data-challenge-title strong{color:var(--text-0);font-size:12px}
+.open-data-challenge-detail>p{margin:0;color:var(--text-1);font-size:8px;line-height:1.55}
+.open-data-challenge-source{display:flex;gap:8px;padding:8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--accent-bright)}
+.open-data-challenge-source>div{display:grid;gap:4px;min-width:0}.open-data-challenge-source b,.open-data-challenge-section>b,.open-data-source-directory>b{font:7px var(--font-mono);color:var(--accent-bright)}
+.open-data-challenge-source span,.open-data-challenge-source small{font-size:7px;line-height:1.4;color:var(--text-2)}
+.open-data-challenge-source a,.open-data-source-directory a{display:flex;align-items:center;gap:4px;color:var(--text-0);font-size:8px;text-decoration:underline}
+.open-data-challenge-section{display:grid;gap:5px}.open-data-challenge-section ol,.open-data-challenge-section ul{display:grid;gap:5px;margin:0;padding-left:18px}
+.open-data-challenge-section li{color:var(--text-1);font-size:8px;line-height:1.5}
+.open-data-challenge-hints{display:grid;gap:6px}.open-data-challenge-hints button{display:flex;align-items:center;gap:5px;justify-self:start;padding:6px 8px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--accent-bright);font:7px var(--font-mono);cursor:pointer}
+.open-data-challenge-hints button:disabled{opacity:.5;cursor:default}
+.open-data-challenge-hints p{margin:0;padding:7px;border-left:2px solid var(--accent-bright);color:var(--text-1);font-size:7px;line-height:1.5}
+.open-data-source-directory{display:grid;gap:7px;padding:9px;border:1px solid var(--border);border-radius:5px;background:var(--surface-1)}
+.open-data-source-directory>div{display:grid;gap:3px;padding-top:5px;border-top:1px solid var(--border)}
+.open-data-source-directory small,.open-data-challenge-forge>small{color:var(--text-2);font-size:7px;line-height:1.5}
+@media(max-width:620px){.open-data-challenge-forge{padding:10px}.open-data-forge-controls{grid-template-columns:1fr}}
