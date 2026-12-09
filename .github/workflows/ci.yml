@@ -44,6 +44,7 @@ on:
       - phase-148-digital-forensics-workspace
       - phase-149-soc-analyst-skills-portfolio
       - phase-150-integrated-cyber-incident-capstone
+      - phase-151-interactive-siem-investigation-lab
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -204,6 +205,7 @@ on:
       - phase-148-digital-forensics-workspace
       - phase-149-soc-analyst-skills-portfolio
       - phase-150-integrated-cyber-incident-capstone
+      - phase-151-interactive-siem-investigation-lab
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
