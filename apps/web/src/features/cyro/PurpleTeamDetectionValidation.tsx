@@ -5,7 +5,6 @@ import{evaluatePurpleTeamCase,purpleTeamCases,summarisePurpleTeamValidation}from
 export default function PurpleTeamDetectionValidation(){
  const[ruleId,setRuleId]=useState("all");
  const[reviewed,setReviewed]=useState<string[]>([]);
- const rules=useMemo(()=>ruleId==="all"?detectionRules:detectionRules.filter(r=>r.id===ruleId),[ruleId]);
  const cases=useMemo(()=>purpleTeamCases.filter(c=>ruleId==="all"||c.ruleId===ruleId),[ruleId]);
  const summary=summarisePurpleTeamValidation(cases);
  return <section className="purple-team-validation" aria-labelledby="purple-team-title">
