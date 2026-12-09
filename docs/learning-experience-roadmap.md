@@ -294,3 +294,12 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 - Generate a local Markdown checklist and reuse the technical investigation report.
 - Reset progress on scenario change and exclude learner notes from generated artifacts.
 - Do not claim certification, professional competency or real incident closure.
+
+
+
+## Phase 151 — Interactive SIEM investigation lab
+
+- Add a fictional multi-source security event stream.
+- Filter by severity, source and keyword; inspect event context and investigation guidance.
+- Reinforce alert triage and evidence corroboration without asserting compromise from an alert alone.
+- Keep all telemetry synthetic and static; no live SIEM or response integration.

@@ -1,0 +1,22 @@
+export type SiemSeverity="critical"|"high"|"medium"|"low";
+export type SiemEvent={id:string;time:string;source:string;severity:SiemSeverity;event:string;asset:string;summary:string;disposition:string;};
+export const siemEvents:SiemEvent[]=[
+{id:"EVT-4101",time:"09:02:14Z",source:"Identity Provider",severity:"high",event:"Repeated authentication failures",asset:"workforce-portal",summary:"A synthetic test account records repeated failures within a short window.",disposition:"Correlate with approved identity events; failure volume alone does not establish compromise."},
+{id:"EVT-4102",time:"09:03:08Z",source:"Identity Provider",severity:"medium",event:"Successful sign-in after failures",asset:"workforce-portal",summary:"A successful test-account sign-in follows the failure sequence.",disposition:"Check expected test activity and session context before escalating."},
+{id:"EVT-4103",time:"09:04:22Z",source:"Endpoint Telemetry",severity:"low",event:"Endpoint policy check-in",asset:"STAFF-LAPTOP-07",summary:"A managed endpoint reports its routine policy check-in.",disposition:"Expected baseline event; retain for timeline context."},
+{id:"EVT-4104",time:"09:06:51Z",source:"Cloud Audit",severity:"high",event:"Unusual role assignment recorded",asset:"staging-project",summary:"A role assignment differs from the synthetic change baseline.",disposition:"Validate change approval and actor context with the service owner."},
+{id:"EVT-4105",time:"09:07:10Z",source:"Cloud Audit",severity:"medium",event:"Approved deployment started",asset:"staging-project",summary:"A deployment record exists near the role assignment event.",disposition:"Compare the two records; temporal proximity is not proof of causation."},
+{id:"EVT-4106",time:"09:08:45Z",source:"Network Monitor",severity:"medium",event:"Outbound traffic volume increased",asset:"staging-gateway",summary:"Synthetic traffic volume exceeds its normal hourly band.",disposition:"Check service release notes, workload context and destination ownership."},
+{id:"EVT-4107",time:"09:09:12Z",source:"Data Platform",severity:"critical",event:"Export manifest scope mismatch",asset:"analytics-export-job",summary:"The recorded data categories differ from the approved synthetic job specification.",disposition:"Preserve manifest metadata and ask the data owner to validate the job purpose and scope."},
+{id:"EVT-4108",time:"09:10:33Z",source:"Data Platform",severity:"high",event:"Export destination access review pending",asset:"analytics-export-job",summary:"Destination ownership has not yet been confirmed in the scenario record.",disposition:"Keep the job in its approved restricted state pending owner review."},
+{id:"EVT-4109",time:"09:12:02Z",source:"Endpoint Telemetry",severity:"low",event:"Scheduled inventory scan completed",asset:"STAFF-LAPTOP-07",summary:"A routine inventory scan completed successfully.",disposition:"Expected baseline event; no escalation indicated by this record alone."},
+{id:"EVT-4110",time:"09:13:17Z",source:"Application Gateway",severity:"medium",event:"Staging response contract mismatch",asset:"public-test-route",summary:"A synthetic response fixture contains a field absent from the approved contract.",disposition:"Compare the controlled fixture with the versioned contract and release record."},
+{id:"EVT-4111",time:"09:15:44Z",source:"Security Monitoring",severity:"high",event:"Correlation rule generated alert",asset:"SOC-DETECTION-04",summary:"A rule matched multiple synthetic identity and cloud events.",disposition:"Review underlying source records and rule logic; an alert is a lead, not a verdict."},
+{id:"EVT-4112",time:"09:17:09Z",source:"Service Health",severity:"low",event:"Service health within baseline",asset:"staging-gateway",summary:"The staging gateway reports normal service health.",disposition:"Use as context; healthy service status does not resolve a data-scope concern."}
+];
+export const siemSeverities:("all"|SiemSeverity)[]=["all","critical","high","medium","low"];
+export function filterSiemEvents(events:SiemEvent[],severity:"all"|SiemSeverity,source:string,query:string){
+ const q=query.trim().toLowerCase();
+ return events.filter(e=>(severity==="all"||e.severity===severity)&&(source==="all"||e.source===source)&&(!q||[e.id,e.event,e.asset,e.summary,e.disposition].some(v=>v.toLowerCase().includes(q))));
+}
+export function getSiemSources(events:SiemEvent[]){return ["all",...new Set(events.map(e=>e.source))];}
