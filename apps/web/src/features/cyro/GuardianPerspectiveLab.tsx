@@ -21,6 +21,7 @@ import OpenResourceIntegrationHub from "./OpenResourceIntegrationHub";
 import OpenRangeIntegrationConsole from "./OpenRangeIntegrationConsole";
 import RangeBlueprintDesigner from "./RangeBlueprintDesigner";
 import RangeOperationsConsole from "./RangeOperationsConsole";
+import OpenResourceExpansion from "./OpenResourceExpansion";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
@@ -172,6 +173,7 @@ export default function GuardianPerspectiveLab() {
       <OpenRangeIntegrationConsole/>
       <RangeBlueprintDesigner/>
       <RangeOperationsConsole/>
+      <OpenResourceExpansion/>
     </section>
   );
 }
