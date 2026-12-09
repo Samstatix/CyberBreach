@@ -255,3 +255,26 @@ Tests validate every goal-to-room and goal-to-category mapping, local practice p
 7. Connect the tracks through capstones and role-based learning paths.
 
 The goal is not to promise that a person can "hack everything." The goal is to give learners a rigorous foundation, safe practical experience, the ability to assess systems with permission, and the judgment to protect and improve them.
+
+
+## Programming and security automation expansion
+
+Teach the distinction between Python built-in functions/types (such as `len`, `enumerate`, `sum`, `str`, `dict`) and the Python Standard Library (modules shipped with Python). Learners should understand each tool's purpose, appropriate use, limitations and a practical artifact they can build.
+
+| Module | What it does | Practice artifact |
+|---|---|---|
+| `pathlib`, `os`, `shutil` | Paths, environment and file operations | Evidence folder organiser |
+| `argparse`, `sys`, `logging` | CLI options, process streams and logs | Command-line triage utility |
+| `json`, `csv` | Structured data input/output | Event normaliser and report exporter |
+| `re`, `collections`, `datetime` | Text patterns, aggregation and time handling | Log parser and incident timeline |
+| `hashlib`, `hmac`, `secrets` | Hashes, message authentication and secure tokens | Evidence integrity manifest |
+| `ipaddress`, `socket`, `ssl`, `urllib` | IP validation and network/TLS interfaces | Subnet validator and localhost diagnostics |
+| `subprocess` | Launch local processes | Approved tool runner with timeouts |
+| `sqlite3`, `zipfile`, `tempfile` | Databases, archives and temporary workspaces | Offline case evidence index |
+| `unittest`, `time`, `concurrent.futures` | Tests, timing and bounded concurrency | Tested batch processor |
+
+Projects: a file inventory and SHA-256 manifest; CSV/JSON log parser; failed-login summary; timestamp-aware incident timeline; subnet validator; localhost-only TLS inspector; SQLite evidence notebook; safe command-line wrapper; report generator; and unit-tested dataset quality checker.
+
+After Python, introduce Bash and PowerShell for operating-system automation, JavaScript/TypeScript for browser and web security tooling, SQL for investigation data, and C fundamentals for memory and binary concepts. Teach third-party packages separately from the standard library, with version pinning and dependency provenance.
+
+All automation labs default to synthetic or learner-provided local data, explicit network allowlists, non-destructive operations, protected credentials, timeouts, audit logs and a reset path.
