@@ -1,0 +1,1 @@
+import{it,expect}from"vitest";import{validationCases,validationCoverage}from"./detectionValidationLab";it("tracks mapped validation coverage",()=>{expect(validationCases).toHaveLength(3);expect(validationCoverage(["DET-01"]).percent).toBe(33);});

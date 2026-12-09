@@ -414,3 +414,9 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 
 - Combine severity, exploit evidence, exposure, asset criticality and compensating controls.
 - Show a transparent rationale and clearly label the score as an instructional heuristic.
+
+
+## Phase 166 — Detection Validation Lab
+
+- Map evidence review cases to ATT&CK techniques T1059, T1547 and T1078.
+- Define expected telemetry and validation outcomes using synthetic evidence.
