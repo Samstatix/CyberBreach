@@ -1,0 +1,5 @@
+cve_id,cvss,epss,kev,asset_criticality,internet_exposed,asset_name,source_note
+SYNTH-CVE-001,9.8,0.91,true,5,true,public-demo-api,Synthetic example only
+SYNTH-CVE-002,7.5,0.12,false,4,true,edge-proxy,Synthetic example only
+SYNTH-CVE-003,8.1,0.04,false,2,false,internal-reporting,Synthetic example only
+SYNTH-CVE-004,5.3,0.02,false,1,false,training-workstation,Synthetic example only
