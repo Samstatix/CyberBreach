@@ -13,6 +13,7 @@ const CTFArenaPage=lazy(()=>import("../features/ctf/CTFArenaPage"));
 const AcademyPage=lazy(()=>import("../features/academy/AcademyPage"));
 const PythonWorkshopPage=lazy(()=>import("../features/academy/PythonWorkshopPage"));
 const OpenResourceLibraryPage=lazy(()=>import("../features/academy/OpenResourceLibraryPage"));
+const OpenLabPlaybooksPage=lazy(()=>import("../features/academy/OpenLabPlaybooksPage"));
 const ProgrammingPathwaysPage=lazy(()=>import("../features/academy/ProgrammingPathwaysPage"));
 const PhaseRoadmapPage=lazy(()=>import("../features/academy/PhaseRoadmapPage"));
 const SqlWorkshopPage=lazy(()=>import("../features/academy/SqlWorkshopPage"));
@@ -130,6 +131,7 @@ export default function App(){
   <Route path="academy/starting-point" element={<LearningPathFinderPage/>}/>
   <Route path="academy/python-workshop" element={<PythonWorkshopPage/>}/>
   <Route path="academy/open-resources" element={<OpenResourceLibraryPage/>}/>
+  <Route path="academy/open-lab-playbooks" element={<OpenLabPlaybooksPage/>}/>
   <Route path="academy/programming" element={<ProgrammingPathwaysPage/>}/>
   <Route path="academy/roadmap-401-500" element={<PhaseRoadmapPage/>}/>
   <Route path="academy/sql-workshop" element={<SqlWorkshopPage/>}/>
