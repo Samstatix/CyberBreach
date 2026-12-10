@@ -78,6 +78,16 @@ class LabKitTests(unittest.TestCase):
         self.assertIn("CYBERBREACH_TRAINING_MARKER_V1",(ROOT.parent / "detection-rules" / "fixtures" / "training_marker.txt").read_text())
         self.assertIn("SYNTHETIC_ONLY_NOT_MALWARE",(ROOT.parent / "detection-rules" / "fixtures" / "training_archive.txt").read_text())
 
+    def test_vulnerability_triage_prioritises_synthetic_findings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=pathlib.Path(tmp)/"ranked.csv"
+            result=self.run_tool("vuln_triage.py","sample_vuln_findings.csv","-o",out)
+            self.assertEqual(result.returncode,0,result.stderr)
+            rows=list(__import__("csv").DictReader(out.open(encoding="utf-8")))
+            self.assertEqual(len(rows),4)
+            self.assertEqual(rows[0]["cve_id"],"SYNTH-CVE-001")
+            self.assertIn("Heuristic only",result.stdout)
+
     def test_pcapng_is_rejected_with_clear_message(self):
         with tempfile.TemporaryDirectory() as tmp:
             pcapng=pathlib.Path(tmp)/"sample.pcapng"
