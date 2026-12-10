@@ -650,3 +650,9 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 ### Expanded Open-Source Lab Playbooks
 - Expanded detailed deployment and investigation guides to 20 projects, adding Wazuh, MISP, Velociraptor, OWASP ZAP, Semgrep/Gitleaks/Trivy, Prowler, CTFd and Falco/Kyverno.
 - Every guide contains setup, original missions, evidence deliverables, expert extensions, source/licence notes and safety boundaries.
+
+
+
+### Beginner Foundations Arcade
+- Added twelve no-account interactive beginner missions across Linux, networking, web security, SOC/forensics and Python.
+- Hints, immediate explanations, retry and expert extensions create a bridge from first principles to advanced reasoning.
