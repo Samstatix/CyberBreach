@@ -637,3 +637,10 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - Added offline STIX 2.1 bundle inventory and relationship review as the sixth Python automation utility.
 - Added a synthetic STIX bundle and a seventh Evidence Pack Vault investigation.
 - The inspector does not download feeds or enrich indicators over the network; it inventories local bundle content only.
+
+
+
+### Adaptive Open-Source Toolchain Forge
+- Added nine discipline-specific toolchains with 50 official open-source references, three skill levels, hardware-aware recommendations, progressive missions and portfolio capstones.
+- Covers SOC, network detection, application security, DFIR, CTI/OSINT, cloud/Kubernetes, malware analysis, DevSecOps and CTF engineering.
+- This is a planning and learning workflow, not an automated installer; upstream licences, requirements and safe lab boundaries remain explicit.
