@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ExternalLink, FlaskConical, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Boxes, CheckCircle2, ExternalLink, FlaskConical, ShieldCheck, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 type Lab={id:string;name:string;domain:string;difficulty:string;source:string;url:string;licence:string;cost:string;requirements:string;setup:string[];missions:string[];evidence:string[];extensions:string[];safety:string;};
 const labs:Lab[]=[
@@ -33,6 +33,7 @@ export default function OpenLabPlaybooksPage(){
   <div className="eyebrow">CYBER ACADEMY / EXTERNAL LAB INTEGRATION</div>
   <div className="python-workshop-hero"><div><span className="course-level">UPSTREAM PROJECTS · REAL LABS · ORIGINAL CHALLENGES</span><h1>Open-Source Lab Integration Playbooks</h1><p className="section-description">Twenty practical deployment and investigation playbooks built around real public projects. CyberBreach links to upstream software, provides original workflows and adds its own challenge requirements without copying third-party flags or walkthroughs.</p></div><div className="python-hero-icon"><FlaskConical size={34}/></div></div>
   <div className="python-safety-note"><ShieldCheck size={18}/><div><strong>Read the upstream licence and isolate intentionally vulnerable systems</strong><p>CyberBreach does not mirror third-party source code, challenge answers or proprietary material. Some cloud, Windows, hardware and model setups can incur costs. Verify licences, versions and terms at the original project before use.</p></div></div>
+  <Link className="learning-path-finder-promo" to="/academy/toolchain-forge"><span><Boxes size={21}/></span><div><small>BUILD A COMPLETE TOOLCHAIN</small><strong>Choose your discipline and experience level</strong><p>Combine open-source tools into a beginner, practitioner or expert learning environment.</p></div><ArrowRight size={19}/></Link>
   <div className="open-lab-layout"><aside className="open-lab-nav">{labs.map(x=><button key={x.id} className={active===x.id?"active":""} onClick={()=>setActive(x.id)}><small>{x.domain}</small><strong>{x.name}</strong><span>{x.difficulty}</span></button>)}</aside>
    <article className="open-lab-detail"><div className="open-lab-meta"><span>{lab.domain}</span><span>{lab.difficulty}</span><span>{lab.cost}</span></div><h2>{lab.name}</h2><p className="open-lab-source">Maintained by {lab.source} · {lab.licence}</p><p>{lab.requirements}</p><a className="open-lab-upstream" href={lab.url} target="_blank" rel="noreferrer">OPEN UPSTREAM PROJECT <ExternalLink size={14}/></a>
     <section><h3><Terminal size={15}/> DEPLOYMENT &amp; PREPARATION</h3><ol>{lab.setup.map((x,i)=><li key={i}><span>STEP {i+1}</span><p>{x}</p></li>)}</ol></section>
