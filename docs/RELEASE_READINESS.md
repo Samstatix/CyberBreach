@@ -90,3 +90,20 @@ This evidence covers repository checks only. It does not certify the deployed Su
 - [ ] Run an independent authorised web application security assessment against staging and fix all high/critical findings before production release.
 
 **Important:** adding response headers is a baseline improvement, not a penetration test and not a claim that the application is secure. Production remains NOT YET CERTIFIED until the unchecked external checks are evidenced.
+
+## Phase 702 — public data, metadata and error resilience
+
+- [x] Add a curated public cybersecurity data source catalogue with publisher, use cases, access method and safe-handling guidance.
+- [x] Add a public-data library route and landing-page navigation entry.
+- [x] Add custom 404 experience instead of silently redirecting unknown routes to the home page.
+- [x] Add a React error boundary that avoids exposing stack traces, request headers, database errors or user data to visitors.
+- [x] Improve public HTML metadata and social preview tags without publishing internal infrastructure configuration.
+- [x] Add crawler guidance for non-public application routes, with explicit documentation that robots.txt is not access control.
+- [x] Add CI validation for dataset source IDs, HTTPS URLs, attribution/handling notes and metadata hygiene.
+- [ ] Verify the public route and metadata against the deployed production domain.
+- [ ] Run a full browser-visible metadata review, including response headers, source maps, JS/CSS bundles, manifests, error responses and network requests.
+- [ ] Confirm no private IPs, internal hostnames, deployment secrets, service-role keys, model credentials or user records appear in emitted production assets.
+- [ ] Confirm public-data licensing and terms before any source is mirrored, cached or redistributed.
+- [ ] Add a canonical URL and XML sitemap only after the production domain is confirmed.
+
+**Release status remains NOT YET CERTIFIED.** Public routes, metadata and robots directives do not provide access control; server-side RLS and authorisation remain mandatory.
