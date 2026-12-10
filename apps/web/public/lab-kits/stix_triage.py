@@ -56,7 +56,7 @@ def main():
                 "related_objects":related_names
             })
         fields=["indicator_id","name","pattern_type","pattern","valid_from","valid_until","expired_as_of","confidence","labels","created_by","related_objects"]
-        rows.sort(key=lambda x:(x["expired_as_of"],x["pattern_type"],x["indicator_id"]))
+        rows.sort(key=lambda x:(not x["expired_as_of"],x["pattern_type"],x["indicator_id"]))
         with open(args.output,"w",newline="",encoding="utf-8") as fh:
             writer=csv.DictWriter(fh,fieldnames=fields)
             writer.writeheader()
