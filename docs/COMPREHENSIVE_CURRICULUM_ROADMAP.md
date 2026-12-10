@@ -722,7 +722,7 @@ The Academy includes an interactive local-only mission set for all 50 phases. Ea
 # Open public resource expansion and lab integration
 
 ## Curated public resource library
-- Expanded the existing resource directory from 64 to 161 entries.
+- Expanded the existing resource directory from 64 to 175 entries.
 - Categories include web/API, mobile, identity/AD, DFIR, datasets, threat intelligence, cloud/Kubernetes, DevSecOps, fuzzing/reversing, cryptography, blockchain, IoT/OT, AI/LLM security, CTF, OSINT and programming.
 - Each entry links to its original publisher or upstream project and identifies the source/maintainer and access model.
 - Public access, open-source licensing and permission to redistribute are distinct. Users must verify the current licence, terms, dataset conditions, model terms and cloud costs upstream.
@@ -755,10 +755,10 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 
 ## Integrated Open Cybersecurity Ecosystem
 - Surfaced the existing Open Resource Integration Hub and Open Resource & Challenge Forge as a single Academy destination at /academy/open-ecosystem.
-- Integrates 25 source-attributed resource entries in the integration hub plus 41 typed resources in the challenge engine, 21 evidence-led dataset case definitions and 11 specialist learning tracks. The separate library contains 161 curated entries; entries may overlap, so these are catalogue counts, not unique-resource totals.
+- Integrates 25 source-attributed resource entries in the integration hub plus 41 typed resources in the challenge engine, 21 evidence-led dataset case definitions and 11 specialist learning tracks. The separate library contains 175 curated entries; entries may overlap, so these are catalogue counts, not unique-resource totals.
 - Resource entries include access class, source URL, attribution, licence/terms note and intended CyberBreach use. Dataset cases include investigation tasks, deliverables and scored submissions.
 - Adds original companion tasks over public-source datasets; no upstream dataset or proprietary challenge solution is mirrored.
-- Existing separate resource directory now contains 161 curated entries, and 12 upstream lab deployment playbooks are available under /academy/open-lab-playbooks.
+- Existing separate resource directory now contains 175 curated entries, and 12 upstream lab deployment playbooks are available under /academy/open-lab-playbooks.
 
 
 
