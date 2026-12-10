@@ -8,6 +8,10 @@ This is a delivery programme, not a claim that 299 phases have already been impl
 - Every security-sensitive feature must pass its threat model, authorisation tests, abuse limits, observability review and rollback plan before release.
 - Never deploy hosted offensive labs or real malware samples without disposable isolation and egress controls.
 
+## Phase 702–703 completed implementation slices
+- Phase 702: public data library, live CISA KEV explorer, custom 404/error boundary, metadata hygiene, crawler guidance and emitted-build secret scanning.
+- Phase 703: read-only Supabase database exposure inventory covering RLS, grants, column privileges, SECURITY DEFINER functions, search_path, views and sequences. Database results still require staging execution and manual review.
+
 ## Phase groups
 
 | Phases | Programme | Required outcomes |
