@@ -434,3 +434,140 @@ The in-product Open Resource Library indexes original publishers for Python, Bas
 - Added eight progressive missions covering SELECT, WHERE, ORDER BY/LIMIT, GROUP BY/COUNT, JOIN, HAVING, CASE and evidence-integrity review.
 - Added an editable query surface, live tabular results, hints, resettable database, sandboxed iframe, restrictive content policy and execution timeout.
 - Connected the SQL pathway and Academy navigation to the hands-on lab. The environment does not connect to production databases or expose user accounts.
+
+
+---
+
+# CyberBreach Phases 501–600 — Expert Research & Hardcore Cyber Range
+
+## Purpose
+Move beyond tool familiarity into independent technical investigation. Expert learners must reason across multiple artifacts, understand underlying system behaviour, distinguish evidence from assumptions, validate findings safely and produce reproducible technical reports.
+
+## 501–510 — Advanced web and API security
+- 501 Multi-tenant authorization invariants and object graphs
+- 502 URL, HTTP and content-parser differential analysis
+- 503 OAuth 2.0 / OIDC trust boundaries and token validation
+- 504 GraphQL schema, resolver authorization and data exposure review
+- 505 Race-condition and transaction-ordering simulations
+- 506 Request desynchronization concepts using offline protocol traces
+- 507 Deserialization risk analysis with inert toy formats
+- 508 Browser isolation, origin policy and cross-context trust
+- 509 API fuzzing methodology against local toy parsers
+- 510 Project: evidence-led application security assessment
+
+## 511–520 — Reverse engineering and program analysis
+- 511 ELF and PE structures, sections, imports and symbols
+- 512 Assembly, calling conventions and stack frames
+- 513 Static control-flow and data-flow reconstruction
+- 514 Ghidra project setup, symbol labelling and annotations
+- 515 Debugger fundamentals with intentionally benign toy programs
+- 516 Compiler output, optimization and source-to-binary comparison
+- 517 Patch-diff analysis and root-cause reconstruction
+- 518 Safe dynamic analysis in disposable offline virtual machines
+- 519 Introductory symbolic execution and constraint reasoning
+- 520 Project: reverse-engineer a purpose-built educational binary
+
+## 521–530 — Memory safety and binary hardening
+- 521 Stack and heap layout models
+- 522 Integer overflow, truncation and boundary validation
+- 523 Buffer lifetime, ownership and use-after-free concepts
+- 524 Format-string risk and safe formatting
+- 525 ASLR, PIE, NX, stack canaries and RELRO
+- 526 Sanitizers, compiler diagnostics and static analysis
+- 527 Fuzzing a local toy parser with strict resource limits
+- 528 Crash classification and reproducibility
+- 529 Patch a deliberately vulnerable teaching program
+- 530 Project: secure binary parser with regression tests
+
+## 531–540 — Cryptographic protocol research
+- 531 Randomness, entropy and secure nonce generation
+- 532 Authenticated encryption and nonce uniqueness
+- 533 Key lifecycle, rotation and revocation
+- 534 Signature verification and trust-chain validation
+- 535 TLS handshake and certificate validation
+- 536 Protocol state-machine analysis
+- 537 Padding-oracle concepts through offline mathematical examples
+- 538 Hash properties, collision limits and password storage
+- 539 Post-quantum cryptography foundations
+- 540 Project: cryptographic protocol review and remediation brief
+
+## 541–550 — Enterprise identity and directory security
+- 541 Active Directory architecture and trust relationships
+- 542 Kerberos tickets and authentication flow analysis
+- 543 Directory ACLs and delegated permissions
+- 544 Group Policy security and configuration drift
+- 545 Certificate services and template-risk review
+- 546 Privileged identity and service-account governance
+- 547 Identity attack-path graph analysis in a toy directory
+- 548 Tiered administration and lateral-movement prevention
+- 549 Detection and audit coverage for identity abuse simulations
+- 550 Project: isolated enterprise identity assessment
+
+## 551–560 — Cloud-native and Kubernetes security
+- 551 Cloud IAM trust and permission boundaries
+- 552 Workload identity and short-lived credentials
+- 553 Object storage policy and public exposure review
+- 554 Kubernetes RBAC and service-account scope
+- 555 Pod security, namespaces and network policy
+- 556 Container image provenance and minimal runtime design
+- 557 Secrets management and rotation
+- 558 Admission controls and deployment policy
+- 559 Cloud audit correlation and incident reconstruction
+- 560 Project: isolated cloud-native attack-path review
+
+## 561–570 — Advanced DFIR and malware research
+- 561 Memory acquisition concepts and evidence integrity
+- 562 Process trees, handles, modules and volatile artifacts
+- 563 Windows event correlation and endpoint timelines
+- 564 Linux audit, journal and persistence-artifact review
+- 565 File-format and metadata triage
+- 566 Static malware analysis using inert samples and reports
+- 567 YARA rule design and false-positive evaluation
+- 568 Sandbox report interpretation and behavioural clustering
+- 569 Evidence provenance, uncertainty and forensic reporting
+- 570 Project: multi-source incident reconstruction
+
+## 571–580 — Vulnerability research and exploitability assessment
+- 571 Read source code to identify trust and memory boundaries
+- 572 Compare vulnerable and patched code
+- 573 Design bounded fuzzing harnesses for toy inputs
+- 574 Minimize and reproduce crashes
+- 575 Identify root cause and affected components
+- 576 Evaluate mitigations and realistic impact
+- 577 Build regression tests and verify fixes
+- 578 Map findings to CWE and CVE conventions
+- 579 Prepare responsible disclosure and coordinated remediation
+- 580 Project: reproducible vulnerability research report
+
+## 581–590 — Advanced detection and purple-team engineering
+- 581 Translate behaviour hypotheses into telemetry requirements
+- 582 Build high-fidelity Sigma detections
+- 583 Correlate endpoint, identity, network and cloud events
+- 584 Evaluate detection coverage and blind spots
+- 585 Measure false positives and detection latency
+- 586 Design safe adversary-emulation test cases
+- 587 Validate controls and response playbooks
+- 588 Threat-informed defensive engineering with ATT&CK and D3FEND
+- 589 Run a purple-team evidence review
+- 590 Project: measurable detection engineering programme
+
+## 591–600 — Expert multi-domain capstone
+- 591 Scope an isolated multi-system cyber range and define rules of engagement
+- 592 Map assets, identities, trust relationships and attack surfaces
+- 593 Investigate a multi-stage synthetic incident
+- 594 Correlate web, identity, endpoint, network and cloud evidence
+- 595 Reconstruct the technical root cause and alternative hypotheses
+- 596 Validate vulnerabilities only in the supplied disposable targets
+- 597 Develop detection, containment and recovery improvements
+- 598 Produce reproducible evidence, scripts, tests and technical report
+- 599 Complete peer review, limitations review and defensive handover
+- 600 Final expert assessment: solve, explain, reproduce, remediate and defend
+
+## Expert-range quality gates
+- Advanced CTF answers and walkthroughs stay server-side; public challenge prompts never contain flags or solution material.
+- Every exploit-development concept uses purpose-built toy programs or explicitly isolated disposable targets.
+- No live third-party scanning, credential theft, persistence, destructive payloads or malware deployment.
+- Binary and malware research uses inert educational artifacts, static evidence or isolated offline virtual machines.
+- Every advanced finding requires evidence, reproducibility, impact reasoning, limitations and remediation.
+- Draft challenges remain unpublished until independent review, private answer provisioning and scoring tests pass.
+- The roadmap describes planned work; it does not imply that all 100 milestones are implemented.
