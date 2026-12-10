@@ -68,20 +68,19 @@ export default function PublicDataFeed() {
     try {
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), 12000);
-      let response: Response;
       try {
-        response = await fetch(FEED_URL, { method: "GET", mode: "cors", credentials: "omit", cache: "no-cache", signal: controller.signal, headers: { Accept: "application/json" } });
+        const response = await fetch(FEED_URL, { method: "GET", mode: "cors", credentials: "omit", cache: "no-cache", signal: controller.signal, headers: { Accept: "application/json" } });
+        if (!response.ok) throw new Error("The upstream source returned HTTP " + response.status + ".");
+        const length = Number(response.headers.get("content-length") ?? 0);
+        if (length > MAX_FEED_BYTES) throw new Error("The upstream feed exceeded the 12 MB safety limit.");
+        const body = await response.text();
+        if (body.length > MAX_FEED_BYTES) throw new Error("The upstream feed exceeded the 12 MB safety limit.");
+        const parsed = parseKevFeed(JSON.parse(body) as unknown);
+        setFeed(parsed);
+        setLoadedAt(new Date().toISOString());
       } finally {
         window.clearTimeout(timeout);
       }
-      if (!response.ok) throw new Error("The upstream source returned HTTP " + response.status + ".");
-      const length = Number(response.headers.get("content-length") ?? 0);
-      if (length > MAX_FEED_BYTES) throw new Error("The upstream feed exceeded the 12 MB safety limit.");
-      const body = await response.text();
-      if (body.length > MAX_FEED_BYTES) throw new Error("The upstream feed exceeded the 12 MB safety limit.");
-      const parsed = parseKevFeed(JSON.parse(body) as unknown);
-      setFeed(parsed);
-      setLoadedAt(new Date().toISOString());
     } catch (cause) {
       setError(cause instanceof Error ? cause.name === "AbortError" ? "The public source timed out. Try again later." : cause.message : "The public source could not be loaded.");
     } finally {
