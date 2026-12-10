@@ -23,7 +23,13 @@ def main():
     try:
         with open(args.log, encoding="utf-8", errors="replace") as fh:
             for line_no, line in enumerate(fh, 1):
-                candidates = set(IP.findall(line)) | set(DOMAIN.findall(line)) | set(HASH.findall(line))
+                ip_candidates = set()
+                for candidate in set(IP.findall(line)) | set(IPV6.findall(line)):
+                    try:
+                        ip_candidates.add(str(ipaddress.ip_address(candidate)))
+                    except ValueError:
+                        pass
+                candidates = ip_candidates | set(DOMAIN.findall(line)) | set(HASH.findall(line))
                 for item in candidates:
                     item = normalise(item)
                     if item in indicators:
