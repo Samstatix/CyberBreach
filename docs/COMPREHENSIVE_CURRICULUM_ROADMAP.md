@@ -427,3 +427,10 @@ The in-product Open Resource Library indexes original publishers for Python, Bas
 - Real system access belongs in separately isolated, disposable infrastructure with quotas and egress controls.
 - Offensive practice is restricted to owned or explicitly authorized environments.
 - Merge only after typecheck, tests, build and CI pass; a commit is not a deployment.
+
+
+### SQL Programming & Investigation Lab
+- Added an isolated SQL.js browser workshop with a temporary in-memory SQLite-compatible database and five seeded fictional tables.
+- Added eight progressive missions covering SELECT, WHERE, ORDER BY/LIMIT, GROUP BY/COUNT, JOIN, HAVING, CASE and evidence-integrity review.
+- Added an editable query surface, live tabular results, hints, resettable database, sandboxed iframe, restrictive content policy and execution timeout.
+- Connected the SQL pathway and Academy navigation to the hands-on lab. The environment does not connect to production databases or expose user accounts.
