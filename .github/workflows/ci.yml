@@ -155,6 +155,9 @@ jobs:
       - name: Test deployment security headers
         run: npm run security:config:test
 
+      - name: Validate public dataset catalogue and metadata
+        run: npm run security:public-data:test
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
