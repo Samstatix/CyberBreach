@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { ArrowUpRight, Database, ExternalLink, Search, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { publicDatasetCategories, publicDatasets } from "./publicDatasetCatalog";
+import PublicDataFeed from "./PublicDataFeed";
 
 export default function PublicDataPage() {
   const [query, setQuery] = useState("");
@@ -27,6 +28,7 @@ export default function PublicDataPage() {
         <p>Explore a curated starting library of public cybersecurity datasets, vulnerability records and threat-intelligence sources. Each source includes a learning use case and a safety note.</p>
         <div className="cb-data-stats"><span><Database size={16}/>{publicDatasets.length} CURATED SOURCES</span><span>NO PRIVATE USER DATA</span><span>PUBLIC SOURCE LINKS</span></div>
       </section>
+      <div className="cb-data-library"><PublicDataFeed/></div>
       <section className="cb-data-library">
         <div className="cb-data-controls">
           <label className="cb-data-search"><Search size={17}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search datasets, publishers or topics" /></label>
