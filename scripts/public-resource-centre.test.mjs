@@ -8,10 +8,12 @@ const page = await readFile(new URL("../apps/web/src/features/public/PublicDataP
 const component = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
 
 test("open-source toolbox has a meaningful range of official tools and safety guidance", () => {
-  const toolIds = [...catalog.matchAll(/id:"([^"]+)"/g)].map((match) => match[1]);
-  const officialUrls = [...catalog.matchAll(/officialUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
-  const docsUrls = [...catalog.matchAll(/docsUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
-  const safetyNotes = [...catalog.matchAll(/safeUse:"([^"]+)"/g)].map((match) => match[1]);
+  const toolSection = catalog.split("export type LearningBlueprint")[0];
+  const blueprintSection = catalog.split("export const learningBlueprints")[1] ?? "";
+  const toolIds = [...toolSection.matchAll(/id:"([^"]+)"/g)].map((match) => match[1]);
+  const officialUrls = [...toolSection.matchAll(/officialUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+  const docsUrls = [...toolSection.matchAll(/docsUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+  const safetyNotes = [...toolSection.matchAll(/safeUse:"([^"]+)"/g)].map((match) => match[1]);
   assert.ok(toolIds.length >= 15);
   assert.equal(new Set(toolIds).size, toolIds.length);
   assert.equal(officialUrls.length, toolIds.length);
@@ -22,7 +24,7 @@ test("open-source toolbox has a meaningful range of official tools and safety gu
 });
 
 test("learning pathways include tools, datasets, ordered steps and assessable deliverables", () => {
-  const blueprintIds = [...catalog.matchAll(/id:"([^"]+)",title:"/g)].map((match) => match[1]);
+  const blueprintIds = [...blueprintSection.matchAll(/id:"([^"]+)",title:"/g)].map((match) => match[1]);
   assert.ok(blueprintIds.length >= 5);
   assert.match(catalog, /estimatedTime:/);
   assert.match(catalog, /objective:/);
