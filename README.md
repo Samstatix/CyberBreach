@@ -572,3 +572,8 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - Added six additional expert CTF challenge drafts (12 total drafts) with synthetic evidence. They remain unpublished until private flags and walkthroughs are securely provisioned.
 
 - Implemented the first five Phase 501–550 workstreams as 50 interactive synthetic-evidence missions with answer checking, reasoning feedback and defensive remediation guidance. Added Academy navigation, a lazy-loaded route and tests for coverage and scope boundaries.
+
+
+### Phases 551–700 — Hardcore Open-Source Expert Range
+- Added 150 guided missions across 15 specialist workstreams, with safe lab setup guidance, five-stage workflows, open-source learning references, stretch challenges, research notes and professional submission criteria.
+- Added a searchable and navigable Academy route at `/academy/phases-551-700`, page-local progress tracking and curriculum documentation.
