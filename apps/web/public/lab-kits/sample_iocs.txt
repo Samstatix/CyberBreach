@@ -1,0 +1,4 @@
+# Synthetic training indicators; reserved documentation IP range and example domain.
+192.0.2.55
+login-check.example
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
