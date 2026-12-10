@@ -291,6 +291,14 @@ jobs:
         with:
           deno-version: v2.x
 
+      - name: Set up Python for offline lab-kit tests
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Test offline Python security lab kits
+        run: python -m unittest discover -s apps/web/public/lab-kits/tests -v
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
