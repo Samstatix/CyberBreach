@@ -13,6 +13,7 @@ CyberBreach is developed independently in this personal repository. It is design
 - **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking.
 
 - **Phase 401–500 Roadmap** — searchable 100-milestone plan across ten workstreams, with clear separation between planned and implemented work.
+- **SQL Programming & Investigation Lab** — browser-local SQLite practice with eight original exercises, fictional incident data, live results and resettable state.
 - **Programming Pathways & Project Studio** — structured tracks for Python, Bash, PowerShell, JavaScript/TypeScript, C, SQL and Git/DevOps, each with a practical portfolio project.
 - **Programming & Automation Workshop** — browser-based Python practice with isolated WebAssembly execution, timed worker termination, guided exercises and standard-library reference material.
 - **Open Resource Library** — searchable, source-credited links to 64 public learning resources, official documentation, open-source tools, datasets and practice platforms. Access labels and licensing caveats are displayed separately.
