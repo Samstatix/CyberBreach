@@ -17,7 +17,7 @@ CyberBreach is developed independently in this personal repository. It is design
 - **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
 - **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
 - **Competitions** — register for scheduled individual or team CTF events and compete using verified challenge solves.
-- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.\n- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
+- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.\n- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.\n- **Public Data Library** — browse public cybersecurity datasets and load the CISA Known Exploited Vulnerabilities feed for vulnerability research.
 
 CyberBreach is intended for a broad audience, from people with no prior cybersecurity experience to experienced learners. Learning content and challenges are designed to be free, without paid challenge advantages or premium-only learning tiers.
 
@@ -456,3 +456,12 @@ CYRO's floating panel now adapts its optional quick actions to the current Acade
 ## Phase 111 — Guardian-aware CYRO
 
 CYRO now uses the learner's saved personal path to offer an optional AEGIS, VEX or NULL learning lens while remaining the neutral central guide. The assistant distinguishes the personal onboarding path from optional seasonal competition membership and adds dedicated guidance for Factions, Faction HQ and the Battle Arena. The server derives the path from the authenticated onboarding RPC rather than trusting a browser-supplied faction. No database migration is added. The updated `cyro-assistant` Edge Function must be deployed separately for server-side path grounding to take effect. See [Phase 111 documentation](docs/phase-111-guardian-aware-cyro.md).
+
+
+## Public data and disclosure boundaries
+
+The public data library is available at the /public-data route. It links to independent publishers and includes a live CISA KEV feed explorer. Inclusion in the catalogue does not grant permission to mirror or redistribute third-party data; review each publisher's licence and terms.
+
+The Supabase publishable/anon key is expected to be visible in browser configuration. It is not a secret and must be protected by correct RLS and server-side authorization. Service-role keys, database credentials, private model API keys and other privileged secrets must never be included in frontend bundles or public metadata.
+
+See docs/PUBLIC_DATA_AND_METADATA_POLICY.md and docs/PHASE_1000_MASTER_ROADMAP.md for the disclosure rules and development programme.
