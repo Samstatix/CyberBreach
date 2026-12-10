@@ -769,3 +769,13 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Evidence Pack Vault at /academy/evidence-pack-vault includes five synthetic multi-domain investigations: authentication, web access, cloud identity audit, Windows process lineage and software inventory.
 - Dataset manifest documents fictional provenance, reserved IP/domain use, evidence handling and limitations. No real telemetry, customer data, malware or live threat indicators are included.
 - The browser Python runtime remains distinct from downloadable local tools: it cannot access learner files, raw sockets or system processes.
+
+
+
+## Executable lab and evidence infrastructure
+- Docker Lab Factory route: /academy/docker-lab-factory. Generates inspectable Compose files for OWASP Juice Shop, WebGoat and DVWA; binds published ports to 127.0.0.1; uses an internal-only Compose network, memory/process limits and no-new-privileges. The learner runs commands manually; the web application never controls the Docker daemon.
+- Python Security Automation Studio route: /academy/python-automation-studio. Four original Python 3 standard-library tools: classic Ethernet PCAP metadata triage, JSONL UTC timeline with recursive secret-field redaction, exact offline IOC matching, and CycloneDX/SPDX package inventory including nested CycloneDX components.
+- Evidence Pack Vault route: /academy/evidence-pack-vault. Five synthetic investigations across identity, web access, cloud audit, endpoint process lineage and software supply chain. Downloadable artefacts and investigation tasks are provided.
+- Python 3.12 unittest suite covers event sorting and recursive redaction, offline IOC matching, SBOM inventory, PCAP metadata parsing and explicit PCAPNG rejection. CI runs the suite.
+- All data files are fictional. IPs use documentation ranges, domains use .example; no live indicators, credentials, customer records or external telemetry are included.
+- The downloadable Python utilities run on the learner's local machine against files they supply; the browser-based WebAssembly Python editor remains sandboxed and does not access host files or sockets.
