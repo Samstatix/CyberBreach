@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-701-platform-security-cloud-ai-security
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
