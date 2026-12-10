@@ -592,3 +592,11 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - Connected the existing resource integration hub and open resource challenge forge under Academy route `/academy/open-ecosystem`.
 - Exposes a 25-entry source-attributed integration hub plus 41 typed challenge-engine resources, 21 dataset case definitions and 11 specialist learning tracks with evidence-backed scoring and submission export. The separate resource library contains 161 entries; overlap exists, so do not sum these counts as unique resources.
 - The separate searchable resource library contains 161 entries; the lab playbook page contains 12 upstream integration guides.
+
+
+
+### Practical execution and evidence infrastructure
+- Added Docker Lab Factory (Juice Shop, WebGoat, DVWA) with localhost-only Compose generation, manual run/teardown commands and safety preflight.
+- Added Python Security Automation Studio with four downloadable standard-library utilities and synthetic practice data.
+- Added five original synthetic evidence packs for authentication, web access, cloud identity, endpoint process lineage and SBOM inventory.
+- Added automated Python unittest checks to CI; Python 3.12 runs the offline lab-kit test suite.
