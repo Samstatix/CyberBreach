@@ -29,6 +29,7 @@ class LabKitTests(unittest.TestCase):
         result=self.run_tool("ioc_match.py","sample_auth.log","sample_iocs.txt")
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertIn("192.0.2.55",result.stdout)
+        self.assertIn("2001:db8::55",result.stdout)
         self.assertIn("login-check.example",result.stdout)
         self.assertIn("No external lookups",result.stdout)
 
