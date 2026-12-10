@@ -84,13 +84,18 @@ export const advancedTracks:{id:TrackId;name:string;description:string;steps:Tra
 ];
 export type ChallengeSubmission={challengeId:string;answers:Record<string,string>;evidence:string[];reflectionReviewed:boolean;};
 export function scoreChallenge(challenge:DatasetCase,submission:ChallengeSubmission){
- const answers=Object.values(submission.answers).filter(x=>x.trim()).length;
- const evidence=submission.evidence.filter(x=>x.trim()).length;
- const taskScore=Math.round(60*Math.min(1,answers/Math.max(1,challenge.tasks.length)));
- const evidenceScore=Math.round(20*Math.min(1,evidence/Math.max(1,challenge.deliverables.length)));
- const reflectionScore=submission.reflectionReviewed?20:0;
- const score=taskScore+evidenceScore+reflectionScore;
- return{score,passed:score>=70,taskScore,evidenceScore,reflectionScore,answeredTasks:answers,evidenceCount:evidence,feedback:score>=85?"Strong submission: review the limitations and improve reproducibility.":score>=70?"Baseline achieved: strengthen evidence links and explain remaining uncertainty.":"Continue: answer more investigation tasks and attach concrete evidence references."};
+ const answerValues=Object.values(submission.answers).map(x=>x.trim()).filter(Boolean);
+ const substantive=answerValues.filter(x=>x.length>=100);
+ const reasoningSignals=/\\b(because|therefore|observed|hypothesis|alternative|limitation|validated|timestamp|source|evidence|correlat|uncertainty|false positive|false negative)\\b/i;
+ const analytical=substantive.filter(x=>reasoningSignals.test(x)).length;
+ const refs=[...new Set(submission.evidence.map(x=>x.trim()).filter(x=>x.length>=4))];
+ const taskScore=Math.round(40*Math.min(1,substantive.length/Math.max(1,challenge.tasks.length)));
+ const depthScore=Math.round(25*Math.min(1,analytical/Math.max(1,challenge.tasks.length)));
+ const evidenceScore=Math.round(20*Math.min(1,refs.length/Math.max(2,challenge.deliverables.length)));
+ const reflectionScore=submission.reflectionReviewed?15:0;
+ const score=taskScore+depthScore+evidenceScore+reflectionScore;
+ const passed=score>=75&&substantive.length>=Math.ceil(challenge.tasks.length*.75)&&refs.length>=2&&submission.reflectionReviewed;
+ return{score,passed,taskScore,depthScore,evidenceScore,reflectionScore,answeredTasks:substantive.length,evidenceCount:refs.length,feedback:passed?"Submission meets the completeness threshold. A human reviewer must still verify technical correctness, source citations and reproducibility.": "Not yet at the review threshold: provide substantive reasoning for at least 75% of tasks, cite at least two concrete evidence references and review the dataset limitations."};
 }
 export function validateResourceEntry(entry:ResourceEntry){
  const issues:string[]=[];
