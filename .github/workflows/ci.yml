@@ -158,6 +158,9 @@ jobs:
       - name: Validate public dataset catalogue and metadata
         run: npm run security:public-data:test
 
+      - name: Test emitted-build leak scanner
+        run: npm run security:build:test
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
@@ -179,3 +182,6 @@ jobs:
 
       - name: Build the production frontend
         run: npm run build
+
+      - name: Scan emitted production assets for private material
+        run: npm run security:build:scan
