@@ -22,6 +22,9 @@ These files are original synthetic training records created for CyberBreach. The
 ### DNS behaviour review
 - sample_dns_queries.csv: fictional DNS queries with A/AAAA records and response codes.
 
+### Vulnerability exposure prioritisation
+- sample_vuln_findings.csv: synthetic vulnerability findings with CVSS, EPSS, KEV flag, asset criticality and exposure context. Identifiers are synthetic labels, not real CVEs.
+
 ### Software inventory
 - sample.cdx.json: small synthetic CycloneDX component inventory.
 
