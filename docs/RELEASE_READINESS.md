@@ -112,3 +112,14 @@ This evidence covers repository checks only. It does not certify the deployed Su
 - [x] Bind Vite development server to loopback and explicitly disable production source maps.
 - [ ] Verify the CISA mirror's CORS behavior and feed freshness in the deployed browser environment.
 - [ ] Add server-side cached feed ingestion with source provenance, timestamps and freshness monitoring before introducing additional live feeds.
+
+## Phase 703 — database exposure audit
+
+- [x] Add a read-only SQL inventory for public schema grants, table and column privileges, RLS policies, SECURITY DEFINER functions, fixed search_path, view security mode and sequence privileges.
+- [x] Add structural tests and CI validation for inventory coverage.
+- [ ] Execute the inventory against staging Supabase as database owner and classify every result.
+- [ ] Test with separate anon, learner, second learner, workspace member, workspace admin and service-role identities.
+- [ ] Remediate confirmed findings through reviewed migrations and add negative regression tests.
+- [ ] Repeat the inventory after migrations and before production release.
+
+The inventory SQL is diagnostic only and has not been run against the live Supabase project.
