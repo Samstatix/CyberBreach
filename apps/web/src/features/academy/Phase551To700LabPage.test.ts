@@ -10,7 +10,7 @@ describe("Phase 551–700 expert open-source challenge range",()=>{
   expect(titleBlocks.reduce((sum,match)=>sum+(match[1].match(/"[^"]+"/g)||[]).length,0)).toBe(150);
  });
  it("includes step guides, setup, deliverables, notes and open-source references",()=>{
-  for(const term of ["STEP-BY-STEP GUIDE","LAB SETUP & SCOPE","REQUIRED SUBMISSION","OPEN-SOURCE LEARNING OPTIONS","MY RESEARCH NOTES","HARDCORE EXTENSIONS","Expert grading rubric"])expect(source).toContain(term);
+  for(const term of ["STEP-BY-STEP GUIDE","LAB SETUP &amp; SCOPE","REQUIRED SUBMISSION","OPEN-SOURCE LEARNING OPTIONS","MY RESEARCH NOTES","HARDCORE EXTENSIONS","Expert grading rubric"])expect(source).toContain(term);
   expect(source).toContain("https://github.com/");
  });
  it("keeps the curriculum authorised and isolated",()=>{
