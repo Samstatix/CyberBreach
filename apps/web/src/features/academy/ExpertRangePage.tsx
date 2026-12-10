@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, BrainCircuit, Bug, Cloud, Code2, Database, Fingerprint, Network, Search, ShieldCheck, Swords, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Bug, Cloud, Code2, Database, Fingerprint, Network, Search, ShieldCheck, Swords, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 
 type Track={id:string;title:string;discipline:string;summary:string;skills:string[];category:string;icon:typeof ShieldCheck;};
