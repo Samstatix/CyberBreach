@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-702-public-data-metadata-error-pages
       - phase-701-platform-security-cloud-ai-security
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
@@ -161,6 +162,9 @@ jobs:
       - name: Test emitted-build leak scanner
         run: npm run security:build:test
 
+      - name: Test emitted-build leak scanner
+        run: npm run security:build:test
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
@@ -182,6 +186,9 @@ jobs:
 
       - name: Build the production frontend
         run: npm run build
+
+      - name: Scan emitted production assets for private material
+        run: npm run security:build:scan
 
       - name: Scan emitted production assets for private material
         run: npm run security:build:scan
