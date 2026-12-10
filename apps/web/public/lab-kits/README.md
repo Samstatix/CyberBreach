@@ -9,6 +9,7 @@ Python 3.10+; standard library only. These utilities operate on files supplied b
 - `ioc_match.py`: exact offline matching of IPv4/IPv6 addresses, domains and SHA-256 strings against a local indicator list.
 - `sbom_audit.py`: inventories CycloneDX JSON or SPDX JSON packages into CSV. It does not determine exploitability or legal compliance.
 - `vuln_triage.py`: ranks a normalised CSV using CVSS, EPSS, a known-exploited flag, asset criticality and internet exposure. This transparent heuristic is not a risk verdict.
+- `stix_triage.py`: inventories indicators, expiry, confidence and relationships in a local STIX 2.1 JSON bundle; no feed downloads or enrichment requests.
 
 ## Examples
 
@@ -17,6 +18,7 @@ python jsonl_timeline.py sample_auth_events.jsonl -o timeline.csv
 python ioc_match.py sample_auth.log sample_iocs.txt
 python sbom_audit.py sample.cdx.json -o inventory.csv
 python vuln_triage.py sample_vuln_findings.csv -o ranked.csv
+python stix_triage.py sample_stix_bundle.json -o stix_inventory.csv --as-of 2026-12-12
 python pcap_triage.py capture.pcap --top 15
 ```
 
