@@ -123,3 +123,18 @@ This evidence covers repository checks only. It does not certify the deployed Su
 - [ ] Repeat the inventory after migrations and before production release.
 
 The inventory SQL is diagnostic only and has not been run against the live Supabase project.
+
+## Phases 704–706 — CYRO, public tools and teaching quality
+
+- [x] Add exact browser-origin validation to CYRO; requests without Origin still require a valid Supabase JWT.
+- [x] Add no-store, nosniff, referrer and Vary response headers for CYRO.
+- [x] Replace unbounded request.json() parsing with a streaming byte-limited JSON reader that also checks declared Content-Length.
+- [x] Add Deno tests for origin allow/deny, response headers, valid/invalid JSON and oversized chunked requests.
+- [x] Add an open-source toolbox with official project and documentation links, tasks and safe-use notes.
+- [x] Add public network PCAP, UNSW-NB15, NIST CFReDS, OWASP Juice Shop and CloudGoat learning resources.
+- [x] Add guided learning blueprints with objectives, time estimates, tool/data mapping, ordered steps, deliverables and assessment criteria.
+- [x] Define the CyberBreach internal security operations and teaching quality standards.
+- [ ] Run CYRO tests in CI and verify Edge Function deployment configuration in Supabase staging.
+- [ ] Test AI abuse limits, prompt injection, cross-user context isolation, model endpoint network exposure and concurrency/cost controls.
+- [ ] Verify each public resource's current licence/terms before any mirroring or redistribution.
+- [ ] Test all learning blueprints end-to-end with a beginner and an instructor reviewer.
