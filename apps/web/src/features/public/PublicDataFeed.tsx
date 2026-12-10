@@ -115,6 +115,7 @@ export default function PublicDataFeed() {
           <h3>{item.vulnerabilityName}</h3>
           <p className="cb-kev-vendor">{item.vendorProject} · {item.product}</p>
           <p>{item.shortDescription}</p>
+          <p><strong>Recommended action:</strong> {item.requiredAction}</p>
           <div className="cb-kev-due"><span>Remediation due: {dateLabel(item.dueDate)}</span><span>Ransomware use: {item.knownRansomwareCampaignUse ?? "Not specified"}</span></div>
         </article>)}</div>}
         <p className="cb-kev-note">Showing up to 12 matching records, newest additions first. A KEV entry is a risk-prioritisation signal, not proof that your systems are affected. Confirm details with the publisher and vendor.</p>
