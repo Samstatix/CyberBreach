@@ -570,3 +570,5 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 ### Expert Research & Cyber Range
 - Added a searchable specialist-track interface and Phase 501–600 roadmap covering advanced web/API security, reverse engineering, memory safety, cryptographic protocol research, enterprise identity, cloud-native security, DFIR, malware research, vulnerability research and detection engineering.
 - Added six additional expert CTF challenge drafts (12 total drafts) with synthetic evidence. They remain unpublished until private flags and walkthroughs are securely provisioned.
+
+- Implemented the first five Phase 501–550 workstreams as 50 interactive synthetic-evidence missions with answer checking, reasoning feedback and defensive remediation guidance. Added Academy navigation, a lazy-loaded route and tests for coverage and scope boundaries.
