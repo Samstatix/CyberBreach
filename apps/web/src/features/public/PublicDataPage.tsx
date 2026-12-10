@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, Database, Download, ExternalLink, Search, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Database, ExternalLink, Search, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import { publicDatasetCategories, publicDatasets } from "./publicDatasetCatalog";
 
