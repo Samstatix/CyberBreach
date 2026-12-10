@@ -40,6 +40,7 @@ class LabKitTests(unittest.TestCase):
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertIn("synthetic-auth-parser",out.read_text(encoding="utf-8"))
             self.assertIn("MIT",out.read_text(encoding="utf-8"))
+            self.assertIn("nested-training-lib",out.read_text(encoding="utf-8"))
 
     def test_pcap_triage_parses_metadata_only(self):
         with tempfile.TemporaryDirectory() as tmp:
