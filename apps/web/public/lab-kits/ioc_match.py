@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline exact IOC matching against local text logs. No network lookups or callbacks."""
-import argparse, collections, hashlib, ipaddress, re, sys
+import argparse, collections, ipaddress, re, sys
 IP = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
 IPV6 = re.compile(r"(?<![\w:])(?:[0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}(?![\w:])")
 DOMAIN = re.compile(r"(?i)(?<![\w.-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}(?![\w.-])")
