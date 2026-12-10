@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Boxes, CheckCircle2, ChevronDown, Cpu, ExternalLink, Gauge, Layers3, Rocket, ShieldCheck, Terminal, Wrench } from "lucide-react";
+import { ArrowLeft, ArrowRight, Boxes, ChevronDown, Cpu, ExternalLink, Gauge, Rocket, ShieldCheck, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 
 type Level="new"|"intermediate"|"advanced";
