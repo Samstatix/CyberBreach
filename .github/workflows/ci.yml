@@ -151,6 +151,9 @@ jobs:
       - name: Test private-content security scanner
         run: npm run security:test
 
+      - name: Test deployment security headers
+        run: npm run security:config:test
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
