@@ -1,4 +1,4 @@
-# CyberBreach Master Development Programme — Phase 702 to Phase 1000
+# CyberBreach Master Development Programme — Phase 704 to Phase 1000
 
 This is a delivery programme, not a claim that 299 phases have already been implemented. Each phase must produce reviewed code, tests, learning material, evidence or a documented decision. A phase is not complete because a heading or tool link exists.
 
@@ -8,15 +8,15 @@ This is a delivery programme, not a claim that 299 phases have already been impl
 - Every security-sensitive feature must pass its threat model, authorisation tests, abuse limits, observability review and rollback plan before release.
 - Never deploy hosted offensive labs or real malware samples without disposable isolation and egress controls.
 
-## Phase 702–703 completed implementation slices
+## Phase 702–706 implementation checkpoints
 - Phase 702: public data library, live CISA KEV explorer, custom 404/error boundary, metadata hygiene, crawler guidance and emitted-build secret scanning.
-- Phase 703: read-only Supabase database exposure inventory covering RLS, grants, column privileges, SECURITY DEFINER functions, search_path, views and sequences. Database results still require staging execution and manual review.
+- Phase 703: read-only Supabase database exposure inventory covering RLS, grants, column privileges, SECURITY DEFINER functions, search_path, views and sequences. Database results still require staging execution and manual review.\n- Phase 704: CYRO Edge Function hardening with exact browser-origin validation, no-store/security response headers and bounded streaming JSON parsing; Deno tests cover the new controls.\n- Phase 705: open-source defensive security toolbox with official project/documentation links and safe-use guidance, plus expanded public PCAP, network, forensic and deliberately vulnerable training resources.\n- Phase 706: guided practical learning blueprints with objectives, tools, datasets, step sequences, deliverables and assessment criteria; teaching-quality standard established for Academy and CYRO.
 
 ## Phase groups
 
 | Phases | Programme | Required outcomes |
 |---|---|---|
-| 703–720 | Web application security | Security headers enforcement, CSP nonce strategy, XSS/CSRF/SSRF review, secure cookies, CORS, input validation, upload safety, error handling, API inventory, rate limits |
+| 707–720 | Web application security | Security headers enforcement, CSP nonce strategy, XSS/CSRF/SSRF review, secure cookies, CORS, input validation, upload safety, error handling, API inventory, rate limits |
 | 721–740 | Identity and access | MFA, session lifecycle, password recovery, RBAC/ABAC, admin separation, IDOR/BOLA regression suite, tenant isolation, audit trail |
 | 741–760 | Database and data protection | RLS inventory, grants, SECURITY DEFINER audit, encryption, retention, deletion/export, backups, restore drills, privacy mapping |
 | 761–780 | Supply chain and DevSecOps | Gitleaks history scan, push protection, CodeQL/Semgrep, SCA, SBOM, provenance, signed builds, IaC/container scanning, branch protection |
