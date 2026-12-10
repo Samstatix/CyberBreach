@@ -805,3 +805,11 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Continues to analyse Ethernet IPv4/IPv6 TCP/UDP metadata only; non-Ethernet link types are skipped and packet payloads are not exported.
 - CI creates a synthetic PCAPNG section/interface/enhanced-packet fixture and validates protocol and endpoint extraction.
 - Added vulnerability triage as a fifth offline Python utility; Evidence Pack Vault now has six domains including vulnerability prioritisation.
+
+
+
+## STIX threat intelligence practice
+- Added sixth offline Python utility stix_triage.py for local STIX 2.1 bundle inspection: indicator patterns, validity window, expiry as-of date, confidence, creator identity and relationship references.
+- Added a synthetic STIX bundle with two indicators, one synthetic malware object and one relationship. Indicators use documentation IP ranges and .example domains; no live feeds or external enrichment are queried.
+- Added the seventh Evidence Pack Vault scenario for threat intelligence correlation, expiry and source reliability.
+- STIX parsing is an inventory aid only; validate bundle semantics, source confidence, sharing terms and current relevance before operational use.
