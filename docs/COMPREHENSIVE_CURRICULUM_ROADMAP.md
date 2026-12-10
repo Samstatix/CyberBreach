@@ -813,3 +813,12 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Added a synthetic STIX bundle with two indicators, one synthetic malware object and one relationship. Indicators use documentation IP ranges and .example domains; no live feeds or external enrichment are queried.
 - Added the seventh Evidence Pack Vault scenario for threat intelligence correlation, expiry and source reliability.
 - STIX parsing is an inventory aid only; validate bundle semantics, source confidence, sharing terms and current relevance before operational use.
+
+
+
+## Adaptive Open-Source Toolchain Forge
+- New /academy/toolchain-forge experience lets learners choose one of nine job-aligned disciplines: SOC/incident response, network detection, AppSec, DFIR, threat intelligence/OSINT, cloud/Kubernetes, malware/reverse engineering, DevSecOps/supply chain and CTF engineering.
+- Three progression modes (new to this, practitioner, experienced) generate different missions rather than showing the same lesson to every learner.
+- Hardware-aware filtering distinguishes starter, standard and workstation-class toolchains; it warns that the tiers are planning hints and points to official upstream requirements.
+- Includes 50 official open-source tool references with source and documentation links, staged mission sets, six-step build/evidence checklist, safety boundaries and a portfolio capstone for each discipline.
+- The forge is a guided planner, not an installer. Learners retain control over downloads, licences, deployments, credentials, cloud spend and teardown.
