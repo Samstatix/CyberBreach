@@ -18,9 +18,10 @@ export default class ErrorBoundary extends Component<Props, State> {
     // Do not send exception details, stack traces, user data or tokens to
     // third-party telemetry. A future first-party reporting endpoint must
     // redact and rate-limit before it is enabled.
-    if (import.meta.env.DEV) {
-      console.error("[CyberBreach] Render failure", error, info.componentStack);
-    }
+    // Diagnostics are intentionally not exported from the browser. Add only
+    // a reviewed, redacted first-party reporting channel in a future phase.
+    void error;
+    void info;
   }
 
   private recover = () => {
