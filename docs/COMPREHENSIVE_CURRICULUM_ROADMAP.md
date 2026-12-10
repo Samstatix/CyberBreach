@@ -759,3 +759,13 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Resource entries include access class, source URL, attribution, licence/terms note and intended CyberBreach use. Dataset cases include investigation tasks, deliverables and scored submissions.
 - Adds original companion tasks over public-source datasets; no upstream dataset or proprietary challenge solution is mirrored.
 - Existing separate resource directory now contains 161 curated entries, and 12 upstream lab deployment playbooks are available under /academy/open-lab-playbooks.
+
+
+
+## Practical execution and evidence infrastructure expansion
+- Docker Lab Factory at /academy/docker-lab-factory generates inspectable Docker Compose files for OWASP Juice Shop, WebGoat and DVWA. Published service ports bind to 127.0.0.1. The learner must run Docker commands manually; the web application does not control the host daemon.
+- Python Security Automation Studio at /academy/python-automation-studio distributes four original Python 3 standard-library utilities: classic Ethernet PCAP metadata triage, JSONL timeline normalisation with secret-field redaction, offline exact IOC matching and CycloneDX/SPDX package inventory.
+- Offline Python test suite validates the utilities using synthetic fixtures; GitHub Actions installs Python 3.12 and runs unittest discovery.
+- Evidence Pack Vault at /academy/evidence-pack-vault includes five synthetic multi-domain investigations: authentication, web access, cloud identity audit, Windows process lineage and software inventory.
+- Dataset manifest documents fictional provenance, reserved IP/domain use, evidence handling and limitations. No real telemetry, customer data, malware or live threat indicators are included.
+- The browser Python runtime remains distinct from downloadable local tools: it cannot access learner files, raw sockets or system processes.
