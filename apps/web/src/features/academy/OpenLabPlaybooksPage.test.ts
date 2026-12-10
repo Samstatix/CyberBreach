@@ -11,6 +11,6 @@ describe("Open-source lab integration playbooks",()=>{
   for(const term of ["DEPLOYMENT &amp; PREPARATION","ORIGINAL CYBERBREACH MISSIONS","REQUIRED EVIDENCE","EXPERT EXTENSIONS","OPEN UPSTREAM PROJECT"])expect(source).toContain(term);
  });
  it("states safety, isolation, cost and licensing boundaries",()=>{
-  for(const term of ["Read the upstream licence","intentionally vulnerable","production","Never use real funds","No real credentials"])expect(source).toContain(term);
+  for(const term of ["Read the upstream licence","intentionally vulnerable","production","Never use real funds","real secrets"])expect(source).toContain(term);
  });
 });
