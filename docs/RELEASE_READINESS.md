@@ -107,3 +107,8 @@ This evidence covers repository checks only. It does not certify the deployed Su
 - [ ] Add a canonical URL and XML sitemap only after the production domain is confirmed.
 
 **Release status remains NOT YET CERTIFIED.** Public routes, metadata and robots directives do not provide access control; server-side RLS and authorisation remain mandatory.
+
+- [x] Add an opt-in live CISA KEV feed explorer using a fixed CISA-maintained GitHub mirror, with response size/time limits, schema validation and text-only rendering.
+- [x] Bind Vite development server to loopback and explicitly disable production source maps.
+- [ ] Verify the CISA mirror's CORS behavior and feed freshness in the deployed browser environment.
+- [ ] Add server-side cached feed ingestion with source provenance, timestamps and freshness monitoring before introducing additional live feeds.
