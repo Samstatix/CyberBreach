@@ -788,3 +788,12 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - YARA examples match only the included harmless CyberBreach text fixtures; they are not malware signatures.
 - Added upstream Sigma CLI and YARA validation links, field-mapping guidance, false-positive considerations, rule lifecycle guidance and source attribution.
 - Rules are experimental and require environment-specific schema mapping, validation and human review before deployment.
+
+
+
+## Vulnerability management and prioritisation
+- Added offline vulnerability triage utility at /lab-kits/vuln_triage.py. It accepts a normalised CSV export and combines CVSS, EPSS, known-exploited status, asset criticality and internet exposure into a transparent weighted prioritisation heuristic.
+- Added synthetic findings file sample_vuln_findings.csv using SYNTH-CVE identifiers; no actual CVE records are represented.
+- Added the sixth Evidence Pack Vault investigation for vulnerability exposure prioritisation.
+- Learners are directed to original data publishers for current real-world information: NVD, CISA Known Exploited Vulnerabilities (KEV) catalogue and FIRST EPSS. Source timestamps, data licensing, asset context and patch status must be preserved.
+- The heuristic is a triage aid only. It is not an exploitability calculation, compliance result or substitute for analyst judgement.
