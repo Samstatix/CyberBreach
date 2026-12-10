@@ -14,6 +14,7 @@ const AcademyPage=lazy(()=>import("../features/academy/AcademyPage"));
 const PythonWorkshopPage=lazy(()=>import("../features/academy/PythonWorkshopPage"));
 const OpenResourceLibraryPage=lazy(()=>import("../features/academy/OpenResourceLibraryPage"));
 const OpenLabPlaybooksPage=lazy(()=>import("../features/academy/OpenLabPlaybooksPage"));
+const OpenToolchainForgePage=lazy(()=>import("../features/academy/OpenToolchainForgePage"));
 const OpenEcosystemPage=lazy(()=>import("../features/academy/OpenEcosystemPage"));
 const DockerLabFactoryPage=lazy(()=>import("../features/academy/DockerLabFactoryPage"));
 const PythonAutomationStudioPage=lazy(()=>import("../features/academy/PythonAutomationStudioPage"));
@@ -137,6 +138,7 @@ export default function App(){
   <Route path="academy/python-workshop" element={<PythonWorkshopPage/>}/>
   <Route path="academy/open-resources" element={<OpenResourceLibraryPage/>}/>
   <Route path="academy/open-lab-playbooks" element={<OpenLabPlaybooksPage/>}/>
+  <Route path="academy/toolchain-forge" element={<OpenToolchainForgePage/>}/>
   <Route path="academy/open-ecosystem" element={<OpenEcosystemPage/>}/>
   <Route path="academy/docker-lab-factory" element={<DockerLabFactoryPage/>}/>
   <Route path="academy/python-automation-studio" element={<PythonAutomationStudioPage/>}/>
