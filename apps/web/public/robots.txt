@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /dashboard
+Disallow: /company
+Disallow: /community
+Disallow: /progression
+Disallow: /battles
+Disallow: /factions
+Disallow: /hq
+
+# Robots rules reduce unnecessary indexing only. They are NOT access controls.
+# All private records and administrative operations must be protected server-side.
