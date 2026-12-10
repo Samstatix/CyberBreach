@@ -18,6 +18,7 @@ const OpenEcosystemPage=lazy(()=>import("../features/academy/OpenEcosystemPage")
 const DockerLabFactoryPage=lazy(()=>import("../features/academy/DockerLabFactoryPage"));
 const PythonAutomationStudioPage=lazy(()=>import("../features/academy/PythonAutomationStudioPage"));
 const EvidencePackVaultPage=lazy(()=>import("../features/academy/EvidencePackVaultPage"));
+const DetectionRuleStudioPage=lazy(()=>import("../features/academy/DetectionRuleStudioPage"));
 const ProgrammingPathwaysPage=lazy(()=>import("../features/academy/ProgrammingPathwaysPage"));
 const PhaseRoadmapPage=lazy(()=>import("../features/academy/PhaseRoadmapPage"));
 const SqlWorkshopPage=lazy(()=>import("../features/academy/SqlWorkshopPage"));
@@ -140,6 +141,7 @@ export default function App(){
   <Route path="academy/docker-lab-factory" element={<DockerLabFactoryPage/>}/>
   <Route path="academy/python-automation-studio" element={<PythonAutomationStudioPage/>}/>
   <Route path="academy/evidence-pack-vault" element={<EvidencePackVaultPage/>}/>
+  <Route path="academy/detection-rule-studio" element={<DetectionRuleStudioPage/>}/>
   <Route path="academy/programming" element={<ProgrammingPathwaysPage/>}/>
   <Route path="academy/roadmap-401-500" element={<PhaseRoadmapPage/>}/>
   <Route path="academy/sql-workshop" element={<SqlWorkshopPage/>}/>
