@@ -25,6 +25,9 @@ These files are original synthetic training records created for CyberBreach. The
 ### Vulnerability exposure prioritisation
 - sample_vuln_findings.csv: synthetic vulnerability findings with CVSS, EPSS, KEV flag, asset criticality and exposure context. Identifiers are synthetic labels, not real CVEs.
 
+### Threat intelligence correlation
+- sample_stix_bundle.json: fictional STIX 2.1 bundle with two synthetic indicators, one synthetic malware object and one relationship. Indicators use documentation IP ranges and .example domains.
+
 ### Software inventory
 - sample.cdx.json: small synthetic CycloneDX component inventory.
 
