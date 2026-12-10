@@ -822,3 +822,10 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Hardware-aware filtering distinguishes starter, standard and workstation-class toolchains; it warns that the tiers are planning hints and points to official upstream requirements.
 - Includes 50 official open-source tool references with source and documentation links, staged mission sets, six-step build/evidence checklist, safety boundaries and a portfolio capstone for each discipline.
 - The forge is a guided planner, not an installer. Learners retain control over downloads, licences, deployments, credentials, cloud spend and teardown.
+
+
+
+## Expanded open-source lab deployment catalogue
+- Increased detailed upstream lab playbooks from 12 to 20. New integrations: Wazuh SIEM/XDR, MISP, Velociraptor, OWASP ZAP, Semgrep/Gitleaks/Trivy, Prowler, CTFd, and Falco/Kyverno.
+- Each playbook includes upstream source and licence caveats, cost/hardware notes, setup sequence, four original missions, evidence requirements, expert extensions and safety boundaries.
+- The playbook library is linked to the adaptive Toolchain Forge so learners can move from a role-based blueprint into a detailed deployment workflow.
