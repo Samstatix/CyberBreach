@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, CheckCircle2, Clipboard, Download, ExternalLink, HardDrive, ShieldAlert } from "lucide-react";
+import { ArrowLeft, Clipboard, Download, ExternalLink, HardDrive, ShieldAlert } from "lucide-react";
 import { Link } from "react-router-dom";
 type LabId="juice-shop"|"webgoat"|"dvwa";
 type Lab={id:LabId;name:string;image:string;port:number;containerPort:number;description:string;url:string;docs:string;health:string;};
