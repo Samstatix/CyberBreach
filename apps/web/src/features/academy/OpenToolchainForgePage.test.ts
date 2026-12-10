@@ -23,7 +23,7 @@ describe("Open Source Toolchain Forge",()=>{
  });
  it("includes project outcomes and safe-use boundaries",()=>{
   expect(page).toContain("Portfolio outcome");expect(page).toContain("guardrail:");
-  expect(page).toContain("never monitor networks without permission");
+  expect(page).toContain("Never monitor networks without permission");
   expect(page).toContain("Never run unknown or live malware on a host");
  });
  it("is reachable from the app router and Academy landing page",()=>{
