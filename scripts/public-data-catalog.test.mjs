@@ -14,8 +14,8 @@ test("public data catalogue has unique source IDs and HTTPS official source link
   assert.equal(new Set(ids).size, ids.length, "Dataset IDs must be unique");
   assert.equal(urls.length, ids.length, "Every source needs one official URL");
   assert.ok(urls.every((url) => url.startsWith("https://")), "Public sources must use HTTPS");
-  assert.equal((datasetSection.match(/handling:/g) ?? []).length, ids.length, "Every source needs safe-handling guidance");
-  assert.equal((datasetSection.match(/learnerUses:/g) ?? []).length, ids.length, "Every source needs learning use cases");
+  assert.equal((datasetSection.match(/handling: "/g) ?? []).length, ids.length, "Every source needs safe-handling guidance");
+  assert.equal((datasetSection.match(/learnerUses: \[/g) ?? []).length, ids.length, "Every source needs learning use cases");
 });
 
 test("public HTML metadata describes the public platform without publishing infrastructure configuration", () => {
