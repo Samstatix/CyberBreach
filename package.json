@@ -14,7 +14,8 @@
     "private:load": "node scripts/load-private-content.mjs",
     "security:scan": "node scripts/check-public-secret-leaks.mjs",
     "security:test": "node --test scripts/check-public-secret-leaks.test.mjs",
-    "security:config:test": "node --test scripts/security-config.test.mjs"
+    "security:config:test": "node --test scripts/security-config.test.mjs",
+    "security:public-data:test": "node --test scripts/public-data-catalog.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
