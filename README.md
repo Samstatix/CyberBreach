@@ -565,3 +565,8 @@ Learners can review each scenario source, what it supports, what it does not pro
 ## Phase 137 — Evidence Preservation Planner
 
 The scenario lab now includes a local evidence-preservation planning checklist for each hypothetical case. It covers original records, collection scope, access controls, integrity metadata and chain-of-custody notes. Checklist markers do not claim evidence was actually collected. See [Phase 137 documentation](docs/phase-137-evidence-preservation-planner.md).
+
+
+### Expert Research & Cyber Range
+- Added a searchable specialist-track interface and Phase 501–600 roadmap covering advanced web/API security, reverse engineering, memory safety, cryptographic protocol research, enterprise identity, cloud-native security, DFIR, malware research, vulnerability research and detection engineering.
+- Added six additional expert CTF challenge drafts (12 total drafts) with synthetic evidence. They remain unpublished until private flags and walkthroughs are securely provisioned.
