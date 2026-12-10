@@ -5,10 +5,13 @@ import argparse, csv, json, sys
 def extract(data):
     packages = []
     if isinstance(data, dict) and isinstance(data.get("components"), list):
-        for item in data["components"]:
-            packages.append({"name":item.get("name",""),"version":item.get("version",""),
-                "type":item.get("type",""),"purl":item.get("purl",""),
-                "license":license_value(item.get("licenses")),"source":"CycloneDX"})
+        def visit(items):
+            for item in items:
+                packages.append({"name":item.get("name",""),"version":item.get("version",""),
+                    "type":item.get("type",""),"purl":item.get("purl",""),
+                    "license":license_value(item.get("licenses")),"source":"CycloneDX"})
+                visit(item.get("components",[]) if isinstance(item.get("components",[]),list) else [])
+        visit(data["components"])
     elif isinstance(data, dict) and isinstance(data.get("packages"), list):
         for item in data["packages"]:
             packages.append({"name":item.get("name",""),"version":item.get("versionInfo",""),
