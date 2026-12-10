@@ -33,9 +33,9 @@ describe("CyberBreach CTF catalogue", () => {
     }
   });
 
-  it("keeps six new expert challenges in draft until private answers are provisioned", () => {
+  it("keeps twelve expert challenges in draft until private answers are provisioned", () => {
     const drafts = challengeCatalog.filter((challenge) => challenge.status === "draft");
-    expect(drafts).toHaveLength(6);
+    expect(drafts).toHaveLength(12);
     expect(new Set(drafts.map((challenge) => challenge.category))).toEqual(new Set(categories));
     for (const draft of drafts) {
       expect(draft.difficulty).toBe("expert");
