@@ -597,7 +597,7 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 
 ### Practical execution and evidence infrastructure
 - Added Docker Lab Factory (Juice Shop, WebGoat, DVWA) with localhost-only Compose generation, manual run/teardown commands and safety preflight.
-- Added Python Security Automation Studio with four downloadable standard-library utilities and synthetic practice data.
+- Added Python Security Automation Studio with five downloadable standard-library utilities and synthetic practice data.
 - Added five original synthetic evidence packs for authentication, web access, cloud identity, endpoint process lineage and SBOM inventory.
 - Added automated Python unittest checks to CI; Python 3.12 runs the offline lab-kit test suite.
 
@@ -605,7 +605,7 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 
 ### Executable lab and evidence infrastructure
 - Docker Lab Factory generates localhost-bound, internal-network Compose files for three intentionally vulnerable training applications; it does not start Docker or run host commands.
-- Python Security Automation Studio distributes four offline Python utilities (PCAP metadata, JSONL timeline/redaction, IOC matching, SBOM inventory).
+- Python Security Automation Studio distributes five offline Python utilities (PCAP/PCAPNG metadata, JSONL timeline/redaction, IPv4/IPv6 IOC matching, SBOM inventory, vulnerability prioritisation).
 - Evidence Pack Vault adds five multi-domain synthetic investigations and downloadable data files.
 - CI runs Python 3.12 unit tests for the offline utilities; synthetic data provenance and handling guidance are documented.
 
