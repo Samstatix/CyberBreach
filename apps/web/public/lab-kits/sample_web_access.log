@@ -1,0 +1,7 @@
+203.0.113.10 - - [10/Dec/2026:10:00:01 +0000] "GET / HTTP/1.1" 200 412 "-" "TrainingBrowser/1.0"
+203.0.113.10 - - [10/Dec/2026:10:00:05 +0000] "GET /login HTTP/1.1" 200 821 "-" "TrainingBrowser/1.0"
+203.0.113.55 - - [10/Dec/2026:10:02:11 +0000] "GET /admin HTTP/1.1" 403 190 "-" "SyntheticScanner/1.0"
+203.0.113.55 - - [10/Dec/2026:10:02:14 +0000] "GET /.env HTTP/1.1" 404 160 "-" "SyntheticScanner/1.0"
+203.0.113.55 - - [10/Dec/2026:10:02:18 +0000] "POST /api/login HTTP/1.1" 401 205 "-" "SyntheticScanner/1.0"
+203.0.113.55 - - [10/Dec/2026:10:02:24 +0000] "POST /api/login HTTP/1.1" 429 205 "-" "SyntheticScanner/1.0"
+203.0.113.10 - - [10/Dec/2026:10:04:01 +0000] "GET /account HTTP/1.1" 200 522 "-" "TrainingBrowser/1.0"
