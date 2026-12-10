@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronDown, ExternalLink, FlaskConical, Lightbulb, ShieldCheck, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -53,7 +53,7 @@ export default function Phase551To700LabPage(){
       <div className="phase551-challenge-grid">{t.titles.map((title,i)=>{const phase=551+tracks.slice(0,tracks.indexOf(t)).reduce((n,x)=>n+x.titles.length,0)+i;return <button key={phase} className={selected===phase?"selected":""} onClick={()=>setSelected(phase)}><span>PHASE {phase}</span><strong>{title}</strong><small>{completed.includes(phase)?"✓ REVIEWED":"OPEN CHALLENGE"} <ArrowRight size={12}/></small></button>;})}</div>
       {current.track.range===t.range&&<article className="phase551-detail">
        <div className="phase551-detail-head"><div><span className="eyebrow">MISSION {current.phase} / 700</span><h3>{current.title}</h3></div><button className={completed.includes(current.phase)?"done":""} onClick={()=>mark(current.phase)}>{completed.includes(current.phase)?"MARK AS INCOMPLETE":"MARK MISSION COMPLETE"}</button></div>
-       <p className="phase551-objective">**Challenge objective:** Complete a defensible investigation of <strong>{current.title.toLowerCase()}</strong> within the {t.title} workstream. Use the supplied scope, build reproducible evidence and justify each conclusion.</p>
+       <p className="phase551-objective">Challenge objective: Complete a defensible investigation of <strong>{current.title.toLowerCase()}</strong> within the {t.title} workstream. Use the supplied scope, build reproducible evidence and justify each conclusion.</p>
        <div className="phase551-guide-toggle"><button onClick={()=>setShowGuide(!showGuide)}><ChevronDown size={14}/> {showGuide?"HIDE":"SHOW"} STEP-BY-STEP GUIDE</button><span>5 REQUIRED STAGES</span></div>
        {showGuide&&<ol className="phase551-steps">{t.steps.map((step,i)=><li key={i}><span>STEP 0{i+1} · {stageGuides[i]}</span><p>{step}</p></li>)}</ol>}
        <div className="phase551-hints"><div><Lightbulb size={15}/><strong>HARDCORE EXTENSIONS</strong></div><ul><li>Repeat the analysis with an alternative hypothesis and explain why it is less likely.</li><li>Automate one evidence-collection or validation step with a small script; include tests and safe input limits.</li><li>Identify one blind spot, false-positive path or failure mode and propose a measurable improvement.</li><li>Write a peer-review checklist so another learner can reproduce the result without your help.</li></ul></div>
