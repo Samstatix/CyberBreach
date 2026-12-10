@@ -608,3 +608,10 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - Python Security Automation Studio distributes four offline Python utilities (PCAP metadata, JSONL timeline/redaction, IOC matching, SBOM inventory).
 - Evidence Pack Vault adds five multi-domain synthetic investigations and downloadable data files.
 - CI runs Python 3.12 unit tests for the offline utilities; synthetic data provenance and handling guidance are documented.
+
+
+
+### Detection Engineering Studio
+- Added seven original downloadable detection rules: five experimental Sigma rules and two benign YARA marker rules.
+- Includes synthetic YARA fixtures, upstream CLI links, field mapping and false-positive guidance.
+- Rules are training examples, not production-ready detections; local telemetry validation and human review are required.
