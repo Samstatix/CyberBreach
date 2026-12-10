@@ -4,7 +4,7 @@ type Props = { children: ReactNode };
 type State = { hasError: boolean; errorId: string };
 
 function makeErrorId(): string {
-  return "CB-" + Date.now().toString(36).toUpperCase();
+  return "CB-ERR-" + Math.random().toString(36).slice(2, 9).toUpperCase();
 }
 
 export default class ErrorBoundary extends Component<Props, State> {
