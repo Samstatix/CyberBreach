@@ -630,3 +630,10 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - CI verifies PCAPNG parsing with a synthetic fixture.
 - Fifth Python tool prioritises normalised vulnerability findings using CVSS, EPSS, known-exploited status, asset criticality and exposure.
 - Evidence Pack Vault contains six synthetic investigation packs.
+
+
+
+### STIX Threat Intelligence Practice
+- Added offline STIX 2.1 bundle inventory and relationship review as the sixth Python automation utility.
+- Added a synthetic STIX bundle and a seventh Evidence Pack Vault investigation.
+- The inspector does not download feeds or enrich indicators over the network; it inventories local bundle content only.
