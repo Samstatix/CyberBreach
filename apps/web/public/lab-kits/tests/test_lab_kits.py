@@ -83,7 +83,8 @@ class LabKitTests(unittest.TestCase):
             out=pathlib.Path(tmp)/"ranked.csv"
             result=self.run_tool("vuln_triage.py","sample_vuln_findings.csv","-o",out)
             self.assertEqual(result.returncode,0,result.stderr)
-            rows=list(__import__("csv").DictReader(out.open(encoding="utf-8")))
+            with out.open(encoding="utf-8", newline="") as fh:
+                rows=list(__import__("csv").DictReader(fh))
             self.assertEqual(len(rows),4)
             self.assertEqual(rows[0]["cve_id"],"SYNTH-CVE-001")
             self.assertIn("Heuristic only",result.stdout)
