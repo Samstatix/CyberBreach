@@ -1,0 +1,31 @@
+title: AWS S3 Bucket Policy or ACL Modification Attempt
+id: 2e3c9f0e-4e4d-4c2b-9a13-000000000105
+status: experimental
+description: Detects S3 bucket policy or ACL modification API calls. Review errorCode and response status to distinguish denied attempts from successful changes.
+references:
+  - https://attack.mitre.org/techniques/T1530/
+author: CyberBreach Training
+date: 2026-12-10
+tags:
+  - attack.collection
+  - attack.t1530
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: s3.amazonaws.com
+    eventName:
+      - PutBucketPolicy
+      - PutBucketAcl
+  condition: selection
+falsepositives:
+  - Approved infrastructure-as-code or storage administration changes
+level: medium
+fields:
+  - eventTime
+  - userIdentity
+  - sourceIPAddress
+  - eventName
+  - requestParameters
+  - errorCode
