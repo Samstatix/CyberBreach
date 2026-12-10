@@ -91,6 +91,18 @@ class LabKitTests(unittest.TestCase):
             self.assertEqual(rows[0]["cve_id"],"SYNTH-CVE-001")
             self.assertIn("Heuristic only",result.stdout)
 
+    def test_stix_bundle_inventory_and_relationships(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=pathlib.Path(tmp)/"stix.csv"
+            result=self.run_tool("stix_triage.py","sample_stix_bundle.json","-o",out,"--as-of","2026-12-12")
+            self.assertEqual(result.returncode,0,result.stderr)
+            with out.open(encoding="utf-8",newline="") as fh:
+                rows=list(__import__("csv").DictReader(fh))
+            self.assertEqual(len(rows),2)
+            self.assertEqual(rows[0]["name"],"Synthetic training domain")
+            self.assertEqual(rows[0]["expired_as_of"],"True")
+            self.assertIn("Synthetic Training Cluster",rows[1]["related_objects"])
+
     def test_pcapng_enhanced_packet_block_is_parsed(self):
         with tempfile.TemporaryDirectory() as tmp:
             capture=pathlib.Path(tmp)/"sample.pcapng"
