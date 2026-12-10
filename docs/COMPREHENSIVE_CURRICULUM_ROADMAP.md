@@ -716,3 +716,37 @@ The Academy includes an interactive local-only mission set for all 50 phases. Ea
 - Learners can keep research notes and mark missions reviewed; progress is page-local and not represented as account-synced.
 - No challenge requires live third-party testing, real credentials, malware deployment or disruption of operational systems.
 - Expert rubric: scope discipline 10%, evidence and reproducibility 25%, reasoning 25%, remediation/detection 20%, validation 10%, communication 10%.
+
+
+
+# Open public resource expansion and lab integration
+
+## Curated public resource library
+- Expanded the existing resource directory from 64 to 153 entries.
+- Categories include web/API, mobile, identity/AD, DFIR, datasets, threat intelligence, cloud/Kubernetes, DevSecOps, fuzzing/reversing, cryptography, blockchain, IoT/OT, AI/LLM security, CTF, OSINT and programming.
+- Each entry links to its original publisher or upstream project and identifies the source/maintainer and access model.
+- Public access, open-source licensing and permission to redistribute are distinct. Users must verify the current licence, terms, dataset conditions, model terms and cloud costs upstream.
+
+## Twelve upstream lab integration playbooks
+1. OWASP Juice Shop — web application security
+2. OWASP crAPI — API and microservices
+3. GOAD — Active Directory identity
+4. CloudGoat — AWS cloud security
+5. Kubernetes Goat — Kubernetes security
+6. Security Onion — network detection and SOC
+7. Volatility 3 + MemLabs — memory forensics
+8. Ghidra + Crackmes — reverse engineering
+9. AFL++ — bounded local fuzzing
+10. OWASP IoTGoat — firmware and IoT
+11. Damn Vulnerable DeFi — smart contract security
+12. DVAP — LLM/RAG/MCP security
+
+Each playbook contains requirements, deployment preparation, four original CyberBreach mission briefs, evidence standards, expert extensions and a safety/licence/cost note. These playbooks point to upstream projects and do not copy third-party source, proprietary answers or paid walkthroughs.
+
+## Resource integration policy
+- Prefer original publishers, official documentation and upstream GitHub repositories.
+- Pin versions/commits for reproducible lab builds and re-check status before use.
+- Classify each resource as open-source, free public access, free tier/freemium, or research dataset; never imply that "free to access" means open-source.
+- Do not mirror code, datasets or course content unless the licence explicitly permits it.
+- Treat intentionally vulnerable labs as local/isolated only; require explicit authorisation for any cloud or network exercise.
+- This catalogue is curated, not exhaustive. The public cybersecurity ecosystem is too large and changes too quickly to truthfully claim every resource has been implemented.
