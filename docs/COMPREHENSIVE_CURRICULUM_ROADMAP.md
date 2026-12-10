@@ -797,3 +797,11 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Added the sixth Evidence Pack Vault investigation for vulnerability exposure prioritisation.
 - Learners are directed to original data publishers for current real-world information: NVD, CISA Known Exploited Vulnerabilities (KEV) catalogue and FIRST EPSS. Source timestamps, data licensing, asset context and patch status must be preserved.
 - The heuristic is a triage aid only. It is not an exploitability calculation, compliance result or substitute for analyst judgement.
+
+
+
+## PCAPNG and expanded offline triage
+- Extended the PCAP metadata parser to support classic PCAP and PCAPNG with section byte-order handling, interface descriptions, enhanced packet blocks and simple packet blocks.
+- Continues to analyse Ethernet IPv4/IPv6 TCP/UDP metadata only; non-Ethernet link types are skipped and packet payloads are not exported.
+- CI creates a synthetic PCAPNG section/interface/enhanced-packet fixture and validates protocol and endpoint extraction.
+- Added vulnerability triage as a fifth offline Python utility; Evidence Pack Vault now has six domains including vulnerability prioritisation.
