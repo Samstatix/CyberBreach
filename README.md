@@ -577,3 +577,11 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 ### Phases 551–700 — Hardcore Open-Source Expert Range
 - Added 150 guided missions across 15 specialist workstreams, with safe lab setup guidance, five-stage workflows, open-source learning references, stretch challenges, research notes and professional submission criteria.
 - Added a searchable and navigable Academy route at `/academy/phases-551-700`, page-local progress tracking and curriculum documentation.
+
+
+
+### Public Open-Source Resource Expansion
+- Expanded the curated external resource directory from 64 to 153 entries across web/API, mobile, AD, DFIR, datasets, threat intelligence, cloud/Kubernetes, DevSecOps, fuzzing, reversing, cryptography, blockchain, IoT/OT, AI/LLM, CTF, OSINT and programming.
+- Added 12 original lab integration playbooks for major upstream projects, with setup preparation, four original mission briefs each, evidence requirements, expert extensions and safety/licence/cost notes.
+- Added Academy route `/academy/open-lab-playbooks`. External projects remain attributed and linked upstream; no third-party proprietary challenge content is copied.
+- Free-to-access, open-source and redistributable are distinct classifications; users must verify current upstream terms.
