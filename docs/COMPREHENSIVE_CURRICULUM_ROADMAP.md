@@ -571,3 +571,77 @@ Move beyond tool familiarity into independent technical investigation. Expert le
 - Every advanced finding requires evidence, reproducibility, impact reasoning, limitations and remediation.
 - Draft challenges remain unpublished until independent review, private answer provisioning and scoring tests pass.
 - The roadmap describes planned work; it does not imply that all 100 milestones are implemented.
+
+
+---
+
+# Phase 501–550 — Detailed curriculum and interactive implementation
+
+The Academy includes an interactive local-only mission set for all 50 phases. Each mission provides synthetic evidence, a multiple-choice decision, immediate reasoning feedback and a defensive remediation principle. Answers and review progress remain in page state and are not represented as synced account progress.
+
+## 501–510 — Advanced Web & API Security
+- 501 Object-level authorization graphs and tenant invariants
+- 502 HTTP parser disagreement and message-framing consistency
+- 503 OAuth audience, issuer, expiry, signature and scope validation
+- 504 GraphQL nested resolver and object-edge authorization
+- 505 Race conditions, atomic updates, transaction isolation and idempotency
+- 506 Safe deserialisation, strict schemas and type allowlists
+- 507 Browser origin tuple, CSP, cookies and cross-context messaging
+- 508 Bounded fuzzing of a local parser with reproducible crash cases
+- 509 Upload validation, archive expansion quotas and isolated processing
+- 510 Evidence-led application security reporting and impact limitations
+
+## 511–520 — Reverse Engineering & Program Analysis
+- 511 ELF sections, program headers, load segments and interpreter metadata
+- 512 Calling conventions, argument registers and return-value interpretation
+- 513 Conditional branches, basic blocks and control-flow graphs
+- 514 Symbol tables, nm-style output and tool-specific notation
+- 515 Debugger state, instruction pointers and register snapshots
+- 516 Compiler optimisation and source-to-binary semantic comparison
+- 517 Patch-diff analysis and security root-cause identification
+- 518 Safe dynamic analysis in disposable offline virtual machines
+- 519 Symbolic execution and path-constraint reasoning
+- 520 Reproducible reverse-engineering evidence packs
+
+## 521–530 — Memory Safety & Binary Hardening
+- 521 Stack/heap storage and object lifetime
+- 522 Checked arithmetic and integer-overflow prevention
+- 523 Ownership, aliasing and use-after-free diagnosis
+- 524 Format-string safety and structured logging
+- 525 PIE, NX, stack protectors and RELRO: purpose and limitations
+- 526 AddressSanitizer and runtime memory-error detection
+- 527 Bounded fuzz harnesses, timeouts and isolation
+- 528 Crash triage, input minimisation and reproducibility
+- 529 Source/destination bounds and safe memory operations
+- 530 Boundary-focused regression testing and secure parser remediation
+
+## 531–540 — Cryptographic Protocol Research
+- 531 Cryptographically secure randomness and entropy sources
+- 532 Authenticated-encryption nonce uniqueness per key
+- 533 Key compromise, revocation, rotation and exposure-window analysis
+- 534 Signature verification, PKI trust and signing-time evidence
+- 535 TLS certificate chain and hostname validation
+- 536 Protocol state machines and invalid transition rejection
+- 537 Decryption-oracle risks and authenticated failure handling
+- 538 Password hashing, unique salts and calibrated work factors
+- 539 Post-quantum migration inventory and cryptographic agility
+- 540 Cryptographic audit reporting with evidence and scope limitations
+
+## 541–550 — Enterprise Identity & Directory Security
+- 541 Directory trust graphs and transitive privilege paths
+- 542 Kerberos TGT and service-ticket lifecycle concepts
+- 543 Directory ACLs and privileged group delegation
+- 544 Group Policy drift and effective configuration review
+- 545 Certificate template enrollment and subject-control risk
+- 546 Service-account inventory, rotation and least-privilege migration
+- 547 Identity attack-path prioritisation by impact and control gaps
+- 548 Tiered administration and privileged credential isolation
+- 549 Identity telemetry correlation and privileged-change detections
+- 550 Enterprise identity assessment and authorised validation planning
+
+## Phase 501–550 completion gates
+- 50 interactive synthetic-evidence missions are available at /academy/phases-501-550.
+- Every mission includes a reasoning explanation and a defensive control.
+- Answer selection and review progress are local page state; no account-sync claim is made.
+- Exercises do not connect to real services, scan networks, execute payloads or process untrusted binaries.
+- Professional completion requires a written workstream assessment, evidence references, assumptions, confidence, limitations and testable remediation.
