@@ -19,7 +19,8 @@
     "security:build:test": "node --test scripts/check-public-build.test.mjs",
     "security:build:scan": "node scripts/check-public-build.mjs",
     "security:db-inventory:test": "node --test scripts/database-exposure-inventory.test.mjs",
-    "security:resources:test": "node --test scripts/public-resource-centre.test.mjs"
+    "security:resources:test": "node --test scripts/public-resource-centre.test.mjs",
+    "security:cyro:test": "node --test scripts/cyro-security-contract.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
