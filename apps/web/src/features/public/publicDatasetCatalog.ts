@@ -98,8 +98,7 @@ export const publicDatasets: PublicDataset[] = [
     access: "api",
     url: "https://otx.alienvault.com/",
     handling: "Community submissions vary in quality. Record source, confidence, timestamps and corroboration; review API terms and quotas."
-  }
-
+  },
   {
     id: "unsw-nb15",
     name: "UNSW-NB15 Network Intrusion Dataset",
