@@ -4,6 +4,9 @@ import AppShell from "../components/layout/AppShell";
 import CyroAssistant from "../components/cyro/CyroAssistant";
 import { useAuth } from "../features/auth/AuthProvider";
 import PublicLandingPage from "../features/public/PublicLandingPage";
+import NotFoundPage from "../features/public/NotFoundPage";
+import ErrorBoundary from "./ErrorBoundary";
+const PublicDataPage=lazy(()=>import("../features/public/PublicDataPage"));
 import OnboardingGate from "../features/onboarding/OnboardingGate";
 
 function PublicEntry(){const {user,loading}=useAuth();if(loading)return <div className="cb-onboarding cb-onboarding-loading"><p>CONNECTING TO CYBERBREACH...</p></div>;return user?<Navigate to="/dashboard" replace/>:<PublicLandingPage/>;}
@@ -83,7 +86,8 @@ const FactionHQPage=lazy(()=>import("../features/factions/FactionHQPage"));
 function PageLoading(){return <section className="section-page"><div className="eyebrow">CYBERBREACH</div><p>Loading this learning area…</p></section>;}
 
 export default function App(){
- return <><Suspense fallback={<PageLoading/>}><Routes>
+ return <ErrorBoundary><Suspense fallback={<PageLoading/>}><Routes>
+  <Route path="public-data" element={<PublicDataPage/>}/>
   <Route index element={<PublicEntry/>}/>
   <Route element={<OnboardingGate><AppShell/></OnboardingGate>}>
   <Route path="dashboard" element={<DashboardPage/>}/>
@@ -157,6 +161,6 @@ export default function App(){
   <Route path="community" element={<CommunityPage/>}/>
   <Route path="community/events" element={<CommunityEventsPage/>}/>
   <Route path="research" element={<ResearchPage/>}/>
-  <Route path="*" element={<Navigate to="/" replace/>}/>
- </Route></Routes></Suspense><CyroAssistant /></>;
+  <Route path="*" element={<NotFoundPage/>}/>
+ </Route></Routes></Suspense><CyroAssistant /></ErrorBoundary>;
 }
