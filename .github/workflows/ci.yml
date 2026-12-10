@@ -170,6 +170,9 @@ jobs:
       - name: Validate open-source toolbox and learning pathways
         run: npm run security:resources:test
 
+      - name: Validate CYRO authentication and request security contract
+        run: npm run security:cyro:test
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
