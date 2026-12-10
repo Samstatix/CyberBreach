@@ -829,3 +829,10 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Increased detailed upstream lab playbooks from 12 to 20. New integrations: Wazuh SIEM/XDR, MISP, Velociraptor, OWASP ZAP, Semgrep/Gitleaks/Trivy, Prowler, CTFd, and Falco/Kyverno.
 - Each playbook includes upstream source and licence caveats, cost/hardware notes, setup sequence, four original missions, evidence requirements, expert extensions and safety boundaries.
 - The playbook library is linked to the adaptive Toolchain Forge so learners can move from a role-based blueprint into a detailed deployment workflow.
+
+
+
+## Beginner Foundations Arcade
+- Added /ctf/foundations-arcade: twelve short, interactive, no-account missions across Linux, networking, web security, SOC/forensics and Python.
+- Each mission includes a fictional scenario, multiple-choice decision, optional hint, explanatory feedback, retry and an expert extension that deepens the same concept.
+- Practice score is session-only and clearly separate from competitive CTF points or certification. The CTF Arena and Academy both link to the Arcade.
