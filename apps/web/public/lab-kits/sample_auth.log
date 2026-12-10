@@ -1,0 +1,4 @@
+2026-12-01T09:00:00Z login_success user=analyst01 src=192.0.2.10 host=workstation-01
+2026-12-01T09:02:10Z login_failed user=svc-backup src=192.0.2.55 host=server-02 domain=login-check.example
+2026-12-01T09:03:12Z login_failed user=svc-backup src=192.0.2.55 host=server-02 domain=login-check.example
+2026-12-01T09:05:44Z mfa_denied user=svc-backup src=192.0.2.55 host=server-02 sha256=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
