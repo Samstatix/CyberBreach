@@ -6,7 +6,7 @@ Python 3.10+; standard library only. These utilities operate on files supplied b
 
 - `pcap_triage.py`: metadata-only parser for classic Ethernet PCAP and PCAPNG files (IPv4/IPv6, TCP/UDP, VLAN). It does not export packet payloads.
 - `jsonl_timeline.py`: converts JSON Lines event records into a UTC-sorted CSV timeline and redacts fields whose names look like secrets.
-- `ioc_match.py`: exact offline matching of IPs, domains and SHA-256 strings against a local indicator list.
+- `ioc_match.py`: exact offline matching of IPv4/IPv6 addresses, domains and SHA-256 strings against a local indicator list.
 - `sbom_audit.py`: inventories CycloneDX JSON or SPDX JSON packages into CSV. It does not determine exploitability or legal compliance.
 - `vuln_triage.py`: ranks a normalised CSV using CVSS, EPSS, a known-exploited flag, asset criticality and internet exposure. This transparent heuristic is not a risk verdict.
 
