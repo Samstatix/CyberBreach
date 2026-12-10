@@ -1,0 +1,32 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const catalog = await readFile(new URL("../apps/web/src/features/public/publicDatasetCatalog.ts", import.meta.url), "utf8");
+const html = await readFile(new URL("../apps/web/index.html", import.meta.url), "utf8");
+const robots = await readFile(new URL("../apps/web/public/robots.txt", import.meta.url), "utf8");
+
+test("public data catalogue has unique source IDs and HTTPS official source links", () => {
+  const ids = [...catalog.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
+  const urls = [...catalog.matchAll(/url: "(https?:[^"]+)"/g)].map((match) => match[1]);
+  assert.ok(ids.length >= 8, "Expected the initial curated source set");
+  assert.equal(new Set(ids).size, ids.length, "Dataset IDs must be unique");
+  assert.equal(urls.length, ids.length, "Every source needs one official URL");
+  assert.ok(urls.every((url) => url.startsWith("https://")), "Public sources must use HTTPS");
+  assert.equal((catalog.match(/handling:/g) ?? []).length, ids.length, "Every source needs safe-handling guidance");
+  assert.equal((catalog.match(/learnerUses:/g) ?? []).length, ids.length, "Every source needs learning use cases");
+});
+
+test("public HTML metadata describes the public platform without publishing infrastructure configuration", () => {
+  assert.match(html, /name="description"/);
+  assert.match(html, /property="og:title"/);
+  assert.match(html, /name="twitter:card"/);
+  for (const sensitive of ["SUPABASE_SERVICE_ROLE_KEY", "CYRO_OLLAMA_API_KEY", "DATABASE_URL", "AWS_SECRET_ACCESS_KEY"]) {
+    assert.equal(html.includes(sensitive), false, "Public metadata must not contain " + sensitive);
+  }
+});
+
+test("robots exclusions are clearly documented as indexing guidance, never security controls", () => {
+  assert.match(robots, /Disallow: \/dashboard/);
+  assert.match(robots, /NOT access controls/i);
+});
