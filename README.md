@@ -585,3 +585,10 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - Added 12 original lab integration playbooks for major upstream projects, with setup preparation, four original mission briefs each, evidence requirements, expert extensions and safety/licence/cost notes.
 - Added Academy route `/academy/open-lab-playbooks`. External projects remain attributed and linked upstream; no third-party proprietary challenge content is copied.
 - Free-to-access, open-source and redistributable are distinct classifications; users must verify current upstream terms.
+
+
+
+### Integrated Open Cybersecurity Ecosystem
+- Connected the existing resource integration hub and open resource challenge forge under Academy route `/academy/open-ecosystem`.
+- Exposes 66 source-attributed resource entries, 29 dataset case definitions and five learning tracks with evidence-backed scoring and submission export.
+- The separate searchable resource library contains 153 entries; the lab playbook page contains 12 upstream integration guides.
