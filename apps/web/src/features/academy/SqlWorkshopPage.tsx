@@ -25,7 +25,7 @@ const seedSql=[
 "INSERT INTO cases VALUES(100,'Unusual authentication activity'),(101,'Evidence integrity review');",
 "INSERT INTO evidence VALUES(1,100,'auth-events.json','VERIFIED'),(2,100,'analyst-notes.txt','VERIFIED'),(3,101,'disk-image.E01','PENDING'),(4,101,'hash-manifest.csv','VERIFIED');"
 ].join("\n");
-const runnerDocument = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'; object-src \'none\'"></head><body><script src="https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"></script><script>' +
+const runnerDocument = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' \'wasm-unsafe-eval\' https://cdn.jsdelivr.net; connect-src https://cdn.jsdelivr.net; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'; object-src \'none\'"></head><body><script src="https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-wasm.js"></script><script>' +
 'const send=(type,payload={})=>parent.postMessage({channel:"cyberbreach-sql",type,...payload},"*");' +
 'const seed='+JSON.stringify(seedSql)+';' +
 'let SQL=null,db=null,busy=false;function resetDb(){if(db)db.close();db=new SQL.Database();db.run("PRAGMA foreign_keys=ON;");db.run(seed);}' +
