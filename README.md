@@ -19,7 +19,7 @@ CyberBreach is developed independently in this personal repository. It is design
 - **Competitions** — register for scheduled individual or team CTF events and compete using verified challenge solves.
 - **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.
 - **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
-- **Public Data Library** — browse public cybersecurity datasets and load the CISA Known Exploited Vulnerabilities feed for vulnerability research.
+- **Public Data & Tools Centre** — browse public cybersecurity datasets, official open-source security tools and guided practical investigation pathways, including a live CISA Known Exploited Vulnerabilities feed.
 
 CyberBreach is intended for a broad audience, from people with no prior cybersecurity experience to experienced learners. Learning content and challenges are designed to be free, without paid challenge advantages or premium-only learning tiers.
 
@@ -471,3 +471,13 @@ The public data library is available at the /public-data route. It links to inde
 The Supabase publishable/anon key is expected to be visible in browser configuration. It is not a secret and must be protected by correct RLS and server-side authorization. Service-role keys, database credentials, private model API keys and other privileged secrets must never be included in frontend bundles or public metadata.
 
 See docs/PUBLIC_DATA_AND_METADATA_POLICY.md and docs/PHASE_1000_MASTER_ROADMAP.md for the disclosure rules and development programme.
+
+
+## CyberBreach security and teaching standards
+
+- Internal platform security operations: [docs/SELF_SECURITY_OPERATIONS.md](docs/SELF_SECURITY_OPERATIONS.md)
+- Teaching quality and practical assessment: [docs/TEACHING_QUALITY_STANDARD.md](docs/TEACHING_QUALITY_STANDARD.md)
+- Public data and disclosure boundaries: [docs/PUBLIC_DATA_AND_METADATA_POLICY.md](docs/PUBLIC_DATA_AND_METADATA_POLICY.md)
+- Phase 1000 programme: [docs/PHASE_1000_MASTER_ROADMAP.md](docs/PHASE_1000_MASTER_ROADMAP.md)
+
+The public toolbox links to independently maintained tools and projects. Use them only on systems you own or are authorised to assess. Dataset and tool licences remain governed by their publishers.
