@@ -76,3 +76,17 @@ The final code candidate has passed the repository workflow, including Deno chec
 Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/46071999878
 
 This evidence covers repository checks only. It does not certify the deployed Supabase project, Vercel environment, Ollama host, email delivery or the main CollabCircle application.
+
+
+## Phase 701 — platform security baseline (code change, deployment still unverified)
+
+- [x] Add Vercel response headers for HSTS, MIME sniffing protection, referrer policy, same-origin framing, restrictive browser permissions and opener isolation.
+- [x] Add a Content-Security-Policy-Report-Only baseline covering script, style, connection, worker, frame, object and base URI sources. This is deliberately report-only until actual production browser reports are reviewed; it is not yet an enforced CSP.
+- [x] Add automated tests that parse the actual Vercel configuration and fail if these baseline headers or core CSP directives disappear.
+- [ ] Deploy the configuration to the actual production domain and verify response headers with an external header inspection.
+- [ ] Review CSP reports on every supported route and integration; remove unsafe-inline/unsafe-eval where possible; then move to an enforced CSP with a nonce/hash strategy.
+- [ ] Confirm Supabase Auth redirect allowlists, Edge Function JWT verification, CORS origin, database migrations, RLS and function grants in the actual production project.
+- [ ] Enable GitHub branch protection, required reviews and status checks; verify Actions permissions, secret scanning and dependency automation.
+- [ ] Run an independent authorised web application security assessment against staging and fix all high/critical findings before production release.
+
+**Important:** adding response headers is a baseline improvement, not a penetration test and not a claim that the application is secure. Production remains NOT YET CERTIFIED until the unchecked external checks are evidenced.
