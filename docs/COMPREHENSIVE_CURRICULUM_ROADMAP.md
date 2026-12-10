@@ -645,3 +645,74 @@ The Academy includes an interactive local-only mission set for all 50 phases. Ea
 - Answer selection and review progress are local page state; no account-sync claim is made.
 - Exercises do not connect to real services, scan networks, execute payloads or process untrusted binaries.
 - Professional completion requires a written workstream assessment, evidence references, assumptions, confidence, limitations and testable remediation.
+
+
+
+# Phase 551–700 — Hardcore open-source expert curriculum
+
+## 551–560 — Cloud-Native & Kubernetes Security
+- Cluster attack-surface inventory; RBAC privilege graph; workload identity; pod security context; network segmentation; admission policy; secrets lifecycle; ingress trust; Falco runtime triage; cluster hardening verification.
+- Open source: Kubernetes documentation, kube-bench, Falco, Kyverno.
+
+## 561–570 — Advanced DFIR & Memory Forensics
+- Memory provenance; process trees; modules and handles; network artefacts; credential-access evidence; filesystem timelines; deleted artefacts; cross-source correlation; anti-forensic hypothesis testing; forensic case report.
+- Open source: Volatility 3, Autopsy, Timesketch, Plaso.
+
+## 571–580 — Malware & Threat Research
+- Sample provenance; PE/ELF structure; imports and capabilities; strings/resources; YARA authoring; ATT&CK mapping; sandbox report interpretation; persistence evidence; detection tuning; intelligence brief.
+- Open source: YARA, capa, REMnux, MITRE ATT&CK.
+
+## 581–590 — Vulnerability Research & Advanced Fuzzing
+- Input grammar; coverage baseline; parser boundaries; structured mutation; crash minimisation; sanitizer root cause; integer/allocation edge cases; patch/regression proof; harness reliability; responsible research report.
+- Open source: AFL++, libFuzzer, OSS-Fuzz, AddressSanitizer.
+
+## 591–600 — Detection Engineering & Purple-Team Validation
+- Telemetry quality; ATT&CK mapping; Sigma authoring; edge-case tests; false-positive tuning; correlation; triage; authorised atomic tests; coverage analysis; validation report.
+- Open source: SigmaHQ, Atomic Red Team, ATT&CK, Hayabusa.
+
+## 601–610 — Cloud Identity, Zero Trust & SaaS Security
+- Principal inventory; cross-account trust; federation claims; workload identity; conditional access; SaaS audit; secret rotation; zero-trust policy; posture prioritisation; identity architecture assurance.
+- Open source: OPA, Cloud Custodian, Prowler, SPIFFE/SPIRE.
+
+## 611–620 — DevSecOps & Software Supply-Chain Security
+- Supply-chain threat model; SBOM; dependency risk; CI permissions; untrusted contributions; provenance; artifact signing; container scanning; release promotion; pipeline assurance.
+- Open source: Sigstore, Syft, Grype, SLSA.
+
+## 621–630 — Network Telemetry & Advanced Threat Hunting
+- PCAP provenance; DNS hypotheses; TLS metadata; beaconing analysis; lateral-movement correlation; Zeek scripting; Suricata validation; evasion limitations; timeline reconstruction; hunt report.
+- Open source: Zeek, Suricata, Arkime, Malcolm.
+
+## 631–640 — Windows Enterprise IR & Endpoint Forensics
+- Evidence acquisition; logon timelines; process lineage; services/tasks; PowerShell reconstruction; registry artefacts; EDR/log reconciliation; containment; recovery validation; incident report.
+- Open source: Velociraptor, Hayabusa, Chainsaw, Sysmon.
+
+## 641–650 — Linux, Container & Host Forensics
+- Host evidence; auth/sudo timeline; process/service review; cron/systemd; image provenance; capability/mount review; audit correlation; host-container timeline; rebuild decisions; forensic report.
+- Open source: Velociraptor, osquery, Falco, Trivy.
+
+## 651–660 — Secure Software Engineering & Code Audit
+- Threat modelling; data flows; authorization tests; validation/encoding; secrets; business logic; static analysis; test coverage; patch verification; secure code review portfolio.
+- Open source: OWASP WSTG, Juice Shop, crAPI, Semgrep.
+
+## 661–670 — Applied Cryptography & Protocol Assurance
+- Crypto inventory; nonce/IV audit; key custody; certificate validation; protocol state; downgrade review; API misuse; test vectors; post-quantum migration; assurance dossier.
+- Open source: OpenSSL, Project Wycheproof, Open Quantum Safe, pyca/cryptography.
+
+## 671–680 — OT, IoT & Embedded Systems Defence
+- OT asset/safety inventory; firmware provenance; filesystem analysis; secure boot; signed updates; IoT identity; segmentation; telemetry; tabletop response; architecture assessment.
+- Open source: OWASP IoT, Zephyr, EMBA, CISA ICS resources.
+
+## 681–690 — Threat Intelligence & Adversary Emulation
+- Intelligence requirements; source confidence; indicator lifecycle; ATT&CK chains; campaign hypotheses; CTI platform; benign emulation; detection validation; control mapping; intelligence brief.
+- Open source: ATT&CK, MISP, OpenCTI, Atomic Red Team.
+
+## 691–700 — Expert Multi-Domain Capstone
+- Scope charter; integrated asset/trust model; cloud and identity assessment; application and supply-chain review; cross-domain forensics; threat hunt; risk register; technical dossier; executive briefing; final peer defence.
+- Open source: NIST CSF, CIS Controls, OWASP SAMM, ATT&CK.
+
+## Phase 551–700 implementation gates
+- 150 searchable and navigable mission entries across 15 workstreams.
+- Every workstream contains a lab setup statement, five-stage guide, four public open-source learning references, extension work and a professional submission specification.
+- Learners can keep research notes and mark missions reviewed; progress is page-local and not represented as account-synced.
+- No challenge requires live third-party testing, real credentials, malware deployment or disruption of operational systems.
+- Expert rubric: scope discipline 10%, evidence and reproducibility 25%, reasoning 25%, remediation/detection 20%, validation 10%, communication 10%.
