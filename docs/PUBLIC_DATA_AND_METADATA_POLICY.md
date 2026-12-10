@@ -51,3 +51,7 @@ robots.txt, noindex, hidden navigation, route guards and frontend code obfuscati
 - Verify RLS and role boundaries using separate test accounts.
 - Verify public pages are crawlable and private pages do not leak data even if requested directly.
 - Review legal/licensing terms before public dataset redistribution.
+
+## 7. Live CISA KEV feed
+
+The public-data page can load the CISA-maintained `cisagov/kev-data` JSON mirror on explicit user action. The browser request omits credentials, uses a fixed HTTPS host/path, applies a 12-second timeout and a 12 MB response limit, validates the expected schema and CVE identifiers, and renders all upstream strings as React text. It does not fetch arbitrary URLs supplied by feed records. The mirror is a convenience delivery path; CISA's catalogue remains the authoritative publisher. A failed or stale feed must be clearly labelled rather than silently treated as current.
