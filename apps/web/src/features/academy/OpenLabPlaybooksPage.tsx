@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ChevronRight, ExternalLink, FlaskConical, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, ExternalLink, FlaskConical, ShieldCheck, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 type Lab={id:string;name:string;domain:string;difficulty:string;source:string;url:string;licence:string;cost:string;requirements:string;setup:string[];missions:string[];evidence:string[];extensions:string[];safety:string;};
 const labs:Lab[]=[
