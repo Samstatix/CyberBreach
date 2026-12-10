@@ -615,3 +615,10 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - Added seven original downloadable detection rules: five experimental Sigma rules and two benign YARA marker rules.
 - Includes synthetic YARA fixtures, upstream CLI links, field mapping and false-positive guidance.
 - Rules are training examples, not production-ready detections; local telemetry validation and human review are required.
+
+
+
+### Vulnerability Management Practice
+- Added offline CSV vulnerability triage using CVSS, EPSS, known-exploited status, asset criticality and internet exposure.
+- Added a synthetic findings fixture and a sixth evidence pack. The score is a transparent heuristic, not a risk verdict.
+- Links learners to NVD, CISA KEV and FIRST EPSS as original data sources.
