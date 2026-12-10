@@ -779,3 +779,12 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Python 3.12 unittest suite covers event sorting and recursive redaction, offline IOC matching, SBOM inventory, PCAP metadata parsing and explicit PCAPNG rejection. CI runs the suite.
 - All data files are fictional. IPs use documentation ranges, domains use .example; no live indicators, credentials, customer records or external telemetry are included.
 - The downloadable Python utilities run on the learner's local machine against files they supply; the browser-based WebAssembly Python editor remains sandboxed and does not access host files or sockets.
+
+
+
+## Detection engineering format integration
+- Added Detection Rule Studio at /academy/detection-rule-studio with five original experimental Sigma detections and two original benign YARA marker rules.
+- Sigma coverage: encoded PowerShell command invocation, rundll32 user-writable path, Windows service installation, sensitive web configuration path requests and AWS S3 policy/ACL modification attempts.
+- YARA examples match only the included harmless CyberBreach text fixtures; they are not malware signatures.
+- Added upstream Sigma CLI and YARA validation links, field-mapping guidance, false-positive considerations, rule lifecycle guidance and source attribution.
+- Rules are experimental and require environment-specific schema mapping, validation and human review before deployment.
