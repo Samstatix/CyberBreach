@@ -24,6 +24,7 @@ test("open-source toolbox has a meaningful range of official tools and safety gu
 });
 
 test("learning pathways include tools, datasets, ordered steps and assessable deliverables", () => {
+  const blueprintSection = catalog.split("export const learningBlueprints")[1] ?? "";
   const blueprintIds = [...blueprintSection.matchAll(/id:"([^"]+)",title:"/g)].map((match) => match[1]);
   assert.ok(blueprintIds.length >= 5);
   assert.match(catalog, /estimatedTime:/);
