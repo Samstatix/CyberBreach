@@ -22,6 +22,11 @@ const compose=(lab:Lab)=>[
 "      - no-new-privileges:true",
 "    mem_limit: 1g",
 "    pids_limit: 256",
+"    networks:",
+"      - lab",
+"networks:",
+"  lab:",
+"    internal: true",
 ""
 ].join("\n");
 export default function DockerLabFactoryPage(){
