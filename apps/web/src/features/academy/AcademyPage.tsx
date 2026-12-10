@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, BookOpen, BrainCircuit, GraduationCap, Globe, KeyRound, Network, ScanSearch, Shield, ShieldAlert, ShieldCheck, Code2, Boxes, Building2, Cloud, HardDrive, Monitor, Terminal, FileSearch, FileCode2, Bug, Activity, Swords, Award, Route } from "lucide-react";
+import { ArrowRight, BookOpen, BrainCircuit, GraduationCap, Globe, KeyRound, Network, ScanSearch, Shield, ShieldAlert, ShieldCheck, Code2, Boxes, Puzzle, Building2, Cloud, HardDrive, Monitor, Terminal, FileSearch, FileCode2, Bug, Activity, Swords, Award, Route } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { academyCourses } from "./academyContent";
