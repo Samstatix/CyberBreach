@@ -89,13 +89,29 @@ class LabKitTests(unittest.TestCase):
             self.assertEqual(rows[0]["cve_id"],"SYNTH-CVE-001")
             self.assertIn("Heuristic only",result.stdout)
 
-    def test_pcapng_is_rejected_with_clear_message(self):
+    def test_pcapng_enhanced_packet_block_is_parsed(self):
         with tempfile.TemporaryDirectory() as tmp:
-            pcapng=pathlib.Path(tmp)/"sample.pcapng"
-            pcapng.write_bytes(b"\x0a\x0d\x0d\x0a"+b"\x00"*40)
-            result=self.run_tool("pcap_triage.py",pcapng)
-            self.assertNotEqual(result.returncode,0)
-            self.assertIn("PCAPNG is not supported",result.stderr)
+            capture=pathlib.Path(tmp)/"sample.pcapng"
+            eth=b"\x00"*12+b"\x08\x00"
+            src=bytes([192,0,2,10]); dst=bytes([192,0,2,55])
+            ip=struct.pack("!BBHHHBBH4s4s",0x45,0,28,1,0,64,17,0,src,dst)
+            udp=struct.pack("!HHHH",53000,53,8,0)
+            frame=eth+ip+udp
+            def block(kind,body):
+                padding=b"\x00"*((-len(body))%4)
+                body=body+padding
+                length=12+len(body)
+                return struct.pack("<II",kind,length)+body+struct.pack("<I",length)
+            shb_body=struct.pack("<IHHq",0x1A2B3C4D,1,0,-1)
+            idb_body=struct.pack("<HHI",1,0,65535)
+            epb_body=struct.pack("<IIIII",0,0,0,len(frame),len(frame))+frame
+            capture.write_bytes(block(0x0A0D0D0A,shb_body)+block(1,idb_body)+block(6,epb_body))
+            result=self.run_tool("pcap_triage.py",capture)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertIn("Format: PCAPNG",result.stdout)
+            self.assertIn("UDP",result.stdout)
+            self.assertIn("192.0.2.10",result.stdout)
+            self.assertIn("192.0.2.55",result.stdout)
 
 if __name__=="__main__":
     unittest.main()
