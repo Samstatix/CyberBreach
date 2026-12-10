@@ -86,7 +86,7 @@ export type ChallengeSubmission={challengeId:string;answers:Record<string,string
 export function scoreChallenge(challenge:DatasetCase,submission:ChallengeSubmission){
  const answerValues=Object.values(submission.answers).map(x=>x.trim()).filter(Boolean);
  const substantive=answerValues.filter(x=>x.length>=100);
- const reasoningSignals=/\\b(because|therefore|observed|hypothesis|alternative|limitation|validated|timestamp|source|evidence|correlat|uncertainty|false positive|false negative)\\b/i;
+ const reasoningSignals=/\b(because|therefore|observed|hypothesis|alternative|limitation|validated|timestamp|source|evidence|correlat|uncertainty|false positive|false negative)\b/i;
  const analytical=substantive.filter(x=>reasoningSignals.test(x)).length;
  const refs=[...new Set(submission.evidence.map(x=>x.trim()).filter(x=>x.length>=4))];
  const taskScore=Math.round(40*Math.min(1,substantive.length/Math.max(1,challenge.tasks.length)));
