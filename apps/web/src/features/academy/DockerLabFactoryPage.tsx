@@ -31,7 +31,7 @@ export default function DockerLabFactoryPage(){
  const yaml=useMemo(()=>compose(lab),[lab]);
  const preflight=["Docker Engine or Docker Desktop installed and running","Docker Compose v2 available (docker compose version)","At least 2 GB free RAM and 2 GB free disk space","No unrelated service is using the selected localhost port","This is a disposable machine or isolated training environment"];
  const copy=async(text:string)=>{try{await navigator.clipboard.writeText(text);}catch{window.prompt("Copy this command:",text);}};
- const download=()=>{const blob=new Blob([yaml],{type:"text/yaml;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="compose."+lab.id+".yml";a.click();URL.revokeObjectURL(url);};
+ const download=()=>{const blob=new Blob([yaml],{type:"text/yaml;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="compose."+lab.id+".yml";a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000);};
  const filename="compose."+lab.id+".yml";
  const up="docker compose -f "+filename+" up -d";
  const down="docker compose -f "+filename+" down";
