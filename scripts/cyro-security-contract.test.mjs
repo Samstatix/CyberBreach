@@ -11,7 +11,7 @@ test("CYRO authenticates the caller and consumes a server-side rate limit before
   const modelCall = edge.indexOf("fetch(endpoint");
   assert.ok(auth >= 0 && rate > auth && modelCall > rate);
   assert.match(edge, /withinRateLimit !== true/);
-  assert.match(edge, /status = 429/);
+  assert.match(edge, /}, 429\)/);
 });
 
 test("CYRO never accepts a model endpoint from learner-controlled request data", () => {
