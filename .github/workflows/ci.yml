@@ -7,6 +7,7 @@ on:
       - main
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
+      - phase-704-cyro-edge-security-and-open-toolbox
       - phase-701-platform-security-cloud-ai-security
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
@@ -163,17 +164,19 @@ jobs:
       - name: Test emitted-build leak scanner
         run: npm run security:build:test
 
-      - name: Test emitted-build leak scanner
-        run: npm run security:build:test
-
       - name: Validate database exposure inventory coverage
         run: npm run security:db-inventory:test
+
+      - name: Validate open-source toolbox and learning pathways
+        run: npm run security:resources:test
 
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
       - name: Validate Supabase Edge Functions
-        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts supabase/functions/edr-adapter/index.ts supabase/functions/edr-adapter/normalizers.ts
+        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/cyro-assistant/security_test.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts supabase/functions/edr-adapter/index.ts supabase/functions/edr-adapter/normalizers.ts
+      - name: Test CYRO edge request and CORS security
+        run: deno test --no-check supabase/functions/cyro-assistant/security_test.ts
       - name: Test SIEM vendor normalizers
         run: deno test --no-check supabase/functions/siem-adapter/normalizers_test.ts
       - name: Test EDR vendor normalizers
@@ -190,9 +193,6 @@ jobs:
 
       - name: Build the production frontend
         run: npm run build
-
-      - name: Scan emitted production assets for private material
-        run: npm run security:build:scan
 
       - name: Scan emitted production assets for private material
         run: npm run security:build:scan
