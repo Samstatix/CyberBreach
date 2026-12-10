@@ -750,3 +750,12 @@ Each playbook contains requirements, deployment preparation, four original Cyber
 - Do not mirror code, datasets or course content unless the licence explicitly permits it.
 - Treat intentionally vulnerable labs as local/isolated only; require explicit authorisation for any cloud or network exercise.
 - This catalogue is curated, not exhaustive. The public cybersecurity ecosystem is too large and changes too quickly to truthfully claim every resource has been implemented.
+
+
+
+## Integrated Open Cybersecurity Ecosystem
+- Surfaced the existing Open Resource Integration Hub and Open Resource & Challenge Forge as a single Academy destination at /academy/open-ecosystem.
+- Integrates 66 typed resource entries, 29 evidence-led dataset case definitions and five specialist learning tracks from the existing expansion engine.
+- Resource entries include access class, source URL, attribution, licence/terms note and intended CyberBreach use. Dataset cases include investigation tasks, deliverables and scored submissions.
+- Adds original companion tasks over public-source datasets; no upstream dataset or proprietary challenge solution is mirrored.
+- Existing separate resource directory now contains 153 curated entries, and 12 upstream lab deployment playbooks are available under /academy/open-lab-playbooks.
