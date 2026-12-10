@@ -7,14 +7,15 @@ const html = await readFile(new URL("../apps/web/index.html", import.meta.url), 
 const robots = await readFile(new URL("../apps/web/public/robots.txt", import.meta.url), "utf8");
 
 test("public data catalogue has unique source IDs and HTTPS official source links", () => {
-  const ids = [...catalog.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
-  const urls = [...catalog.matchAll(/url: "(https?:[^"]+)"/g)].map((match) => match[1]);
+  const datasetSection = catalog.split("export const publicDatasetCategories")[0];
+  const ids = [...datasetSection.matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
+  const urls = [...datasetSection.matchAll(/url: "(https?:[^"]+)"/g)].map((match) => match[1]);
   assert.ok(ids.length >= 8, "Expected the initial curated source set");
   assert.equal(new Set(ids).size, ids.length, "Dataset IDs must be unique");
   assert.equal(urls.length, ids.length, "Every source needs one official URL");
   assert.ok(urls.every((url) => url.startsWith("https://")), "Public sources must use HTTPS");
-  assert.equal((catalog.match(/handling:/g) ?? []).length, ids.length, "Every source needs safe-handling guidance");
-  assert.equal((catalog.match(/learnerUses:/g) ?? []).length, ids.length, "Every source needs learning use cases");
+  assert.equal((datasetSection.match(/handling:/g) ?? []).length, ids.length, "Every source needs safe-handling guidance");
+  assert.equal((datasetSection.match(/learnerUses:/g) ?? []).length, ids.length, "Every source needs learning use cases");
 });
 
 test("public HTML metadata describes the public platform without publishing infrastructure configuration", () => {
