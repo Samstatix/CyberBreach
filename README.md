@@ -622,3 +622,11 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - Added offline CSV vulnerability triage using CVSS, EPSS, known-exploited status, asset criticality and internet exposure.
 - Added a synthetic findings fixture and a sixth evidence pack. The score is a transparent heuristic, not a risk verdict.
 - Links learners to NVD, CISA KEV and FIRST EPSS as original data sources.
+
+
+
+### PCAPNG and Vulnerability Triage
+- PCAP metadata tool now supports classic PCAP and PCAPNG Ethernet captures, including enhanced packet blocks.
+- CI verifies PCAPNG parsing with a synthetic fixture.
+- Fifth Python tool prioritises normalised vulnerability findings using CVSS, EPSS, known-exploited status, asset criticality and exposure.
+- Evidence Pack Vault contains six synthetic investigation packs.
