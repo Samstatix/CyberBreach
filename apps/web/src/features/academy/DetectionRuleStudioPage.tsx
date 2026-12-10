@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, ExternalLink, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowLeft, Download, ExternalLink, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 type Rule={name:string;type:"SIGMA"|"YARA";domain:string;file:string;purpose:string;notes:string;};
 const rules:Rule[]=[
