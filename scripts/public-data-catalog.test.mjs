@@ -5,6 +5,7 @@ import { readFile } from "node:fs/promises";
 const catalog = await readFile(new URL("../apps/web/src/features/public/publicDatasetCatalog.ts", import.meta.url), "utf8");
 const html = await readFile(new URL("../apps/web/index.html", import.meta.url), "utf8");
 const robots = await readFile(new URL("../apps/web/public/robots.txt", import.meta.url), "utf8");
+const vite = await readFile(new URL("../apps/web/vite.config.ts", import.meta.url), "utf8");
 
 test("public data catalogue has unique source IDs and HTTPS official source links", () => {
   const datasetSection = catalog.split("export const publicDatasetCategories")[0];
@@ -25,6 +26,11 @@ test("public HTML metadata describes the public platform without publishing infr
   for (const sensitive of ["SUPABASE_SERVICE_ROLE_KEY", "CYRO_OLLAMA_API_KEY", "DATABASE_URL", "AWS_SECRET_ACCESS_KEY"]) {
     assert.equal(html.includes(sensitive), false, "Public metadata must not contain " + sensitive);
   }
+});
+
+test("development server is local-only and production source maps are disabled", () => {
+  assert.match(vite, /server: \{ host: "127\\.0\\.0\\.1" \}/);
+  assert.match(vite, /sourcemap: false/);
 });
 
 test("robots exclusions are clearly documented as indexing guidance, never security controls", () => {
