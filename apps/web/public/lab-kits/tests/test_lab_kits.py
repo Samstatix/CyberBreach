@@ -22,6 +22,7 @@ class LabKitTests(unittest.TestCase):
             text=out.read_text(encoding="utf-8")
             self.assertIn("[REDACTED]",text)
             self.assertNotIn("SYNTHETIC-DO-NOT-USE",text)
+            self.assertNotIn("SYNTHETIC-NESTED-SECRET",text)
             self.assertLess(text.index("09:00:00"),text.index("09:02:10"))
 
     def test_ioc_match_is_offline_and_matches_synthetic_values(self):
