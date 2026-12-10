@@ -29,7 +29,7 @@ test("public HTML metadata describes the public platform without publishing infr
 });
 
 test("development server is local-only and production source maps are disabled", () => {
-  assert.match(vite, /server: \{ host: "127\\.0\\.0\\.1" \}/);
+  assert.match(vite, /server:.*127\.0\.0\.1/);
   assert.match(vite, /sourcemap: false/);
 });
 
