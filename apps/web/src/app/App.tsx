@@ -10,6 +10,7 @@ function PublicEntry(){const {user,loading}=useAuth();if(loading)return <div cla
 
 const DashboardPage=lazy(()=>import("../features/dashboard/DashboardPage"));
 const CTFArenaPage=lazy(()=>import("../features/ctf/CTFArenaPage"));
+const FoundationsArcadePage=lazy(()=>import("../features/academy/FoundationsArcadePage"));
 const AcademyPage=lazy(()=>import("../features/academy/AcademyPage"));
 const PythonWorkshopPage=lazy(()=>import("../features/academy/PythonWorkshopPage"));
 const OpenResourceLibraryPage=lazy(()=>import("../features/academy/OpenResourceLibraryPage"));
@@ -155,6 +156,7 @@ export default function App(){
   <Route path="academy/phishing-hunter" element={<PhishingHunterPage/>}/>
   <Route path="operations" element={<OperationsPage/>}/>
   <Route path="ctf" element={<CTFArenaPage/>}/>
+  <Route path="ctf/foundations-arcade" element={<FoundationsArcadePage/>}/>
   <Route path="ctf/challenge/:slug" element={<ChallengePage/>}/>
   <Route path="ctf/:category" element={<CTFCategoryPage/>}/>
   <Route path="labs" element={<LabsPage/>}/>
