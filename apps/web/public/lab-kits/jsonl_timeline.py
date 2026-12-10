@@ -17,9 +17,16 @@ def parse_time(value):
     except ValueError:
         return value
 
+def redact_nested(value):
+    if isinstance(value, dict):
+        return {key: ("[REDACTED]" if SECRET_KEY.search(key) else redact_nested(item)) for key, item in value.items()}
+    if isinstance(value, list):
+        return [redact_nested(item) for item in value]
+    return value
+
 def safe_value(value):
     if isinstance(value, (dict, list)):
-        return json.dumps(value, ensure_ascii=False, sort_keys=True)
+        return json.dumps(redact_nested(value), ensure_ascii=False, sort_keys=True)
     return str(value) if value is not None else ""
 
 def main():
