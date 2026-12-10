@@ -9,22 +9,21 @@ Original training rules authored for defensive learning. They are experimental e
 - sigma/web-sensitive-file-probe.yml
 - sigma/aws-s3-policy-change.yml
 
-Validate syntax and convert rules with the official Sigma CLI and backend plugins. Example:
-\`\`\`bash
-sigma check sigma/windows-powershell-encoded-command.yml
-sigma convert -t splunk -p sysmon sigma/windows-powershell-encoded-command.yml
-\`\`\`
+Validate syntax and convert rules with the official Sigma CLI and backend plugins. Example commands:
+
+    sigma check sigma/windows-powershell-encoded-command.yml
+    sigma convert -t splunk -p sysmon sigma/windows-powershell-encoded-command.yml
+
 Backend field mappings matter. The webserver rule uses W3C-style field names such as cs-uri-stem; map your actual Apache/Nginx/ingestion schema before use. CloudTrail API calls must be enriched with errorCode/result status to distinguish denied attempts from successful changes.
 
 ## YARA rules
 - yara/cyberbreach-benign-marker.yar
 - yara/cyberbreach-training-archive.yar
 
-These rules match only the included harmless text fixtures. They are not malware signatures:
-\`\`\`bash
-yara yara/cyberbreach-benign-marker.yar fixtures/training_marker.txt
-yara yara/cyberbreach-training-archive.yar fixtures/training_archive.txt
-\`\`\`
+These rules match only the included harmless text fixtures. They are not malware signatures. Example commands:
+
+    yara yara/cyberbreach-benign-marker.yar fixtures/training_marker.txt
+    yara yara/cyberbreach-training-archive.yar fixtures/training_archive.txt
 
 ## Operational guidance
 - Start in test mode; measure true/false positives against representative benign telemetry.
