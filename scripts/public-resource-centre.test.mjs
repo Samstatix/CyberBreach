@@ -34,7 +34,7 @@ test("learning pathways include tools, datasets, ordered steps and assessable de
   assert.match(catalog, /steps:/);
   assert.match(catalog, /deliverable:/);
   assert.match(catalog, /assessment:/);
-  assert.match(component, /assessment:/);
+  assert.match(component, /item\.assessment/);
   assert.match(component, /OFFICIAL PROJECT/);
 });
 
