@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowLeft, ArrowRight, ShieldCheck, Terminal } from "lucide-react";
 import { Link } from "react-router-dom";
 type Mission={phase:number;title:string;evidence:string;question:string;options:string[];answer:number;why:string;fix:string;};
 type Stream={range:string;title:string;description:string;missions:Mission[]};
