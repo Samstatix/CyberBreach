@@ -1,0 +1,26 @@
+title: Windows Service Installation Event
+id: 2e3c9f0e-4e4d-4c2b-9a13-000000000103
+status: experimental
+description: Detects service installation events. Enrich the event with service path, signer, account and change-ticket context before escalation.
+references:
+  - https://attack.mitre.org/techniques/T1543/003/
+author: CyberBreach Training
+date: 2026-12-10
+tags:
+  - attack.persistence
+  - attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  selection:
+    EventID: 7045
+  condition: selection
+falsepositives:
+  - Approved software deployment and system administration
+level: low
+fields:
+  - EventID
+  - ServiceName
+  - ImagePath
+  - AccountName

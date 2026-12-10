@@ -1027,6 +1027,85 @@ export const challengeCatalog: Challenge[] = [
       "tags": ["osint", "software-provenance", "digital-signatures", "artifact-verification"],
       "status": "draft"
     }
+,
+  {
+    id:"10800001-1080-4080-8080-000000000001",slug:"web-policy-composition",category:"web-exploitation",
+    title:"The Policy Composition Trap",difficulty:"expert",points:600,estimatedMinutes:110,
+    summary:"Audit a fictional API policy assembled from route, tenant and resource checks.",
+    objective:"Find the missing authorization invariant across a multi-step request trace.",
+    scenario:"A fictional document service uses three independent policy helpers. Review only the supplied pseudocode and fixed audit trace; no service exists.",
+    artifact:"Policy trace:\n  principal.tenant = tenant-4\n  route.tenant = tenant-4\n  document.id = DOC-88\n  document.owner_tenant = tenant-9\n  route_check = PASS\n  role_check = PASS\n  resource_lookup = PASS\n  owner_tenant_check = NOT_EXECUTED\n  response = 200\n\nReview fragments:\n  01 -> principal_and_route\n  02 -> loaded_resource\n  03 -> ownership_invariant",
+    task:"Order the three review fragments and join them with underscores inside CB{...}.",
+    prerequisites:["Object-level authorization","Multi-tenant data models","Policy composition"],
+    hints:["A route check only compares the principal with the requested tenant.","Inspect the tenant recorded on the resource returned by the lookup.","The missing invariant compares the verified principal tenant with the loaded resource owner."],
+    safety:"Static fictional policy trace only. No request is sent and no real tenant data is accessed.",
+    tags:["authorization","multi-tenant","policy-review","trust-boundary"],status:"draft"
+  },
+  {
+    id:"10800001-1080-4080-8080-000000000002",slug:"crypto-nonce-collision-audit",category:"cryptography",
+    title:"Collision at the Telemetry Vault",difficulty:"expert",points:600,estimatedMinutes:120,
+    summary:"Audit nonce uniqueness across a synthetic authenticated-encryption key lifecycle.",
+    objective:"Identify the key epoch with a repeated nonce and determine which records must be quarantined.",
+    scenario:"A fictional device fleet reports duplicate nonce metadata. No keys or ciphertext are provided; this is a protocol-design and evidence-correlation exercise.",
+    artifact:"Key epoch K-21:\n  R-101 nonce=0a17c2\n  R-102 nonce=0a17c3\n  R-103 nonce=0a17c2\nKey epoch K-22:\n  R-201 nonce=0a17c2\n  R-202 nonce=0a17c4\n\nRotation ledger:\n  K-21 active: 09:00–10:30\n  K-22 active: 10:30–12:00\n\nReview fragments:\n  A -> same_key_epoch\n  B -> duplicate_nonce\n  C -> isolate_affected_records",
+    task:"Select the affected records from the same key epoch, then order fragments A–C inside CB{...}.",
+    prerequisites:["Authenticated encryption","Nonce uniqueness","Key epochs and rotation","Evidence correlation"],
+    hints:["Nonce reuse is evaluated within the same key and algorithm context.","K-22 has no duplicate nonce in the supplied records.","Compare R-101 and R-103 under K-21."],
+    safety:"Synthetic nonce metadata only. No encryption keys, ciphertext or operational cryptographic service is supplied.",
+    tags:["cryptography","nonce-reuse","key-management","protocol-audit"],status:"draft"
+  },
+  {
+    id:"10800001-1080-4080-8080-000000000003",slug:"re-static-control-flow",category:"reverse-engineering",
+    title:"The Branch That Never Returns",difficulty:"expert",points:600,estimatedMinutes:125,
+    summary:"Reconstruct control flow from a fictional disassembly excerpt and symbol map.",
+    objective:"Identify the branch condition that makes the validation-success block unreachable for the supplied input.",
+    scenario:"A toy command-line validator was compiled for a reverse-engineering class. The excerpt is invented and contains no real software or executable.",
+    artifact:"Toy disassembly:\n  0x1000  LOAD R1, [input_len]\n  0x1004  CMP  R1, #8\n  0x1008  JLE  0x1018\n  0x100C  CALL validate_checksum\n  0x1010  JMP  0x1020\n  0x1018  CALL reject_short_input\n  0x101C  JMP  0x1030\n  0x1020  CALL accept_input\n\nInput metadata:\n  input_len = 8\n\nSymbol map:\n  0x1018 = short_input_path\n  0x1020 = accept_path",
+    task:"Determine whether the exact-length input reaches the checksum call or the short-input branch. Submit the branch mnemonic and destination address joined by an underscore inside CB{...}.",
+    prerequisites:["Registers and flags","Compare and conditional branches","Basic assembly reading"],
+    hints:["JLE means jump when less than or equal.","The comparison is against 8 and the input length is exactly 8.","Follow the branch target before reading the next sequential instruction."],
+    safety:"Invented instruction trace only. No binary, exploit, malware or third-party program is involved.",
+    tags:["reverse-engineering","assembly","control-flow","static-analysis"],status:"draft"
+  },
+  {
+    id:"10800001-1080-4080-8080-000000000004",slug:"binary-stack-layout-review",category:"binary-exploitation",
+    title:"A Stack Frame Under the Microscope",difficulty:"expert",points:600,estimatedMinutes:130,
+    summary:"Reason about a synthetic stack-frame diagram, bounds and compiler mitigations.",
+    objective:"Identify the violated memory-safety invariant and the relevant defensive compiler control.",
+    scenario:"A training binary has already been reduced to a stack-layout worksheet. You are reviewing source-level bounds and a debugger snapshot, not attacking a live process.",
+    artifact:"Toy source:\n  char label[16];\n  read_input(label, sizeof(label));\n\nDebugger worksheet:\n  local label: 16 bytes\n  saved frame pointer: above local buffer\n  return address: above saved frame pointer\n  input length accepted by wrapper: 16 bytes maximum\n  compiler: stack protector enabled\n  build: PIE enabled\n  NX: enabled\n\nReview fragments:\n  01 -> bounded_input\n  02 -> preserve_buffer_capacity\n  03 -> verify_return_path_integrity",
+    task:"Choose the core source-level safety rule and order the three fragments inside CB{...}.",
+    prerequisites:["C arrays and pointers","Stack and heap","Calling conventions","Compiler mitigations"],
+    hints:["The supplied wrapper limit equals the declared buffer capacity.","Do not infer an exploit from a stack diagram alone; review the input contract.","The fragments describe the safe input invariant and the integrity checks."],
+    safety:"Static toy stack worksheet only. No executable payload, shellcode, target process or exploit chain is provided.",
+    tags:["memory-safety","stack-frame","compiler-hardening","secure-c"],status:"draft"
+  },
+  {
+    id:"10800001-1080-4080-8080-000000000005",slug:"forensics-clock-skew-reconstruction",category:"forensics",
+    title:"The Clock Drift Incident",difficulty:"expert",points:600,estimatedMinutes:115,
+    summary:"Reconstruct an incident timeline across hosts with documented clock offsets.",
+    objective:"Normalize event times and identify the first confirmed privileged action.",
+    scenario:"A fictional enterprise incident contains endpoint, identity and cloud audit records. Each host's measured clock offset is supplied; no real logs or accounts are involved.",
+    artifact:"Clock calibration (host clock minus UTC):\n  WS-14 = +00:02:00\n  IDP-1 = -00:01:00\n  CLOUD-A = +00:00:30\n\nEvents (host time):\n  WS-14  09:14:00 process_start user=analyst\n  IDP-1  09:16:30 token_issued role=admin\n  CLOUD-A 09:18:00 policy_changed actor=svc-build\n  WS-14  09:17:00 archive_created user=analyst\n\nReview fragments:\n  01 -> normalize_offsets\n  02 -> sort_by_utc\n  03 -> correlate_identity_and_action",
+    task:"Normalize the timestamps, identify the earliest confirmed privileged action, and submit the event name inside CB{...}.",
+    prerequisites:["Timestamp formats and time zones","Clock drift","Windows and cloud audit events","Incident timelines"],
+    hints:["Subtract positive host offsets and add negative host offsets to recover UTC.","The IDP clock is one minute behind UTC.","Compare the normalized time of token issuance and the policy change."],
+    safety:"Fictional logs and fixed clock offsets only. No real identity provider or cloud tenant is accessed.",
+    tags:["digital-forensics","timeline","clock-skew","cloud-audit"],status:"draft"
+  },
+  {
+    id:"10800001-1080-4080-8080-000000000006",slug:"osint-artifact-provenance-chain",category:"osint-misc",
+    title:"The Artifact Provenance Maze",difficulty:"expert",points:600,estimatedMinutes:120,
+    summary:"Correlate a fictional release's signed tag, build attestation and independent mirror metadata.",
+    objective:"Determine which artifact has a complete provenance chain and which evidence source is insufficient.",
+    scenario:"A fictional project has three candidate release archives. The challenge is about public software provenance, not identifying people or accessing private systems.",
+    artifact:"Candidate A:\n  release digest = 7a91...c210\n  signed tag digest = 7a91...c210\n  build attestation subject = 7a91...c210\n  builder identity = verified\n\nCandidate B:\n  release digest = 88b2...d901\n  signed tag digest = 88b2...d901\n  build attestation = missing\n  mirror count = 12\n\nCandidate C:\n  release digest = 4cc0...a122\n  signed tag digest = mismatch\n  build attestation subject = 4cc0...a122\n  builder identity = unverified",
+    task:"Select the candidate with a complete matching provenance chain and submit its letter inside CB{...}.",
+    prerequisites:["Cryptographic hashes","Signed tags","Build attestations","Software supply-chain security"],
+    hints:["Popularity or mirror count does not establish provenance.","Compare the release digest, signed tag and attestation subject.","The builder identity must also be verified."],
+    safety:"All projects, releases and signatures are synthetic. No real person, repository or private account is investigated.",
+    tags:["osint","software-provenance","sbom","build-attestation"],status:"draft"
+  }
   ] satisfies Challenge[]),
 ];
 

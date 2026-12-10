@@ -16,6 +16,12 @@ import RbacAuditGovernance from "./RbacAuditGovernance";
 import ExecutiveSecurityDashboard from "./ExecutiveSecurityDashboard";
 import EnterpriseSocCapstone from "./EnterpriseSocCapstone";
 import SoarApprovalWorkflow from "./SoarApprovalWorkflow";
+import DataBackedLabSuite from "./DataBackedLabSuite";
+import OpenResourceIntegrationHub from "./OpenResourceIntegrationHub";
+import OpenRangeIntegrationConsole from "./OpenRangeIntegrationConsole";
+import RangeBlueprintDesigner from "./RangeBlueprintDesigner";
+import RangeOperationsConsole from "./RangeOperationsConsole";
+import OpenResourceExpansion from "./OpenResourceExpansion";
 import { guardianOrder, type CyberBreachFactionId } from "../story/cyberBreachLore";
 import { findGuardianPerspectiveScenario, guardianPerspectiveScenarios } from "./guardianPerspectiveLab";
 import EvidenceClassificationExercise from "./EvidenceClassificationExercise";
@@ -162,6 +168,12 @@ export default function GuardianPerspectiveLab() {
       <ExecutiveSecurityDashboard/>
       <EnterpriseSocCapstone/>
       <SoarApprovalWorkflow/>
+      <DataBackedLabSuite/>
+      <OpenResourceIntegrationHub/>
+      <OpenRangeIntegrationConsole/>
+      <RangeBlueprintDesigner/>
+      <RangeOperationsConsole/>
+      <OpenResourceExpansion/>
     </section>
   );
 }

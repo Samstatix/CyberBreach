@@ -64,6 +64,17 @@ on:
       - phase-168-rbac-audit-governance
       - phase-169-executive-security-dashboard
       - phase-170-enterprise-soc-capstone-release-readiness
+      - phase-171-180-data-backed-advanced-lab-suite
+      - phase-181-190-open-resource-integration
+      - phase-191-200-dataset-intelligence-open-range
+      - phase-201-210-lab-as-code-blueprints
+      - phase-211-220-range-lifecycle-governance
+      - phase-221-230-telemetry-detection-pipeline
+      - phase-231-240-purple-team-exercises
+      - phase-241-250-incident-intelligence-reporting
+      - phase-251-300-open-ecosystem-expansion
+      - phase-301-350-real-dataset-challenge-forge
+      - phase-351-400-specialist-competency-pathways
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -244,6 +255,10 @@ on:
       - phase-168-rbac-audit-governance
       - phase-169-executive-security-dashboard
       - phase-170-enterprise-soc-capstone-release-readiness
+      - phase-171-180-data-backed-advanced-lab-suite
+      - phase-181-190-open-resource-integration
+      - phase-191-200-dataset-intelligence-open-range
+      - phase-201-210-lab-as-code-blueprints
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
@@ -275,6 +290,14 @@ jobs:
         uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
+
+      - name: Set up Python for offline lab-kit tests
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Test offline Python security lab kits
+        run: python -m unittest discover -s apps/web/public/lab-kits/tests -v
 
       - name: Set up Node.js
         uses: actions/setup-node@v7

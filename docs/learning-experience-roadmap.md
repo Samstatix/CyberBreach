@@ -444,3 +444,89 @@ All lessons should be original CyberBreach-authored explanations informed by aut
 
 - Integrate evidence, detection, threat intelligence, vulnerability, response, tenant, audit and executive readiness gates.
 - Provide local completion status and outstanding items; not an independent audit or production release approval.
+
+
+## Phases 171–180 — Data-Backed Advanced Lab Suite
+
+- Add public dataset provenance, publisher attribution and per-source licence checks.
+- Build browser-local CSV, Windows Event XML and Linux auth-log intake with SHA-256 integrity metadata.
+- Add PCAP-export/flow investigation, field-scoped evidence search and ten exact investigation briefs.
+- Add authorised local OWASP Juice Shop exercises, a demo-only answer validator and an integrated SOC capstone.
+- Document raw PCAP/EVTX parser limitations, safe static-only malware analysis and server-side flag requirements.
+
+
+## Phases 181–190 — Open Resource Integration
+
+- Index 20+ free/open cybersecurity resources with provider links, access labels, setup notes and CyberBreach learning uses.
+- Add searchable categories for SOC/DFIR, detection engineering, network security, web/API, CTF/fundamentals and research datasets.
+- Create ten structured companion lab packs using KC7, Loghub, Sigma, YARA, MITRE ATT&CK, Atomic Red Team, Velociraptor, NIST CFReDS, Zeek, Suricata, Wazuh, Security Onion, PortSwigger, OWASP, picoCTF and OverTheWire.
+- Preserve source attribution and terms; do not mirror or redistribute third-party content without permission.
+- Restrict adversary emulation to authorised disposable labs, malware exercises to harmless fixtures, and network tests to offline/isolated captures.
+
+
+## Phases 191–200 — Automated Dataset Intelligence & Open Cyber Range
+
+- Add dataset provenance intake with publisher, release, retrieval date, original URL, terms URL, attribution, SHA-256 and analyst notes.
+- Require explicit evidence before a redistribution-permitted decision; preserve unknown, link-only and permission-required states.
+- Export a portable JSON provenance manifest without mirroring third-party datasets.
+- Add a transparent evidence rubric for objective, method, outputs, uncertainty and remediation.
+- Add guided SOC/DFIR, detection engineering, network security, web/API and CTF learning tracks mapped to the open-resource catalogue.
+- Keep external completion learner-submitted; do not assume provider APIs or sync accounts without authorisation.
+
+
+## Phases 201–210 — Lab-as-Code & Open Cyber Range Design
+
+- Add four reviewed blueprint templates: Mini SOC, Web/API, Enterprise Identity and Kubernetes Detection.
+- Add resource estimation, network segmentation declarations and structural preflight checks.
+- Require image version pinning review and flag resource-heavy profiles.
+- Export a CyberBreach JSON blueprint with explicit no-public-ingress, no-host-network, no-privileged-container, no-Docker-socket and no-auto-execution defaults.
+- Review open-source range projects for architecture inspiration and attribution; do not copy code or assume their licences permit reuse.
+- Defer actual provisioning until server-side isolation, quotas, leases, cleanup, audit and integration tests exist.
+
+
+## Phases 211–220 — Lab Lifecycle & Network Governance
+
+- Add simulated lease lifecycle with TTL, owner, blueprint association and cleanup transitions.
+- Add explicit network-zone policy review for student, target, monitoring, management and internet segments.
+- Flag target egress and management-plane exposure as blocking policy violations.
+- Keep actual runtime provisioning disabled until backend isolation, quotas, audit and cleanup enforcement exist.
+
+## Phases 221–230 — Telemetry Ingestion & Detection
+
+- Parse newline-delimited JSON with line-level errors.
+- Normalise common Zeek, Suricata EVE and Falco-style telemetry into one event schema.
+- Add transparent training heuristics for authentication anomalies, suspicious egress alerts and container shell events.
+- Ground schema handling in official OpenTelemetry, Zeek, Suricata and Falco documentation.
+
+## Phases 231–240 — Purple-Team Exercises
+
+- Add synthetic identity, network egress and container runtime scenarios.
+- Include expected signals, MITRE ATT&CK references, analyst tasks and proportionate response guidance.
+- Do not generate exploit traffic or target external systems.
+
+## Phases 241–250 — Incident Intelligence & Reporting
+
+- Generate evidence-linked Markdown incident reports from submitted telemetry and training detections.
+- Include analyst summary, event references, rationale, recommendations and explicit limitations.
+- Do not claim automated containment, external enrichment, or forensic certainty.
+
+
+## Phases 251–300 — Open Ecosystem Expansion
+
+- Curate 25+ public tools and resources across detection, DFIR, network security, application security, cloud, identity and supply chain.
+- Record provider domain, access class, use case, attribution and licence caveats for each resource.
+- Add search, category filters and source-credit export.
+- Link to original providers; do not scrape gated content or mirror third-party resources.
+
+## Phases 301–350 — Real Dataset Challenge Forge
+
+- Create ten original challenges based on public dataset sources including CIC-IDS2017, UNSW-NB15, CTU-13, MAWI, Wireshark captures, NIST CFReDS, EVTX-ATTACK-SAMPLES, BOTS, CISA KEV and OSV.
+- Require source/version provenance, reproducible analysis, evidence references and limitations.
+- Add answer capture, evidence references, transparent rubric scoring and JSON submission export.
+- Dataset files and third-party challenge solutions are not copied into CyberBreach; learners retrieve data under provider terms.
+
+## Phases 351–400 — Specialist Competency Pathways
+
+- Add six learning tracks: SOC & Detection Engineering, DFIR, Network Security Analytics, Application/API Security, Cloud & Identity Defence, and Software Supply Chain Security.
+- Map each module to public tools, datasets, original tasks and evidence-led deliverables.
+- Add practice scoring and source citation export; do not present local scores as certifications or external platform completions.

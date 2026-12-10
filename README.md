@@ -11,6 +11,13 @@ CyberBreach is developed independently in this personal repository. It is design
 ## What learners can do
 
 - **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking.
+
+- **Phase 401–500 Roadmap** — searchable 100-milestone plan across ten workstreams, with clear separation between planned and implemented work.
+- **SQL Programming & Investigation Lab** — browser-local SQLite practice with eight original exercises, fictional incident data, live results and resettable state.
+- **Programming Pathways & Project Studio** — structured tracks for Python, Bash, PowerShell, JavaScript/TypeScript, C, SQL and Git/DevOps, each with a practical portfolio project.
+- **Programming & Automation Workshop** — browser-based Python practice with isolated WebAssembly execution, timed worker termination, guided exercises and standard-library reference material.
+- **Open Resource Library** — searchable, source-credited links to 64 public learning resources, official documentation, open-source tools, datasets and practice platforms. Access labels and licensing caveats are displayed separately.
+
 - **CTF Arena** — solve original challenges across Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and Network Forensics, and OSINT & Misc.
 - **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises, including web/API, infrastructure, identity, cloud, wireless, mobile and IoT security.
 - **Incident Response Operations** — investigate fictional security incidents, interpret evidence, and choose proportionate defensive actions.
@@ -558,3 +565,94 @@ Learners can review each scenario source, what it supports, what it does not pro
 ## Phase 137 — Evidence Preservation Planner
 
 The scenario lab now includes a local evidence-preservation planning checklist for each hypothetical case. It covers original records, collection scope, access controls, integrity metadata and chain-of-custody notes. Checklist markers do not claim evidence was actually collected. See [Phase 137 documentation](docs/phase-137-evidence-preservation-planner.md).
+
+
+### Expert Research & Cyber Range
+- Added a searchable specialist-track interface and Phase 501–600 roadmap covering advanced web/API security, reverse engineering, memory safety, cryptographic protocol research, enterprise identity, cloud-native security, DFIR, malware research, vulnerability research and detection engineering.
+- Added six additional expert CTF challenge drafts (12 total drafts) with synthetic evidence. They remain unpublished until private flags and walkthroughs are securely provisioned.
+
+- Implemented the first five Phase 501–550 workstreams as 50 interactive synthetic-evidence missions with answer checking, reasoning feedback and defensive remediation guidance. Added Academy navigation, a lazy-loaded route and tests for coverage and scope boundaries.
+
+
+### Phases 551–700 — Hardcore Open-Source Expert Range
+- Added 150 guided missions across 15 specialist workstreams, with safe lab setup guidance, five-stage workflows, open-source learning references, stretch challenges, research notes and professional submission criteria.
+- Added a searchable and navigable Academy route at `/academy/phases-551-700`, page-local progress tracking and curriculum documentation.
+
+
+
+### Public Open-Source Resource Expansion
+- Expanded the curated external resource directory from 64 to 183 entries across web/API, mobile, AD, DFIR, datasets, threat intelligence, cloud/Kubernetes, DevSecOps, fuzzing, reversing, cryptography, blockchain, IoT/OT, AI/LLM, CTF, OSINT and programming.
+- Added 12 original lab integration playbooks for major upstream projects, with setup preparation, four original mission briefs each, evidence requirements, expert extensions and safety/licence/cost notes.
+- Added Academy route `/academy/open-lab-playbooks`. External projects remain attributed and linked upstream; no third-party proprietary challenge content is copied.
+- Free-to-access, open-source and redistributable are distinct classifications; users must verify current upstream terms.
+
+
+
+### Integrated Open Cybersecurity Ecosystem
+- Connected the existing resource integration hub and open resource challenge forge under Academy route `/academy/open-ecosystem`.
+- Exposes a 25-entry source-attributed integration hub plus 41 typed challenge-engine resources, 21 dataset case definitions and 11 specialist learning tracks with evidence-backed scoring and submission export. The separate resource library contains 183 entries; overlap exists, so do not sum these counts as unique resources.
+- The separate searchable resource library contains 183 entries; the lab playbook page contains 12 upstream integration guides.
+
+
+
+### Practical execution and evidence infrastructure
+- Added Docker Lab Factory (Juice Shop, WebGoat, DVWA) with localhost-only Compose generation, manual run/teardown commands and safety preflight.
+- Added Python Security Automation Studio with five downloadable standard-library utilities and synthetic practice data.
+- Added five original synthetic evidence packs for authentication, web access, cloud identity, endpoint process lineage and SBOM inventory.
+- Added automated Python unittest checks to CI; Python 3.12 runs the offline lab-kit test suite.
+
+
+
+### Executable lab and evidence infrastructure
+- Docker Lab Factory generates localhost-bound, internal-network Compose files for three intentionally vulnerable training applications; it does not start Docker or run host commands.
+- Python Security Automation Studio distributes five offline Python utilities (PCAP/PCAPNG metadata, JSONL timeline/redaction, IPv4/IPv6 IOC matching, SBOM inventory, vulnerability prioritisation).
+- Evidence Pack Vault adds five multi-domain synthetic investigations and downloadable data files.
+- CI runs Python 3.12 unit tests for the offline utilities; synthetic data provenance and handling guidance are documented.
+
+
+
+### Detection Engineering Studio
+- Added seven original downloadable detection rules: five experimental Sigma rules and two benign YARA marker rules.
+- Includes synthetic YARA fixtures, upstream CLI links, field mapping and false-positive guidance.
+- Rules are training examples, not production-ready detections; local telemetry validation and human review are required.
+
+
+
+### Vulnerability Management Practice
+- Added offline CSV vulnerability triage using CVSS, EPSS, known-exploited status, asset criticality and internet exposure.
+- Added a synthetic findings fixture and a sixth evidence pack. The score is a transparent heuristic, not a risk verdict.
+- Links learners to NVD, CISA KEV and FIRST EPSS as original data sources.
+
+
+
+### PCAPNG and Vulnerability Triage
+- PCAP metadata tool now supports classic PCAP and PCAPNG Ethernet captures, including enhanced packet blocks.
+- CI verifies PCAPNG parsing with a synthetic fixture.
+- Fifth Python tool prioritises normalised vulnerability findings using CVSS, EPSS, known-exploited status, asset criticality and exposure.
+- Evidence Pack Vault contains six synthetic investigation packs.
+
+
+
+### STIX Threat Intelligence Practice
+- Added offline STIX 2.1 bundle inventory and relationship review as the sixth Python automation utility.
+- Added a synthetic STIX bundle and a seventh Evidence Pack Vault investigation.
+- The inspector does not download feeds or enrich indicators over the network; it inventories local bundle content only.
+
+
+
+### Adaptive Open-Source Toolchain Forge
+- Added nine discipline-specific toolchains with 50 official open-source references, three skill levels, hardware-aware recommendations, progressive missions and portfolio capstones.
+- Covers SOC, network detection, application security, DFIR, CTI/OSINT, cloud/Kubernetes, malware analysis, DevSecOps and CTF engineering.
+- This is a planning and learning workflow, not an automated installer; upstream licences, requirements and safe lab boundaries remain explicit.
+
+
+
+### Expanded Open-Source Lab Playbooks
+- Expanded detailed deployment and investigation guides to 20 projects, adding Wazuh, MISP, Velociraptor, OWASP ZAP, Semgrep/Gitleaks/Trivy, Prowler, CTFd and Falco/Kyverno.
+- Every guide contains setup, original missions, evidence deliverables, expert extensions, source/licence notes and safety boundaries.
+
+
+
+### Beginner Foundations Arcade
+- Added twelve no-account interactive beginner missions across Linux, networking, web security, SOC/forensics and Python.
+- Hints, immediate explanations, retry and expert extensions create a bridge from first principles to advanced reasoning.

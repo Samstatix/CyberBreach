@@ -1,0 +1,27 @@
+title: Web Request for Sensitive Configuration Paths
+id: 2e3c9f0e-4e4d-4c2b-9a13-000000000104
+status: experimental
+description: Identifies web requests for common sensitive configuration or repository paths. Map the field names to the actual web server parser before deployment.
+references:
+  - https://owasp.org/www-project-top-ten/
+author: CyberBreach Training
+date: 2026-12-10
+logsource:
+  category: webserver
+detection:
+  selection:
+    cs-uri-stem|contains:
+      - '/.env'
+      - '/.git/'
+      - '/config.php'
+      - '/wp-config.php'
+  condition: selection
+falsepositives:
+  - Security scanners and authorised application testing
+level: medium
+fields:
+  - c-ip
+  - cs-method
+  - cs-uri-stem
+  - sc-status
+  - cs-user-agent

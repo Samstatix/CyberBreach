@@ -5,9 +5,14 @@ describe("CyberBreach Academy curriculum", () => {
   it("includes the extended web, cryptography, forensics and AI learning paths", () => {
     expect(academyCourses.length).toBeGreaterThanOrEqual(12);
     expect(findCourse("security-assessment-methodology")?.lessons).toHaveLength(6);
-    expect(findCourse("python-for-security-automation")?.lessons).toHaveLength(4);
+    expect(findCourse("python-for-security-automation")?.lessons).toHaveLength(13);
     const totalLessons = academyCourses.reduce((total, course) => total + course.lessons.length, 0);
     expect(totalLessons).toBeGreaterThanOrEqual(28);
+  });
+
+  it("covers practical Python standard-library automation modules", () => {
+    const ids = findCourse("python-for-security-automation")?.lessons.map((lesson) => lesson.id) ?? [];
+    for (const id of ["python-standard-library-filesystem","python-command-line-logging","python-json-csv-data","python-hashing-secrets","python-networking-standard-library","python-subprocess-safe-automation","python-databases-archives","python-testing-concurrency"]) expect(ids).toContain(id);
   });
 
   it("uses unique course and lesson identifiers", () => {

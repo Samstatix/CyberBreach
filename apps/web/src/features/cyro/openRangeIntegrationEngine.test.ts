@@ -1,0 +1,11 @@
+import {describe,expect,it} from "vitest";
+import {createDatasetManifest,gradeLabEvidence,validateDatasetManifest} from "./openRangeIntegrationEngine";
+const base=createDatasetManifest({datasetId:"test",datasetName:"Test dataset",provider:"Example Institute",sourceUrl:"https://example.org/data",termsUrl:"https://example.org/terms",datasetVersion:"v1",retrievedAt:"2026-12-09",sha256:"a".repeat(64),format:"CSV",attribution:"Cite Example Institute",licenceDecision:"unknown",redistributionEvidence:"",analystNotes:""});
+describe("open range integration engine",()=>{
+ it("accepts a complete provenance manifest with unknown reuse terms",()=>expect(validateDatasetManifest(base)).toHaveLength(0));
+ it("requires evidence before claiming redistribution permission",()=>expect(validateDatasetManifest({...base,licenceDecision:"verified-redistribution-allowed"}).some(x=>x.field==="redistributionEvidence")).toBe(true));
+ it("rejects malformed hashes and non-HTTPS source links",()=>{const issues=validateDatasetManifest({...base,sha256:"abc",sourceUrl:"http://example.org"});expect(issues.some(x=>x.field==="sha256")).toBe(true);expect(issues.some(x=>x.field==="sourceUrl")).toBe(true);});
+ it("requires an explicit retrieval date and dataset version",()=>{const issues=validateDatasetManifest({...base,retrievedAt:"yesterday",datasetVersion:""});expect(issues.some(x=>x.field==="retrievedAt")).toBe(true);expect(issues.some(x=>x.field==="datasetVersion")).toBe(true);});
+ it("grades evidence transparently and caps the score at 100",()=>{const grade=gradeLabEvidence({objectiveMet:true,methodExplained:true,outputsAttached:true,limitationsDiscussed:true,remediationProvided:true,evidenceReferences:["packet-1","packet-2","packet-2","event-4"]});expect(grade.score).toBe(100);expect(grade.passed).toBe(true);expect(grade.evidenceCount).toBe(3);});
+ it("does not pass without objective and output evidence",()=>{const grade=gradeLabEvidence({objectiveMet:true,methodExplained:true,outputsAttached:false,limitationsDiscussed:true,remediationProvided:true,evidenceReferences:["ref-1"]});expect(grade.passed).toBe(false);});
+});

@@ -1,0 +1,5 @@
+{"eventTime":"2026-12-10T10:00:00Z","eventName":"ConsoleLogin","user":"analyst-lab","sourceIPAddress":"192.0.2.10","result":"Success","mfaUsed":true,"region":"example-region-1"}
+{"eventTime":"2026-12-10T10:03:14Z","eventName":"AssumeRole","user":"contractor-lab","sourceIPAddress":"192.0.2.55","result":"Success","role":"ReadOnlyAuditRole","mfaUsed":true,"region":"example-region-1"}
+{"eventTime":"2026-12-10T10:05:09Z","eventName":"PutBucketPolicy","user":"contractor-lab","sourceIPAddress":"192.0.2.55","result":"Denied","resource":"training-evidence-bucket","policyChange":"public-read","region":"example-region-1"}
+{"eventTime":"2026-12-10T10:05:42Z","eventName":"ListAccessKeys","user":"contractor-lab","sourceIPAddress":"192.0.2.55","result":"Denied","region":"example-region-1"}
+{"eventTime":"2026-12-10T10:09:33Z","eventName":"ConsoleLogin","user":"analyst-lab","sourceIPAddress":"192.0.2.10","result":"Success","mfaUsed":true,"region":"example-region-1"}

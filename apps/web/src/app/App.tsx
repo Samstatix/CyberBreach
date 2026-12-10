@@ -10,7 +10,23 @@ function PublicEntry(){const {user,loading}=useAuth();if(loading)return <div cla
 
 const DashboardPage=lazy(()=>import("../features/dashboard/DashboardPage"));
 const CTFArenaPage=lazy(()=>import("../features/ctf/CTFArenaPage"));
+const FoundationsArcadePage=lazy(()=>import("../features/academy/FoundationsArcadePage"));
 const AcademyPage=lazy(()=>import("../features/academy/AcademyPage"));
+const PythonWorkshopPage=lazy(()=>import("../features/academy/PythonWorkshopPage"));
+const OpenResourceLibraryPage=lazy(()=>import("../features/academy/OpenResourceLibraryPage"));
+const OpenLabPlaybooksPage=lazy(()=>import("../features/academy/OpenLabPlaybooksPage"));
+const OpenToolchainForgePage=lazy(()=>import("../features/academy/OpenToolchainForgePage"));
+const OpenEcosystemPage=lazy(()=>import("../features/academy/OpenEcosystemPage"));
+const DockerLabFactoryPage=lazy(()=>import("../features/academy/DockerLabFactoryPage"));
+const PythonAutomationStudioPage=lazy(()=>import("../features/academy/PythonAutomationStudioPage"));
+const EvidencePackVaultPage=lazy(()=>import("../features/academy/EvidencePackVaultPage"));
+const DetectionRuleStudioPage=lazy(()=>import("../features/academy/DetectionRuleStudioPage"));
+const ProgrammingPathwaysPage=lazy(()=>import("../features/academy/ProgrammingPathwaysPage"));
+const PhaseRoadmapPage=lazy(()=>import("../features/academy/PhaseRoadmapPage"));
+const SqlWorkshopPage=lazy(()=>import("../features/academy/SqlWorkshopPage"));
+const ExpertRangePage=lazy(()=>import("../features/academy/ExpertRangePage"));
+const Phase501To550LabPage=lazy(()=>import("../features/academy/Phase501To550LabPage"));
+const Phase551To700LabPage=lazy(()=>import("../features/academy/Phase551To700LabPage"));
 const LearningPathFinderPage=lazy(()=>import("../features/academy/LearningPathFinderPage"));
 const CTFCategoryPage=lazy(()=>import("../features/ctf/CTFCategoryPage"));
 const ChallengePage=lazy(()=>import("../features/ctf/ChallengePage"));
@@ -120,11 +136,27 @@ export default function App(){
   <Route path="company/response-playbooks" element={<CompanyResponsePlaybooksPage/>}/>
   <Route path="academy" element={<AcademyPage/>}/>
   <Route path="academy/starting-point" element={<LearningPathFinderPage/>}/>
+  <Route path="academy/python-workshop" element={<PythonWorkshopPage/>}/>
+  <Route path="academy/open-resources" element={<OpenResourceLibraryPage/>}/>
+  <Route path="academy/open-lab-playbooks" element={<OpenLabPlaybooksPage/>}/>
+  <Route path="academy/toolchain-forge" element={<OpenToolchainForgePage/>}/>
+  <Route path="academy/open-ecosystem" element={<OpenEcosystemPage/>}/>
+  <Route path="academy/docker-lab-factory" element={<DockerLabFactoryPage/>}/>
+  <Route path="academy/python-automation-studio" element={<PythonAutomationStudioPage/>}/>
+  <Route path="academy/evidence-pack-vault" element={<EvidencePackVaultPage/>}/>
+  <Route path="academy/detection-rule-studio" element={<DetectionRuleStudioPage/>}/>
+  <Route path="academy/programming" element={<ProgrammingPathwaysPage/>}/>
+  <Route path="academy/roadmap-401-500" element={<PhaseRoadmapPage/>}/>
+  <Route path="academy/sql-workshop" element={<SqlWorkshopPage/>}/>
+  <Route path="academy/expert-range" element={<ExpertRangePage/>}/>
+  <Route path="academy/phases-501-550" element={<Phase501To550LabPage/>}/>
+  <Route path="academy/phases-551-700" element={<Phase551To700LabPage/>}/>
   <Route path="academy/courses/:courseId" element={<AcademyCoursePage/>}/>
   <Route path="academy/lessons/:lessonId" element={<AcademyLessonPage/>}/>
   <Route path="academy/phishing-hunter" element={<PhishingHunterPage/>}/>
   <Route path="operations" element={<OperationsPage/>}/>
   <Route path="ctf" element={<CTFArenaPage/>}/>
+  <Route path="ctf/foundations-arcade" element={<FoundationsArcadePage/>}/>
   <Route path="ctf/challenge/:slug" element={<ChallengePage/>}/>
   <Route path="ctf/:category" element={<CTFCategoryPage/>}/>
   <Route path="labs" element={<LabsPage/>}/>

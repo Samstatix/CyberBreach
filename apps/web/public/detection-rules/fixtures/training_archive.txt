@@ -1,0 +1,3 @@
+CB-TRAINING-ARCHIVE-V1
+SYNTHETIC_ONLY_NOT_MALWARE
+This is a harmless text fixture for YARA syntax practice.

@@ -1,0 +1,11 @@
+{
+  "type": "bundle",
+  "id": "bundle--00000000-0000-4000-8000-000000000001",
+  "objects": [
+    {"type":"identity","spec_version":"2.1","id":"identity--00000000-0000-4000-8000-000000000001","created":"2026-12-10T00:00:00Z","modified":"2026-12-10T00:00:00Z","name":"CyberBreach Synthetic Research","identity_class":"organization"},
+    {"type":"indicator","spec_version":"2.1","id":"indicator--00000000-0000-4000-8000-000000000001","created":"2026-12-10T00:00:00Z","modified":"2026-12-10T00:00:00Z","name":"Synthetic training IPv4","description":"Documentation-only IP used in a fictional scenario.","indicator_types":["anomalous-activity"],"pattern":"[ipv4-addr:value = '192.0.2.55']","pattern_type":"stix","valid_from":"2026-12-10T00:00:00Z","valid_until":"2027-01-10T00:00:00Z","confidence":55,"labels":["synthetic","training"],"created_by_ref":"identity--00000000-0000-4000-8000-000000000001"},
+    {"type":"indicator","spec_version":"2.1","id":"indicator--00000000-0000-4000-8000-000000000002","created":"2026-12-10T00:00:00Z","modified":"2026-12-10T00:00:00Z","name":"Synthetic training domain","description":"Reserved example domain used in a fictional scenario.","indicator_types":["malicious-activity"],"pattern":"[domain-name:value = 'login-check.example']","pattern_type":"stix","valid_from":"2026-12-10T00:00:00Z","valid_until":"2026-12-11T00:00:00Z","confidence":35,"labels":["synthetic","training"],"created_by_ref":"identity--00000000-0000-4000-8000-000000000001"},
+    {"type":"malware","spec_version":"2.1","id":"malware--00000000-0000-4000-8000-000000000001","created":"2026-12-10T00:00:00Z","modified":"2026-12-10T00:00:00Z","name":"Synthetic Training Cluster","is_family":true,"malware_types":["unknown"],"labels":["synthetic"]},
+    {"type":"relationship","spec_version":"2.1","id":"relationship--00000000-0000-4000-8000-000000000001","created":"2026-12-10T00:00:00Z","modified":"2026-12-10T00:00:00Z","relationship_type":"indicates","source_ref":"indicator--00000000-0000-4000-8000-000000000001","target_ref":"malware--00000000-0000-4000-8000-000000000001"}
+  ]
+}

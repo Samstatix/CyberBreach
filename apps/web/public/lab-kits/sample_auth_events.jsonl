@@ -1,0 +1,5 @@
+{"timestamp":"2026-12-01T09:00:00Z","event_type":"login_success","username":"analyst01","source_ip":"192.0.2.10","host":"workstation-01"}
+{"timestamp":"2026-12-01T09:02:10Z","event_type":"login_failed","username":"svc-backup","source_ip":"192.0.2.55","host":"server-02","password":"SYNTHETIC-DO-NOT-USE"}
+{"timestamp":"2026-12-01T09:03:12Z","event_type":"login_failed","username":"svc-backup","source_ip":"192.0.2.55","host":"server-02"}
+{"timestamp":"2026-12-01T09:05:44Z","event_type":"mfa_denied","username":"svc-backup","source_ip":"192.0.2.55","host":"server-02","api_token":"SYNTHETIC-EXAMPLE","metadata":{"nested_secret":"SYNTHETIC-NESTED-SECRET"}}
+{"timestamp":"2026-12-01T09:09:01Z","event_type":"login_success","username":"analyst01","source_ip":"192.0.2.10","host":"workstation-01"}

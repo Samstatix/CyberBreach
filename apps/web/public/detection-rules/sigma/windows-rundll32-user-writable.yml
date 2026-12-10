@@ -1,0 +1,31 @@
+title: Rundll32 Referencing a User-Writable Location
+id: 2e3c9f0e-4e4d-4c2b-9a13-000000000102
+status: experimental
+description: Flags rundll32 command lines referencing common user-writable locations. This is a review lead, not proof of malicious execution.
+references:
+  - https://attack.mitre.org/techniques/T1218/011/
+author: CyberBreach Training
+date: 2026-12-10
+tags:
+  - attack.defense_evasion
+  - attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith: '\rundll32.exe'
+  selection_path:
+    CommandLine|contains:
+      - '\AppData\Local\Temp\'
+      - '\Users\Public\'
+  condition: selection_image and selection_path
+falsepositives:
+  - Legitimate installers or software updaters using temporary extraction paths
+level: medium
+fields:
+  - Image
+  - CommandLine
+  - ParentImage
+  - User
+  - ProcessGuid
