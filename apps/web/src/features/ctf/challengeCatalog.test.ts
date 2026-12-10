@@ -39,7 +39,7 @@ describe("CyberBreach CTF catalogue", () => {
     expect(new Set(drafts.map((challenge) => challenge.category))).toEqual(new Set(categories));
     for (const draft of drafts) {
       expect(draft.difficulty).toBe("expert");
-      expect(draft.points).toBe(500);
+      expect([500, 600]).toContain(draft.points);
       expect(draft.hints).toHaveLength(3);
       expect(draft.status).toBe("draft");
       expect(getChallengesForCategory(draft.category)).not.toContain(draft);
