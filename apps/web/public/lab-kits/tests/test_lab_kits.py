@@ -59,6 +59,25 @@ class LabKitTests(unittest.TestCase):
             self.assertIn("192.0.2.10",result.stdout)
             self.assertIn("192.0.2.55",result.stdout)
 
+    def test_sigma_and_yara_training_pack_has_metadata_and_benign_fixtures(self):
+        sigma_root=ROOT.parent / "detection-rules" / "sigma"
+        yara_root=ROOT.parent / "detection-rules" / "yara"
+        rules=sorted(sigma_root.glob("*.yml"))
+        self.assertEqual(len(rules),5)
+        ids=[]
+        for rule in rules:
+            text=rule.read_text(encoding="utf-8")
+            for key in ("title:","id:","status:","logsource:","detection:","condition:","falsepositives:","level:"):
+                self.assertIn(key,text,rule.name)
+            ids.append(next(line.split(":",1)[1].strip() for line in text.splitlines() if line.startswith("id:")))
+        self.assertEqual(len(ids),len(set(ids)))
+        yara_rules=list(yara_root.glob("*.yar"))
+        self.assertEqual(len(yara_rules),2)
+        for rule in yara_rules:
+            self.assertIn("rule ",rule.read_text(encoding="utf-8"))
+        self.assertIn("CYBERBREACH_TRAINING_MARKER_V1",(ROOT.parent / "detection-rules" / "fixtures" / "training_marker.txt").read_text())
+        self.assertIn("SYNTHETIC_ONLY_NOT_MALWARE",(ROOT.parent / "detection-rules" / "fixtures" / "training_archive.txt").read_text())
+
     def test_pcapng_is_rejected_with_clear_message(self):
         with tempfile.TemporaryDirectory() as tmp:
             pcapng=pathlib.Path(tmp)/"sample.pcapng"
