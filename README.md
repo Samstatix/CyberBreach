@@ -644,3 +644,9 @@ The scenario lab now includes a local evidence-preservation planning checklist f
 - Added nine discipline-specific toolchains with 50 official open-source references, three skill levels, hardware-aware recommendations, progressive missions and portfolio capstones.
 - Covers SOC, network detection, application security, DFIR, CTI/OSINT, cloud/Kubernetes, malware analysis, DevSecOps and CTF engineering.
 - This is a planning and learning workflow, not an automated installer; upstream licences, requirements and safe lab boundaries remain explicit.
+
+
+
+### Expanded Open-Source Lab Playbooks
+- Expanded detailed deployment and investigation guides to 20 projects, adding Wazuh, MISP, Velociraptor, OWASP ZAP, Semgrep/Gitleaks/Trivy, Prowler, CTFd and Falco/Kyverno.
+- Every guide contains setup, original missions, evidence deliverables, expert extensions, source/licence notes and safety boundaries.
