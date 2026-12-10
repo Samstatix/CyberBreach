@@ -165,6 +165,9 @@ jobs:
       - name: Test emitted-build leak scanner
         run: npm run security:build:test
 
+      - name: Validate database exposure inventory coverage
+        run: npm run security:db-inventory:test
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
