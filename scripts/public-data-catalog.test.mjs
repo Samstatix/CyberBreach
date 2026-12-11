@@ -66,6 +66,8 @@ test("live public vulnerability lookup uses bounded unauthenticated requests and
   assert.match(lookup, /https:\/\/api\.osv\.dev\/v1\/query/);
   assert.match(lookup, /credentials: "omit"/);
   assert.match(lookup, /MAX_RESPONSE_BYTES/);
+  assert.match(lookup, /getReader\(\)/);
+  assert.match(lookup, /TextDecoder/);
   assert.match(lookup, /CVE_PATTERN/);
   assert.match(lookup, /AbortController/);
   assert.match(lookup, /Content-Type.*application\/json/);
