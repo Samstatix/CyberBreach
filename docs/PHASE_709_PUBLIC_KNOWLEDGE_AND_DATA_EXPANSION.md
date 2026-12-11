@@ -1,80 +1,68 @@
-# Phase 709 — Public Knowledge, Dataset and DFIR Expansion
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 
-## Purpose
+const catalog = await readFile(new URL("../apps/web/src/features/public/securityResourceCatalog.ts", import.meta.url), "utf8");
+const datasets = await readFile(new URL("../apps/web/src/features/public/publicDatasetCatalog.ts", import.meta.url), "utf8");
+const page = await readFile(new URL("../apps/web/src/features/public/PublicDataPage.tsx", import.meta.url), "utf8");
+const component = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
 
-Expand CyberBreach from a link catalogue into a searchable, curated public cybersecurity knowledge library with practical learning pathways and a live public vulnerability-intelligence lookup.
+test("open-source toolbox has a meaningful range of official tools and safety guidance", () => {
+  const toolSection = catalog.split("export type SecurityKnowledgeResource")[0];
+  const blueprintSection = catalog.split("export const learningBlueprints")[1] ?? "";
+  const toolIds = [...toolSection.matchAll(/id:"([^"]+)"/g)].map((match) => match[1]);
+  const officialUrls = [...toolSection.matchAll(/officialUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+  const docsUrls = [...toolSection.matchAll(/docsUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+  const safetyNotes = [...toolSection.matchAll(/safeUse:"([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(toolIds.length >= 15);
+  assert.equal(new Set(toolIds).size, toolIds.length);
+  assert.equal(officialUrls.length, toolIds.length);
+  assert.equal(docsUrls.length, toolIds.length);
+  assert.equal(safetyNotes.length, toolIds.length);
+  assert.ok(officialUrls.every((url) => url.startsWith("https://")));
+  assert.ok(docsUrls.every((url) => url.startsWith("https://")));
+});
 
-## Resource-centre expansion
+test("learning pathways include tools, datasets, ordered steps and assessable deliverables", () => {
+  const blueprintSection = catalog.split("export const learningBlueprints")[1] ?? "";
+  const blueprintIds = [...blueprintSection.matchAll(/id:"([^"]+)",title:"/g)].map((match) => match[1]);
+  assert.ok(blueprintIds.length >= 15);
+  assert.match(catalog, /estimatedTime:/);
+  assert.match(catalog, /objective:/);
+  assert.match(catalog, /tools:/);
+  assert.match(catalog, /data:/);
+  assert.match(catalog, /steps:/);
+  assert.match(catalog, /deliverable:/);
+  assert.match(catalog, /assessment:/);
+  for (const id of ["mobile-app-security-review","ot-network-monitoring","grc-control-evidence"]) {
+    assert.ok(blueprintSection.includes('id:"' + id + '"'), "Missing guided pathway: " + id);
+  }
+  assert.match(component, /item\.assessment/);
+  assert.match(component, /OFFICIAL PROJECT/);
+});
 
-Current catalogue totals on this branch:
-- 56 curated open-source tools across networking, application security, detection/SOC, forensics, threat intelligence, cloud/DevSecOps and AI security.
-- 24 public knowledge references including NIST, OWASP, MITRE, CISA, FIRST, RFC Editor, Cloud Security Alliance and PortSwigger.
-- 42 public datasets and research sources across vulnerabilities, attack frameworks, threat intelligence, network research, forensics, training labs, AI security, cloud and OT/ICS.
-- 16 guided learning pathways from beginner to advanced.
+test("public dataset catalog includes PCAP, forensic and deliberately vulnerable training sources", () => {
+  for (const id of ["unsw-nb15","wireshark-samples","suricata-pcaps","nist-cfreds","owasp-juice-shop","cloudgoat","lanl-unified-host-network","llnl-acme-wintap","cyote-ot-insights","jailbreakbench","do-not-answer","mitre-atlas","aws-security-datasets","owasp-benchmark","agentdojo","cyberseceval","first-epss","osv-database","github-advisories","cwe","capec","sigmahq-rules","elastic-detection-rules","otrf-security-datasets","digital-corpora","ctu-13","ciciot2023","cert-insider-threat","cicddos2019","cicmalmem2022","netresec-pcaps","malware-traffic-analysis","threatfox","cisa-advisories"]) {
+    assert.ok(datasets.includes('id: "' + id + '"'), "Missing public training resource: " + id);
+  }
+  assert.match(datasets, /never expose an intentionally vulnerable instance to the public internet/i);
+  assert.match(datasets, /dedicated disposable cloud account/i);
+});
 
-New open-source tools include Velociraptor, Timesketch, Plaso, Hayabusa, Chainsaw, TheHive, DFIR IRIS, osquery, Nuclei, Dependency-Track, OpenSSF Scorecard, Greenbone Community Edition, Security Onion and DefectDojo.
+test("resource centre is actually mounted on the public data page", () => {
+  assert.match(page, /<PublicResourceCentre\/>/);
+});
 
-New public data sources include FIRST EPSS, OSV, GitHub Advisory Database, CWE, CAPEC, SigmaHQ rules, Elastic detection rules, OTRF Security-Datasets, Digital Corpora, CTU-13, CICIoT2023 and the CERT Insider Threat Dataset.
-
-Knowledge resources include NIST CSF 2.0, NICE Framework, NIST SP 800-61 Rev. 3, OWASP WSTG, ASVS 5.0, OWASP Cheat Sheet Series, PortSwigger Web Security Academy, MITRE D3FEND, ATT&CK, ATLAS, CISA Secure by Design, CSA research, NIST AI RMF, NIST CSRC and RFC Editor.
-
-Additional tools include MobSF, JADX, Frida, Lynis, OpenSCAP, Fleet, IntelOwl, Shuffle SOAR, Grype and Dockle.
-
-Additional public datasets include CIC-DDoS2019, CIC-MalMem-2022, NETRESEC PCAP files, Malware-Traffic-Analysis exercises, ThreatFox and CISA Cybersecurity Advisories.
-
-Additional learning references include OWASP MASVS and MASTG, NIST SP 800-82 Rev. 3, CIS Controls, NIST's free/low-cost learning directory, Hacker101, Labtainers, Roppers Academy, CyberDefenders and Cisco Skills for All. Availability and licence conditions vary; the catalogue links to original publishers.
-
-## New live FIRST EPSS lookup
-
-- Added a browser-side CVE lookup using the official FIRST API.
-- Validates CVE identifiers before sending a request.
-- Uses credentials omission, no-store caching, a 10-second timeout and a 128 KB response limit.
-- Validates returned CVE, score and percentile values before rendering.
-- Explains that EPSS is a 30-day exploitation probability estimate and should be combined with CVSS, KEV status and asset context.
-- Requests go directly to the public API; no API key or CyberBreach account credential is sent.
-
-## Learning pathway expansion
-
-Added practical, evidence-oriented pathways for:
-- Windows event hunting.
-- Threat intelligence lifecycle and IOC provenance.
-- Vulnerability prioritisation using CVSS, KEV, EPSS and asset context.
-- Collaborative forensic timeline analysis.
-- Software supply-chain assurance with SBOMs, vulnerability data and signing.
-- Mobile application security review using OWASP MASVS/MASTG.
-- Safe OT network monitoring using offline traffic and public guidance.
-- GRC control evidence and assurance.
-
-## Licence and safety rules
-
-- Public data is not automatically public domain or redistributable. Each source includes publisher, format, update cadence where known, handling guidance and licence review status.
-- Detection rules and third-party software retain their original licences. CyberBreach links to official sources and does not copy or rehost third-party content.
-- Training datasets are used offline or with synthetic data; no live third-party targets are required.
-- Public indicators are untrusted and should be defanged. Malware samples must not be executed on learner devices.
-- EPSS scores, scanner findings and benchmark labels are signals requiring context, not proof of compromise.
-
-## Regression coverage
-
-- Tool, dataset and knowledge-resource ID uniqueness and source-link coverage.
-- Learning-pathway structure and assessment requirements.
-- Public knowledge tab discoverability and filtering.
-- EPSS request validation, response size/time bounds, credentials omission and score validation.
-- Existing public data and resource-centre tests remain in the CI suite.
-
-## Official references
-
-- FIRST EPSS data: https://www.first.org/epss/data
-- FIRST EPSS API: https://api.first.org/epss/
-- OSV: https://osv.dev/
-- SigmaHQ: https://github.com/SigmaHQ/sigma
-- Elastic Detection Rules: https://github.com/elastic/detection-rules
-- OWASP WSTG: https://owasp.org/www-project-web-security-testing-guide/
-- OWASP ASVS: https://asvs.owasp.org/
-- PortSwigger Web Security Academy: https://portswigger.net/web-security/
-- NIST NICE free learning resources: https://www.nist.gov/itl/applied-cybersecurity/nice/free-and-low-cost-online-cybersecurity-learning-content
-- Velociraptor: https://docs.velociraptor.app/
-- Timesketch: https://github.com/google/timesketch
-
-## Verification
-
-The changes are committed to the Phase 708 development branch and are subject to fresh application CI, security assurance and Vercel preview review. The Phase 708 stacked PR still depends on Phase 707 being merged first.
+test("toolbox includes dedicated cloud-native and AI security tools", () => {
+  const toolSection = catalog.split("export type SecurityKnowledgeResource")[0];
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","hayabusa","chainsaw","thehive","dfir-iris","osquery","nuclei","dependency-track","openssf-scorecard","greenbone","security-onion","defectdojo","mobsf","jadx","frida","lynis","openscap","fleetdm","intelowl","shuffle-soar","grype","dockle"]) {
+    assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
+  }
+  assert.match(toolSection, /"ai-security"/);
+  const knowledgeSection = catalog.split("export type SecurityKnowledgeResource")[1]?.split("export type LearningBlueprint")[0] ?? "";
+  for (const id of ["nist-csf","nist-nice","nist-sp800-61r3","owasp-wstg","owasp-asvs","owasp-cheatsheets","portswigger-academy","mitre-d3fend","mitre-attack-enterprise","mitre-atlas-knowledge","cisa-secure-by-design","cloud-security-alliance-guidance","nist-ai-rmf","nist-csrc","rfc-editor","owasp-masvs","owasp-mastg","nist-sp800-82r3","cis-controls","nist-free-learning","hacker101","labtainers","roppers-academy","cyberdefenders","cisco-skills-for-all"]) {
+    assert.ok(knowledgeSection.includes('id:"' + id + '"'), "Missing knowledge resource: " + id);
+  }
+  assert.match(component, /securityKnowledgeResources/);
+  assert.match(component, /PUBLIC KNOWLEDGE/);
+});
