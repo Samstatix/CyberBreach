@@ -11,6 +11,7 @@ const categories = [
   { id:"forensics",label:"Forensics & reverse engineering" },
   { id:"threat-intelligence",label:"Threat intelligence" },
   { id:"cloud-devsecops",label:"Cloud & DevSecOps" },
+  { id:"ai-security",label:"AI & LLM security" },
   { id:"learning",label:"Learning utilities" },
 ] as const;
 
