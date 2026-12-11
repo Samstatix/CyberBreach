@@ -20,6 +20,7 @@ const categories = [
   { id:"privacy",label:"Privacy engineering & PETs" },
   { id:"firmware-iot",label:"Firmware & embedded security" },
   { id:"wireless-telecom",label:"Wireless, 5G & telecom" },
+  { id:"container-kubernetes",label:"Containers & Kubernetes" },
 ] as const;
 
 export default function PublicResourceCentre() {
