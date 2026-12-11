@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - phase-708-ai-security-evaluation-studio
+      - phase-709-open-soc-dfir-data-expansion
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
