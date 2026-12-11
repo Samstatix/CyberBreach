@@ -46,6 +46,18 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
   assert.match(datasets, /dedicated disposable cloud account/i);
 });
 
+test("cryptography resources and implementation validation pathways are present", () => {
+  const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
+  for (const id of ["crypto-implementation-test-vectors", "tls-protocol-analysis"]) {
+    assert.match(pathways, new RegExp('id:"' + id + '"'));
+  }
+  for (const id of ["project-wycheproof","nist-cavp","rfc8446-tls13","cryptopals"]) {
+    assert.ok(datasets.includes('id: "' + id + '"'), "Missing cryptography resource: " + id);
+  }
+  assert.match(catalog, /category: "cryptography"/);
+  assert.match(datasets, /id: "cryptography", label: "Cryptography & protocols"/);
+});
+
 test("mobile application security resources and assessment pathway are present", () => {
   const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
   assert.match(pathways, /mobile-app-security-assessment/);
@@ -95,7 +107,7 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl","mobsf","frida","jadx","apktool","objection","androguard"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl","mobsf","frida","jadx","apktool","objection","androguard","openssl","libsodium","gnupg","age"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
