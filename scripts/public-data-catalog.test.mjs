@@ -111,3 +111,10 @@ test("wireless telecom resources have a dedicated public category", async () => 
   assert.match(catalog, /id: "wireless-telecom", label: "Wireless, 5G & telecom"/);
   assert.match(resourcePage, /id:"wireless-telecom",label:"Wireless, 5G & telecom"/);
 });
+
+test("container and Kubernetes sources have a dedicated public category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"container-kubernetes"/);
+  assert.match(catalog, /id: "container-kubernetes", label: "Containers & Kubernetes"/);
+  assert.match(resourcePage, /id:"container-kubernetes",label:"Containers & Kubernetes"/);
+});
