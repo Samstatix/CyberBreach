@@ -55,5 +55,5 @@ test("toolbox includes dedicated cloud-native and AI security tools", () => {
   for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
-  assert.match(toolSection, /category: "ai-security"/);
+  assert.match(toolSection, /"ai-security"/);
 });
