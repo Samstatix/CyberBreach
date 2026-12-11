@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -849,6 +849,67 @@ export const publicDatasets: PublicDataset[] = [
     format: "Online challenge sets and educational material",
     refreshCadence: "Check publisher site"
   },
+
+  {
+    id: "crtsh-ct",
+    name: "crt.sh Certificate Transparency Search",
+    publisher: "Sectigo / crt.sh",
+    category: "osint",
+    description: "A public search interface for hostnames observed in Certificate Transparency certificate and precertificate records.",
+    learnerUses: ["Discover certificate-observed hostnames for an authorised domain", "Compare certificate observations with an owned asset inventory", "Identify unexpected subdomain naming patterns for defensive review"],
+    access: "portal",
+    url: "https://crt.sh/",
+    handling: "Certificate observations do not prove that a hostname currently resolves, is controlled by the organisation or is vulnerable. Use only for authorised defensive asset review; avoid collecting or publishing personal identifiers found in certificates.",
+    licence: "Public service; review terms and rate limits",
+    licenceStatus: "review-required",
+    format: "Search interface and public certificate transparency records",
+    refreshCadence: "Continuously indexed; coverage may lag"
+  },
+  {
+    id: "letsencrypt-ct",
+    name: "Let's Encrypt Certificate Transparency Logs",
+    publisher: "Internet Security Research Group / Let's Encrypt",
+    category: "osint",
+    description: "Documentation about Certificate Transparency and public log monitoring for TLS certificate issuance.",
+    learnerUses: ["Understand how public certificate issuance is logged", "Learn why CT monitoring helps detect unexpected certificate issuance", "Design an authorised certificate monitoring workflow"],
+    access: "portal",
+    url: "https://letsencrypt.org/docs/ct-logs/",
+    handling: "CT data is public certificate metadata, not proof that a hostname is active or owned by a specific organisation. Use it for defensive monitoring and respect log operator terms and query limits.",
+    licence: "Review publisher documentation and log operator terms",
+    licenceStatus: "review-required",
+    format: "Documentation and CT log references",
+    refreshCadence: "Documentation updated as log infrastructure changes"
+  },
+  {
+    id: "commoncrawl-index",
+    name: "Common Crawl Index",
+    publisher: "Common Crawl Foundation",
+    category: "osint",
+    description: "An open repository of web crawl data and URL indexes useful for historical web research, public exposure review and digital research.",
+    learnerUses: ["Search historical public URLs for an owned domain", "Compare archived public pages with current asset inventories", "Study how stale content and metadata can remain discoverable"],
+    access: "api",
+    url: "https://index.commoncrawl.org/",
+    handling: "Crawled content may contain personal information, secrets or outdated material. Do not republish sensitive data; respect robots policies, crawl terms and privacy obligations. Historical presence does not prove a resource is currently online.",
+    licence: "Common Crawl terms and individual source content rights apply",
+    licenceStatus: "review-required",
+    format: "URL index APIs and WARC/WAT/WET archives",
+    refreshCadence: "Periodic crawl releases"
+  },
+  {
+    id: "icann-rdap",
+    name: "ICANN Registration Data Lookup (RDAP)",
+    publisher: "Internet Corporation for Assigned Names and Numbers",
+    category: "osint",
+    description: "A public lookup service for registration data using the Registration Data Access Protocol, which supersedes legacy WHOIS for generic top-level domain registration data.",
+    learnerUses: ["Understand domain registration records and registrar data", "Correlate authoritative domain metadata with an owned inventory", "Recognise redacted fields and data quality limitations"],
+    access: "portal",
+    url: "https://lookup.icann.org/",
+    handling: "Registration data may include personal or contact information and may be redacted. Use only for legitimate security and administration purposes; do not use it to identify, harass or profile individuals.",
+    licence: "ICANN service terms and registry policies apply",
+    licenceStatus: "review-required",
+    format: "Web lookup and RDAP responses",
+    refreshCadence: "Live registry responses"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -864,4 +925,5 @@ export const publicDatasetCategories = [
   { id: "cloud-security", label: "Cloud security data" },
   { id: "ot-security", label: "OT / ICS security" },
   { id: "cryptography", label: "Cryptography & protocols" },
+  { id: "osint", label: "OSINT & attack surface" },
 ] as const;
