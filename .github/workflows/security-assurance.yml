@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, phase-707-security-assurance-pipeline]
   push:
-    branches: [main, phase-708-ai-security-evaluation-studio, phase-709-open-soc-dfir-data-expansion, phase-710-vulnerability-intelligence-supply-chain, phase-711-ics-ot-iot-public-labs, phase-712-web-api-security-learning, phase-713-mobile-app-security-research, phase-714-live-vulnerability-intelligence, phase-715-cryptography-and-protocol-security, phase-716-osint-and-attack-surface-intelligence, phase-717-governance-compliance-control-evidence]
+    branches: [main, phase-708-ai-security-evaluation-studio, phase-709-open-soc-dfir-data-expansion, phase-710-vulnerability-intelligence-supply-chain, phase-711-ics-ot-iot-public-labs, phase-712-web-api-security-learning, phase-713-mobile-app-security-research, phase-714-live-vulnerability-intelligence, phase-715-cryptography-and-protocol-security, phase-716-osint-and-attack-surface-intelligence, phase-717-governance-compliance-control-evidence, phase-718-identity-federation-and-access-control]
   workflow_dispatch:
 
 permissions:
