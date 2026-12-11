@@ -49,7 +49,7 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
 test("OT and ICS learning pathway explicitly includes safety and process context", () => {
   const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
   assert.match(pathways, /ics-ot-process-aware-monitoring/);
-  assert.match(pathways, /safety and availability/);
+  assert.match(pathways, /safety, availability/);
   assert.match(pathways, /real plant/);
 });
 
