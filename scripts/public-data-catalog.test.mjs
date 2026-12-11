@@ -78,3 +78,11 @@ test("live public vulnerability lookup uses bounded unauthenticated requests and
 test("public data page mounts the live vulnerability lookup", () => {
   assert.match(page, /<PublicVulnerabilityLookup\/>/);
 });
+
+test("cryptography resources are classified in a dedicated public data category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  const toolbox = await readFile(new URL("../apps/web/src/features/public/securityResourceCatalog.ts", import.meta.url), "utf8");
+  assert.match(catalog, /"cryptography"/);
+  assert.match(resourcePage, /id:"cryptography",label:"Cryptography & protocols"/);
+  assert.match(toolbox, /category: "cryptography"/);
+});
