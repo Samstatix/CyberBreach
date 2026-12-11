@@ -25,6 +25,7 @@ on:
       - phase-725-smart-contract-and-blockchain-security
       - phase-726-hardware-and-side-channel-security
       - phase-727-post-quantum-cryptography-transition
+      - phase-728-malware-analysis-and-safe-research
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
