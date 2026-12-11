@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main, phase-707-security-assurance-pipeline]
   push:
-    branches: [main, phase-708-ai-security-evaluation-studio, phase-709-open-soc-dfir-data-expansion, phase-710-vulnerability-intelligence-supply-chain]
+    branches: [main, phase-708-ai-security-evaluation-studio, phase-709-open-soc-dfir-data-expansion, phase-710-vulnerability-intelligence-supply-chain, phase-711-ics-ot-iot-public-labs]
   workflow_dispatch:
 
 permissions:
