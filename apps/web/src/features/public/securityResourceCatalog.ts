@@ -1,7 +1,7 @@
 export type SecurityTool = {
   id: string;
   name: string;
-  category: "network" | "application-security" | "detection" | "forensics" | "threat-intelligence" | "cloud-devsecops" | "ai-security" | "learning" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom";
+  category: "network" | "application-security" | "detection" | "forensics" | "threat-intelligence" | "cloud-devsecops" | "ai-security" | "learning" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "automotive-security";
   level: "beginner" | "intermediate" | "advanced";
   summary: string;
   learnerTasks: string[];
