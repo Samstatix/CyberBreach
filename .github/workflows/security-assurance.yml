@@ -1,0 +1,78 @@
+name: CyberBreach Security Assurance
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-assurance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  supply-chain-and-code-review:
+    name: Secret, SAST, dependency and configuration assurance
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out complete Git history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Create report directory
+        run: mkdir -p security-reports
+
+      - name: Scan Git history for exposed secrets
+        run: |
+          docker run --rm \
+            -v "${PWD}:/repo" -w /repo \
+            ghcr.io/gitleaks/gitleaks:v8.24.2 \
+            git --redact --exit-code 1 --log-opts="--all" .
+
+      - name: Install locked JavaScript dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Fail on high or critical vulnerable dependencies
+        run: npm audit --audit-level=high
+
+      - name: Generate CycloneDX software bill of materials
+        run: npm sbom --sbom-format=cyclonedx > security-reports/cyberbreach.cdx.json
+
+      - name: Run Semgrep security rules (report-only baseline)
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v "${PWD}:/src" -w /src \
+            semgrep/semgrep:1.105.0 \
+            semgrep scan --config p/security-audit --config p/secrets \
+            --json --output security-reports/semgrep.json /src
+
+      - name: Scan repository for vulnerabilities, secrets and IaC misconfiguration
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v "${PWD}:/repo" -w /repo \
+            aquasec/trivy:0.58.2 \
+            fs --scanners vuln,misconfig,secret \
+            --severity HIGH,CRITICAL \
+            --skip-dirs .git --skip-dirs node_modules --skip-dirs apps/web/node_modules \
+            --format json --output /repo/security-reports/trivy.json \
+            --exit-code 0 /repo
+
+      - name: Validate security assurance workflow contract
+        run: node --test scripts/security-assurance-workflow.test.mjs
+
+      - name: Retain machine-readable security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyberbreach-security-assurance-${{ github.run_id }}
+          path: security-reports/
+          if-no-files-found: warn
+          retention-days: 14
