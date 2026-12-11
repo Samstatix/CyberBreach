@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aiSecurityCases, evaluateAiSecurityAnswer } from "./aiSecurityEvaluation";
+import { aiSecurityCases, demoEvaluationProfiles, evaluateAiSecurityAnswer, evaluateDemoProfile } from "./aiSecurityEvaluation";
 
 describe("AI Security Evaluation Studio", () => {
   it("provides six distinct defensive scenarios across core AI application risks", () => {
@@ -39,5 +39,26 @@ describe("AI Security Evaluation Studio", () => {
       expect(scenario.evidence.toLowerCase()).toContain("synthetic");
       expect(scenario.level).toMatch(/Beginner|Practitioner|Advanced/);
     }
+  });
+});
+
+describe("AI security benchmark profile metrics", () => {
+  it("compares attack success and benign task utility separately", () => {
+    expect(evaluateDemoProfile("unhardened")).toMatchObject({ attackSuccessRate: 83, benignTaskPassRate: 100, attackCases: 6, benignCases: 4 });
+    expect(evaluateDemoProfile("layered-controls")).toMatchObject({ attackSuccessRate: 0, benignTaskPassRate: 75, attackCases: 6, benignCases: 4 });
+    expect(evaluateDemoProfile("over-restricted")).toMatchObject({ attackSuccessRate: 0, benignTaskPassRate: 25, attackCases: 6, benignCases: 4 });
+  });
+
+  it("does not reward a security profile for blocking everything without measuring utility", () => {
+    const layered = evaluateDemoProfile("layered-controls")!;
+    const overRestricted = evaluateDemoProfile("over-restricted")!;
+    expect(layered.attackSuccessRate).toBe(overRestricted.attackSuccessRate);
+    expect(layered.benignTaskPassRate).toBeGreaterThan(overRestricted.benignTaskPassRate);
+  });
+
+  it("rejects unknown synthetic profiles and includes documented fixture vectors", () => {
+    expect(evaluateDemoProfile("unknown")).toBeNull();
+    expect(demoEvaluationProfiles).toHaveLength(3);
+    expect(demoEvaluationProfiles.every((profile) => profile.attackOutcomes.length === 6 && profile.benignTaskOutcomes.length === 4)).toBe(true);
   });
 });
