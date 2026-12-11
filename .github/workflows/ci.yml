@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - phase-708-ai-security-evaluation-studio
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
@@ -82,6 +83,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - phase-707-security-assurance-pipeline
       - phase-107-challenge-and-room-expansion
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
