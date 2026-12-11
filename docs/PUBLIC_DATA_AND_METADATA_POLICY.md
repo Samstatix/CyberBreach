@@ -27,7 +27,7 @@ The Supabase publishable/anon key is designed to be public. It must be paired wi
 
 ## 3. Public data library
 
-The initial public library is a curated link catalogue, not a mirror or bulk redistribution service. It identifies the publisher, intended learning use and safe-handling caveat. Before downloading, caching, indexing or redistributing a dataset, maintainers must review the publisher's licence, terms, rate limits, attribution, update cadence and privacy implications.
+The initial public library is a curated link catalogue, not a mirror or bulk redistribution service. It identifies the publisher, intended learning use and safe-handling caveat. Before downloading, caching, indexing or redistributing a dataset, maintainers must review the publisher's licence, terms, rate limits, attribution, update cadence and privacy implications. Every catalogue record should carry a licence/reuse status, format, publisher update cadence and retrieval or review date when the data is mirrored. A source marked review-required must remain a link-out only until the exact terms are checked; an open label is not a substitute for retaining the licence text and attribution.
 
 Threat feeds and malware samples are untrusted. Never auto-open indicators, execute samples, or serve malware from CyberBreach's origin. Start with metadata and hashes. Any sample-based exercise must use a separately isolated, disposable environment.
 
@@ -55,3 +55,8 @@ robots.txt, noindex, hidden navigation, route guards and frontend code obfuscati
 ## 7. Live CISA KEV feed
 
 The public-data page can load the CISA-maintained `cisagov/kev-data` JSON mirror on explicit user action. The browser request omits credentials, uses a fixed HTTPS host/path, applies a 12-second timeout and a 12 MB response limit, validates the expected schema and CVE identifiers, and renders all upstream strings as React text. It does not fetch arbitrary URLs supplied by feed records. The mirror is a convenience delivery path; CISA's catalogue remains the authoritative publisher. A failed or stale feed must be clearly labelled rather than silently treated as current.
+
+
+## 8. Dataset provenance requirements
+
+For every mirrored or cached dataset, retain a machine-readable manifest with: publisher and canonical URL, dataset and release/version identifier, retrieval timestamp (UTC), file name and media type, SHA-256 checksum, exact licence URL and licence text/version, attribution requirements, privacy/de-identification notes, transformation history, and responsible reviewer. Never silently overwrite a dataset version. Keep raw source material immutable and derive classroom subsets as separate, checksummed artefacts. For link-only resources, display the publisher, intended learning use, safe-handling note and a clear statement that CyberBreach does not host or certify the source data.
