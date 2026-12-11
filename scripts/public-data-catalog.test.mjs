@@ -59,3 +59,20 @@ test("dataset cards expose reuse terms, formats and update cadence without imply
   assert.match(page, /Update cycle:/);
   assert.match(catalog, /review-required/);
 });
+
+test("live public vulnerability lookup uses bounded unauthenticated requests and validates identifiers", async () => {
+  const lookup = await readFile(new URL("../apps/web/src/features/public/PublicVulnerabilityLookup.tsx", import.meta.url), "utf8");
+  assert.match(lookup, /https:\/\/api\.first\.org\/data\/v1\/epss/);
+  assert.match(lookup, /https:\/\/api\.osv\.dev\/v1\/query/);
+  assert.match(lookup, /credentials: "omit"/);
+  assert.match(lookup, /MAX_RESPONSE_BYTES/);
+  assert.match(lookup, /CVE_PATTERN/);
+  assert.match(lookup, /AbortController/);
+  assert.match(lookup, /Content-Type.*application\/json/);
+  assert.match(lookup, /Do not enter private package names/);
+  assert.equal(lookup.includes("dangerouslySetInnerHTML"), false);
+});
+
+test("public data page mounts the live vulnerability lookup", () => {
+  assert.match(page, /<PublicVulnerabilityLookup\/>/);
+});
