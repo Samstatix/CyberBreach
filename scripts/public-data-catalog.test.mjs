@@ -125,3 +125,10 @@ test("automotive security resources have a dedicated public category", async () 
   assert.match(catalog, /id: "automotive-security", label: "Automotive & vehicle security"/);
   assert.match(resourcePage, /id:"automotive-security",label:"Automotive & vehicle security"/);
 });
+
+test("blockchain security resources have a dedicated public category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"blockchain-security"/);
+  assert.match(catalog, /id: "blockchain-security", label: "Blockchain & smart contracts"/);
+  assert.match(resourcePage, /id:"blockchain-security",label:"Blockchain & smart contracts"/);
+});
