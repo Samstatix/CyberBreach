@@ -132,3 +132,10 @@ test("blockchain security resources have a dedicated public category", async () 
   assert.match(catalog, /id: "blockchain-security", label: "Blockchain & smart contracts"/);
   assert.match(resourcePage, /id:"blockchain-security",label:"Blockchain & smart contracts"/);
 });
+
+test("hardware security resources have a dedicated public category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"hardware-security"/);
+  assert.match(catalog, /id: "hardware-security", label: "Hardware & side-channel security"/);
+  assert.match(resourcePage, /id:"hardware-security",label:"Hardware & side-channel security"/);
+});
