@@ -17,7 +17,9 @@ CyberBreach is developed independently in this personal repository. It is design
 - **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
 - **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
 - **Competitions** — register for scheduled individual or team CTF events and compete using verified challenge solves.
-- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.\n- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
+- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.
+- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
+- **Public Data & Tools Centre** — browse public cybersecurity datasets, official open-source security tools and guided practical investigation pathways, including a live CISA Known Exploited Vulnerabilities feed.
 
 CyberBreach is intended for a broad audience, from people with no prior cybersecurity experience to experienced learners. Learning content and challenges are designed to be free, without paid challenge advantages or premium-only learning tiers.
 
@@ -82,7 +84,11 @@ npm run build
 
 The production build is generated in `apps/web/dist`. The build also emits `apps/web/dist/cyberbreach.integration.css` for optional embedding in an external host application.
 
-## Release readiness\n\nBefore production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.\n\n## Deploy as a browser website on Vercel
+## Release readiness
+
+Before production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.
+
+## Deploy as a browser website on Vercel
 
 The repository includes a `vercel.json` configuration for deploying the active Vite application from the repository root.
 
@@ -456,3 +462,22 @@ CYRO's floating panel now adapts its optional quick actions to the current Acade
 ## Phase 111 — Guardian-aware CYRO
 
 CYRO now uses the learner's saved personal path to offer an optional AEGIS, VEX or NULL learning lens while remaining the neutral central guide. The assistant distinguishes the personal onboarding path from optional seasonal competition membership and adds dedicated guidance for Factions, Faction HQ and the Battle Arena. The server derives the path from the authenticated onboarding RPC rather than trusting a browser-supplied faction. No database migration is added. The updated `cyro-assistant` Edge Function must be deployed separately for server-side path grounding to take effect. See [Phase 111 documentation](docs/phase-111-guardian-aware-cyro.md).
+
+
+## Public data and disclosure boundaries
+
+The public data library is available at the /public-data route. It links to independent publishers and includes a live CISA KEV feed explorer. Inclusion in the catalogue does not grant permission to mirror or redistribute third-party data; review each publisher's licence and terms.
+
+The Supabase publishable/anon key is expected to be visible in browser configuration. It is not a secret and must be protected by correct RLS and server-side authorization. Service-role keys, database credentials, private model API keys and other privileged secrets must never be included in frontend bundles or public metadata.
+
+See docs/PUBLIC_DATA_AND_METADATA_POLICY.md and docs/PHASE_1000_MASTER_ROADMAP.md for the disclosure rules and development programme.
+
+
+## CyberBreach security and teaching standards
+
+- Internal platform security operations: [docs/SELF_SECURITY_OPERATIONS.md](docs/SELF_SECURITY_OPERATIONS.md)
+- Teaching quality and practical assessment: [docs/TEACHING_QUALITY_STANDARD.md](docs/TEACHING_QUALITY_STANDARD.md)
+- Public data and disclosure boundaries: [docs/PUBLIC_DATA_AND_METADATA_POLICY.md](docs/PUBLIC_DATA_AND_METADATA_POLICY.md)
+- Phase 1000 programme: [docs/PHASE_1000_MASTER_ROADMAP.md](docs/PHASE_1000_MASTER_ROADMAP.md)
+
+The public toolbox links to independently maintained tools and projects. Use them only on systems you own or are authorised to assess. Dataset and tool licences remain governed by their publishers.
