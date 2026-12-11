@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1077,6 +1077,67 @@ export const publicDatasets: PublicDataset[] = [
     format: "Standards-track RFC",
     refreshCadence: "Published RFC; check errata and updates"
   },
+
+  {
+    id: "nist-privacy-framework-11",
+    name: "NIST Privacy Framework 1.1",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "privacy",
+    description: "The December 2026 NIST Privacy Framework 1.1, a voluntary enterprise risk-management tool for identifying and managing privacy risks while developing products and services.",
+    learnerUses: ["Create a privacy risk profile for a security data workflow", "Map data processing activities to privacy outcomes", "Coordinate privacy, security, product and engineering responsibilities"],
+    access: "portal",
+    url: "https://www.nist.gov/privacy-framework/privacy-framework",
+    handling: "Use version 1.1 and its current core mappings; do not rely on archived version 1.0 material without clearly labelling it. The framework is voluntary guidance, not a law or certification.",
+    licence: "Review NIST publication terms",
+    licenceStatus: "review-required",
+    format: "Framework, core outcomes, mappings and resource repository",
+    refreshCadence: "Versioned framework and supplementary resources"
+  },
+  {
+    id: "nist-sp800-226",
+    name: "NIST SP 800-226 — Evaluating Differential Privacy Guarantees",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "privacy",
+    description: "Final 2025 NIST guidance for evaluating differential privacy claims, privacy parameters, deployment hazards and the practical privacy-utility trade-off.",
+    learnerUses: ["Understand epsilon and the unit of privacy", "Evaluate privacy claims and implementation assumptions", "Identify deployment hazards beyond the mathematical mechanism"],
+    access: "portal",
+    url: "https://csrc.nist.gov/pubs/sp/800/226/final",
+    handling: "Differential privacy does not protect raw data while it is collected, stored or analysed. Secure raw datasets with access controls and minimisation; do not treat a DP label as a substitute for security engineering.",
+    licence: "Review NIST publication and supplemental notebook terms",
+    licenceStatus: "review-required",
+    format: "Final publication and supplemental Python notebooks",
+    refreshCadence: "Published final guidance; check errata"
+  },
+  {
+    id: "nist-pram",
+    name: "NIST Privacy Risk Assessment Methodology (PRAM)",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "privacy",
+    description: "A practical methodology and worksheets for framing business objectives, mapping data processing, assessing privacy risks and selecting controls.",
+    learnerUses: ["Create a data map for a security analytics workflow", "Identify problematic data actions and privacy harms", "Prioritise privacy risks and select proportionate controls"],
+    access: "portal",
+    url: "https://www.nist.gov/itl/applied-cybersecurity/privacy-engineering/resources",
+    handling: "Use current worksheets and document assumptions. A completed PRAM is a risk-management aid, not legal advice or proof that processing complies with every applicable law.",
+    licence: "Review NIST worksheet and publication terms",
+    licenceStatus: "review-required",
+    format: "Methodology, worksheets and supporting resources",
+    refreshCadence: "Check current NIST privacy engineering resources"
+  },
+  {
+    id: "w3c-dpv",
+    name: "W3C Data Privacy Vocabulary (DPV)",
+    publisher: "W3C Data Privacy Vocabularies Community Group",
+    category: "privacy",
+    description: "A vocabulary for describing personal data processing, purposes, legal bases, data categories, recipients and technical/organisational measures in a structured way.",
+    learnerUses: ["Describe data flows and processing purposes consistently", "Document personal-data categories and recipients", "Build interoperable privacy records and notices"],
+    access: "repository",
+    url: "https://github.com/w3c/dpv",
+    handling: "Check the current DPV version and vocabulary status. A vocabulary can describe processing but does not decide legal basis or establish legal compliance by itself.",
+    licence: "Review current W3C Community Group terms",
+    licenceStatus: "review-required",
+    format: "RDF/OWL vocabulary and documentation",
+    refreshCadence: "Community group releases"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1095,4 +1156,5 @@ export const publicDatasetCategories = [
   { id: "osint", label: "OSINT & attack surface" },
   { id: "governance", label: "Governance & compliance" },
   { id: "identity-access", label: "Identity & access security" },
+  { id: "privacy", label: "Privacy engineering & PETs" },
 ] as const;
