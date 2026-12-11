@@ -50,3 +50,11 @@ test("robots exclusions are clearly documented as indexing guidance, never secur
   assert.match(robots, /Disallow: \/dashboard/);
   assert.match(robots, /NOT access controls/i);
 });
+
+test("dataset cards expose reuse terms, formats and update cadence without implying every source is redistributable", () => {
+  assert.match(catalog, /licenceStatus\?: "open" \| "review-required" \| "restricted"/);
+  assert.match(page, /Reuse terms:/);
+  assert.match(page, /Format:/);
+  assert.match(page, /Update cycle:/);
+  assert.match(catalog, /review-required/);
+});
