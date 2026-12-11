@@ -84,5 +84,5 @@ test("cryptography resources are classified in a dedicated public data category"
   const toolbox = await readFile(new URL("../apps/web/src/features/public/securityResourceCatalog.ts", import.meta.url), "utf8");
   assert.match(catalog, /"cryptography"/);
   assert.match(resourcePage, /id:"cryptography",label:"Cryptography & protocols"/);
-  assert.match(toolbox, /category: "cryptography"/);
+  assert.match(toolbox, /category:\s*"cryptography"/);
 });
