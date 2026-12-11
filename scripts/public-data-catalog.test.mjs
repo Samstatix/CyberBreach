@@ -64,6 +64,10 @@ test("live public vulnerability lookup uses bounded unauthenticated requests and
   const lookup = await readFile(new URL("../apps/web/src/features/public/PublicVulnerabilityLookup.tsx", import.meta.url), "utf8");
   assert.match(lookup, /https:\/\/api\.first\.org\/data\/v1\/epss/);
   assert.match(lookup, /https:\/\/api\.osv\.dev\/v1\/query/);
+  assert.match(lookup, /https:\/\/services\.nvd\.nist\.gov\/rest\/json\/cves\/2\.0/);
+  assert.match(lookup, /cveIds: value/);
+  assert.match(lookup, /cvssMetricV40/);
+  assert.match(lookup, /cvssMetricV31/);
   assert.match(lookup, /credentials: "omit"/);
   assert.match(lookup, /MAX_RESPONSE_BYTES/);
   assert.match(lookup, /getReader\(\)/);
