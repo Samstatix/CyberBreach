@@ -514,6 +514,82 @@ export const publicDatasets: PublicDataset[] = [
     format: "CVE JSON 5 records and Git repository",
     refreshCadence: "Repository updates"
   },
+
+  {
+    id: "itrust-swat",
+    name: "SWaT Secure Water Treatment Dataset",
+    publisher: "iTrust Centre for Research in Cyber Security, Singapore University of Technology and Design",
+    category: "ot-security",
+    description: "Industrial control system testbed data from a secure water-treatment process, including process sensor/actuator measurements and labelled normal and attack periods across published releases.",
+    learnerUses: ["Understand process-aware anomaly detection", "Correlate sensor values with network and control-system events", "Study why physical-process context matters when interpreting OT alerts"],
+    access: "portal",
+    url: "https://itrust.sutd.edu.sg/itrust-labs_datasets/",
+    handling: "Access is controlled by iTrust and may require an academic request or acceptance of terms. Do not describe it as an unrestricted direct download. Preserve release identifiers and distinguish attack runs from clean baseline runs.",
+    licence: "Access terms set by iTrust; verify before reuse",
+    licenceStatus: "review-required",
+    format: "Historian CSV and, for selected releases, PCAP/network data",
+    refreshCadence: "Multiple versioned releases; check iTrust"
+  },
+  {
+    id: "itrust-wadi",
+    name: "WADI Water Distribution Dataset",
+    publisher: "iTrust Centre for Research in Cyber Security, Singapore University of Technology and Design",
+    category: "ot-security",
+    description: "Water-distribution testbed data containing process variables, sensor and actuator telemetry and documented attack scenarios in selected releases.",
+    learnerUses: ["Explore multivariate process telemetry", "Compare process anomalies with network evidence", "Evaluate temporal detection methods and dataset limitations"],
+    access: "portal",
+    url: "https://itrust.sutd.edu.sg/itrust-labs_datasets/",
+    handling: "Access is controlled by iTrust and may require an academic request or acceptance of terms. Check the exact release and any revised labels or data-cleaning notes before analysis.",
+    licence: "Access terms set by iTrust; verify before reuse",
+    licenceStatus: "review-required",
+    format: "Historian CSV and selected network capture releases",
+    refreshCadence: "Multiple versioned releases; check iTrust"
+  },
+  {
+    id: "edge-iiotset",
+    name: "Edge-IIoTset",
+    publisher: "Dataset authors; IEEE DataPort",
+    category: "ot-security",
+    description: "A seven-layer IoT/IIoT testbed dataset with normal traffic from multiple device types and labelled attack scenarios spanning DoS/DDoS, information gathering, man-in-the-middle, injection and malware categories.",
+    learnerUses: ["Study IoT and IIoT intrusion-detection features", "Compare centralised and federated learning tasks", "Explore network, system and alert feature provenance"],
+    access: "portal",
+    url: "https://ieee-dataport.org/documents/edge-iiotset-new-comprehensive-realistic-cyber-security-dataset-iot-and-iiot-applications",
+    handling: "The authors describe free academic use; commercial use requires permission from the lead author. Confirm the current DataPort terms and the specific files before reuse; do not rely on third-party mirrors as the canonical source.",
+    licence: "Free academic use stated by authors; commercial permission required",
+    licenceStatus: "review-required",
+    format: "PCAP, CSV and derived feature files",
+    refreshCadence: "Published research release"
+  },
+  {
+    id: "ton-iot",
+    name: "TON_IoT Datasets",
+    publisher: "UNSW Canberra Cyber",
+    category: "ot-security",
+    description: "A collection of heterogeneous telemetry, operating-system and network datasets generated from a realistic IoT/IIoT testbed for cybersecurity research.",
+    learnerUses: ["Correlate network, host and telemetry sources", "Study multi-source intrusion detection", "Compare feature sets and train/test split limitations"],
+    access: "download",
+    url: "https://research.unsw.edu.au/projects/toniot-datasets",
+    handling: "Use the official UNSW source and review its access and citation requirements. Keep original splits and record preprocessing decisions; do not claim benchmark results generalise to live industrial plants.",
+    licence: "Review current UNSW dataset terms",
+    licenceStatus: "review-required",
+    format: "Network traffic, telemetry and operating-system datasets",
+    refreshCadence: "Published research release"
+  },
+  {
+    id: "ciciot2023",
+    name: "CICIoT2023",
+    publisher: "Canadian Institute for Cybersecurity, University of New Brunswick",
+    category: "network-research",
+    description: "A large-scale IoT security dataset with traffic from a testbed of connected devices and multiple labelled attack categories for intrusion-detection research.",
+    learnerUses: ["Study IoT network attack classification", "Compare class imbalance and feature-selection strategies", "Evaluate cross-device and cross-attack generalisation"],
+    access: "download",
+    url: "https://www.unb.ca/cic/datasets/iotdataset-2023.html",
+    handling: "Use the official dataset page and cite the accompanying paper. Check archive size, data dictionary and licence before downloading; use small subsets for introductory exercises.",
+    licence: "Review current CIC dataset terms",
+    licenceStatus: "review-required",
+    format: "PCAP and derived CSV/flow data",
+    refreshCadence: "Published research release"
+  },
 ];
 
 export const publicDatasetCategories = [
