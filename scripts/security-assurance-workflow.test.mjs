@@ -31,7 +31,7 @@ test("historical secret findings are redacted, retained, and still block the job
 });
 
 test("SAST and infrastructure scans produce retained reports", () => {
-  assert.ok(workflow.includes("semgrep/semgrep"));
+  assert.ok(workflow.includes("semgrep/semgrep@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8"));
   assert.ok(workflow.includes("semgrep.json"));
   assert.ok(workflow.includes("aquasec/trivy@sha256:665030f4d33a82c1e8d9d5e0453365842236723c1ee5cc3becca698268e66a56"));
   assert.ok(workflow.includes("trivy.json"));
