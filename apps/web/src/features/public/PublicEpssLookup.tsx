@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { Activity, AlertCircle, LoaderCircle, Search, ShieldCheck } from "lucide-react";
 
 type EpssRecord = { cve: string; epss: string; percentile: string; date?: string };
@@ -28,7 +28,7 @@ export default function PublicEpssLookup() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  async function lookup(event: React.FormEvent<HTMLFormElement>) {
+  async function lookup(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (loading) return;
     const value = cve.trim().toUpperCase();
