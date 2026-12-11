@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security" | "blockchain-security" | "hardware-security" | "post-quantum-crypto";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security" | "blockchain-security" | "hardware-security" | "post-quantum-crypto" | "malware-analysis";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1640,6 +1640,67 @@ export const publicDatasets: PublicDataset[] = [
     format: "NIST Interagency/Internal Report (PDF)",
     refreshCadence: "Published final report; check updates"
   },
+
+  {
+    id: "malpedia",
+    name: "Malpedia Malware Family Encyclopedia",
+    publisher: "Fraunhofer FKIE",
+    category: "malware-analysis",
+    description: "A curated malware-family knowledge base with technical context, references, YARA rules and family relationships to support reproducible malware identification and threat research.",
+    learnerUses: ["Research malware family terminology and capabilities", "Correlate hashes and behavioural observations with family context", "Use curated references to support threat reports"],
+    access: "portal",
+    url: "https://malpedia.caad.fkie.fraunhofer.de/",
+    handling: "Not all content is publicly available; some sample and rule access is restricted to an invite-only trust group. Respect the terms of service and do not attempt to bypass access controls.",
+    licence: "Malpedia terms of service and per-resource terms apply",
+    licenceStatus: "review-required",
+    format: "Malware family records, references and selected rules",
+    refreshCadence: "Continuously maintained inventory"
+  },
+  {
+    id: "malwarebazaar",
+    name: "abuse.ch MalwareBazaar",
+    publisher: "abuse.ch / Spamhaus",
+    category: "malware-analysis",
+    description: "A community malware-sample exchange with hash-based lookup, tags, family metadata and YARA enrichment for malware research and threat analysis.",
+    learnerUses: ["Perform hash and metadata lookup without downloading samples", "Correlate sample tags with threat intelligence", "Study how malware metadata is attributed and updated"],
+    access: "portal",
+    url: "https://bazaar.abuse.ch/",
+    handling: "Sample downloads are dangerous and may require an Auth-Key and acceptance of terms. Use metadata/hash lookups for beginner lessons; never download or execute live samples outside a dedicated isolated malware lab.",
+    licence: "abuse.ch fair-use and commercial terms apply",
+    licenceStatus: "review-required",
+    format: "Web/API metadata, hash lookups and restricted sample downloads",
+    refreshCadence: "Continuously updated"
+  },
+  {
+    id: "malware-traffic-analysis",
+    name: "Malware-Traffic-Analysis.net PCAP Exercises",
+    publisher: "Malware-Traffic-Analysis.net",
+    category: "malware-analysis",
+    description: "Public malware traffic analysis exercises and packet captures for learning network-based incident investigation and indicator extraction.",
+    learnerUses: ["Analyse offline PCAPs in Wireshark", "Extract DNS, HTTP and TLS metadata indicators", "Build a timeline from network observations"],
+    access: "portal",
+    url: "https://www.malware-traffic-analysis.net/",
+    handling: "Prefer PCAP-only exercises and do not execute any associated malware files. Captures may contain live malicious indicators and personal or third-party metadata; use offline analysis and do not contact listed infrastructure.",
+    licence: "Review site terms and individual exercise terms",
+    licenceStatus: "review-required",
+    format: "PCAP files, exercise notes and incident context",
+    refreshCadence: "Regularly updated exercises"
+  },
+  {
+    id: "stratosphere-malware-datasets",
+    name: "Stratosphere IPS Malware and Botnet Datasets",
+    publisher: "Stratosphere Laboratory, CTU University",
+    category: "malware-analysis",
+    description: "Research datasets of malware, botnet and network behaviour traces used for intrusion detection and behavioural analysis research.",
+    learnerUses: ["Study malware and botnet traffic patterns", "Compare behavioural features across labelled research traces", "Build network detection hypotheses from offline data"],
+    access: "portal",
+    url: "https://www.stratosphereips.org/datasets-malware",
+    handling: "Use offline traces and preserve dataset version, labels and paper citation. Do not execute binaries or replay captured traffic; check each dataset's licence and label limitations.",
+    licence: "Review individual dataset terms",
+    licenceStatus: "review-required",
+    format: "PCAP, CSV and research-specific trace formats",
+    refreshCadence: "Published research releases"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1666,4 +1727,5 @@ export const publicDatasetCategories = [
   { id: "blockchain-security", label: "Blockchain & smart contracts" },
   { id: "hardware-security", label: "Hardware & side-channel security" },
   { id: "post-quantum-crypto", label: "Post-quantum cryptography" },
+  { id: "malware-analysis", label: "Malware analysis & research" },
 ] as const;
