@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1138,6 +1138,52 @@ export const publicDatasets: PublicDataset[] = [
     format: "RDF/OWL vocabulary and documentation",
     refreshCadence: "Community group releases"
   },
+
+  {
+    id: "nist-ir-8259a",
+    name: "NISTIR 8259A — IoT Device Cybersecurity Capability Core Baseline",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "firmware-iot",
+    description: "A baseline of technical cybersecurity capabilities that IoT devices should provide to support common controls, including identification, configuration, data protection, interface access, software update and cybersecurity state awareness.",
+    learnerUses: ["Assess the security capabilities of an IoT device", "Map firmware features to device cybersecurity requirements", "Build procurement and product-security acceptance criteria"],
+    access: "portal",
+    url: "https://csrc.nist.gov/pubs/ir/8259/a/final",
+    handling: "NISTIR 8259A is a baseline, not a universal certification. Tailor requirements to device use, physical impact, network exposure and operational context.",
+    licence: "Review NIST publication terms",
+    licenceStatus: "review-required",
+    format: "Final NIST Interagency/Internal Report",
+    refreshCadence: "Published final report; review related NISTIR 8259 series updates"
+  },
+  {
+    id: "nist-ir-8259b",
+    name: "NISTIR 8259B — IoT Non-Technical Supporting Capability Core Baseline",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "firmware-iot",
+    description: "A baseline of manufacturer and third-party supporting activities, including documentation, information reception, dissemination, education and awareness needed to support IoT device cybersecurity.",
+    learnerUses: ["Assess manufacturer security support commitments", "Review vulnerability disclosure and update support processes", "Map non-technical capabilities to device lifecycle requirements"],
+    access: "portal",
+    url: "https://csrc.nist.gov/pubs/ir/8259/b/final",
+    handling: "Use together with NISTIR 8259A and the current manufacturer guidance. A device capability cannot be assessed only from a marketing statement; require evidence and lifecycle support information.",
+    licence: "Review NIST publication terms",
+    licenceStatus: "review-required",
+    format: "Final NIST Interagency/Internal Report",
+    refreshCadence: "Published final report; review related NISTIR 8259 series updates"
+  },
+  {
+    id: "nist-iot-capability-catalog",
+    name: "NIST IoT Device Cybersecurity Capabilities Catalog",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "firmware-iot",
+    description: "A detailed catalogue expanding the NISTIR 8259A and 8259B baselines into technical device capabilities and manufacturer supporting capabilities.",
+    learnerUses: ["Translate high-level IoT baselines into testable device requirements", "Build a device capability checklist", "Compare technical and non-technical manufacturer evidence"],
+    access: "portal",
+    url: "https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/",
+    handling: "Use the catalogue as a requirements aid and record the source/version of each capability. It does not replace product-specific threat modelling or independent testing.",
+    licence: "Review NIST catalogue terms",
+    licenceStatus: "review-required",
+    format: "Structured web catalogue and capability statements",
+    refreshCadence: "Maintained NIST resource"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1157,4 +1203,5 @@ export const publicDatasetCategories = [
   { id: "governance", label: "Governance & compliance" },
   { id: "identity-access", label: "Identity & access security" },
   { id: "privacy", label: "Privacy engineering & PETs" },
+  { id: "firmware-iot", label: "Firmware & embedded security" },
 ] as const;

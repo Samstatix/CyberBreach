@@ -97,3 +97,10 @@ test("privacy engineering sources have a dedicated public data category", async 
   assert.match(catalog, /id: "privacy", label: "Privacy engineering & PETs"/);
   assert.match(resourcePage, /id:"privacy",label:"Privacy engineering & PETs"/);
 });
+
+test("firmware security resources use a dedicated public category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"firmware-iot"/);
+  assert.match(catalog, /id: "firmware-iot", label: "Firmware & embedded security"/);
+  assert.match(resourcePage, /id:"firmware-iot",label:"Firmware & embedded security"/);
+});
