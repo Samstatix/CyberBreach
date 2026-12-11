@@ -1,0 +1,47 @@
+# Phase 707 — Security assurance and software supply-chain visibility
+
+## Objective
+
+Add repeatable security checks to CyberBreach's own development lifecycle. The workflow is deliberately separate from the learner-facing cybersecurity curriculum: it scans the repository that ships the learning platform.
+
+## Implemented workflow
+
+`.github/workflows/security-assurance.yml` runs for pull requests to `main`, pushes to `main`, and manual dispatch.
+
+| Control | Tool | Gate |
+|---|---|---|
+| Git-history secret detection | Gitleaks | Blocking |
+| Dependency vulnerability audit | npm audit | Blocking for high/critical findings |
+| Software bill of materials | npm CycloneDX SBOM | Retained report |
+| Static application security analysis | Semgrep security-audit + secrets rules | Report-only baseline |
+| Filesystem, dependency, secret and IaC scan | Trivy | Report-only baseline |
+| Workflow contract regression | Node test | Blocking |
+
+The workflow requests read-only repository permissions, checks out complete Git history for secret detection, avoids dependency lifecycle scripts during the SBOM job, uses bounded execution time and retains machine-readable reports for 14 days.
+
+## Why some scans are report-only initially
+
+A scanner finding is not automatically an exploitable vulnerability. Semgrep and Trivy are initially report-only so maintainers can triage false positives, establish a baseline and fix real issues without silently suppressing results. After review, selected rules should become blocking gates with documented exceptions and expiry dates.
+
+Gitleaks and the high/critical npm audit remain blocking. Any real credential exposure requires immediate revocation/rotation; deleting a file or rewriting a commit does not invalidate a leaked credential.
+
+## Important limitations
+
+- This workflow is a source-repository assurance layer, not a penetration test or proof of production security.
+- It does not scan the live Vercel deployment, Supabase project, Ollama host, DNS configuration or external service accounts.
+- A clean scan does not prove that authorisation, RLS, tenant isolation or business logic is correct.
+- Docker image tags are version-pinned but not digest-pinned in this initial iteration. Before production enforcement, record and review immutable image digests and pin all GitHub Actions to reviewed commit SHAs.
+- The generated SBOM is evidence for the checked-out dependency graph; it does not certify every transitive package as safe.
+- Reports may contain sensitive paths or findings. Keep access to workflow artifacts limited to trusted maintainers and never publish raw reports containing secrets.
+
+## Acceptance checklist
+
+- [ ] Confirm the workflow runs on a test pull request and on `main`.
+- [ ] Review Gitleaks results and rotate any exposed credentials.
+- [ ] Triage every Semgrep and Trivy HIGH/CRITICAL finding.
+- [ ] Review the generated CycloneDX SBOM and dependency licence obligations.
+- [ ] Convert reviewed, high-confidence Semgrep/Trivy rules into blocking gates.
+- [ ] Pin Docker images by digest and GitHub Actions by immutable SHA.
+- [ ] Confirm repository branch protection requires the security-assurance job before merge.
+
+**Status:** workflow and regression contract added in this phase branch; execution and production branch-protection configuration must be verified after the PR is opened. No security certification is claimed.
