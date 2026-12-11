@@ -49,3 +49,20 @@ Gitleaks and the high/critical npm audit remain blocking. Gitleaks writes a reda
 - [ ] Confirm repository branch protection requires the security-assurance job before merge.
 
 **Status:** workflow and regression contract added in this phase branch; execution and production branch-protection configuration must be verified after the PR is opened. No security certification is claimed.
+
+
+## Verified CI evidence — 11 December 2026
+
+The workflow completed successfully on commit `dc2b3db60ca310a605772aca266a4abe0d8f0f39` in pull-request CI.
+
+| Check | Observed result |
+|---|---|
+| Gitleaks full-history scan | 0 unexcepted findings; six reviewed historical false-positive fingerprints are narrowly ignored |
+| Semgrep | 0 findings; 0 scan errors |
+| Trivy HIGH/CRITICAL filesystem, dependency, secret and IaC scan | 0 findings |
+| npm high/critical dependency audit | Passed |
+| CycloneDX SBOM | Generated with 65 components |
+| Security workflow contract tests | Passed |
+| Existing application CI | Typecheck, application tests, dependency audit, production build and emitted-bundle leak scan passed |
+
+This is evidence for the exact repository commit and the scanners/configurations listed above. It is not evidence that the live Supabase, Vercel, DNS, Ollama or account-level security settings have been independently verified. Semgrep and Trivy remain report-only until maintainers review the scanner configuration and establish an exception process.
