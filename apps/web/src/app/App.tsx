@@ -51,6 +51,7 @@ const ThreatIntelligencePage=lazy(()=>import("../features/labs/ThreatIntelligenc
 const IdentityZeroTrustPage=lazy(()=>import("../features/labs/IdentityZeroTrustPage"));
 const CloudSecurityPage=lazy(()=>import("../features/labs/CloudSecurityPage"));
 const SecurityAutomationPage=lazy(()=>import("../features/labs/SecurityAutomationPage"));
+const AiSecurityEvaluationPage=lazy(()=>import("../features/labs/AiSecurityEvaluationPage"));
 const CompanyWorkspacePage=lazy(()=>import("../features/company/CompanyWorkspacePage"));
 const CompanyRiskRegisterPage=lazy(()=>import("../features/company/CompanyRiskRegisterPage"));
 const CompanyEvidenceRegisterPage=lazy(()=>import("../features/company/CompanyEvidenceRegisterPage"));
@@ -119,6 +120,7 @@ export default function App(){
   <Route path="academy/courses/:courseId" element={<AcademyCoursePage/>}/>
   <Route path="academy/lessons/:lessonId" element={<AcademyLessonPage/>}/>
   <Route path="academy/phishing-hunter" element={<PhishingHunterPage/>}/>
+  <Route path="academy/ai-security-evaluation" element={<AiSecurityEvaluationPage/>}/>
   <Route path="operations" element={<OperationsPage/>}/>
   <Route path="ctf" element={<CTFArenaPage/>}/>
   <Route path="ctf/challenge/:slug" element={<ChallengePage/>}/>
