@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security" | "blockchain-security" | "hardware-security";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security" | "blockchain-security" | "hardware-security" | "post-quantum-crypto";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1579,6 +1579,67 @@ export const publicDatasets: PublicDataset[] = [
     format: "NIST publications and project resources",
     refreshCadence: "Ongoing NIST project resources"
   },
+
+  {
+    id: "nist-fips-203-mlkem",
+    name: "NIST FIPS 203 — ML-KEM",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "post-quantum-crypto",
+    description: "The finalized Module-Lattice-Based Key-Encapsulation Mechanism standard defining ML-KEM parameter sets for establishing shared secrets over public channels.",
+    learnerUses: ["Understand KEMs and post-quantum key establishment", "Compare ML-KEM parameter sets and performance", "Map applications that rely on quantum-vulnerable key agreement"],
+    access: "portal",
+    url: "https://csrc.nist.gov/pubs/fips/203/final",
+    handling: "NIST published a planning note identifying potential errata on November 17, 2025. Check the current errata before implementation and use validated library implementations rather than writing custom cryptography.",
+    licence: "NIST publication terms apply",
+    licenceStatus: "review-required",
+    format: "Final Federal Information Processing Standard",
+    refreshCadence: "Published final standard; check errata"
+  },
+  {
+    id: "nist-fips-204-mldsa",
+    name: "NIST FIPS 204 — ML-DSA",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "post-quantum-crypto",
+    description: "The finalized Module-Lattice-Based Digital Signature Algorithm standard for quantum-resistant digital signatures.",
+    learnerUses: ["Understand post-quantum signature workflows", "Compare signature sizes and verification considerations", "Identify certificate, code-signing and software-update dependencies"],
+    access: "portal",
+    url: "https://csrc.nist.gov/pubs/fips/204/final",
+    handling: "NIST published a planning note about potential updates on July 31, 2026. Review current errata and implementation guidance before deployment; use vetted implementations and test interoperability.",
+    licence: "NIST publication terms apply",
+    licenceStatus: "review-required",
+    format: "Final Federal Information Processing Standard",
+    refreshCadence: "Published final standard; check errata"
+  },
+  {
+    id: "nist-fips-205-slhdsa",
+    name: "NIST FIPS 205 — SLH-DSA",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "post-quantum-crypto",
+    description: "The finalized Stateless Hash-Based Digital Signature Algorithm standard, providing a hash-based post-quantum signature family distinct from lattice-based ML-DSA.",
+    learnerUses: ["Understand hash-based signature design", "Compare algorithm families and operational trade-offs", "Review long-term signature verification and archival requirements"],
+    access: "portal",
+    url: "https://csrc.nist.gov/pubs/fips/205/final",
+    handling: "Review the current publication, errata and parameter-set guidance. Do not assume a different algorithm family automatically makes a whole system quantum-safe.",
+    licence: "NIST publication terms apply",
+    licenceStatus: "review-required",
+    format: "Final Federal Information Processing Standard",
+    refreshCadence: "Published final standard; check errata"
+  },
+  {
+    id: "nist-ir-8547-pqc-transition",
+    name: "NIST IR 8547 — Transition to Post-Quantum Cryptography Standards",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "post-quantum-crypto",
+    description: "NIST transition guidance describing the migration from quantum-vulnerable public-key cryptography to post-quantum standards, including algorithm timelines and system planning considerations.",
+    learnerUses: ["Create a cryptographic inventory and migration plan", "Identify long-lived data and harvest-now-decrypt-later exposure", "Prioritise algorithm agility and interoperability testing"],
+    access: "portal",
+    url: "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+    handling: "Use the October 2026 final publication and its current tables. Treat migration dates as planning requirements for the specified scope, not a reason to replace algorithms without compatibility, key-management and vendor-support assessment.",
+    licence: "NIST publication terms apply",
+    licenceStatus: "review-required",
+    format: "NIST Interagency/Internal Report (PDF)",
+    refreshCadence: "Published final report; check updates"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1604,4 +1665,5 @@ export const publicDatasetCategories = [
   { id: "automotive-security", label: "Automotive & vehicle security" },
   { id: "blockchain-security", label: "Blockchain & smart contracts" },
   { id: "hardware-security", label: "Hardware & side-channel security" },
+  { id: "post-quantum-crypto", label: "Post-quantum cryptography" },
 ] as const;

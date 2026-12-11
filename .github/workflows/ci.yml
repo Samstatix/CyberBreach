@@ -24,6 +24,7 @@ on:
       - phase-724-automotive-can-security-research
       - phase-725-smart-contract-and-blockchain-security
       - phase-726-hardware-and-side-channel-security
+      - phase-727-post-quantum-cryptography-transition
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
