@@ -46,6 +46,15 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
   assert.match(datasets, /dedicated disposable cloud account/i);
 });
 
+test("web and API security learning pathway includes OWASP verification and negative authorization tests", () => {
+  const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
+  assert.match(pathways, /web-api-security-verification/);
+  assert.match(pathways, /cross-user or cross-object request/);
+  for (const id of ["owasp-wstg","owasp-asvs","owasp-api-top10","owasp-webgoat","owasp-crapi","owasp-wrongsecrets"]) {
+    assert.ok(datasets.includes('id: "' + id + '"'), "Missing OWASP resource: " + id);
+  }
+});
+
 test("OT and ICS learning pathway explicitly includes safety and process context", () => {
   const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
   assert.match(pathways, /ics-ot-process-aware-monitoring/);
@@ -77,7 +86,7 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
