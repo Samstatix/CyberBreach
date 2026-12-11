@@ -104,3 +104,10 @@ test("firmware security resources use a dedicated public category", async () => 
   assert.match(catalog, /id: "firmware-iot", label: "Firmware & embedded security"/);
   assert.match(resourcePage, /id:"firmware-iot",label:"Firmware & embedded security"/);
 });
+
+test("wireless telecom resources have a dedicated public category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"wireless-telecom"/);
+  assert.match(catalog, /id: "wireless-telecom", label: "Wireless, 5G & telecom"/);
+  assert.match(resourcePage, /id:"wireless-telecom",label:"Wireless, 5G & telecom"/);
+});

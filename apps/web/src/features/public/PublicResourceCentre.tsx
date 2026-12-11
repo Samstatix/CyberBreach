@@ -19,6 +19,7 @@ const categories = [
   { id:"identity-access",label:"Identity & access security" },
   { id:"privacy",label:"Privacy engineering & PETs" },
   { id:"firmware-iot",label:"Firmware & embedded security" },
+  { id:"wireless-telecom",label:"Wireless, 5G & telecom" },
 ] as const;
 
 export default function PublicResourceCentre() {

@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1184,6 +1184,82 @@ export const publicDatasets: PublicDataset[] = [
     format: "Structured web catalogue and capability statements",
     refreshCadence: "Maintained NIST resource"
   },
+
+  {
+    id: "crawdad-wireless",
+    name: "CRAWDAD Wireless and Mobile Network Traces",
+    publisher: "Community Resource for Archiving Wireless Data at Dartmouth",
+    category: "wireless-telecom",
+    description: "A research collection of wireless and mobile networking traces contributed by research groups, covering WLAN, mobility, sensor and other wireless networking studies.",
+    learnerUses: ["Study real-world wireless network behaviour", "Explore mobility, traffic patterns and network performance", "Practise privacy-aware analysis of packet and trace metadata"],
+    access: "portal",
+    url: "https://crawdad.org/",
+    handling: "The archive announced migration of its collection to IEEE DataPort. Follow current collection links and each dataset's individual access and licence terms. Trace data may contain identifiers or location-related information; do not attempt to re-identify participants.",
+    licence: "Varies by dataset and contributor",
+    licenceStatus: "review-required",
+    format: "Wireless trace files and research-specific formats",
+    refreshCadence: "Collection migration and per-dataset updates"
+  },
+  {
+    id: "5g-nidd",
+    name: "5G-NIDD Network Intrusion Detection Dataset",
+    publisher: "University of Oulu / University College Dublin NetSLab research team",
+    category: "wireless-telecom",
+    description: "A 5G wireless-network intrusion detection dataset captured on a research 5G test network, with benign and labelled network activity including flood and scanning scenarios. Available formats include PCAPNG and CSV.",
+    learnerUses: ["Analyse network intrusion detection in a 5G environment", "Compare packet captures with derived flow features", "Study the limits of generalising testbed data to carrier networks"],
+    access: "portal",
+    url: "https://netslab.ucd-cs.ie/",
+    handling: "Use the publisher's dataset page and IEEE DataPort access route. Verify the data licence and citation requirements; use only small research samples and do not replay traffic against live mobile networks.",
+    licence: "Review IEEE DataPort and dataset author terms",
+    licenceStatus: "review-required",
+    format: "PCAPNG and CSV",
+    refreshCadence: "Published research release"
+  },
+  {
+    id: "5g-oran-idd",
+    name: "5G Open RAN Intrusion Detection Dataset",
+    publisher: "University College Dublin NetSLab research team",
+    category: "wireless-telecom",
+    description: "Research data from a physical 5G Open RAN testbed, including network flows and user-equipment radio metrics for studying intrusion detection in open radio access networks.",
+    learnerUses: ["Understand Open RAN telemetry and network-flow context", "Compare network and radio metrics", "Explore limitations of testbed intrusion-detection datasets"],
+    access: "portal",
+    url: "https://netslab.ucd-cs.ie/",
+    handling: "Follow the current dataset publisher link and individual access terms. Do not infer live carrier behaviour from a limited testbed dataset or replay test traffic against public networks.",
+    licence: "Review publisher and hosting-platform terms",
+    licenceStatus: "review-required",
+    format: "Network flows and radio metric data",
+    refreshCadence: "Published research release"
+  },
+  {
+    id: "3gpp-ts-33501",
+    name: "3GPP TS 33.501 — Security Architecture and Procedures for 5G System",
+    publisher: "3rd Generation Partnership Project (3GPP)",
+    category: "wireless-telecom",
+    description: "The 3GPP technical specification defining the 5G system security architecture and procedures, including authentication, key agreement and security context handling.",
+    learnerUses: ["Understand 5G authentication and security architecture", "Trace security roles across UE, access network and core network", "Compare simulated network behaviour with specification requirements"],
+    access: "portal",
+    url: "https://www.3gpp.org/dynareport/33501.htm",
+    handling: "Record the exact release and version of the specification used. The standard is technical reference material, not a certification of a specific operator or deployment.",
+    licence: "3GPP document terms apply",
+    licenceStatus: "review-required",
+    format: "Technical specification",
+    refreshCadence: "Versioned releases"
+  },
+  {
+    id: "nist-sp800-187",
+    name: "NIST SP 800-187 — Guide to LTE Security",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "wireless-telecom",
+    description: "NIST guidance describing LTE architecture, security features, threats and security considerations for 4G cellular networks.",
+    learnerUses: ["Understand LTE architecture and security boundaries", "Compare LTE and 5G security design", "Identify legacy assumptions when assessing cellular environments"],
+    access: "portal",
+    url: "https://csrc.nist.gov/pubs/sp/800/187/final",
+    handling: "This publication focuses on LTE and should not be presented as a current 5G security standard. Use it as historical and architectural context alongside current 3GPP 5G specifications.",
+    licence: "Review NIST publication terms",
+    licenceStatus: "review-required",
+    format: "NIST Special Publication",
+    refreshCadence: "Published guidance; review newer 5G standards"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1204,4 +1280,5 @@ export const publicDatasetCategories = [
   { id: "identity-access", label: "Identity & access security" },
   { id: "privacy", label: "Privacy engineering & PETs" },
   { id: "firmware-iot", label: "Firmware & embedded security" },
+  { id: "wireless-telecom", label: "Wireless, 5G & telecom" },
 ] as const;
