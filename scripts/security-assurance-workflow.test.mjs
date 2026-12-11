@@ -7,7 +7,7 @@ const workflow = await readFile(new URL("../.github/workflows/security-assurance
 test("security assurance runs on pull requests and protected-branch pushes", () => {
   assert.ok(workflow.includes("pull_request:"));
   assert.ok(workflow.includes("push:"));
-  assert.ok(workflow.includes("branches: [main]"));
+  assert.ok(workflow.includes("branches: [main, phase-707-security-assurance-pipeline]"));
   assert.ok(workflow.includes("workflow_dispatch:"));
 });
 
