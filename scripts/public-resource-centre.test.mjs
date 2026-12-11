@@ -39,11 +39,20 @@ test("learning pathways include tools, datasets, ordered steps and assessable de
 });
 
 test("public dataset catalog includes PCAP, forensic and deliberately vulnerable training sources", () => {
-  for (const id of ["unsw-nb15","wireshark-samples","suricata-pcaps","nist-cfreds","owasp-juice-shop","cloudgoat","lanl-unified-host-network","llnl-acme-wintap","cyote-ot-insights","jailbreakbench","do-not-answer","mitre-atlas","aws-security-datasets","owasp-benchmark"]) {
+  for (const id of ["unsw-nb15","wireshark-samples","suricata-pcaps","nist-cfreds","owasp-juice-shop","cloudgoat","lanl-unified-host-network","llnl-acme-wintap","cyote-ot-insights","jailbreakbench","do-not-answer","mitre-atlas","aws-security-datasets","owasp-benchmark","cybersecurity-dataset-observatory","witfoo-precinct6","bccc-cybersecurity-datasets","splunk-attack-data","sigma-detection-rules","mitre-attack-flow","atomic-red-team","first-epss","osv","github-advisory-database","mitre-cwe","mitre-capec","cisa-vulnrichment"]) {
     assert.ok(datasets.includes('id: "' + id + '"'), "Missing public training resource: " + id);
   }
   assert.match(datasets, /never expose an intentionally vulnerable instance to the public internet/i);
   assert.match(datasets, /dedicated disposable cloud account/i);
+});
+
+test("vulnerability and threat-intelligence learning pathways are present", () => {
+  const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
+  for (const id of ["vulnerability-prioritisation", "threat-intel-enrichment"]) {
+    assert.match(pathways, new RegExp('id:"' + id + '"'));
+  }
+  assert.match(pathways, /FIRST Exploit Prediction Scoring System/);
+  assert.match(pathways, /provenance/i);
 });
 
 test("SOC and DFIR learning pathways are present and assessable", () => {
@@ -61,7 +70,7 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
