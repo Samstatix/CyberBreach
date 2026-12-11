@@ -46,6 +46,16 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
   assert.match(datasets, /dedicated disposable cloud account/i);
 });
 
+test("Kubernetes hardening pathway requires local scope, benchmark and runtime evidence", () => {
+  const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
+  assert.match(pathways, /kubernetes-hardening-runtime-security/);
+  assert.match(pathways, /no cloud credentials/);
+  assert.match(pathways, /audit mode/);
+  for (const id of ["nsa-cisa-kubernetes-hardening","kubernetes-security-checklist","kubernetes-application-security-checklist","kubernetes-goat"]) {
+    assert.ok(datasets.includes('id: "' + id + '"'), "Missing Kubernetes resource: " + id);
+  }
+});
+
 test("wireless and 5G pathway requires authorised radio scope and isolated simulators", () => {
   const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
   assert.match(pathways, /wireless-5g-security-lab/);
@@ -161,7 +171,7 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl","mobsf","frida","jadx","apktool","objection","androguard","openssl","libsodium","gnupg","age","amass","subfinder","theharvester","spiderfoot","bbot","openscap","compliance-trestle","defectdojo","keycloak","authentik","openfga","spicedb","open-policy-agent","presidio","opendp","pysyft","arx-deidentifier","binwalk","emba","fact-core","firmae","unblob","qemu","kismet","aircrack-ng","open5gs","ueransim","srsran"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl","mobsf","frida","jadx","apktool","objection","androguard","openssl","libsodium","gnupg","age","amass","subfinder","theharvester","spiderfoot","bbot","openscap","compliance-trestle","defectdojo","keycloak","authentik","openfga","spicedb","open-policy-agent","presidio","opendp","pysyft","arx-deidentifier","binwalk","emba","fact-core","firmae","unblob","qemu","kismet","aircrack-ng","open5gs","ueransim","srsran","kube-bench","kube-hunter","kyverno","tetragon","kubeaudit"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
