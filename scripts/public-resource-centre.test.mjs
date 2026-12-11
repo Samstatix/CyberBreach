@@ -26,7 +26,7 @@ test("open-source toolbox has a meaningful range of official tools and safety gu
 test("learning pathways include tools, datasets, ordered steps and assessable deliverables", () => {
   const blueprintSection = catalog.split("export const learningBlueprints")[1] ?? "";
   const blueprintIds = [...blueprintSection.matchAll(/id:"([^"]+)",title:"/g)].map((match) => match[1]);
-  assert.ok(blueprintIds.length >= 5);
+  assert.ok(blueprintIds.length >= 10);
   assert.match(catalog, /estimatedTime:/);
   assert.match(catalog, /objective:/);
   assert.match(catalog, /tools:/);
@@ -52,8 +52,13 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","hayabusa","chainsaw","thehive","dfir-iris","osquery","nuclei","dependency-track","openssf-scorecard","greenbone","security-onion","defectdojo"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
+  for (const id of ["nist-csf","nist-nice","nist-sp800-61r3","owasp-wstg","owasp-asvs","owasp-cheatsheets","portswigger-academy","mitre-d3fend","mitre-attack-enterprise","mitre-atlas-knowledge","cisa-secure-by-design","cloud-security-alliance-guidance","nist-ai-rmf","nist-csrc","rfc-editor"]) {
+    assert.ok(catalog.includes('id:"' + id + '"'), "Missing knowledge resource: " + id);
+  }
+  assert.match(component, /securityKnowledgeResources/);
+  assert.match(component, /OFFICIAL KNOWLEDGE/);
 });
