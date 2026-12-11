@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const catalog = await readFile(new URL("../apps/web/src/features/public/publicDatasetCatalog.ts", import.meta.url), "utf8");
+const page = await readFile(new URL("../apps/web/src/features/public/PublicDataPage.tsx", import.meta.url), "utf8");
 const html = await readFile(new URL("../apps/web/index.html", import.meta.url), "utf8");
 const robots = await readFile(new URL("../apps/web/public/robots.txt", import.meta.url), "utf8");
 const vite = await readFile(new URL("../apps/web/vite.config.ts", import.meta.url), "utf8");
