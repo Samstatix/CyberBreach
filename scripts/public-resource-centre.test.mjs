@@ -14,7 +14,7 @@ test("open-source toolbox has a meaningful range of official tools and safety gu
   const officialUrls = [...toolSection.matchAll(/officialUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
   const docsUrls = [...toolSection.matchAll(/docsUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
   const safetyNotes = [...toolSection.matchAll(/safeUse:"([^"]+)"/g)].map((match) => match[1]);
-  assert.ok(toolIds.length >= 15);
+  assert.ok(toolIds.length >= 56);
   assert.equal(new Set(toolIds).size, toolIds.length);
   assert.equal(officialUrls.length, toolIds.length);
   assert.equal(docsUrls.length, toolIds.length);
@@ -26,7 +26,7 @@ test("open-source toolbox has a meaningful range of official tools and safety gu
 test("learning pathways include tools, datasets, ordered steps and assessable deliverables", () => {
   const blueprintSection = catalog.split("export const learningBlueprints")[1] ?? "";
   const blueprintIds = [...blueprintSection.matchAll(/id:"([^"]+)",title:"/g)].map((match) => match[1]);
-  assert.ok(blueprintIds.length >= 15);
+  assert.ok(blueprintIds.length >= 16);
   assert.match(catalog, /estimatedTime:/);
   assert.match(catalog, /objective:/);
   assert.match(catalog, /tools:/);
@@ -47,6 +47,9 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
   }
   assert.match(datasets, /never expose an intentionally vulnerable instance to the public internet/i);
   assert.match(datasets, /dedicated disposable cloud account/i);
+  const datasetIds = [...datasets.split("export const publicDatasetCategories")[0].matchAll(/id: "([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(datasetIds.length >= 42);
+  assert.equal(new Set(datasetIds).size, datasetIds.length);
 });
 
 test("resource centre is actually mounted on the public data page", () => {
@@ -64,5 +67,10 @@ test("toolbox includes dedicated cloud-native and AI security tools", () => {
     assert.ok(knowledgeSection.includes('id:"' + id + '"'), "Missing knowledge resource: " + id);
   }
   assert.match(component, /securityKnowledgeResources/);
+  const knowledgeIds = [...knowledgeSection.matchAll(/id:"([^"]+)",title:"/g)].map((match) => match[1]);
+  const knowledgeUrls = [...knowledgeSection.matchAll(/url:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
+  assert.ok(knowledgeIds.length >= 25);
+  assert.equal(new Set(knowledgeIds).size, knowledgeIds.length);
+  assert.equal(knowledgeUrls.length, knowledgeIds.length);
   assert.match(component, /PUBLIC KNOWLEDGE/);
 });
