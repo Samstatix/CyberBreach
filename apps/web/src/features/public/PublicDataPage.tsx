@@ -46,6 +46,7 @@ export default function PublicDataPage() {
             <p>{item.description}</p>
             <strong>What learners can do</strong>
             <ul>{item.learnerUses.map((use) => <li key={use}>{use}</li>)}</ul>
+            <div className="cb-data-meta"><span><strong>Reuse terms:</strong> {item.licence ?? "Check publisher terms before reuse"}</span><span><strong>Format:</strong> {item.format ?? "See publisher documentation"}</span><span><strong>Update cycle:</strong> {item.refreshCadence ?? "Check publisher for latest version"}</span></div>
             <div className="cb-data-safety"><ShieldCheck size={16}/><p>{item.handling}</p></div>
             <a className="cb-data-source" href={item.url} target="_blank" rel="noopener noreferrer">OPEN OFFICIAL SOURCE <ExternalLink size={14}/></a>
           </article>)}
