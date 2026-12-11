@@ -49,7 +49,7 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
 test("OSINT and attack-surface learning pathway enforces passive-first scope and provenance", () => {
   const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
   assert.match(pathways, /passive-osint-asset-inventory/);
-  assert.match(pathways, /passive modules only/);
+  assert.match(pathways, /passive subdomain discovery sources only/);
   for (const id of ["crtsh-ct","letsencrypt-ct","commoncrawl-index","icann-rdap"]) {
     assert.ok(datasets.includes('id: "' + id + '"'), "Missing OSINT resource: " + id);
   }
