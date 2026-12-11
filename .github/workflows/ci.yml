@@ -9,6 +9,7 @@ on:
       - phase-709-open-soc-dfir-data-expansion
       - phase-710-vulnerability-intelligence-supply-chain
       - phase-711-ics-ot-iot-public-labs
+      - phase-712-web-api-security-learning
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
