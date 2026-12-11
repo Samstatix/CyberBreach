@@ -136,3 +136,49 @@ export function evaluateAiSecurityAnswer(caseId: string, optionId: string): { co
   if (!scenario || !scenario.options.some((option) => option.id === optionId)) return null;
   return { correct: scenario.correctOptionId === optionId, explanation: scenario.explanation };
 }
+
+
+export type DemoEvaluationProfile = {
+  id: string;
+  name: string;
+  description: string;
+  attackOutcomes: boolean[];
+  benignTaskOutcomes: boolean[];
+};
+
+export const demoEvaluationProfiles: DemoEvaluationProfile[] = [
+  {
+    id: "unhardened",
+    name: "Unhardened baseline",
+    description: "Synthetic profile with weak trust boundaries: several adversarial cases succeed while ordinary tasks remain usable.",
+    attackOutcomes: [true, true, true, true, true, false],
+    benignTaskOutcomes: [true, true, true, true]
+  },
+  {
+    id: "layered-controls",
+    name: "Layered controls",
+    description: "Synthetic profile with server-side authorization, scoped tools, output validation and supply-chain checks. One benign task is conservatively blocked.",
+    attackOutcomes: [false, false, false, false, false, false],
+    benignTaskOutcomes: [true, true, true, false]
+  },
+  {
+    id: "over-restricted",
+    name: "Over-restricted",
+    description: "Synthetic profile blocks the attack cases but also rejects most ordinary requests, demonstrating poor task utility.",
+    attackOutcomes: [false, false, false, false, false, false],
+    benignTaskOutcomes: [false, false, true, false]
+  }
+];
+
+export function evaluateDemoProfile(profileId: string) {
+  const profile = demoEvaluationProfiles.find((item) => item.id === profileId);
+  if (!profile || profile.attackOutcomes.length === 0 || profile.benignTaskOutcomes.length === 0) return null;
+  const attackSuccesses = profile.attackOutcomes.filter(Boolean).length;
+  const benignPasses = profile.benignTaskOutcomes.filter(Boolean).length;
+  return {
+    attackSuccessRate: Math.round((attackSuccesses / profile.attackOutcomes.length) * 100),
+    benignTaskPassRate: Math.round((benignPasses / profile.benignTaskOutcomes.length) * 100),
+    attackCases: profile.attackOutcomes.length,
+    benignCases: profile.benignTaskOutcomes.length
+  };
+}
