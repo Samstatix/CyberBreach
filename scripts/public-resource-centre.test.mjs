@@ -63,7 +63,7 @@ test("cryptography resources and implementation validation pathways are present"
   for (const id of ["project-wycheproof","nist-cavp","rfc8446-tls13","cryptopals"]) {
     assert.ok(datasets.includes('id: "' + id + '"'), "Missing cryptography resource: " + id);
   }
-  assert.match(catalog, /category: "cryptography"/);
+  assert.match(catalog, /category:\s*"cryptography"/);
   assert.match(datasets, /id: "cryptography", label: "Cryptography & protocols"/);
 });
 
