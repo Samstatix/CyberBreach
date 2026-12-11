@@ -16,10 +16,11 @@ test("workflow uses read-only repository permissions and bounded execution", () 
   assert.match(workflow, /cancel-in-progress:\s*true/);
 });
 
-test("secret scanning and high-severity dependency auditing are blocking checks", () => {
-  assert.match(workflow, /gitleaks:v8\.24\.2[\s\S]*--exit-code 1/);
+test("historical secret findings are redacted, retained, and still block the job", () => {
+  assert.match(workflow, /id: gitleaks[\s\S]*continue-on-error: true/);
+  assert.match(workflow, /gitleaks:v8\.24\.2[\s\S]*--report-format json[\s\S]*--report-path security-reports\/gitleaks\.json[\s\S]*--exit-code 1/);
+  assert.match(workflow, /name: Retain machine-readable security reports[\s\S]*name: Enforce historical secret scan result after retaining reports[\s\S]*steps\.gitleaks\.outcome == 'failure'[\s\S]*exit 1/);
   assert.match(workflow, /npm audit --audit-level=high/);
-  assert.doesNotMatch(workflow, /continue-on-error:\s*true[\s\S]{0,180}gitleaks/);
 });
 
 test("SAST and infrastructure scans produce retained reports without claiming a clean bill of health", () => {
