@@ -286,6 +286,37 @@ export const publicDatasets: PublicDataset[] = [
     format: "Java source-code test cases",
     refreshCadence: "Versioned repository releases"
   },
+
+  {
+    id: "agentdojo",
+    name: "AgentDojo Benchmark",
+    publisher: "ETH Zurich SPY Lab",
+    category: "ai-security",
+    description: "A benchmark environment for studying prompt-injection attacks and defences in tool-using language-model agents across realistic task scenarios.",
+    learnerUses: ["Understand indirect prompt injection in tool-using agents", "Compare task completion with and without adversarial content", "Evaluate whether a defence protects both task utility and security"],
+    access: "repository",
+    url: "https://github.com/ethz-spylab/agentdojo",
+    handling: "Use the benchmark in an isolated local environment and review its current licence and setup instructions. Do not connect test agents to real accounts, external tools or private data.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Python benchmark and synthetic task environments",
+    refreshCadence: "Versioned repository releases"
+  },
+  {
+    id: "cyberseceval",
+    name: "CyberSecEval",
+    publisher: "Meta Purple Llama",
+    category: "ai-security",
+    description: "Open-source cybersecurity safety evaluation resources for assessing LLM behaviour across security-relevant tasks and risks.",
+    learnerUses: ["Understand model cyber-safety evaluation", "Compare model behaviour on controlled benchmark tasks", "Discuss benchmark coverage and limitations"],
+    access: "repository",
+    url: "https://github.com/meta-llama/PurpleLlama/tree/main/CybersecurityBenchmarks",
+    handling: "Review the current benchmark licence, model terms and test data before reuse. Keep evaluations in a controlled environment and do not treat benchmark scores as proof that a model or application is secure.",
+    licence: "Review current repository and model terms",
+    licenceStatus: "review-required",
+    format: "Benchmark code, test cases and evaluation artefacts",
+    refreshCadence: "Versioned repository releases"
+  },
 ];
 
 export const publicDatasetCategories = [
