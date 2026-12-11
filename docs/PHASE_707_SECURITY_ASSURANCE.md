@@ -19,6 +19,10 @@ Add repeatable security checks to CyberBreach's own development lifecycle. The w
 
 The workflow requests read-only repository permissions, checks out complete Git history for secret detection, avoids dependency lifecycle scripts during the SBOM job, uses bounded execution time and retains machine-readable reports for 14 days.
 
+## Reviewed historical scanner baseline
+
+The first full-history scan reported six `generic-api-key` matches. The redacted report was reviewed by file, commit and line. The matches are non-secret test fixture strings and UI/lesson identifiers, plus a documentation phrase; no credential value was exposed in the redacted report. Their exact Gitleaks fingerprints are listed in the root `.gitleaksignore` so only these six historical occurrences are suppressed. Do not add broad path or rule exclusions. Any changed fingerprint or new finding must be reviewed independently. If a real credential is identified, revoke/rotate it immediately and then remove the historical value as appropriate.
+
 ## Why some scans are report-only initially
 
 A scanner finding is not automatically an exploitable vulnerability. Semgrep and Trivy are initially report-only so maintainers can triage false positives, establish a baseline and fix real issues without silently suppressing results. After review, selected rules should become blocking gates with documented exceptions and expiry dates.
