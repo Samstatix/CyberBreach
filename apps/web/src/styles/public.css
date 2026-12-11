@@ -89,3 +89,6 @@
  .cb-contact-actions .cb-button{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.cb-contact-backdrop,.cb-contact-panel{animation:none}}
+
+.cb-knowledge-card .cb-resource-card-meta span:last-child{max-width:52%;text-align:right}.cb-knowledge-format{display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid #20394a;color:#a8bdca;font-size:10px;line-height:1.6}.cb-knowledge-format strong{flex:0 0 auto;color:#59cde9;font:8px "DM Mono",monospace;letter-spacing:1px}.cb-knowledge-format span{min-width:0}
+@media(max-width:520px){.cb-resource-tabs{flex-wrap:wrap}.cb-resource-tabs button{flex:1 1 100%}.cb-knowledge-card .cb-resource-card-meta span:last-child{max-width:48%}}
