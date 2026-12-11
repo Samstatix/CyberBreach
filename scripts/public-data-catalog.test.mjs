@@ -86,3 +86,10 @@ test("cryptography resources are classified in a dedicated public data category"
   assert.match(resourcePage, /id:"cryptography",label:"Cryptography & protocols"/);
   assert.match(toolbox, /category:\s*"cryptography"/);
 });
+
+test("privacy engineering sources have a dedicated public data category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"privacy"/);
+  assert.match(catalog, /id: "privacy", label: "Privacy engineering & PETs"/);
+  assert.match(resourcePage, /id:"privacy",label:"Privacy engineering & PETs"/);
+});
