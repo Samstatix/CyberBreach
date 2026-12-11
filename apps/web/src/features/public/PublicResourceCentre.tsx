@@ -25,6 +25,7 @@ const categories = [
   { id:"blockchain-security",label:"Blockchain & smart contracts" },
   { id:"hardware-security",label:"Hardware & side-channel security" },
   { id:"post-quantum-crypto",label:"Post-quantum cryptography" },
+  { id:"malware-analysis",label:"Malware analysis & research" },
 ] as const;
 
 export default function PublicResourceCentre() {
