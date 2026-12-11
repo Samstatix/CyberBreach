@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security" | "blockchain-security";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1412,6 +1412,112 @@ export const publicDatasets: PublicDataset[] = [
     format: "CAN traces and research metadata",
     refreshCadence: "Versioned repository record"
   },
+
+  {
+    id: "owasp-smart-contract-top10-2026",
+    name: "OWASP Smart Contract Top 10 (2026)",
+    publisher: "OWASP Smart Contract Security Project",
+    category: "blockchain-security",
+    description: "The 2026 forward-looking awareness list of smart-contract risks, informed by incident data and practitioner input collected during 2025. It includes access control, business logic, oracle manipulation, flash-loan-facilitated attacks and other contract weaknesses.",
+    learnerUses: ["Build a smart-contract threat model", "Map review findings to current smart-contract risk categories", "Compare on-chain code risks with off-chain Web3 operational risks"],
+    access: "portal",
+    url: "https://scs.owasp.org/sctop10/",
+    handling: "The 2026 ranking is forward-looking and uses 2025 incident data; do not present it as a retrospective ranking of 2026 incidents. The page is licensed CC BY-NC-SA 4.0; review terms before redistribution or commercial use.",
+    licence: "CC BY-NC-SA 4.0 stated by OWASP",
+    licenceStatus: "review-required",
+    format: "Risk taxonomy, methodology and incident-data references",
+    refreshCadence: "Versioned annual project releases"
+  },
+  {
+    id: "owasp-scwe",
+    name: "OWASP Smart Contract Weakness Enumeration (SCWE)",
+    publisher: "OWASP Smart Contract Security Project",
+    category: "blockchain-security",
+    description: "A structured catalogue of smart-contract weakness classes and defensive guidance that can be used to organise review findings and secure development checks.",
+    learnerUses: ["Map source-code findings to weakness categories", "Build secure coding and review checklists", "Connect weaknesses to OWASP Smart Contract Top 10 risks"],
+    access: "portal",
+    url: "https://scs.owasp.org/SCWE/",
+    handling: "Record the SCWE version and source. A weakness mapping is not proof that a contract is exploitable; preserve code location, assumptions and validation evidence.",
+    licence: "Review current OWASP project licence",
+    licenceStatus: "review-required",
+    format: "Structured weakness taxonomy and guidance",
+    refreshCadence: "Continuously maintained"
+  },
+  {
+    id: "smartbugs-curated",
+    name: "SmartBugs Curated Smart Contract Dataset",
+    publisher: "SmartBugs research project",
+    category: "blockchain-security",
+    description: "A curated research dataset of vulnerable Solidity contracts and associated labels, used to evaluate static-analysis and smart-contract security tools.",
+    learnerUses: ["Compare static-analysis tools against labelled contracts", "Study weakness categories and dataset coverage", "Measure false positives and false negatives with known limitations"],
+    access: "repository",
+    url: "https://github.com/smartbugs/smartbugs-curated",
+    handling: "Review the academic-use and licence information in the repository. Vulnerable samples are research artefacts; do not deploy them to public chains or use real funds.",
+    licence: "Review repository and academic-use terms",
+    licenceStatus: "review-required",
+    format: "Solidity source contracts and labels",
+    refreshCadence: "Versioned research repository"
+  },
+  {
+    id: "ethernaut",
+    name: "OpenZeppelin Ethernaut",
+    publisher: "OpenZeppelin",
+    category: "training-lab",
+    description: "A Web3/Solidity wargame in which learners solve smart-contract security levels in a controlled challenge environment.",
+    learnerUses: ["Understand common smart-contract weaknesses", "Practise source review and transaction reasoning", "Explain the defensive fix after solving a challenge"],
+    access: "portal",
+    url: "https://ethernaut.openzeppelin.com/",
+    handling: "Use the intended challenge environment and test accounts. Do not reuse challenge techniques against production contracts or interact with real funds.",
+    licence: "Review OpenZeppelin challenge terms",
+    licenceStatus: "review-required",
+    format: "Browser-based smart-contract security challenges",
+    refreshCadence: "Maintained challenge platform"
+  },
+  {
+    id: "damn-vulnerable-defi",
+    name: "Damn Vulnerable DeFi",
+    publisher: "The Red Guild",
+    category: "training-lab",
+    description: "An open-source DeFi security wargame with intentionally vulnerable contracts and challenges covering common protocol design and implementation failures.",
+    learnerUses: ["Study DeFi protocol assumptions", "Practise local unit tests and invariant reasoning", "Write defensive fixes for vulnerable challenge contracts"],
+    access: "repository",
+    url: "https://github.com/theredguild/damn-vulnerable-defi",
+    handling: "Run only on a local development chain with test-only tokens and no real funds. Review the repository licence and challenge version; do not deploy vulnerable challenge code to public networks.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Solidity challenge contracts and tests",
+    refreshCadence: "Versioned repository releases"
+  },
+  {
+    id: "defihacklabs",
+    name: "DeFiHackLabs Incident Reproduction Library",
+    publisher: "SunWeb3Sec community",
+    category: "blockchain-security",
+    description: "A collection of reproducible smart-contract incident and exploit case studies intended for defensive education and understanding protocol failure modes.",
+    learnerUses: ["Study historical protocol failure assumptions", "Trace root causes in isolated local tests", "Develop preventive invariant and regression tests"],
+    access: "repository",
+    url: "https://github.com/SunWeb3Sec/DeFiHackLabs",
+    handling: "Reproduce incidents only in a local fork or isolated test environment using test-only accounts and no real funds. Do not interact with vulnerable live contracts or deploy exploit code to public networks.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Solidity tests, incident notes and local reproduction scripts",
+    refreshCadence: "Repository updates"
+  },
+  {
+    id: "solidity-security-considerations",
+    name: "Solidity Security Considerations",
+    publisher: "Ethereum Solidity Project",
+    category: "blockchain-security",
+    description: "Official Solidity documentation covering security considerations such as reentrancy, gas limits, randomness, authorization and external calls.",
+    learnerUses: ["Understand language-level security pitfalls", "Review secure coding patterns", "Map implementation decisions to testable security properties"],
+    access: "portal",
+    url: "https://docs.soliditylang.org/en/latest/security-considerations.html",
+    handling: "Use documentation matching the compiler version used by the contract. Compiler warnings and secure coding guidance do not replace independent review, tests and formal reasoning.",
+    licence: "Solidity documentation licence applies",
+    licenceStatus: "review-required",
+    format: "Versioned language documentation",
+    refreshCadence: "Continuously maintained"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1435,4 +1541,5 @@ export const publicDatasetCategories = [
   { id: "wireless-telecom", label: "Wireless, 5G & telecom" },
   { id: "container-kubernetes", label: "Containers & Kubernetes" },
   { id: "automotive-security", label: "Automotive & vehicle security" },
+  { id: "blockchain-security", label: "Blockchain & smart contracts" },
 ] as const;
