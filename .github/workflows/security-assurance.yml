@@ -62,7 +62,7 @@ jobs:
         run: |
           docker run --rm \
             -v "${PWD}:/repo" -w /repo \
-            aquasec/trivy:0.58.2 \
+            aquasec/trivy@sha256:665030f4d33a82c1e8d9d5e0453365842236723c1ee5cc3becca698268e66a56 \
             fs --scanners vuln,misconfig,secret \
             --severity HIGH,CRITICAL \
             --skip-dirs .git --skip-dirs node_modules --skip-dirs apps/web/node_modules \
