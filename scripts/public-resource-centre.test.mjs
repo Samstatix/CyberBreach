@@ -46,6 +46,15 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
   assert.match(datasets, /dedicated disposable cloud account/i);
 });
 
+test("SOC and DFIR learning pathways are present and assessable", () => {
+  const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
+  for (const id of ["soc-alert-triage", "windows-dfir-timeline"]) {
+    assert.match(pathways, new RegExp('id:"' + id + '"'));
+  }
+  assert.match(pathways, /evidence-linked timeline/);
+  assert.match(pathways, /chain of custody/i);
+});
+
 test("resource centre is actually mounted on the public data page", () => {
   assert.match(page, /<PublicResourceCentre\/>/);
 });
