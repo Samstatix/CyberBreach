@@ -139,3 +139,10 @@ test("hardware security resources have a dedicated public category", async () =>
   assert.match(catalog, /id: "hardware-security", label: "Hardware & side-channel security"/);
   assert.match(resourcePage, /id:"hardware-security",label:"Hardware & side-channel security"/);
 });
+
+test("post-quantum cryptography resources have a dedicated public category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"post-quantum-crypto"/);
+  assert.match(catalog, /id: "post-quantum-crypto", label: "Post-quantum cryptography"/);
+  assert.match(resourcePage, /id:"post-quantum-crypto",label:"Post-quantum cryptography"/);
+});
