@@ -146,3 +146,10 @@ test("post-quantum cryptography resources have a dedicated public category", asy
   assert.match(catalog, /id: "post-quantum-crypto", label: "Post-quantum cryptography"/);
   assert.match(resourcePage, /id:"post-quantum-crypto",label:"Post-quantum cryptography"/);
 });
+
+test("malware analysis resources have a dedicated public category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"malware-analysis"/);
+  assert.match(catalog, /id: "malware-analysis", label: "Malware analysis & research"/);
+  assert.match(resourcePage, /id:"malware-analysis",label:"Malware analysis & research"/);
+});
