@@ -21,7 +21,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Check out complete Git history
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
 
@@ -34,7 +34,7 @@ jobs:
         run: |
           docker run --rm \
             -v "${PWD}:/repo" -w /repo \
-            ghcr.io/gitleaks/gitleaks:v8.24.2 \
+            ghcr.io/gitleaks/gitleaks@sha256:b5918eb91b8d2473cec722f066abb4352e4ffdc4ec9f4283ec143aba9ec9ebc4 \
             git --redact --report-format json \
             --report-path security-reports/gitleaks.json \
             --exit-code 1 --log-opts="--all" .
@@ -53,7 +53,7 @@ jobs:
         run: |
           docker run --rm \
             -v "${PWD}:/src" -w /src \
-            semgrep/semgrep:1.105.0 \
+            semgrep/semgrep \
             semgrep scan --config p/security-audit --config p/secrets \
             --json --output security-reports/semgrep.json /src
 
@@ -74,7 +74,7 @@ jobs:
 
       - name: Retain machine-readable security reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: cyberbreach-security-assurance-${{ github.run_id }}
           path: security-reports/
