@@ -3,6 +3,7 @@ import { ArrowUpRight, Database, ExternalLink, Search, ShieldCheck } from "lucid
 import { Link } from "react-router-dom";
 import { publicDatasetCategories, publicDatasets } from "./publicDatasetCatalog";
 import PublicDataFeed from "./PublicDataFeed";
+import PublicVulnerabilityLookup from "./PublicVulnerabilityLookup";
 import PublicResourceCentre from "./PublicResourceCentre";
 
 export default function PublicDataPage() {
@@ -31,6 +32,7 @@ export default function PublicDataPage() {
       </section>
       <section className="cb-data-library"><PublicResourceCentre/></section>
       <div className="cb-data-library"><PublicDataFeed/></div>
+      <div className="cb-data-library"><PublicVulnerabilityLookup/></div>
       <section className="cb-data-library">
         <div className="cb-data-controls">
           <label className="cb-data-search"><Search size={17}/><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search datasets, publishers or topics" /></label>

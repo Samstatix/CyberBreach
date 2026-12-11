@@ -11,6 +11,7 @@ on:
       - phase-711-ics-ot-iot-public-labs
       - phase-712-web-api-security-learning
       - phase-713-mobile-app-security-research
+      - phase-714-live-vulnerability-intelligence
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
