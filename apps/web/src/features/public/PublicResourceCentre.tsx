@@ -17,6 +17,7 @@ const categories = [
   { id:"osint",label:"OSINT & attack surface" },
   { id:"governance",label:"Governance & compliance" },
   { id:"identity-access",label:"Identity & access security" },
+  { id:"privacy",label:"Privacy engineering & PETs" },
 ] as const;
 
 export default function PublicResourceCentre() {
