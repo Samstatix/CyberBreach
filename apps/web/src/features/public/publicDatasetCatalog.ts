@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -788,6 +788,67 @@ export const publicDatasets: PublicDataset[] = [
     format: "Swift application source and training lessons",
     refreshCadence: "Repository releases"
   },
+
+  {
+    id: "project-wycheproof",
+    name: "Project Wycheproof Cryptographic Test Vectors",
+    publisher: "C2SP community",
+    category: "cryptography",
+    description: "A community-maintained collection of JSON test vectors for finding cryptographic implementation bugs, specification inconsistencies and known edge cases across widely used algorithms.",
+    learnerUses: ["Test cryptographic library behaviour against known edge cases", "Understand invalid inputs and boundary conditions", "Integrate selected test vectors into defensive CI regression tests"],
+    access: "repository",
+    url: "https://github.com/C2SP/wycheproof",
+    handling: "Use the current JSON schemas and test-vector version. Test vectors help verify implementation behaviour but do not prove a cryptographic system is secure or formally validated.",
+    licence: "Apache-2.0 stated by project; verify current repository licence",
+    licenceStatus: "open",
+    format: "JSON test vectors and JSON schemas",
+    refreshCadence: "Community-maintained repository"
+  },
+  {
+    id: "nist-cavp",
+    name: "NIST Cryptographic Algorithm Validation Program",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "cryptography",
+    description: "Official information and test resources for validation testing of approved and recommended cryptographic algorithms and components.",
+    learnerUses: ["Understand algorithm validation versus module validation", "Study published test methods and validation lists", "Use available vectors for informal implementation checks"],
+    access: "portal",
+    url: "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program",
+    handling: "Informal use of test vectors is not a formal NIST validation. Formal validation requires the applicable programme and accredited testing process; do not claim FIPS validation from passing a local test.",
+    licence: "Review NIST source terms and individual vector notices",
+    licenceStatus: "review-required",
+    format: "Standards, test methods, validation records and test vectors",
+    refreshCadence: "Ongoing programme and versioned standards"
+  },
+  {
+    id: "rfc8446-tls13",
+    name: "RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3",
+    publisher: "Internet Engineering Task Force (IETF)",
+    category: "cryptography",
+    description: "The primary protocol specification for TLS 1.3, describing the handshake, key schedule, record protection, cipher suites and security properties.",
+    learnerUses: ["Trace a TLS 1.3 handshake", "Understand key derivation and authenticated encryption", "Compare protocol requirements with a server configuration"],
+    access: "portal",
+    url: "https://www.rfc-editor.org/rfc/rfc8446",
+    handling: "Use the RFC as the normative protocol reference and distinguish protocol requirements from implementation-specific behaviour. Do not design a custom protocol based on partial examples.",
+    licence: "IETF Trust Legal Provisions apply",
+    licenceStatus: "review-required",
+    format: "Standards-track RFC",
+    refreshCadence: "Published RFC; check errata and updates"
+  },
+  {
+    id: "cryptopals",
+    name: "Cryptopals Crypto Challenges",
+    publisher: "Cryptopals community",
+    category: "cryptography",
+    description: "A progressive set of practical cryptography exercises designed to teach common implementation mistakes and cryptographic concepts through controlled challenges.",
+    learnerUses: ["Understand encoding, XOR and block cipher modes", "Study padding, MAC and protocol design mistakes", "Explain why a toy challenge does not justify attacking real systems"],
+    access: "portal",
+    url: "https://cryptopals.com/",
+    handling: "Use only the challenge material and locally generated examples. Keep exercises educational; do not apply techniques to third-party data, accounts or production services.",
+    licence: "Review site terms before redistribution",
+    licenceStatus: "review-required",
+    format: "Online challenge sets and educational material",
+    refreshCadence: "Check publisher site"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -802,4 +863,5 @@ export const publicDatasetCategories = [
   { id: "ai-security", label: "AI security data" },
   { id: "cloud-security", label: "Cloud security data" },
   { id: "ot-security", label: "OT / ICS security" },
+  { id: "cryptography", label: "Cryptography & protocols" },
 ] as const;
