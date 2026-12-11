@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -165,6 +165,95 @@ export const publicDatasets: PublicDataset[] = [
     url: "https://github.com/RhinoSecurityLabs/cloudgoat",
     handling: "Use a dedicated disposable cloud account with budget limits and no production credentials. Follow the scenario cleanup instructions and confirm all resources are removed."
   },
+
+  {
+    id: "lanl-unified-host-network",
+    name: "LANL Unified Host and Network Dataset",
+    publisher: "Los Alamos National Laboratory",
+    category: "network-research",
+    description: "De-identified enterprise host and network event data designed for research into authentication, lateral movement hypotheses and cross-source security analytics.",
+    learnerUses: ["Correlate host and network events", "Build an evidence-based incident timeline", "Study de-identification and dataset limitations"],
+    access: "portal",
+    url: "https://csr.lanl.gov/data/2017/",
+    handling: "Read the dataset terms and documentation before download. Data is de-identified but includes operational context; preserve provenance and do not attempt re-identification."
+  },
+  {
+    id: "llnl-acme-wintap",
+    name: "LLNL ACME Cybersecurity Datasets",
+    publisher: "Lawrence Livermore National Laboratory",
+    category: "network-research",
+    description: "Realistic host telemetry datasets generated in simulated Windows enterprise environments using the Wintap collection platform.",
+    learnerUses: ["Explore Windows host telemetry", "Build process and authentication timelines", "Practise detection engineering on labelled scenarios"],
+    access: "portal",
+    url: "https://gdo-wintap.llnl.gov/",
+    handling: "The publisher describes the ACME datasets as CC BY 4.0. Confirm the current dataset-specific terms and attribution before redistribution; keep sample data separate from real endpoint logs."
+  },
+  {
+    id: "cyote-ot-insights",
+    name: "CyOTE Insights Operational Technology Dataset",
+    publisher: "Idaho National Laboratory",
+    category: "ot-security",
+    description: "Publicly documented operational-technology cyber incidents decomposed into precursor behaviours, observables and MITRE ATT&CK for ICS mappings.",
+    learnerUses: ["Build OT incident timelines", "Map observable behaviour to ATT&CK for ICS", "Compare precursor evidence across incidents"],
+    access: "portal",
+    url: "https://cyote.inl.gov/tools/cyote-insights/",
+    handling: "Use the published analytical reports and observables. Treat mappings as research analysis rather than proof of attribution; do not probe live industrial systems."
+  },
+  {
+    id: "jailbreakbench",
+    name: "JailbreakBench LLM Robustness Benchmark",
+    publisher: "JailbreakBench research team",
+    category: "ai-security",
+    description: "An open benchmark and evaluation framework for comparing LLM robustness, refusal behaviour and jailbreak defences.",
+    learnerUses: ["Build a safe refusal-evaluation suite", "Compare model and defence configurations", "Record benchmark methodology and reproducibility"],
+    access: "repository",
+    url: "https://github.com/JailbreakBench/jailbreakbench",
+    handling: "The project reports an MIT licence for its dataset and code. Review the current repository licence and use benign or policy-approved evaluation cases; do not turn benchmark prompts into instructions for real-world harm."
+  },
+  {
+    id: "do-not-answer",
+    name: "Do-Not-Answer Safety Evaluation Dataset",
+    publisher: "LibrAI research community",
+    category: "ai-security",
+    description: "A curated collection of questions that a responsible assistant should refuse, useful for evaluating refusal consistency and safety boundaries.",
+    learnerUses: ["Evaluate refusal behaviour", "Measure false refusals and missed refusals", "Build a documented safety regression suite"],
+    access: "repository",
+    url: "https://github.com/Libr-AI/do-not-answer",
+    handling: "Review the repository licence and dataset card before reuse. Keep evaluation prompts in a controlled benchmark and do not publish unsafe completions as instructional content."
+  },
+  {
+    id: "mitre-atlas",
+    name: "MITRE ATLAS AI Threat Knowledge Base",
+    publisher: "MITRE",
+    category: "ai-security",
+    description: "A living knowledge base of adversary tactics and techniques targeting AI-enabled systems and machine-learning workflows.",
+    learnerUses: ["Threat-model an AI application", "Map controls to AI attack techniques", "Design defensive validation exercises"],
+    access: "repository",
+    url: "https://github.com/mitre-atlas/atlas-data",
+    handling: "Review the repository licence and version before redistribution. Technique mappings are a threat-modelling aid, not proof that an attack occurred."
+  },
+  {
+    id: "aws-security-datasets",
+    name: "AWS Security Data Samples",
+    publisher: "Amazon Web Services Samples",
+    category: "cloud-security",
+    description: "Public sample repositories and walkthrough artefacts for learning AWS security telemetry, CloudTrail analysis and defensive automation.",
+    learnerUses: ["Understand CloudTrail event structure", "Build IAM activity timelines", "Practise detection against sample cloud audit events"],
+    access: "repository",
+    url: "https://github.com/aws-samples",
+    handling: "This is a collection of sample repositories, not one standardised dataset. Select maintained security examples, inspect their licences and never deploy sample infrastructure with production credentials."
+  },
+  {
+    id: "owasp-benchmark",
+    name: "OWASP Benchmark Project",
+    publisher: "OWASP Foundation",
+    category: "training-lab",
+    description: "A test suite of deliberately vulnerable and non-vulnerable code for evaluating application security scanners and their false-positive and false-negative behaviour.",
+    learnerUses: ["Compare SAST and DAST tools", "Measure precision and recall", "Explain scanner coverage and limitations"],
+    access: "repository",
+    url: "https://github.com/OWASP-Benchmark/BenchmarkJava",
+    handling: "Use the benchmark locally in a disposable environment. It is intentionally vulnerable test code and must not be deployed as a public application."
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -176,4 +265,7 @@ export const publicDatasetCategories = [
   { id: "malware-research", label: "Malware research" },
   { id: "forensics", label: "Digital forensics" },
   { id: "training-lab", label: "Training labs" },
+  { id: "ai-security", label: "AI security data" },
+  { id: "cloud-security", label: "Cloud security data" },
+  { id: "ot-security", label: "OT / ICS security" },
 ] as const;
