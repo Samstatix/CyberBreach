@@ -42,6 +42,7 @@ Add public certificate, registration and web-archive sources, together with open
 ## Official references
 
 - OWASP Amass: https://owasp.org/projects/amass
+- OWASP Amass documentation: https://owasp-amass.github.io/docs/
 - Subfinder: https://github.com/projectdiscovery/subfinder
 - theHarvester: https://github.com/laramies/theHarvester
 - SpiderFoot: https://github.com/smicallef/spiderfoot
