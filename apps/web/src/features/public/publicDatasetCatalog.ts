@@ -757,6 +757,37 @@ export const publicDatasets: PublicDataset[] = [
     format: "Android application source and APK",
     refreshCadence: "Check OWASP reference-app status"
   },
+
+  {
+    id: "dvia-ios",
+    name: "Damn Vulnerable iOS App (DVIA-v2)",
+    publisher: "OWASP MASTG reference application contributors",
+    category: "training-lab",
+    description: "An intentionally vulnerable iOS application included in the OWASP mobile security reference ecosystem for practising iOS application assessment.",
+    learnerUses: ["Understand iOS storage and platform security test cases", "Practise static review of a training iOS application", "Map findings to MASTG and MASVS controls"],
+    access: "repository",
+    url: "https://github.com/prateek147/DVIA-v2",
+    handling: "Check the current OWASP MASTG reference status and repository maintenance before use. Run only on a dedicated test device or emulator with synthetic accounts and no personal data.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "iOS application source and training build",
+    refreshCadence: "Check OWASP reference-app status"
+  },
+  {
+    id: "igoat-swift",
+    name: "OWASP iGoat-Swift",
+    publisher: "OWASP Foundation",
+    category: "training-lab",
+    description: "An open-source iOS training application with lessons that help developers understand common mobile application security weaknesses.",
+    learnerUses: ["Explore iOS-specific security implementation issues", "Review secure and insecure Swift patterns", "Map practical exercises to mobile security controls"],
+    access: "repository",
+    url: "https://github.com/OWASP/iGoat-Swift",
+    handling: "Use only the training app and a dedicated test device or simulator. Check the current repository release and licence; do not use personal Apple IDs, real credentials or production services in exercises.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Swift application source and training lessons",
+    refreshCadence: "Repository releases"
+  },
 ];
 
 export const publicDatasetCategories = [
