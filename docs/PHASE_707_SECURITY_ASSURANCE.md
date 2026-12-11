@@ -23,7 +23,7 @@ The workflow requests read-only repository permissions, checks out complete Git 
 
 A scanner finding is not automatically an exploitable vulnerability. Semgrep and Trivy are initially report-only so maintainers can triage false positives, establish a baseline and fix real issues without silently suppressing results. After review, selected rules should become blocking gates with documented exceptions and expiry dates.
 
-Gitleaks and the high/critical npm audit remain blocking. Any real credential exposure requires immediate revocation/rotation; deleting a file or rewriting a commit does not invalidate a leaked credential.
+Gitleaks and the high/critical npm audit remain blocking. Gitleaks writes a redacted JSON report to the restricted workflow artifact; the workflow continues through the remaining scans, uploads available evidence, then fails the job if the historical scan found matches. This avoids losing diagnostic evidence when the first scanner detects a problem. Any real credential exposure requires immediate revocation/rotation; deleting a file or rewriting a commit does not invalidate a leaked credential.
 
 ## Important limitations
 
@@ -37,7 +37,7 @@ Gitleaks and the high/critical npm audit remain blocking. Any real credential ex
 ## Acceptance checklist
 
 - [ ] Confirm the workflow runs on a test pull request and on `main`.
-- [ ] Review Gitleaks results and rotate any exposed credentials.
+- [ ] Review the restricted, redacted Gitleaks JSON artifact; confirm real findings and rotate any exposed credentials.
 - [ ] Triage every Semgrep and Trivy HIGH/CRITICAL finding.
 - [ ] Review the generated CycloneDX SBOM and dependency licence obligations.
 - [ ] Convert reviewed, high-confidence Semgrep/Trivy rules into blocking gates.
