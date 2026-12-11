@@ -8,7 +8,7 @@ const page = await readFile(new URL("../apps/web/src/features/public/PublicDataP
 const component = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
 
 test("open-source toolbox has a meaningful range of official tools and safety guidance", () => {
-  const toolSection = catalog.split("export type LearningBlueprint")[0];
+  const toolSection = catalog.split("export type SecurityKnowledgeResource")[0];
   const blueprintSection = catalog.split("export const learningBlueprints")[1] ?? "";
   const toolIds = [...toolSection.matchAll(/id:"([^"]+)"/g)].map((match) => match[1]);
   const officialUrls = [...toolSection.matchAll(/officialUrl:"(https:\/\/[^"]+)"/g)].map((match) => match[1]);
@@ -60,5 +60,10 @@ test("toolbox includes dedicated cloud-native and AI security tools", () => {
     assert.ok(catalog.includes('id:"' + id + '"'), "Missing knowledge resource: " + id);
   }
   assert.match(component, /securityKnowledgeResources/);
-  assert.match(component, /OFFICIAL KNOWLEDGE/);
+  const knowledgeSection = catalog.split("export type SecurityKnowledgeResource")[1]?.split("export type LearningBlueprint")[0] ?? "";
+  for (const id of ["nist-csf","nist-nice","nist-sp800-61r3","owasp-wstg","owasp-asvs","owasp-cheatsheets","portswigger-academy","mitre-d3fend","mitre-attack-enterprise","mitre-atlas-knowledge","cisa-secure-by-design","cloud-security-alliance-guidance","nist-ai-rmf","nist-csrc","rfc-editor"]) {
+    assert.ok(knowledgeSection.includes('id:"' + id + '"'), "Missing knowledge resource: " + id);
+  }
+  assert.match(component, /securityKnowledgeResources/);
+  assert.match(component, /PUBLIC KNOWLEDGE/);
 });
