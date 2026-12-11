@@ -17,6 +17,7 @@ on:
       - phase-717-governance-compliance-control-evidence
       - phase-718-identity-federation-and-access-control
       - phase-719-privacy-engineering-and-pets
+      - phase-720-live-nvd-cve-enrichment
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
