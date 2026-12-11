@@ -23,6 +23,7 @@ const categories = [
   { id:"container-kubernetes",label:"Containers & Kubernetes" },
   { id:"automotive-security",label:"Automotive & vehicle security" },
   { id:"blockchain-security",label:"Blockchain & smart contracts" },
+  { id:"hardware-security",label:"Hardware & side-channel security" },
 ] as const;
 
 export default function PublicResourceCentre() {
