@@ -118,3 +118,10 @@ test("container and Kubernetes sources have a dedicated public category", async 
   assert.match(catalog, /id: "container-kubernetes", label: "Containers & Kubernetes"/);
   assert.match(resourcePage, /id:"container-kubernetes",label:"Containers & Kubernetes"/);
 });
+
+test("automotive security resources have a dedicated public category", async () => {
+  const resourcePage = await readFile(new URL("../apps/web/src/features/public/PublicResourceCentre.tsx", import.meta.url), "utf8");
+  assert.match(catalog, /"automotive-security"/);
+  assert.match(catalog, /id: "automotive-security", label: "Automotive & vehicle security"/);
+  assert.match(resourcePage, /id:"automotive-security",label:"Automotive & vehicle security"/);
+});

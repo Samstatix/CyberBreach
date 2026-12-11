@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1321,6 +1321,97 @@ export const publicDatasets: PublicDataset[] = [
     format: "Containerised Kubernetes training scenarios",
     refreshCadence: "Repository releases"
   },
+
+  {
+    id: "hcrl-car-hacking",
+    name: "HCRL Car-Hacking CAN Dataset",
+    publisher: "Hacking and Countermeasure Research Lab (HCRL), Korea University",
+    category: "automotive-security",
+    description: "Public in-vehicle CAN traffic research data containing normal messages and labelled DoS, fuzzy and spoofing scenarios collected from a real research vehicle via its OBD-II interface.",
+    learnerUses: ["Explore CAN frame identifiers, payloads and timestamps", "Build a baseline for in-vehicle intrusion detection", "Compare normal and labelled attack segments"],
+    access: "portal",
+    url: "https://ocslab.hksecurity.net/Datasets/car-hacking-dataset/",
+    handling: "For academic research and teaching; cite the associated paper and check current download terms. The data was collected from a research vehicle; do not replay or transmit frames to a real vehicle or OBD-II network.",
+    licence: "Academic use terms from HCRL; verify before reuse",
+    licenceStatus: "review-required",
+    format: "CSV CAN frame traces",
+    refreshCadence: "Published research release"
+  },
+  {
+    id: "hcrl-otids",
+    name: "HCRL OTIDS CAN Intrusion Dataset",
+    publisher: "Hacking and Countermeasure Research Lab (HCRL)",
+    category: "automotive-security",
+    description: "In-vehicle CAN dataset containing DoS, fuzzy and impersonation scenarios and attack-free traffic from a KIA SOUL research vehicle.",
+    learnerUses: ["Study CAN bus intrusion detection", "Compare message timing and identifier distributions", "Understand coarse segment labels and dataset limitations"],
+    access: "portal",
+    url: "https://sites.google.com/hksecurity.net/hcrl/Dataset/CAN-intrusion-dataset",
+    handling: "For academic use; cite the associated publication. Some attack labels are defined by time segments rather than per-frame labels, so do not assume every record has an individual ground-truth label. Never replay data on a real vehicle.",
+    licence: "Academic use terms from HCRL; verify before reuse",
+    licenceStatus: "review-required",
+    format: "CSV CAN frame traces",
+    refreshCadence: "Published research release"
+  },
+  {
+    id: "hcrl-vehicle-challenge-2019",
+    name: "HCRL In-Vehicle Network Intrusion Detection Challenge 2019",
+    publisher: "Hacking and Countermeasure Research Lab (HCRL)",
+    category: "automotive-security",
+    description: "A multi-vehicle in-vehicle network dataset covering normal and attack traffic, including flooding, fuzzy, malfunction and replay scenarios.",
+    learnerUses: ["Compare CAN traces across different vehicle models", "Study vehicle-specific baseline differences", "Evaluate detection robustness across sessions"],
+    access: "portal",
+    url: "https://ocslab.hksecurity.net/Datasets/datachallenge2019/car",
+    handling: "Review the dataset paper and train/test definitions before use. Different vehicles and sessions have different normal traffic; do not mix splits without documenting the evaluation design. Never replay captures on real vehicles.",
+    licence: "Academic research terms; verify with HCRL",
+    licenceStatus: "review-required",
+    format: "CSV CAN frame traces with session labels",
+    refreshCadence: "Published research release"
+  },
+  {
+    id: "ornl-road-can",
+    name: "ROAD In-Vehicle CAN Intrusion Dataset",
+    publisher: "Oak Ridge National Laboratory research team",
+    category: "automotive-security",
+    description: "A research dataset of automotive CAN traffic for evaluating intrusion detection under a range of driving conditions and attack scenarios.",
+    learnerUses: ["Study CAN intrusion detection with realistic traffic variation", "Compare attack detection across driving conditions", "Investigate false positives caused by normal vehicle state changes"],
+    access: "repository",
+    url: "https://zenodo.org/records/10462796",
+    handling: "Check the Zenodo record for version, licence and citation requirements. Preserve the original train/test split and vehicle context; do not replay frames on physical vehicles.",
+    licence: "See Zenodo record licence",
+    licenceStatus: "review-required",
+    format: "CAN trace data and research metadata",
+    refreshCadence: "Versioned research record"
+  },
+  {
+    id: "syn-can",
+    name: "SynCAN Synthetic CAN Dataset",
+    publisher: "ETAS",
+    category: "automotive-security",
+    description: "Synthetic CAN bus data generated for automotive intrusion detection research, useful for controlled experiments and reproducible feature analysis.",
+    learnerUses: ["Explore synthetic CAN message patterns", "Prototype anomaly detection without real vehicle data", "Compare synthetic and real-world dataset limitations"],
+    access: "repository",
+    url: "https://github.com/etas/SynCAN",
+    handling: "Review the repository licence and data-generation assumptions. Synthetic data may not represent the full complexity of real vehicle networks; never use generated frames on physical vehicles.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Synthetic CAN traces and generator resources",
+    refreshCadence: "Repository updates"
+  },
+  {
+    id: "tue-automotive-can-v2",
+    name: "TU/e Automotive CAN Bus Intrusion Dataset v2",
+    publisher: "Eindhoven University of Technology research team",
+    category: "automotive-security",
+    description: "A research dataset of automotive CAN bus traffic for intrusion-detection research, published through the 4TU.ResearchData repository.",
+    learnerUses: ["Compare in-vehicle CAN intrusion detection datasets", "Study dataset design and experimental limitations", "Build reproducible baseline detection experiments"],
+    access: "portal",
+    url: "https://data.4tu.nl/articles/dataset/Automotive_Controller_Area_Network_CAN_Bus_Intrusion_Dataset/12696950/2",
+    handling: "Check the repository version, licence and accompanying paper. Keep the original data split and document preprocessing; never transmit dataset frames to a real vehicle.",
+    licence: "See 4TU.ResearchData record licence",
+    licenceStatus: "review-required",
+    format: "CAN traces and research metadata",
+    refreshCadence: "Versioned repository record"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1343,4 +1434,5 @@ export const publicDatasetCategories = [
   { id: "firmware-iot", label: "Firmware & embedded security" },
   { id: "wireless-telecom", label: "Wireless, 5G & telecom" },
   { id: "container-kubernetes", label: "Containers & Kubernetes" },
+  { id: "automotive-security", label: "Automotive & vehicle security" },
 ] as const;

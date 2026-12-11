@@ -21,6 +21,7 @@ on:
       - phase-721-firmware-and-embedded-device-security
       - phase-722-wireless-5g-telecom-security
       - phase-723-kubernetes-container-security
+      - phase-724-automotive-can-security-research
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
