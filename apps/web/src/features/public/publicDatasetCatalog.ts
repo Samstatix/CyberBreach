@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -910,6 +910,97 @@ export const publicDatasets: PublicDataset[] = [
     format: "Web lookup and RDAP responses",
     refreshCadence: "Live registry responses"
   },
+
+  {
+    id: "nist-csf-2",
+    name: "NIST Cybersecurity Framework 2.0",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "governance",
+    description: "A risk-management framework with high-level cybersecurity outcomes organised around Govern, Identify, Protect, Detect, Respond and Recover, with profiles and informative references.",
+    learnerUses: ["Build a current-state and target-state cybersecurity profile", "Map organisational risks to measurable outcomes", "Communicate governance and security priorities to leadership"],
+    access: "portal",
+    url: "https://www.nist.gov/cyberframework",
+    handling: "CSF outcomes are not a prescriptive checklist or certification. Tailor the profile to organisational context, risk appetite, scope and evidence.",
+    licence: "Review NIST publication and reference material terms",
+    licenceStatus: "review-required",
+    format: "Framework, profiles, reference tool and publications",
+    refreshCadence: "Versioned framework and evolving references"
+  },
+  {
+    id: "nist-ssdf",
+    name: "NIST Secure Software Development Framework (SSDF)",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "governance",
+    description: "Secure software development practices covering organisational preparation, software protection, secure production and vulnerability response. SP 800-218 Rev. 1 is a draft; SP 800-218 v1.1 remains the final baseline.",
+    learnerUses: ["Integrate security practices into an SDLC", "Map development tasks to evidence and release gates", "Create a vulnerability response and remediation process"],
+    access: "portal",
+    url: "https://csrc.nist.gov/Projects/ssdf",
+    handling: "Record the publication status and version used. Do not treat draft SP 800-218 Rev. 1 as a final standard; distinguish final SSDF v1.1 and published community profiles.",
+    licence: "Review NIST publication terms",
+    licenceStatus: "review-required",
+    format: "Publications, practice tables and community profiles",
+    refreshCadence: "Versioned publications and profiles"
+  },
+  {
+    id: "nist-oscal",
+    name: "NIST Open Security Controls Assessment Language (OSCAL)",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "governance",
+    description: "A machine-readable set of models and formats for expressing control catalogues, profiles, implementation statements, assessment plans and results.",
+    learnerUses: ["Explore machine-readable security control catalogues", "Represent implementation evidence in a structured format", "Understand how compliance artefacts can be validated and exchanged"],
+    access: "repository",
+    url: "https://github.com/usnistgov/OSCAL",
+    handling: "Use official schemas and versioned content. A syntactically valid OSCAL file does not prove that a control is implemented or effective; attach evidence and assessor context.",
+    licence: "Review current NIST repository and content terms",
+    licenceStatus: "review-required",
+    format: "JSON, XML and YAML schemas and model definitions",
+    refreshCadence: "Versioned releases"
+  },
+  {
+    id: "cis-controls",
+    name: "CIS Critical Security Controls v8.1",
+    publisher: "Center for Internet Security (CIS)",
+    category: "governance",
+    description: "A prioritised set of safeguards for improving cybersecurity posture, with implementation groups and mappings to other frameworks.",
+    learnerUses: ["Prioritise safeguards by organisational maturity", "Map controls to assets and evidence", "Build a phased improvement plan"],
+    access: "portal",
+    url: "https://www.cisecurity.org/controls",
+    handling: "Check the current CIS terms and mapping version. Safeguards must be tailored to the environment and supported by evidence; do not claim compliance solely from a checklist.",
+    licence: "CIS terms apply; review before redistribution",
+    licenceStatus: "review-required",
+    format: "Controls, safeguards and mapping resources",
+    refreshCadence: "Versioned releases"
+  },
+  {
+    id: "owasp-samm",
+    name: "OWASP Software Assurance Maturity Model (SAMM)",
+    publisher: "OWASP Foundation",
+    category: "governance",
+    description: "An open model for assessing and improving software security practices across governance, design, implementation, verification and operations.",
+    learnerUses: ["Assess software security maturity", "Create a roadmap of incremental improvements", "Connect secure development practices with measurable outcomes"],
+    access: "repository",
+    url: "https://github.com/OWASP/samm",
+    handling: "Record the SAMM version and assessment scope. Maturity ratings are planning aids, not proof that an application is secure or compliant.",
+    licence: "Review current OWASP project licence",
+    licenceStatus: "review-required",
+    format: "Maturity model, assessment resources and documentation",
+    refreshCadence: "Versioned releases"
+  },
+  {
+    id: "cisa-secure-by-design",
+    name: "CISA Secure by Design Guidance",
+    publisher: "Cybersecurity and Infrastructure Security Agency (CISA)",
+    category: "governance",
+    description: "Guidance encouraging technology manufacturers to take ownership of customer security outcomes, embrace radical transparency and accountability, and build products securely by default.",
+    learnerUses: ["Review product security commitments", "Map secure-by-default principles to engineering practices", "Create a product security improvement plan"],
+    access: "portal",
+    url: "https://www.cisa.gov/securebydesign",
+    handling: "Treat pledge participation and public commitments as statements, not independent proof of product security. Verify technical controls and customer outcomes separately.",
+    licence: "Review CISA publication terms",
+    licenceStatus: "review-required",
+    format: "Guidance, pledge and public resources",
+    refreshCadence: "Updated guidance and programme information"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -926,4 +1017,5 @@ export const publicDatasetCategories = [
   { id: "ot-security", label: "OT / ICS security" },
   { id: "cryptography", label: "Cryptography & protocols" },
   { id: "osint", label: "OSINT & attack surface" },
+  { id: "governance", label: "Governance & compliance" },
 ] as const;
