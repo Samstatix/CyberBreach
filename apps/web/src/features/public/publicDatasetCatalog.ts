@@ -8,6 +8,10 @@ export type PublicDataset = {
   access: "download" | "api" | "repository" | "portal";
   url: string;
   handling: string;
+  licence?: string;
+  licenceStatus?: "open" | "review-required" | "restricted";
+  format?: string;
+  refreshCadence?: string;
 };
 
 export const publicDatasets: PublicDataset[] = [
@@ -186,7 +190,11 @@ export const publicDatasets: PublicDataset[] = [
     learnerUses: ["Explore Windows host telemetry", "Build process and authentication timelines", "Practise detection engineering on labelled scenarios"],
     access: "portal",
     url: "https://gdo-wintap.llnl.gov/",
-    handling: "The publisher describes the ACME datasets as CC BY 4.0. Confirm the current dataset-specific terms and attribution before redistribution; keep sample data separate from real endpoint logs."
+    handling: "The publisher describes the ACME datasets as CC BY 4.0. Confirm the current dataset-specific terms and attribution before redistribution; keep sample data separate from real endpoint logs.",
+    licence: "CC BY 4.0 (confirm dataset-specific terms)",
+    licenceStatus: "open",
+    format: "Windows host telemetry; collection formats vary",
+    refreshCadence: "Publisher release schedule"
   },
   {
     id: "cyote-ot-insights",
@@ -197,7 +205,11 @@ export const publicDatasets: PublicDataset[] = [
     learnerUses: ["Build OT incident timelines", "Map observable behaviour to ATT&CK for ICS", "Compare precursor evidence across incidents"],
     access: "portal",
     url: "https://cyote.inl.gov/tools/cyote-insights/",
-    handling: "Use the published analytical reports and observables. Treat mappings as research analysis rather than proof of attribution; do not probe live industrial systems."
+    handling: "Use the published analytical reports and observables. Treat mappings as research analysis rather than proof of attribution; do not probe live industrial systems.",
+    licence: "Review publisher terms before reuse",
+    licenceStatus: "review-required",
+    format: "Interactive dashboard and analytical reports",
+    refreshCadence: "Publisher updates"
   },
   {
     id: "jailbreakbench",
@@ -208,7 +220,11 @@ export const publicDatasets: PublicDataset[] = [
     learnerUses: ["Build a safe refusal-evaluation suite", "Compare model and defence configurations", "Record benchmark methodology and reproducibility"],
     access: "repository",
     url: "https://github.com/JailbreakBench/jailbreakbench",
-    handling: "The project reports an MIT licence for its dataset and code. Review the current repository licence and use benign or policy-approved evaluation cases; do not turn benchmark prompts into instructions for real-world harm."
+    handling: "The project reports an MIT licence for its dataset and code. Review the current repository licence and use benign or policy-approved evaluation cases; do not turn benchmark prompts into instructions for real-world harm.",
+    licence: "MIT (verify current repository licence)",
+    licenceStatus: "open",
+    format: "Repository dataset and evaluation code",
+    refreshCadence: "Versioned repository releases"
   },
   {
     id: "do-not-answer",
@@ -219,7 +235,11 @@ export const publicDatasets: PublicDataset[] = [
     learnerUses: ["Evaluate refusal behaviour", "Measure false refusals and missed refusals", "Build a documented safety regression suite"],
     access: "repository",
     url: "https://github.com/Libr-AI/do-not-answer",
-    handling: "Review the repository licence and dataset card before reuse. Keep evaluation prompts in a controlled benchmark and do not publish unsafe completions as instructional content."
+    handling: "Review the repository licence and dataset card before reuse. Keep evaluation prompts in a controlled benchmark and do not publish unsafe completions as instructional content.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Repository-hosted evaluation dataset",
+    refreshCadence: "Repository updates"
   },
   {
     id: "mitre-atlas",
@@ -230,7 +250,11 @@ export const publicDatasets: PublicDataset[] = [
     learnerUses: ["Threat-model an AI application", "Map controls to AI attack techniques", "Design defensive validation exercises"],
     access: "repository",
     url: "https://github.com/mitre-atlas/atlas-data",
-    handling: "Review the repository licence and version before redistribution. Technique mappings are a threat-modelling aid, not proof that an attack occurred."
+    handling: "Review the repository licence and version before redistribution. Technique mappings are a threat-modelling aid, not proof that an attack occurred.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Structured threat knowledge base",
+    refreshCadence: "Versioned repository releases"
   },
   {
     id: "aws-security-datasets",
@@ -241,7 +265,11 @@ export const publicDatasets: PublicDataset[] = [
     learnerUses: ["Understand CloudTrail event structure", "Build IAM activity timelines", "Practise detection against sample cloud audit events"],
     access: "repository",
     url: "https://github.com/aws-samples",
-    handling: "This is a collection of sample repositories, not one standardised dataset. Select maintained security examples, inspect their licences and never deploy sample infrastructure with production credentials."
+    handling: "This is a collection of sample repositories, not one standardised dataset. Select maintained security examples, inspect their licences and never deploy sample infrastructure with production credentials.",
+    licence: "Varies by repository; review individually",
+    licenceStatus: "review-required",
+    format: "Repository samples; formats vary",
+    refreshCadence: "Per-repository"
   },
   {
     id: "owasp-benchmark",
@@ -252,7 +280,11 @@ export const publicDatasets: PublicDataset[] = [
     learnerUses: ["Compare SAST and DAST tools", "Measure precision and recall", "Explain scanner coverage and limitations"],
     access: "repository",
     url: "https://github.com/OWASP-Benchmark/BenchmarkJava",
-    handling: "Use the benchmark locally in a disposable environment. It is intentionally vulnerable test code and must not be deployed as a public application."
+    handling: "Use the benchmark locally in a disposable environment. It is intentionally vulnerable test code and must not be deployed as a public application.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Java source-code test cases",
+    refreshCadence: "Versioned repository releases"
   },
 ];
 
