@@ -21,7 +21,7 @@ The workflow requests read-only repository permissions, checks out complete Git 
 
 ## Reviewed historical scanner baseline
 
-The first full-history scan reported six `generic-api-key` matches. The redacted report was reviewed by file, commit and line. The matches are non-secret test fixture strings and UI/lesson identifiers, plus a documentation phrase; no credential value was exposed in the redacted report. Their exact Gitleaks fingerprints are listed in the root `.gitleaksignore` so only these six historical occurrences are suppressed. Do not add broad path or rule exclusions. Any changed fingerprint or new finding must be reviewed independently. If a real credential is identified, revoke/rotate it immediately and then remove the historical value as appropriate.
+The first full-history scan reported six `generic-api-key` matches. A later scan passed after applying only the six reviewed fingerprint exceptions. The first Semgrep image tag was also found not to exist; the workflow now uses Semgrep's documented official container image and must be re-run to verify that scan. The redacted report was reviewed by file, commit and line. The matches are non-secret test fixture strings and UI/lesson identifiers, plus a documentation phrase; no credential value was exposed in the redacted report. Their exact Gitleaks fingerprints are listed in the root `.gitleaksignore` so only these six historical occurrences are suppressed. Do not add broad path or rule exclusions. Any changed fingerprint or new finding must be reviewed independently. If a real credential is identified, revoke/rotate it immediately and then remove the historical value as appropriate.
 
 ## Why some scans are report-only initially
 
@@ -34,7 +34,7 @@ Gitleaks and the high/critical npm audit remain blocking. Gitleaks writes a reda
 - This workflow is a source-repository assurance layer, not a penetration test or proof of production security.
 - It does not scan the live Vercel deployment, Supabase project, Ollama host, DNS configuration or external service accounts.
 - A clean scan does not prove that authorisation, RLS, tenant isolation or business logic is correct.
-- Docker image tags are version-pinned but not digest-pinned in this initial iteration. Before production enforcement, record and review immutable image digests and pin all GitHub Actions to reviewed commit SHAs.
+- GitHub Actions in this workflow are pinned to reviewed immutable commit SHAs. Gitleaks is pinned by image digest. Trivy is still version-tagged and Semgrep currently uses its official default image because the previously selected version tag did not exist; pin both image digests after successful pulls and independent review before production enforcement.
 - The generated SBOM is evidence for the checked-out dependency graph; it does not certify every transitive package as safe.
 - Reports may contain sensitive paths or findings. Keep access to workflow artifacts limited to trusted maintainers and never publish raw reports containing secrets.
 
