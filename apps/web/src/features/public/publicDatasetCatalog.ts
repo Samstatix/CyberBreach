@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security" | "blockchain-security";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes" | "automotive-security" | "blockchain-security" | "hardware-security";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1518,6 +1518,67 @@ export const publicDatasets: PublicDataset[] = [
     format: "Versioned language documentation",
     refreshCadence: "Continuously maintained"
   },
+
+  {
+    id: "ascad-side-channel",
+    name: "ASCAD Side-Channel Analysis Dataset",
+    publisher: "ANSSI-FR and CEA",
+    category: "hardware-security",
+    description: "A public benchmark collection of power and electromagnetic side-channel traces for evaluating cryptographic implementation leakage and countermeasures, including masked AES implementations on AVR and STM32 targets.",
+    learnerUses: ["Study side-channel trace metadata and preprocessing", "Evaluate leakage and countermeasure robustness on published traces", "Compare analysis results across device and acquisition configurations"],
+    access: "download",
+    url: "https://github.com/ANSSI-FR/ASCAD",
+    handling: "The GitHub repository was archived in January 2026 and is read-only; dataset files are hosted separately and can be large. Use the official data.gouv.fr release links and review the BSD licence. Do not use these traces to target real devices or recover third-party secrets.",
+    licence: "BSD licence stated by ASCAD repository; verify dataset-specific terms",
+    licenceStatus: "review-required",
+    format: "HDF5 power/EM traces and Python scripts",
+    refreshCadence: "Archived benchmark; no longer actively maintained"
+  },
+  {
+    id: "sca-datasets-index",
+    name: "Side-Channel Analysis Dataset Index",
+    publisher: "ITSC Group",
+    category: "hardware-security",
+    description: "A community-maintained metadata index of side-channel analysis datasets, including ASCAD, DPA and other power/EM trace collections with device, algorithm, acquisition and paper information.",
+    learnerUses: ["Discover side-channel datasets by device and cryptographic algorithm", "Compare trace volume and countermeasure metadata", "Identify appropriate public benchmarks for leakage evaluation"],
+    access: "repository",
+    url: "https://github.com/ITSC-Group/sca-datasets",
+    handling: "This is a metadata index, not a blanket licence for underlying datasets. Follow each original publisher's access and reuse terms and cite the dataset's source paper.",
+    licence: "Review current index and individual dataset licences",
+    licenceStatus: "review-required",
+    format: "Markdown metadata index with external dataset links",
+    refreshCadence: "Community repository updates"
+  },
+  {
+    id: "aisy-side-channel",
+    name: "AISyLab Side-Channel Datasets",
+    publisher: "AISyLab, Delft University of Technology",
+    category: "hardware-security",
+    description: "Public side-channel trace collections including AES_HD and extended AES_HD datasets, with profiling and attack partitions for research into leakage and countermeasures.",
+    learnerUses: ["Study trace formats and profiling/attack partitions", "Compare power-trace datasets with ASCAD", "Evaluate signal processing and defensive countermeasure concepts"],
+    access: "portal",
+    url: "https://aisylabdatasets.ewi.tudelft.nl/",
+    handling: "Check the dataset-specific terms and published descriptions. Some archives are large and may include public challenge keys or fixed-key experimental setups; do not apply the material to real devices or third-party secrets.",
+    licence: "Review dataset-specific licence and publication terms",
+    licenceStatus: "review-required",
+    format: "HDF5 and NPZ trace datasets",
+    refreshCadence: "Research dataset portal"
+  },
+  {
+    id: "nist-hardware-enabled-security",
+    name: "NIST Hardware-Enabled Security Guidance",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "hardware-security",
+    description: "NIST resources on hardware-enabled security and trust, including hardware roots of trust, platform integrity, firmware protection and supply-chain considerations.",
+    learnerUses: ["Understand hardware root-of-trust concepts", "Map secure boot and firmware integrity requirements", "Review platform trust assumptions and lifecycle risks"],
+    access: "portal",
+    url: "https://csrc.nist.gov/projects/hardware-enabled-security",
+    handling: "Use current NIST publications and distinguish conceptual guidance from product certification. Hardware roots of trust depend on implementation, provisioning, lifecycle and physical threat assumptions.",
+    licence: "Review NIST publication terms",
+    licenceStatus: "review-required",
+    format: "NIST publications and project resources",
+    refreshCadence: "Ongoing NIST project resources"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1542,4 +1603,5 @@ export const publicDatasetCategories = [
   { id: "container-kubernetes", label: "Containers & Kubernetes" },
   { id: "automotive-security", label: "Automotive & vehicle security" },
   { id: "blockchain-security", label: "Blockchain & smart contracts" },
+  { id: "hardware-security", label: "Hardware & side-channel security" },
 ] as const;
