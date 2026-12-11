@@ -13,6 +13,7 @@ const categories = [
   { id:"cloud-devsecops",label:"Cloud & DevSecOps" },
   { id:"ai-security",label:"AI & LLM security" },
   { id:"learning",label:"Learning utilities" },
+  { id:"cryptography",label:"Cryptography & protocols" },
 ] as const;
 
 export default function PublicResourceCentre() {
