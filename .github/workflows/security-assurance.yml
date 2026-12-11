@@ -29,11 +29,15 @@ jobs:
         run: mkdir -p security-reports
 
       - name: Scan Git history for exposed secrets
+        id: gitleaks
+        continue-on-error: true
         run: |
           docker run --rm \
             -v "${PWD}:/repo" -w /repo \
             ghcr.io/gitleaks/gitleaks:v8.24.2 \
-            git --redact --exit-code 1 --log-opts="--all" .
+            git --redact --report-format json \
+            --report-path security-reports/gitleaks.json \
+            --exit-code 1 --log-opts="--all" .
 
       - name: Install locked JavaScript dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
@@ -76,3 +80,10 @@ jobs:
           path: security-reports/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Enforce historical secret scan result after retaining reports
+        if: always() && steps.gitleaks.outcome == 'failure'
+        run: |
+          echo "Gitleaks detected historical secret-pattern matches. Review the restricted, redacted workflow artifact."
+          echo "Confirm whether each finding is a real credential; rotate real secrets and document false positives."
+          exit 1
