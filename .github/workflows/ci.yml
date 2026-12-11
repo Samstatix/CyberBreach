@@ -15,6 +15,7 @@ on:
       - phase-715-cryptography-and-protocol-security
       - phase-716-osint-and-attack-surface-intelligence
       - phase-717-governance-compliance-control-evidence
+      - phase-718-identity-federation-and-access-control
       - phase-702-public-data-metadata-error-pages
       - phase-703-database-exposure-audit
       - phase-704-cyro-edge-security-and-open-toolbox
