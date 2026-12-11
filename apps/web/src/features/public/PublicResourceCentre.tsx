@@ -16,6 +16,7 @@ const categories = [
   { id:"cryptography",label:"Cryptography & protocols" },
   { id:"osint",label:"OSINT & attack surface" },
   { id:"governance",label:"Governance & compliance" },
+  { id:"identity-access",label:"Identity & access security" },
 ] as const;
 
 export default function PublicResourceCentre() {
