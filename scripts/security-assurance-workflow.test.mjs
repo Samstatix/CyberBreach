@@ -10,7 +10,7 @@ test("security assurance runs on pull requests and protected-branch pushes", () 
   assert.match(workflow, /workflow_dispatch:/);
 });
 
-test("workflow uses read-only repository permissions and bounded execution", () => {
+test("workflow uses read-only repository permissions, bounded execution and immutable action SHAs", () => {
   assert.match(workflow, /permissions:\s*\n\s*contents:\s*read/);
   assert.match(workflow, /timeout-minutes:\s*25/);
   assert.match(workflow, /cancel-in-progress:\s*true/);
