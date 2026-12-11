@@ -39,7 +39,7 @@ test("learning pathways include tools, datasets, ordered steps and assessable de
 });
 
 test("public dataset catalog includes PCAP, forensic and deliberately vulnerable training sources", () => {
-  for (const id of ["unsw-nb15","wireshark-samples","suricata-pcaps","nist-cfreds","owasp-juice-shop","cloudgoat"]) {
+  for (const id of ["unsw-nb15","wireshark-samples","suricata-pcaps","nist-cfreds","owasp-juice-shop","cloudgoat","lanl-unified-host-network","llnl-acme-wintap","cyote-ot-insights","jailbreakbench","do-not-answer","mitre-atlas","aws-security-datasets","owasp-benchmark"]) {
     assert.ok(datasets.includes('id: "' + id + '"'), "Missing public training resource: " + id);
   }
   assert.match(datasets, /never expose an intentionally vulnerable instance to the public internet/i);
@@ -48,4 +48,12 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
 
 test("resource centre is actually mounted on the public data page", () => {
   assert.match(page, /<PublicResourceCentre\/>/);
+});
+
+test("toolbox includes dedicated cloud-native and AI security tools", () => {
+  const toolSection = catalog.split("export type LearningBlueprint")[0];
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan"]) {
+    assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
+  }
+  assert.match(toolSection, /category: "ai-security"/);
 });
