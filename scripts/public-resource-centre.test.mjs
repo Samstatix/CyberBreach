@@ -39,7 +39,7 @@ test("learning pathways include tools, datasets, ordered steps and assessable de
 });
 
 test("public dataset catalog includes PCAP, forensic and deliberately vulnerable training sources", () => {
-  for (const id of ["unsw-nb15","wireshark-samples","suricata-pcaps","nist-cfreds","owasp-juice-shop","cloudgoat","lanl-unified-host-network","llnl-acme-wintap","cyote-ot-insights","jailbreakbench","do-not-answer","mitre-atlas","aws-security-datasets","owasp-benchmark"]) {
+  for (const id of ["unsw-nb15","wireshark-samples","suricata-pcaps","nist-cfreds","owasp-juice-shop","cloudgoat","lanl-unified-host-network","llnl-acme-wintap","cyote-ot-insights","jailbreakbench","do-not-answer","mitre-atlas","aws-security-datasets","owasp-benchmark","cybersecurity-dataset-observatory","witfoo-precinct6","bccc-cybersecurity-datasets","splunk-attack-data","sigma-detection-rules","mitre-attack-flow","atomic-red-team","first-epss","osv","github-advisory-database","mitre-cwe","mitre-capec","cisa-vulnrichment"]) {
     assert.ok(datasets.includes('id: "' + id + '"'), "Missing public training resource: " + id);
   }
   assert.match(datasets, /never expose an intentionally vulnerable instance to the public internet/i);
