@@ -34,7 +34,7 @@ Gitleaks and the high/critical npm audit remain blocking. Gitleaks writes a reda
 - This workflow is a source-repository assurance layer, not a penetration test or proof of production security.
 - It does not scan the live Vercel deployment, Supabase project, Ollama host, DNS configuration or external service accounts.
 - A clean scan does not prove that authorisation, RLS, tenant isolation or business logic is correct.
-- GitHub Actions in this workflow are pinned to reviewed immutable commit SHAs. Gitleaks is pinned by image digest. Trivy is still version-tagged and Semgrep currently uses its official default image because the previously selected version tag did not exist; pin both image digests after successful pulls and independent review before production enforcement.
+- GitHub Actions in this workflow are pinned to reviewed immutable commit SHAs. Gitleaks and Trivy are pinned by image digest. Semgrep uses the official default image because the previously selected version tag did not exist; resolve and pin its image digest after the successful pull in CI.
 - The generated SBOM is evidence for the checked-out dependency graph; it does not certify every transitive package as safe.
 - Reports may contain sensitive paths or findings. Keep access to workflow artifacts limited to trusted maintainers and never publish raw reports containing secrets.
 
