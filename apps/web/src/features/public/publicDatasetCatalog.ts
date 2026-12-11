@@ -1657,20 +1657,6 @@ export const publicDatasets: PublicDataset[] = [
     refreshCadence: "Continuously maintained inventory"
   },
   {
-    id: "malwarebazaar",
-    name: "abuse.ch MalwareBazaar",
-    publisher: "abuse.ch / Spamhaus",
-    category: "malware-analysis",
-    description: "A community malware-sample exchange with hash-based lookup, tags, family metadata and YARA enrichment for malware research and threat analysis.",
-    learnerUses: ["Perform hash and metadata lookup without downloading samples", "Correlate sample tags with threat intelligence", "Study how malware metadata is attributed and updated"],
-    access: "portal",
-    url: "https://bazaar.abuse.ch/",
-    handling: "Sample downloads are dangerous and may require an Auth-Key and acceptance of terms. Use metadata/hash lookups for beginner lessons; never download or execute live samples outside a dedicated isolated malware lab.",
-    licence: "abuse.ch fair-use and commercial terms apply",
-    licenceStatus: "review-required",
-    format: "Web/API metadata, hash lookups and restricted sample downloads",
-    refreshCadence: "Continuously updated"
-  },
   {
     id: "malware-traffic-analysis",
     name: "Malware-Traffic-Analysis.net PCAP Exercises",
