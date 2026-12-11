@@ -18,6 +18,7 @@ const categories = [
   { id:"governance",label:"Governance & compliance" },
   { id:"identity-access",label:"Identity & access security" },
   { id:"privacy",label:"Privacy engineering & PETs" },
+  { id:"firmware-iot",label:"Firmware & embedded security" },
 ] as const;
 
 export default function PublicResourceCentre() {
