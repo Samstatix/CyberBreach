@@ -46,6 +46,15 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
   assert.match(datasets, /dedicated disposable cloud account/i);
 });
 
+test("firmware analysis pathway enforces provenance, isolation and NIST IoT baselines", () => {
+  const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
+  assert.match(pathways, /firmware-security-static-and-dynamic/);
+  assert.match(pathways, /host-only isolated network/);
+  for (const id of ["nist-ir-8259a","nist-ir-8259b","nist-iot-capability-catalog"]) {
+    assert.ok(datasets.includes('id: "' + id + '"'), "Missing IoT security baseline: " + id);
+  }
+});
+
 test("privacy engineering pathway includes privacy risk and differential privacy safeguards", () => {
   const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
   assert.match(pathways, /privacy-aware-security-analytics/);
@@ -143,7 +152,7 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl","mobsf","frida","jadx","apktool","objection","androguard","openssl","libsodium","gnupg","age","amass","subfinder","theharvester","spiderfoot","bbot","openscap","compliance-trestle","defectdojo","keycloak","authentik","openfga","spicedb","open-policy-agent","presidio","opendp","pysyft","arx-deidentifier"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl","mobsf","frida","jadx","apktool","objection","androguard","openssl","libsodium","gnupg","age","amass","subfinder","theharvester","spiderfoot","bbot","openscap","compliance-trestle","defectdojo","keycloak","authentik","openfga","spicedb","open-policy-agent","presidio","opendp","pysyft","arx-deidentifier","binwalk","emba","fact-core","firmae","unblob","qemu"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
