@@ -52,7 +52,7 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
