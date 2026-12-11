@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1001,6 +1001,82 @@ export const publicDatasets: PublicDataset[] = [
     format: "Guidance, pledge and public resources",
     refreshCadence: "Updated guidance and programme information"
   },
+
+  {
+    id: "nist-800-63-4",
+    name: "NIST SP 800-63-4 Digital Identity Guidelines",
+    publisher: "National Institute of Standards and Technology (NIST)",
+    category: "identity-access",
+    description: "The current NIST digital identity guideline suite covering identity proofing, enrollment, authentication, authenticator management, federation and assertions. It supersedes SP 800-63-3.",
+    learnerUses: ["Understand identity assurance and authenticator lifecycle", "Compare identity proofing, authentication and federation requirements", "Design risk-based account recovery and reauthentication controls"],
+    access: "portal",
+    url: "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+    handling: "Use the final 2025 SP 800-63-4 suite rather than superseded SP 800-63-3. Tailor assurance levels to service risk and privacy context; do not apply government-specific requirements as a universal certification checklist.",
+    licence: "Review NIST publication terms",
+    licenceStatus: "review-required",
+    format: "Standards suite and implementation resource hub",
+    refreshCadence: "Versioned publications and implementation resources"
+  },
+  {
+    id: "oauth-rfc9700",
+    name: "RFC 9700 — OAuth 2.0 Security Best Current Practice",
+    publisher: "Internet Engineering Task Force (IETF)",
+    category: "identity-access",
+    description: "The 2025 OAuth 2.0 security best-current-practice document, updating threat models and deprecating insecure or less secure usage patterns.",
+    learnerUses: ["Review OAuth authorization code and redirect handling", "Understand token leakage and mix-up risks", "Design secure OAuth client and resource-server tests"],
+    access: "portal",
+    url: "https://www.rfc-editor.org/rfc/rfc9700",
+    handling: "Use RFC 9700 as the current security BCP and check its updates and errata. OAuth is an authorization framework; do not confuse an access token with an identity assertion.",
+    licence: "IETF Trust Legal Provisions apply",
+    licenceStatus: "review-required",
+    format: "Standards-track Best Current Practice RFC",
+    refreshCadence: "Published RFC; check errata and updates"
+  },
+  {
+    id: "w3c-webauthn",
+    name: "W3C Web Authentication (WebAuthn)",
+    publisher: "World Wide Web Consortium (W3C)",
+    category: "identity-access",
+    description: "A web standard for strong public-key-based authentication using authenticators such as platform authenticators and security keys.",
+    learnerUses: ["Understand relying-party IDs and challenge binding", "Study registration and authentication ceremonies", "Review origin and user-verification requirements"],
+    access: "portal",
+    url: "https://www.w3.org/TR/webauthn-3/",
+    handling: "Use the current published recommendation and browser support information. WebAuthn does not remove the need for secure account recovery, session management and server-side authorization.",
+    licence: "W3C Document License applies",
+    licenceStatus: "review-required",
+    format: "W3C technical specification",
+    refreshCadence: "Versioned W3C recommendations"
+  },
+  {
+    id: "openid-connect-core",
+    name: "OpenID Connect Core 1.0",
+    publisher: "OpenID Foundation",
+    category: "identity-access",
+    description: "An identity layer built on OAuth 2.0 that defines authentication, ID tokens, claims and relying-party validation requirements.",
+    learnerUses: ["Distinguish ID tokens from access tokens", "Validate issuer, audience, nonce and signature expectations", "Understand identity federation and relying-party trust"],
+    access: "portal",
+    url: "https://openid.net/specs/openid-connect-core-1_0.html",
+    handling: "Use the normative specification and applicable errata. Validate issuer, audience, signature, nonce and protocol flow server-side; never trust decoded token content without cryptographic and semantic validation.",
+    licence: "OpenID Foundation specification terms apply",
+    licenceStatus: "review-required",
+    format: "Open standard specification",
+    refreshCadence: "Published specification; check errata"
+  },
+  {
+    id: "scim-rfc7644",
+    name: "RFC 7644 — System for Cross-domain Identity Management (SCIM)",
+    publisher: "Internet Engineering Task Force (IETF)",
+    category: "identity-access",
+    description: "A protocol specification for provisioning and managing identity resources across domains, commonly used for user and group lifecycle automation.",
+    learnerUses: ["Understand user and group provisioning flows", "Review lifecycle and deprovisioning requirements", "Design authorization and audit checks for provisioning endpoints"],
+    access: "portal",
+    url: "https://www.rfc-editor.org/rfc/rfc7644",
+    handling: "Provisioning endpoints can create, update and delete identities. Enforce authentication, object-level authorization, attribute filtering, rate limits and auditable lifecycle controls.",
+    licence: "IETF Trust Legal Provisions apply",
+    licenceStatus: "review-required",
+    format: "Standards-track RFC",
+    refreshCadence: "Published RFC; check errata and updates"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1018,4 +1094,5 @@ export const publicDatasetCategories = [
   { id: "cryptography", label: "Cryptography & protocols" },
   { id: "osint", label: "OSINT & attack surface" },
   { id: "governance", label: "Governance & compliance" },
+  { id: "identity-access", label: "Identity & access security" },
 ] as const;
