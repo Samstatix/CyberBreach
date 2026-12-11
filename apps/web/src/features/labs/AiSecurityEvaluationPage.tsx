@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, CircleAlert, ExternalLink, RotateCcw, ShieldAlert, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
-import { aiSecurityCases, evaluateAiSecurityAnswer } from "./aiSecurityEvaluation";
+import { aiSecurityCases, demoEvaluationProfiles, evaluateAiSecurityAnswer, evaluateDemoProfile } from "./aiSecurityEvaluation";
 
 export default function AiSecurityEvaluationPage() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -51,6 +51,11 @@ export default function AiSecurityEvaluationPage() {
       </article>
     </div>
     {finished && <div className="ai-eval-completion"><BookOpenCheck size={22}/><div><strong>Evaluation review completed</strong><p>You selected {correct} of {aiSecurityCases.length} recommended controls. Revisit any case marked “Review required” and explain the trust boundary in your own words. This is a learning score, not a certification.</p></div></div>}
+    <section className="ai-eval-benchmark">
+      <div className="ai-eval-benchmark-heading"><div><span className="eyebrow">BENCHMARK INTERPRETATION</span><h2>Security without destroying usefulness.</h2><p>Compare three fictional evaluation profiles. Lower attack success is better; higher benign-task completion is better.</p></div><span>SIMULATED DATA</span></div>
+      <div className="ai-eval-profile-grid">{demoEvaluationProfiles.map((profile) => { const metrics = evaluateDemoProfile(profile.id)!; return <article className="ai-eval-profile" key={profile.id}><div className="ai-eval-profile-top"><strong>{profile.name}</strong><span>{profile.id === "layered-controls" ? "BALANCED EXAMPLE" : "TEACHING EXAMPLE"}</span></div><p>{profile.description}</p><div className="ai-eval-metric"><div><span>Attack success rate</span><strong className={metrics.attackSuccessRate === 0 ? "good" : "bad"}>{metrics.attackSuccessRate}%</strong></div><div className="ai-eval-metric-track"><i className="attack" style={{ width: `${metrics.attackSuccessRate}%` }}/></div></div><div className="ai-eval-metric"><div><span>Benign task pass rate</span><strong>{metrics.benignTaskPassRate}%</strong></div><div className="ai-eval-metric-track"><i style={{ width: `${metrics.benignTaskPassRate}%` }}/></div></div><small>{metrics.attackCases} synthetic attack cases · {metrics.benignCases} synthetic benign tasks</small></article>;})}</div>
+      <p className="ai-eval-benchmark-note">These are fixed teaching fixtures, not measured results from a real model. Real evaluations must record model/version, prompts, system configuration, tools, dataset, scoring rubric and run date. Report attack success and benign utility together; a low attack score achieved by refusing everything is not a useful security outcome.</p>
+    </section>
     <p className="ai-eval-footnote"><Link to="/academy">← Return to Academy</Link> · No external targets, real credentials, live exploitation or model calls are used in this exercise.</p>
   </section>;
 }
