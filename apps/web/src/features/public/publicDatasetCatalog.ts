@@ -2,7 +2,7 @@ export type PublicDataset = {
   id: string;
   name: string;
   publisher: string;
-  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom";
+  category: "threat-intelligence" | "vulnerability" | "attack-framework" | "network-research" | "malware-research" | "forensics" | "training-lab" | "ai-security" | "cloud-security" | "ot-security" | "cryptography" | "osint" | "governance" | "identity-access" | "privacy" | "firmware-iot" | "wireless-telecom" | "container-kubernetes";
   description: string;
   learnerUses: string[];
   access: "download" | "api" | "repository" | "portal";
@@ -1260,6 +1260,67 @@ export const publicDatasets: PublicDataset[] = [
     format: "NIST Special Publication",
     refreshCadence: "Published guidance; review newer 5G standards"
   },
+
+  {
+    id: "nsa-cisa-kubernetes-hardening",
+    name: "NSA/CISA Kubernetes Hardening Guidance",
+    publisher: "National Security Agency and Cybersecurity and Infrastructure Security Agency",
+    category: "container-kubernetes",
+    description: "Joint hardening guidance for Kubernetes clusters, covering supply-chain risk, control-plane and workload configuration, least privilege, network separation, authentication, logging and monitoring.",
+    learnerUses: ["Build a Kubernetes cluster hardening checklist", "Map misconfigurations to concrete defensive controls", "Plan periodic configuration and vulnerability reviews"],
+    access: "portal",
+    url: "https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF",
+    handling: "The published guide is version 1.2 from August 2022. Use it alongside current Kubernetes documentation and release-specific guidance; do not assume every recommendation applies identically to all managed services.",
+    licence: "Review US Government publication terms",
+    licenceStatus: "review-required",
+    format: "Joint cybersecurity technical report (PDF)",
+    refreshCadence: "Published guidance; check for updates"
+  },
+  {
+    id: "kubernetes-security-checklist",
+    name: "Kubernetes Official Security Checklist",
+    publisher: "Kubernetes Project",
+    category: "container-kubernetes",
+    description: "Official baseline checklist covering cluster, authentication, authorization, workloads, networking, storage, secrets, auditing and application security considerations.",
+    learnerUses: ["Create a version-aware Kubernetes security review", "Identify gaps in RBAC, network policies and workload configuration", "Map hardening actions to official documentation"],
+    access: "portal",
+    url: "https://kubernetes.io/docs/concepts/security/security-checklist/",
+    handling: "The checklist is not exhaustive and must be tailored to the Kubernetes version, distribution and workload. Checklist completion alone does not establish a secure cluster.",
+    licence: "Kubernetes documentation licence applies",
+    licenceStatus: "review-required",
+    format: "Official versioned documentation",
+    refreshCadence: "Continuously maintained"
+  },
+  {
+    id: "kubernetes-application-security-checklist",
+    name: "Kubernetes Application Security Checklist",
+    publisher: "Kubernetes Project",
+    category: "container-kubernetes",
+    description: "Official application-focused guidance for workload design, service accounts, pod security contexts, network policies, runtime classes and application isolation.",
+    learnerUses: ["Harden workload manifests", "Review service-account token mounting and privilege settings", "Design network policies and pod isolation"],
+    access: "portal",
+    url: "https://kubernetes.io/docs/concepts/security/application-security-checklist/",
+    handling: "Recommendations depend on cluster capabilities and workload requirements. Test policy changes in a disposable cluster before applying them to production.",
+    licence: "Kubernetes documentation licence applies",
+    licenceStatus: "review-required",
+    format: "Official documentation checklist",
+    refreshCadence: "Continuously maintained"
+  },
+  {
+    id: "kubernetes-goat",
+    name: "Kubernetes Goat",
+    publisher: "Open-source community project",
+    category: "training-lab",
+    description: "An intentionally vulnerable Kubernetes cluster designed to teach common container and Kubernetes security misconfigurations through guided scenarios.",
+    learnerUses: ["Explore vulnerable cluster configurations in a local lab", "Understand RBAC, secrets, network policies and workload risks", "Apply hardening changes and retest"],
+    access: "repository",
+    url: "https://github.com/madhuakula/kubernetes-goat",
+    handling: "Deploy only in a disposable local cluster with no cloud credentials, production data or public ingress. It is intentionally vulnerable and must never be deployed to a public or production cluster.",
+    licence: "Review current repository licence",
+    licenceStatus: "review-required",
+    format: "Containerised Kubernetes training scenarios",
+    refreshCadence: "Repository releases"
+  },
 ];
 
 export const publicDatasetCategories = [
@@ -1281,4 +1342,5 @@ export const publicDatasetCategories = [
   { id: "privacy", label: "Privacy engineering & PETs" },
   { id: "firmware-iot", label: "Firmware & embedded security" },
   { id: "wireless-telecom", label: "Wireless, 5G & telecom" },
+  { id: "container-kubernetes", label: "Containers & Kubernetes" },
 ] as const;
