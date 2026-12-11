@@ -498,8 +498,6 @@ export const publicDatasets: PublicDataset[] = [
     format: "Synthetic enterprise activity records",
     refreshCadence: "Research dataset release"
   },
-];
-
 
   {
     id: "cicddos2019",
@@ -591,6 +589,8 @@ export const publicDatasets: PublicDataset[] = [
     format: "Advisory pages, PDFs and linked technical resources",
     refreshCadence: "As advisories are published"
   },
+];
+
 export const publicDatasetCategories = [
   { id: "all", label: "All sources" },
   { id: "threat-intelligence", label: "Threat intelligence" },
