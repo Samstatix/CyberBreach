@@ -26,7 +26,7 @@ test("open-source toolbox has a meaningful range of official tools and safety gu
 test("learning pathways include tools, datasets, ordered steps and assessable deliverables", () => {
   const blueprintSection = catalog.split("export const learningBlueprints")[1] ?? "";
   const blueprintIds = [...blueprintSection.matchAll(/id:"([^"]+)",title:"/g)].map((match) => match[1]);
-  assert.ok(blueprintIds.length >= 10);
+  assert.ok(blueprintIds.length >= 15);
   assert.match(catalog, /estimatedTime:/);
   assert.match(catalog, /objective:/);
   assert.match(catalog, /tools:/);
@@ -34,6 +34,9 @@ test("learning pathways include tools, datasets, ordered steps and assessable de
   assert.match(catalog, /steps:/);
   assert.match(catalog, /deliverable:/);
   assert.match(catalog, /assessment:/);
+  for (const id of ["mobile-app-security-review","ot-network-monitoring","grc-control-evidence"]) {
+    assert.ok(blueprintSection.includes('id:"' + id + '"'), "Missing guided pathway: " + id);
+  }
   assert.match(component, /item\.assessment/);
   assert.match(component, /OFFICIAL PROJECT/);
 });
