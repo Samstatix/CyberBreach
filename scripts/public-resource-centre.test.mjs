@@ -46,6 +46,15 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
   assert.match(datasets, /dedicated disposable cloud account/i);
 });
 
+test("vulnerability and threat-intelligence learning pathways are present", () => {
+  const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
+  for (const id of ["vulnerability-prioritisation", "threat-intel-enrichment"]) {
+    assert.match(pathways, new RegExp('id:"' + id + '"'));
+  }
+  assert.match(pathways, /FIRST Exploit Prediction Scoring System/);
+  assert.match(pathways, /provenance/i);
+});
+
 test("SOC and DFIR learning pathways are present and assessable", () => {
   const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
   for (const id of ["soc-alert-triage", "windows-dfir-timeline"]) {
@@ -61,7 +70,7 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
