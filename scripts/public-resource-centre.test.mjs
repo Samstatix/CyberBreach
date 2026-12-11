@@ -46,6 +46,16 @@ test("public dataset catalog includes PCAP, forensic and deliberately vulnerable
   assert.match(datasets, /dedicated disposable cloud account/i);
 });
 
+test("post-quantum migration pathway references final NIST standards and local prototype testing", () => {
+  const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
+  assert.match(pathways, /post-quantum-crypto-migration/);
+  assert.match(pathways, /synthetic keys and certificates/);
+  assert.match(pathways, /what is experimental/);
+  for (const id of ["nist-fips-203-mlkem","nist-fips-204-mldsa","nist-fips-205-slhdsa","nist-ir-8547-pqc-transition"]) {
+    assert.ok(datasets.includes('id: "' + id + '"'), "Missing PQC standard: " + id);
+  }
+});
+
 test("hardware security pathways use public traces and simulation rather than physical targets", () => {
   const pathways = catalog.split("export const learningBlueprints")[1] ?? "";
   assert.match(pathways, /side-channel-leakage-evaluation/);
@@ -201,7 +211,7 @@ test("resource centre is actually mounted on the public data page", () => {
 
 test("toolbox includes dedicated cloud-native and AI security tools", () => {
   const toolSection = catalog.split("export type LearningBlueprint")[0];
-  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl","mobsf","frida","jadx","apktool","objection","androguard","openssl","libsodium","gnupg","age","amass","subfinder","theharvester","spiderfoot","bbot","openscap","compliance-trestle","defectdojo","keycloak","authentik","openfga","spicedb","open-policy-agent","presidio","opendp","pysyft","arx-deidentifier","binwalk","emba","fact-core","firmae","unblob","qemu","kismet","aircrack-ng","open5gs","ueransim","srsran","kube-bench","kube-hunter","kyverno","tetragon","kubeaudit","icsim","can-utils","savvycan","caringcaribou","slither","mythril","echidna","foundry","medusa","aderyn","chipwhisperer","openocd","renode","opentitan","verilator"]) {
+  for (const id of ["prowler","kubescape","falco","osv-scanner","syft","cosign","garak","pyrit","promptfoo","modelscan","deepteam","giskard","nemo-guardrails","llamafirewall","velociraptor","timesketch","plaso","volatility3","hayabusa","chainsaw","security-onion","opensearch-security-analytics","attack-navigator","capa","grype","dependency-track","openssf-scorecard","intelowl","caldera","conpot","openplc","nuclei","testssl","mobsf","frida","jadx","apktool","objection","androguard","openssl","libsodium","gnupg","age","amass","subfinder","theharvester","spiderfoot","bbot","openscap","compliance-trestle","defectdojo","keycloak","authentik","openfga","spicedb","open-policy-agent","presidio","opendp","pysyft","arx-deidentifier","binwalk","emba","fact-core","firmae","unblob","qemu","kismet","aircrack-ng","open5gs","ueransim","srsran","kube-bench","kube-hunter","kyverno","tetragon","kubeaudit","icsim","can-utils","savvycan","caringcaribou","slither","mythril","echidna","foundry","medusa","aderyn","chipwhisperer","openocd","renode","opentitan","verilator","liboqs","oqs-provider","pqm4"]) {
     assert.ok(toolSection.includes('id:"' + id + '"'), "Missing specialist tool: " + id);
   }
   assert.match(toolSection, /"ai-security"/);
