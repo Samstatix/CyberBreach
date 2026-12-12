@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
-import { Activity, AlertTriangle, Download, FileSearch, Filter, ListChecks, Network, RotateCcw, ShieldCheck, Upload } from "lucide-react";
+import { Activity, AlertTriangle, Crosshair, Download, FileSearch, Filter, ListChecks, Network, RotateCcw, ShieldCheck, Upload } from "lucide-react";
 import { parseSecurityEvents, type EventSeverity, type SecurityEvent } from "./socWorkbench";
+import { runThreatHunt, starterHuntRules, type HuntFinding } from "./threatHuntEngine";
 
 const sample = [
   {timestamp:"2026-12-12T09:14:02Z",severity:"high",event_type:"failed_login",source_ip:"198.51.100.24",destination_ip:"10.10.4.12",user:"analyst.test",host:"vpn-gateway-01",message:"Multiple failed authentication attempts from one source"},
@@ -26,6 +27,8 @@ export default function PublicSocWorkbench() {
   const [notes,setNotes] = useState("");
   const [parsedAt,setParsedAt] = useState("");
   const [showAll,setShowAll] = useState(false);
+  const [huntFindings,setHuntFindings] = useState<HuntFinding[]>([]);
+  const [huntRan,setHuntRan] = useState(false);
 
   function runParse(value=input) {
     try {
@@ -43,9 +46,10 @@ export default function PublicSocWorkbench() {
   const displayed = showAll ? filtered : filtered.slice(0,100);
 
   function loadSample() { const value=JSON.stringify(sample,null,2);setInput(value);runParse(value); }
-  function clear() { setInput("");setEvents([]);setIndicators([]);setError("");setNotes("");setQuery("");setSeverity("all");setParsedAt(""); }
+  function runHunt() { const result=runThreatHunt(events,starterHuntRules);setHuntFindings(result.findings);setHuntRan(true); }
+  function clear() { setInput("");setEvents([]);setIndicators([]);setError("");setNotes("");setQuery("");setSeverity("all");setParsedAt("");setHuntFindings([]);setHuntRan(false); }
   function exportReport() {
-    const report = { product:"CyberBreach SOC Investigation Workbench",schemaVersion:1,exportedAt:new Date().toISOString(),case:{title:caseTitle,analystNotes:notes},summary:{totalEvents:events.length,highRiskEvents:highRisk,indicatorCount:indicators.length,severityCounts:counts},indicators:indicators.map(({value,type,count,eventIds})=>({value,type,count,eventIds})),timeline:timeline.map(({id,timestamp,severity,eventType,source,destination,user,host,message})=>({id,timestamp,severity,eventType,source,destination,user,host,message})),limitations:["Offline parsing only; no remote enrichment or attribution is performed.","Detected indicators are pattern matches, not proof of malicious activity.","Timestamps are interpreted using the browser runtime; validate timezone and source clock drift.","Review source data handling and privacy obligations before importing logs."]};
+    const report = { product:"CyberBreach SOC Investigation Workbench",schemaVersion:1,exportedAt:new Date().toISOString(),case:{title:caseTitle,analystNotes:notes},summary:{totalEvents:events.length,highRiskEvents:highRisk,indicatorCount:indicators.length,severityCounts:counts},indicators:indicators.map(({value,type,count,eventIds})=>({value,type,count,eventIds})),timeline:timeline.map(({id,timestamp,severity,eventType,source,destination,user,host,message})=>({id,timestamp,severity,eventType,source,destination,user,host,message})),hunt:{rulesEvaluated:starterHuntRules.length,findings:huntFindings},limitations:["Offline parsing and detection only; no remote enrichment or attribution is performed.","Rule matches are investigation leads, not proof of malicious activity.","Starter rules implement a limited learning subset, not full Sigma specification or production SIEM parity.","Threshold rules use the best available timestamp window and require consistent source fields.","Timestamps are interpreted using the browser runtime; validate timezone and source clock drift.","Review source data handling and privacy obligations before importing logs."]};
     const blob=new Blob([JSON.stringify(report,null,2)],{type:"application/json"});
     const url=URL.createObjectURL(blob);const anchor=document.createElement("a");anchor.href=url;anchor.download="cyberbreach-investigation-report.json";anchor.click();URL.revokeObjectURL(url);
   }
@@ -78,6 +82,14 @@ export default function PublicSocWorkbench() {
           <p className="cb-soc-muted">Indicators are extracted from text patterns only. Validate context, ownership, reputation and timestamps before drawing conclusions. Private IPs and example addresses are not automatically malicious.</p>
         </section>
       </div>
+      <section className="cb-soc-card cb-soc-hunt"><div className="cb-soc-card-head"><div><span className="cb-error-code">PHASE 711 · LOCAL DETECTION ENGINE</span><h3>Threat hunting & detection rules</h3></div><Crosshair size={19}/></div>
+        <p className="cb-soc-muted">Run four built-in learning rules against the events already loaded above. Threshold rules group records by source or domain and inspect a bounded time window. Nothing is uploaded or automatically blocked.</p>
+        <div className="cb-soc-hunt-controls"><span>{starterHuntRules.length} starter rules · {events.length.toLocaleString()} events in scope</span><button type="button" onClick={runHunt}><Crosshair size={14}/> RUN STARTER HUNTS</button></div>
+        {huntRan&&<><div className="cb-soc-hunt-summary"><strong>{huntFindings.length}</strong><span>finding{huntFindings.length===1?"":"s"} generated · {starterHuntRules.length} rules evaluated</span></div>
+          {huntFindings.length===0?<p className="cb-soc-muted">No starter rules matched this event set. This does not prove that the environment is safe; review coverage, field mapping and data quality.</p>:<div className="cb-soc-findings">{huntFindings.map((finding,index)=><article key={finding.ruleId+"-"+index}><div className="cb-soc-finding-top"><span className={"cb-soc-severity "+finding.level}>{finding.level.toUpperCase()}</span><strong>{finding.ruleTitle}</strong><small>{finding.count} event{finding.count===1?"":"s"}</small></div><p>{finding.description}</p>{finding.groupValue&&<p className="cb-soc-finding-group">Group: {defang(finding.groupValue)} · {finding.firstSeen||"Time unavailable"} – {finding.lastSeen||"Time unavailable"}</p>}<div className="cb-soc-finding-evidence">Evidence IDs: {finding.eventIds.join(", ")}</div><details><summary>Why this matched · false positives · analyst next steps</summary><p><strong>Potential false positives</strong></p><ul>{finding.falsePositives.map((item)=> <li key={item}>{item}</li>)}</ul><p><strong>Suggested investigation</strong></p><ol>{finding.analystSteps.map((item)=> <li key={item}>{item}</li>)}</ol><p><strong>ATT&CK tags:</strong> {finding.attackTags.join(", ")||"Not mapped"}</p></details></article>)}</div>}
+        </>}
+        <p className="cb-soc-muted">Important: this is a limited, transparent learning rule engine, not a full Sigma parser, SIEM, threat-intelligence verdict or automated response system.</p>
+      </section>
       <section className="cb-soc-card cb-soc-timeline"><div className="cb-soc-card-head"><div><span className="cb-error-code">CHRONOLOGY</span><h3>Investigation timeline</h3></div><Activity size={19}/></div>
         {timeline.length===0?<p className="cb-soc-muted">No recognised timestamps. Check the input timestamp field and format.</p>:<ol>{timeline.slice(0,100).map(event=><li key={event.id}><time>{event.timestamp}</time><span className={"cb-soc-severity "+event.severity}>{label(event.severity)}</span><div><strong>{label(event.eventType||"event")}</strong><p>{event.message||"No event description"} · {event.host||"Unknown host"}</p></div></li>)}</ol>}
       </section>
