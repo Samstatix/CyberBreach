@@ -4,10 +4,16 @@ import { parseSecurityEvents, type EventSeverity, type SecurityEvent } from "./s
 import { runThreatHunt, starterHuntRules, type HuntFinding } from "./threatHuntEngine";
 
 const sample = [
+  {timestamp:"2026-12-12T09:12:42Z",severity:"medium",event_type:"failed_login",source_ip:"198.51.100.24",destination_ip:"10.10.4.12",user:"analyst.test",host:"vpn-gateway-01",message:"Authentication failed"},
+  {timestamp:"2026-12-12T09:13:02Z",severity:"medium",event_type:"failed_login",source_ip:"198.51.100.24",destination_ip:"10.10.4.12",user:"analyst.test",host:"vpn-gateway-01",message:"Authentication failed"},
+  {timestamp:"2026-12-12T09:13:22Z",severity:"medium",event_type:"failed_login",source_ip:"198.51.100.24",destination_ip:"10.10.4.12",user:"analyst.test",host:"vpn-gateway-01",message:"Authentication failed"},
+  {timestamp:"2026-12-12T09:13:42Z",severity:"medium",event_type:"failed_login",source_ip:"198.51.100.24",destination_ip:"10.10.4.12",user:"analyst.test",host:"vpn-gateway-01",message:"Authentication failed"},
   {timestamp:"2026-12-12T09:14:02Z",severity:"high",event_type:"failed_login",source_ip:"198.51.100.24",destination_ip:"10.10.4.12",user:"analyst.test",host:"vpn-gateway-01",message:"Multiple failed authentication attempts from one source"},
   {timestamp:"2026-12-12T09:15:11Z",severity:"medium",event_type:"authentication",source_ip:"198.51.100.24",destination_ip:"10.10.4.12",user:"analyst.test",host:"vpn-gateway-01",message:"Authentication succeeded after repeated failures"},
   {timestamp:"2026-12-12T09:16:40Z",severity:"high",event_type:"process_start",source_ip:"10.10.4.12",destination_ip:"",user:"analyst.test",host:"WS-044",message:"Unusual PowerShell child process observed; hash 44d88612fea8a8f36de82e1278abb02f"},
   {timestamp:"2026-12-12T09:18:03Z",severity:"critical",event_type:"dns_query",source_ip:"10.10.4.12",destination_ip:"203.0.113.77",user:"analyst.test",host:"WS-044",message:"Repeated DNS requests to cdn-update.test"},
+  {timestamp:"2026-12-12T09:18:13Z",severity:"medium",event_type:"dns_query",source_ip:"10.10.4.12",destination_ip:"203.0.113.77",query:"cdn-update.test",user:"analyst.test",host:"WS-044",message:"DNS query cdn-update.test"},
+  {timestamp:"2026-12-12T09:18:23Z",severity:"medium",event_type:"dns_query",source_ip:"10.10.4.12",destination_ip:"203.0.113.77",query:"cdn-update.test",user:"analyst.test",host:"WS-044",message:"DNS query cdn-update.test"},
   {timestamp:"2026-12-12T09:19:27Z",severity:"high",event_type:"network_connection",source_ip:"10.10.4.12",destination_ip:"203.0.113.77",user:"analyst.test",host:"WS-044",message:"Unexpected outbound connection to 203.0.113.77"},
   {timestamp:"2026-12-12T09:22:10Z",severity:"medium",event_type:"file_write",source_ip:"10.10.4.12",destination_ip:"",user:"analyst.test",host:"WS-044",message:"Executable written to a user temporary directory"},
   {timestamp:"2026-12-12T09:25:48Z",severity:"info",event_type:"endpoint_isolation",source_ip:"10.10.4.12",destination_ip:"",user:"soc.analyst",host:"WS-044",message:"Training simulation: endpoint isolated by analyst"},
