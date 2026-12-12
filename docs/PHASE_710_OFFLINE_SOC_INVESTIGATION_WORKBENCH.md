@@ -7,9 +7,10 @@ Turn public security data and learning references into a practical investigation
 ## Capabilities
 
 - Accepts JSON arrays, an `events` JSON envelope, newline-delimited JSON and CSV with headers.
-- Normalises common timestamp, severity, event type, source/destination, user, host and message field names.
+- Normalises common timestamp, severity, event type, source/destination, user, host and message field names, including nested Elastic Common Schema-style fields and case-insensitive CSV headers.
 - Provides severity counts, event search/filter, a chronological timeline and pattern-based IOC extraction.
-- Recognises IPv4 addresses, domains and MD5/SHA-1/SHA-256 hash strings. Displayed network indicators are defanged to reduce accidental navigation.
+- Recognises IPv4 addresses, modern and country-code domains, and MD5/SHA-1/SHA-256 hash strings.
+- Leaves numeric severity codes unclassified unless a source-specific mapping is supplied, avoiding incorrect assumptions across different logging formats. Displayed network indicators are defanged to reduce accidental navigation.
 - Provides an editable case title and analyst notes.
 - Exports a JSON case report with event summary, indicators, timeline and limitations.
 
