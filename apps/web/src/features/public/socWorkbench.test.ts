@@ -38,6 +38,8 @@ describe("SOC investigation event parser", () => {
     const result = parseSecurityEvents('timestamp,severity,source_ip,message\n2026-12-12T09:00:00Z,high,198.51.100.9,"Multiple attempts, then success"');
     expect(result.events[0].message).toBe("Multiple attempts, then success");
     expect(result.events[0].source).toBe("198.51.100.9");
+    const mixedCase = parseSecurityEvents('Timestamp,Severity,Source IP,Message\\n2026-12-12T09:00:00Z,high,198.51.100.20,"Case-insensitive header mapping"');
+    expect(mixedCase.events[0]).toMatchObject({ source: "198.51.100.20", severity: "high", message: "Case-insensitive header mapping" });
   });
 
   it("extracts IPs, domains and hashes without counting normalised fields twice", () => {
