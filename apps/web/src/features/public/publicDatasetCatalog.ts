@@ -589,6 +589,82 @@ export const publicDatasets: PublicDataset[] = [
     format: "Advisory pages, PDFs and linked technical resources",
     refreshCadence: "As advisories are published"
   },
+  {
+    id: "bccc-iot-apt-2026",
+    name: "BCCC Multi-Source IoT APT Detection Dataset (2026)",
+    publisher: "Behaviour-Centric Cybersecurity Center, York University",
+    category: "ot-security",
+    description: "A recent research dataset for studying advanced persistent threat detection across IoT environments and multiple data sources.",
+    learnerUses: ["Compare multi-source telemetry for IoT threat detection", "Evaluate detection features and false-positive rates", "Discuss dataset scope, collection design and model generalisation"],
+    access: "portal",
+    url: "https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets/",
+    handling: "Read the dataset documentation and terms before download or redistribution. Treat research labels as ground truth only within the documented collection and evaluation setup.",
+    licence: "Review publisher terms",
+    licenceStatus: "review-required",
+    format: "Research dataset; consult publisher documentation",
+    refreshCadence: "Research release (2026)"
+  },
+  {
+    id: "bccc-can-ids-2026",
+    name: "BCCC Controller Area Network Intrusion Detection Dataset (2026)",
+    publisher: "Behaviour-Centric Cybersecurity Center, York University",
+    category: "ot-security",
+    description: "A public research dataset for investigating intrusion detection in Controller Area Network (CAN) environments.",
+    learnerUses: ["Explore CAN message features and attack labels", "Compare baseline intrusion-detection approaches", "Explain automotive/embedded network safety constraints"],
+    access: "portal",
+    url: "https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets/",
+    handling: "Use downloaded data offline and follow publisher terms. Do not connect test tools to a live vehicle or safety-critical network.",
+    licence: "Review publisher terms",
+    licenceStatus: "review-required",
+    format: "Research dataset; consult publisher documentation",
+    refreshCadence: "Research release (2026)"
+  },
+  {
+    id: "bccc-enterprise-cpacket-ids-2026",
+    name: "BCCC Enterprise Network Intrusion Detection Dataset (2026)",
+    publisher: "Behaviour-Centric Cybersecurity Center, York University",
+    category: "network-research",
+    description: "A public enterprise-network intrusion-detection research dataset intended for model development, evaluation and cybersecurity education.",
+    learnerUses: ["Build baseline network intrusion classifiers", "Compare precision, recall and false-positive rates", "Document capture limitations and data leakage risks"],
+    access: "portal",
+    url: "https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets/",
+    handling: "Check the individual dataset documentation, licence and feature provenance. Keep training and test splits separate and avoid claiming production performance from one benchmark.",
+    licence: "Review publisher terms",
+    licenceStatus: "review-required",
+    format: "Research dataset; consult publisher documentation",
+    refreshCadence: "Research release (2026)"
+  },
+  {
+    id: "bccc-mal-netmemlog-2026",
+    name: "BCCC Multi-Source Malware Network, Memory and Log Dataset (2026)",
+    publisher: "Behaviour-Centric Cybersecurity Center, York University",
+    category: "malware-research",
+    description: "A multi-source malware analysis dataset combining network traffic, memory and log perspectives for defensive research.",
+    learnerUses: ["Correlate network, memory and log evidence", "Study multi-source malware detection", "Practise evidence provenance and timeline construction"],
+    access: "portal",
+    url: "https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets/",
+    handling: "Prefer documented feature exports and offline analysis. If samples are included, do not execute them outside a dedicated, isolated malware-analysis environment. Verify dataset terms before reuse.",
+    licence: "Review publisher terms",
+    licenceStatus: "review-required",
+    format: "Multi-source research dataset; consult publisher documentation",
+    refreshCadence: "Research release (2026)"
+  },
+  {
+    id: "witfoo-precinct6-soc",
+    name: "WitFoo Precinct6 Cybersecurity SOC Dataset",
+    publisher: "WitFoo",
+    category: "network-research",
+    description: "A large sanitised SOC research dataset with over 114 million labelled security events, incident leads and provenance graphs; a smaller companion dataset is available for lighter-weight analysis.",
+    learnerUses: ["Study multi-organisation SOC event patterns", "Explore event-to-incident provenance graphs", "Build detection evaluation and incident correlation exercises"],
+    access: "download",
+    url: "https://huggingface.co/datasets/witfoo/precinct6-cybersecurity-100m",
+    handling: "The publisher describes the data as sanitised and provides collection and labelling context. Review the Apache-2.0 licence, dataset card, schema and limitations; use the smaller companion dataset for learner machines and avoid treating labels as universally applicable.",
+    licence: "Apache-2.0 (verify dataset card and version)",
+    licenceStatus: "open",
+    format: "Parquet, NDJSON, GraphML and JSONL",
+    refreshCadence: "Versioned research release"
+  },
+
 ];
 
 export const publicDatasetCategories = [
