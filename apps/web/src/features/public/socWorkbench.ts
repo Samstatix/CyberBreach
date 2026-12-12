@@ -26,7 +26,7 @@ function safeString(value: unknown): string {
 }
 function fieldValue(record: Record<string, unknown>, key: string): unknown {
   if (Object.prototype.hasOwnProperty.call(record, key)) return record[key];
-  const normaliseKey = (value: string) => value.toLowerCase().replace(/[\\s_-]/g, "");
+  const normaliseKey = (value: string) => value.toLowerCase().replaceAll(" ", "").replaceAll("_", "").replaceAll("-", "").replaceAll("\t", "");
   const match = Object.keys(record).find((candidate) => normaliseKey(candidate) === normaliseKey(key));
   return match === undefined ? undefined : record[match];
 }
