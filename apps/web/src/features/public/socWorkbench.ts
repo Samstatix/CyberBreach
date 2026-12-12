@@ -110,7 +110,7 @@ function indicatorsFrom(events: SecurityEvent[]): Indicator[] {
     ["SHA-256", /\b[a-f0-9]{64}\b/gi],
     ["SHA-1", /\b[a-f0-9]{40}\b/gi],
     ["MD5", /\b[a-f0-9]{32}\b/gi],
-    ["Domain", /\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|io|co|ru|cn|info|biz|xyz|test|local|internal)\b/gi],
+    ["Domain", /\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}\b/gi],
   ];
   for (const event of events) {
     const haystack = collectStrings(event.raw).join(" ");
