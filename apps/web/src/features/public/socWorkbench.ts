@@ -102,7 +102,7 @@ function indicatorsFrom(events: SecurityEvent[]): Indicator[] {
     ["Domain", /\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|io|co|ru|cn|info|biz|xyz|test|local|internal)\b/gi],
   ];
   for (const event of events) {
-    const haystack = [event.source,event.destination,event.message,...Object.values(event.raw).map(safeString)].join(" ");
+    const haystack = Object.values(event.raw).map(safeString).join(" ");
     for (const [type, pattern] of patterns) {
       pattern.lastIndex = 0;
       for (const match of haystack.matchAll(pattern)) {
