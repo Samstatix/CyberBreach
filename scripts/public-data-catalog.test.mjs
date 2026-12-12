@@ -10,6 +10,8 @@ const vite = await readFile(new URL("../apps/web/vite.config.ts", import.meta.ur
 const app = await readFile(new URL("../apps/web/src/app/App.tsx", import.meta.url), "utf8");
 const boundary = await readFile(new URL("../apps/web/src/app/ErrorBoundary.tsx", import.meta.url), "utf8");
 const feed = await readFile(new URL("../apps/web/src/features/public/PublicDataFeed.tsx", import.meta.url), "utf8");
+const socWorkbench = await readFile(new URL("../apps/web/src/features/public/PublicSocWorkbench.tsx", import.meta.url), "utf8");
+const socParser = await readFile(new URL("../apps/web/src/features/public/socWorkbench.ts", import.meta.url), "utf8");
 
 test("public data catalogue has unique source IDs and HTTPS official source links", () => {
   const datasetSection = catalog.split("export const publicDatasetCategories")[0];
@@ -58,4 +60,24 @@ test("dataset cards expose reuse terms, formats and update cadence without imply
   assert.match(page, /Format:/);
   assert.match(page, /Update cycle:/);
   assert.match(catalog, /review-required/);
+});
+
+test("public catalogue includes recent BCCC research and the versioned Precinct6 SOC dataset", () => {
+  const datasetSection = catalog.split("export const publicDatasetCategories")[0];
+  for (const id of ["bccc-iot-apt-2026","bccc-can-ids-2026","bccc-enterprise-cpacket-ids-2026","bccc-mal-netmemlog-2026","witfoo-precinct6-soc"]) {
+    assert.ok(datasetSection.includes('id: "' + id + '"'), "Missing dataset source: " + id);
+  }
+  assert.match(datasetSection, /114 million labelled security events/);
+  assert.match(datasetSection, /Apache-2.0/);
+});
+
+test("SOC workbench is local-only, bounded and integrated into the public learning page", () => {
+  assert.match(page, /<PublicSocWorkbench\/>/);
+  assert.match(socParser, /MAX_INPUT_CHARS = 1_000_000/);
+  assert.match(socParser, /MAX_EVENTS = 5_000/);
+  assert.match(socWorkbench, /LOCAL PROCESSING/);
+  assert.match(socWorkbench, /credentials/);
+  assert.equal(socWorkbench.includes("fetch("), false);
+  assert.equal(socWorkbench.includes("dangerouslySetInnerHTML"), false);
+  assert.equal(socWorkbench.includes("localStorage"), false);
 });
