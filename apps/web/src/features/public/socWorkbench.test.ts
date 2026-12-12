@@ -12,6 +12,21 @@ describe("SOC investigation event parser", () => {
     expect(result.events.map((event) => event.severity)).toEqual(["critical", "medium", "info"]);
     expect(result.events[0].timestampMs).not.toBeNull();
     expect(result.events[2].timestampMs).toBeNull();
+    expect(parseSecurityEvents(JSON.stringify([{ severity: 3 }])).events[0].severity).toBe("unknown");
+  });
+
+  it("normalises nested Elastic Common Schema fields without assuming numeric severity semantics", () => {
+    const result = parseSecurityEvents(JSON.stringify([{
+      "@timestamp": "2026-12-12T09:00:00Z",
+      event: { action: "process-start", severity: "high", original: "Connection to 198.51.100.44" },
+      source: { ip: "198.51.100.44" },
+      destination: { ip: "203.0.113.9" },
+      user: { name: "training-user" },
+      host: { name: "workstation-07" },
+      log: { level: "error" }
+    }]));
+    expect(result.events[0]).toMatchObject({ eventType: "process-start", source: "198.51.100.44", destination: "203.0.113.9", user: "training-user", host: "workstation-07", severity: "high" });
+    expect(result.indicators.some((item) => item.value === "203.0.113.9")).toBe(true);
   });
 
   it("supports newline-delimited JSON and an events envelope", () => {
