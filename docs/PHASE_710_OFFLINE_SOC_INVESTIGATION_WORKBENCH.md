@@ -36,3 +36,11 @@ Added the WitFoo Precinct6 SOC research dataset, including its large-scale and s
 ## Verification
 
 Added Vitest coverage for JSON, NDJSON, CSV, severity normalisation, timestamps, IOC extraction, duplicate-count prevention, malformed input, and size/record/column limits. Full application typecheck, tests, build, security assurance and deployment preview must pass before merge.
+
+## Source references for Phase 710 additions
+
+- York University BCCC cybersecurity dataset catalogue: https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets/
+- WitFoo Precinct6 dataset card (large version): https://huggingface.co/datasets/witfoo/precinct6-cybersecurity-100m
+- WitFoo Precinct6 dataset card (smaller companion): https://huggingface.co/datasets/witfoo/precinct6-cybersecurity
+
+The BCCC catalogue lists 2026 releases including IoT APT, CAN intrusion detection, enterprise network intrusion detection and multi-source malware network/memory/log datasets. Availability and reuse conditions should be verified per dataset before download or redistribution. WitFoo publishes dataset cards with version, capture period, formats, sanitisation and licensing context; the large corpus is intended for research-scale analysis and the smaller companion is more practical for ordinary learner hardware.
