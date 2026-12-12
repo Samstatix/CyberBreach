@@ -44,6 +44,6 @@ describe("SOC investigation event parser", () => {
 
   it("rejects malformed quoted CSV and caps the number of columns", () => {
     expect(() => parseSecurityEvents('timestamp,message\n2026-01-01T00:00:00Z,"unfinished')).toThrow(/quoted field/);
-    expect(() => parseSecurityEvents(Array.from({ length: 101 }, (_, i) => "field" + i).join(","))).toThrow(/100 columns/);
+    expect(() => parseSecurityEvents(Array.from({ length: 101 }, (_, i) => "field" + i).join(","))).toThrow(/maximum 100/);
   });
 });
