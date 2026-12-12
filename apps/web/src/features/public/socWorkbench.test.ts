@@ -39,7 +39,7 @@ describe("SOC investigation event parser", () => {
     expect(() => parseSecurityEvents(" ")).toThrow(/Paste or load/);
     expect(() => parseSecurityEvents("x".repeat(MAX_INPUT_CHARS + 1))).toThrow(/1 MB/);
     expect(() => parseSecurityEvents('{"broken":\n')).toThrow();
-    expect(() => parseSecurityEvents("timestamp,severity\n" + Array.from({ length: MAX_EVENTS + 1 }, (_, i) => `2026-01-01T00:00:00Z,info`).join("\n"))).toThrow(/5,000/);
+    expect(() => parseSecurityEvents("timestamp,severity\n" + Array.from({ length: MAX_EVENTS + 1 }, () => `2026-01-01T00:00:00Z,info`).join("\n"))).toThrow(/5,000/);
   });
 
   it("rejects malformed quoted CSV and caps the number of columns", () => {
