@@ -14,6 +14,7 @@ const categories = [
   { id:"ai-security",label:"AI & LLM security" },
   { id:"learning",label:"Learning utilities" },
   { id:"cryptography",label:"Cryptography & protocols" },
+  { id:"osint",label:"OSINT & attack surface" },
 ] as const;
 
 export default function PublicResourceCentre() {
