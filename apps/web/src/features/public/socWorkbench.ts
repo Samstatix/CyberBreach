@@ -26,34 +26,45 @@ function safeString(value: unknown): string {
 }
 function firstValue(row: Record<string, unknown>, keys: string[]): string {
   for (const key of keys) {
-    const value = row[key];
+    let value: unknown = row;
+    for (const part of key.split(".")) {
+      if (!value || typeof value !== "object" || Array.isArray(value)) { value = undefined; break; }
+      value = (value as Record<string, unknown>)[part];
+    }
     if (value !== undefined && value !== null && value !== "") return safeString(value);
   }
   return "";
 }
+function collectStrings(value: unknown, depth = 0, output: string[] = []): string[] {
+  if (output.length >= 1_000 || depth > 5) return output;
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") output.push(safeString(value));
+  else if (Array.isArray(value)) for (const item of value) collectStrings(item, depth + 1, output);
+  else if (value && typeof value === "object") for (const item of Object.values(value as Record<string, unknown>)) collectStrings(item, depth + 1, output);
+  return output;
+}
 function severityOf(value: string): EventSeverity {
   const level = value.trim().toLowerCase();
-  if (/^(critical|fatal|emergency|alert|0)$/.test(level)) return "critical";
-  if (/^(high|error|err|1|2)$/.test(level)) return "high";
-  if (/^(medium|moderate|warning|warn|3|4)$/.test(level)) return "medium";
-  if (/^(low|notice|debug|5|6)$/.test(level)) return "low";
-  if (/^(info|informational|informational message|7)$/.test(level)) return "info";
+  if (/^(critical|fatal|emergency|alert)$/.test(level)) return "critical";
+  if (/^(high|error|err)$/.test(level)) return "high";
+  if (/^(medium|moderate|warning|warn)$/.test(level)) return "medium";
+  if (/^(low|notice|debug)$/.test(level)) return "low";
+  if (/^(info|informational|informational message)$/.test(level)) return "info";
   return "unknown";
 }
 function normalise(row: Record<string, unknown>, index: number): SecurityEvent {
-  const timestamp = firstValue(row, ["timestamp","@timestamp","time","datetime","date","event_time","created_at"]);
+  const timestamp = firstValue(row, ["@timestamp","timestamp","time","datetime","date","event.created","event.ingested","event_time","created_at"]);
   const parsed = timestamp ? Date.parse(timestamp) : Number.NaN;
   return {
     id: "event-" + (index + 1),
     timestamp,
     timestampMs: Number.isFinite(parsed) ? parsed : null,
-    severity: severityOf(firstValue(row, ["severity","level","risk","priority","log_level"])),
-    eventType: firstValue(row, ["event_type","event.action","type","category","action","event"]),
-    source: firstValue(row, ["source_ip","src_ip","source","client_ip","src"]),
-    destination: firstValue(row, ["destination_ip","dest_ip","destination","server_ip","dst"]),
-    user: firstValue(row, ["user","username","user_name","account","principal"]),
-    host: firstValue(row, ["host","hostname","computer","device","agent_name"]),
-    message: firstValue(row, ["message","description","event.original","details","reason","command"]),
+    severity: severityOf(firstValue(row, ["event.severity","log.level","severity","level","risk","priority","log_level"])),
+    eventType: firstValue(row, ["event.action","event.category","event.type","event_type","type","category","action","event"]),
+    source: firstValue(row, ["source.ip","client.ip","source_ip","src_ip","source","client_ip","src"]),
+    destination: firstValue(row, ["destination.ip","server.ip","destination_ip","dest_ip","destination","server_ip","dst"]),
+    user: firstValue(row, ["user.name","user","username","user_name","account","principal"]),
+    host: firstValue(row, ["host.name","agent.name","host","hostname","computer","device","agent_name"]),
+    message: firstValue(row, ["message","description","event.original","log.original","process.command_line","details","reason","command"]),
     raw: row,
   };
 }
@@ -102,7 +113,7 @@ function indicatorsFrom(events: SecurityEvent[]): Indicator[] {
     ["Domain", /\b(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|io|co|ru|cn|info|biz|xyz|test|local|internal)\b/gi],
   ];
   for (const event of events) {
-    const haystack = Object.values(event.raw).map(safeString).join(" ");
+    const haystack = collectStrings(event.raw).join(" ");
     for (const [type, pattern] of patterns) {
       pattern.lastIndex = 0;
       for (const match of haystack.matchAll(pattern)) {
