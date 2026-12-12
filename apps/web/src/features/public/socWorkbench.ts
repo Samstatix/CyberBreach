@@ -24,12 +24,21 @@ function safeString(value: unknown): string {
   if (typeof value === "number" || typeof value === "boolean") return String(value);
   return "";
 }
+function fieldValue(record: Record<string, unknown>, key: string): unknown {
+  if (Object.prototype.hasOwnProperty.call(record, key)) return record[key];
+  const normaliseKey = (value: string) => value.toLowerCase().replace(/[\\s_-]/g, "");
+  const match = Object.keys(record).find((candidate) => normaliseKey(candidate) === normaliseKey(key));
+  return match === undefined ? undefined : record[match];
+}
 function firstValue(row: Record<string, unknown>, keys: string[]): string {
   for (const key of keys) {
-    let value: unknown = row;
-    for (const part of key.split(".")) {
-      if (!value || typeof value !== "object" || Array.isArray(value)) { value = undefined; break; }
-      value = (value as Record<string, unknown>)[part];
+    let value: unknown = fieldValue(row, key);
+    if (value === undefined) {
+      value = row;
+      for (const part of key.split(".")) {
+        if (!value || typeof value !== "object" || Array.isArray(value)) { value = undefined; break; }
+        value = fieldValue(value as Record<string, unknown>, part);
+      }
     }
     if (value !== undefined && value !== null && value !== "") return safeString(value);
   }
