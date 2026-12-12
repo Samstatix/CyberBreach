@@ -73,6 +73,7 @@ on:
       - phase-59-security-automation-detection-soar
       - phase-60-company-platform-enterprise-foundation
       - phase-61-guided-learning-experience
+      - competitive-platform-foundation
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
       - phase-55-enterprise-incident-response-soc
