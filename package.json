@@ -15,7 +15,7 @@
     "security:scan": "node scripts/check-public-secret-leaks.mjs",
     "security:test": "node --test scripts/check-public-secret-leaks.test.mjs",
     "security:config:test": "node --test scripts/security-config.test.mjs",
-    "security:public-data:test": "node --test scripts/public-data-catalog.test.mjs",
+    "security:public-data:test": "node --test scripts/public-data-catalog.test.mjs scripts/public-epss-lookup.test.mjs",
     "security:build:test": "node --test scripts/check-public-build.test.mjs",
     "security:build:scan": "node scripts/check-public-build.mjs",
     "security:db-inventory:test": "node --test scripts/database-exposure-inventory.test.mjs",
