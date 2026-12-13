@@ -344,6 +344,7 @@ begin
   );
   v_expiring_session_id := (v_payload->>'id')::uuid;
 
+  perform set_config('request.jwt.claim.role', 'service_role', true);
   select * into v_job from public.rangeforge_claim_jobs(1, 120);
   if not found or v_job.job_type <> 'provision' then
     raise exception 'Expected provisioning job for expiry test';
