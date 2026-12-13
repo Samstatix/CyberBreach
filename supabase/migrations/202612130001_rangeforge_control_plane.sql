@@ -475,6 +475,8 @@ $$;
 
 -- Server-only worker claim. The plaintext lease token is returned once to the
 -- worker; only its SHA-256 digest is stored. SKIP LOCKED permits parallel workers.
+-- session_id is the provider idempotency key and must be used for create/reconcile.
+
 create or replace function public.rangeforge_claim_jobs(
   p_limit integer default 5,
   p_lease_seconds integer default 120
@@ -513,46 +515,176 @@ begin
     raise exception 'RangeForge policy is unavailable' using errcode = '55000';
   end if;
 
-  for v_job in
-    select j.*
-    from public.rangeforge_jobs as j
-    where (
-      (j.state = 'pending' and j.available_at <= now())
-      or (j.state = 'leased' and j.lease_expires_at <= now())
-    )
-    and not exists (
-      select 1 from public.rangeforge_jobs as active
-      where active.session_id = j.session_id
-        and active.id <> j.id
-        and active.state = 'leased'
-        and active.lease_expires_at > now()
-    )
-    order by j.available_at, j.created_at
-    for update of j skip locked
-    limit p_limit
-  loop
-    if v_job.attempt_count >= v_settings.max_job_attempts then
+  -- Lock order is always session -> job. This matches learner termination,
+  -- expiry processing and worker completion, avoiding lock-order deadlocks.
+  -- When the operator disables RangeForge, safely cancel only queued jobs
+  -- that no worker has claimed. In-flight work is reconciled through cleanup.
+  if not v_settings.enabled or v_settings.max_global_sessions < 1 then
+    for v_session in
+      select s.*
+      from public.rangeforge_sessions as s
+      where s.state = 'queued'
+        and exists (
+          select 1 from public.rangeforge_jobs as j
+          where j.session_id = s.id
+            and j.job_type = 'provision'
+            and j.state = 'pending'
+        )
+      order by s.created_at
+      for update of s skip locked
+      limit 100
+    loop
       update public.rangeforge_jobs
-      set state = 'dead', lease_token_digest = null, lease_expires_at = null,
-          last_error_code = coalesce(last_error_code, 'worker_unavailable'),
+      set state = 'cancelled',
+          lease_token_digest = null,
+          lease_expires_at = null,
           updated_at = now()
-      where id = v_job.id;
+      where session_id = v_session.id
+        and job_type = 'provision'
+        and state = 'pending';
 
       update public.rangeforge_sessions
-      set state = 'failed', failure_code = case
-            when v_job.job_type = 'terminate' then 'cleanup_failed'
-            else 'worker_unavailable'
-          end,
+      set state = 'terminated',
+          terminated_at = now(),
           updated_at = now()
-      where id = v_job.session_id and state <> 'terminated';
+      where id = v_session.id;
 
-      select * into v_session from public.rangeforge_sessions where id = v_job.session_id;
       insert into public.rangeforge_session_events (
         session_id, owner_id, actor_type, event_type, metadata
       ) values (
-        v_session.id, v_session.owner_id, 'system', 'session_failed',
-        jsonb_build_object('reason', 'worker_retry_limit_reached', 'job_type', v_job.job_type)
+        v_session.id, v_session.owner_id, 'system', 'session_terminated',
+        jsonb_build_object('reason', 'rangeforge_disabled_before_worker_claim')
       );
+    end loop;
+  end if;
+
+  for v_session in
+    select s.*
+    from public.rangeforge_sessions as s
+    where exists (
+      select 1
+      from public.rangeforge_jobs as j
+      join public.rangeforge_templates as t on t.template_id = s.template_id
+      where j.session_id = s.id
+        and (
+          (j.state = 'pending' and j.available_at <= now())
+          or (j.state = 'leased' and j.lease_expires_at <= now())
+        )
+        and (
+          (j.job_type = 'provision'
+            and v_settings.enabled
+            and v_settings.max_global_sessions > 0
+            and t.enabled
+            and s.state in ('queued','provisioning'))
+          or
+          (j.job_type = 'terminate' and s.state in ('terminating','failed'))
+        )
+        and not exists (
+          select 1
+          from public.rangeforge_jobs as active
+          where active.session_id = j.session_id
+            and active.id <> j.id
+            and active.state = 'leased'
+            and active.lease_expires_at > now()
+        )
+    )
+    order by s.created_at
+    for update of s skip locked
+    limit p_limit
+  loop
+    -- The session row is already locked before the job row.
+    select j.* into v_job
+    from public.rangeforge_jobs as j
+    join public.rangeforge_templates as t on t.template_id = v_session.template_id
+    where j.session_id = v_session.id
+      and (
+        (j.state = 'pending' and j.available_at <= now())
+        or (j.state = 'leased' and j.lease_expires_at <= now())
+      )
+      and (
+        (j.job_type = 'provision'
+          and v_settings.enabled
+          and v_settings.max_global_sessions > 0
+          and t.enabled
+          and v_session.state in ('queued','provisioning'))
+        or
+        (j.job_type = 'terminate' and v_session.state in ('terminating','failed'))
+      )
+      and not exists (
+        select 1
+        from public.rangeforge_jobs as active
+        where active.session_id = j.session_id
+          and active.id <> j.id
+          and active.state = 'leased'
+          and active.lease_expires_at > now()
+      )
+    order by j.available_at, j.created_at
+    for update of j skip locked
+    limit 1;
+
+    if not found then
+      continue;
+    end if;
+
+    if v_job.attempt_count >= v_settings.max_job_attempts then
+      update public.rangeforge_jobs
+      set state = 'dead',
+          lease_token_digest = null,
+          lease_expires_at = null,
+          last_error_code = coalesce(
+            last_error_code,
+            case when v_job.job_type = 'terminate'
+              then 'cleanup_failed' else 'worker_unavailable' end
+          ),
+          updated_at = now()
+      where id = v_job.id;
+
+      if v_job.job_type = 'provision' then
+        -- A worker may have created a resource and crashed before recording
+        -- its provider reference. Reconcile by the stable session ID rather
+        -- than declaring the session safely terminated.
+        update public.rangeforge_sessions
+        set state = 'terminating',
+            failure_code = 'provisioning_failed',
+            updated_at = now()
+        where id = v_session.id;
+
+        insert into public.rangeforge_jobs (session_id, job_type)
+        values (v_session.id, 'terminate')
+        on conflict (session_id, job_type) do update
+          set state = 'pending',
+              attempt_count = 0,
+              available_at = now(),
+              lease_token_digest = null,
+              lease_expires_at = null,
+              last_error_code = null,
+              completed_at = null,
+              updated_at = now()
+          where public.rangeforge_jobs.state in ('dead','cancelled');
+
+        insert into public.rangeforge_session_events (
+          session_id, owner_id, actor_type, event_type, metadata
+        ) values (
+          v_session.id, v_session.owner_id, 'system', 'worker_job_retried',
+          jsonb_build_object(
+            'job_type', 'provision',
+            'reason', 'retry_limit_reached_cleanup_reconciliation_enqueued'
+          )
+        );
+      else
+        update public.rangeforge_sessions
+        set state = 'failed',
+            failure_code = 'cleanup_failed',
+            updated_at = now()
+        where id = v_session.id and state <> 'terminated';
+
+        insert into public.rangeforge_session_events (
+          session_id, owner_id, actor_type, event_type, metadata
+        ) values (
+          v_session.id, v_session.owner_id, 'system', 'session_failed',
+          jsonb_build_object('reason', 'cleanup_retry_limit_reached')
+        );
+      end if;
       continue;
     end if;
 
@@ -567,34 +699,33 @@ begin
     where id = v_job.id
     returning * into v_job;
 
-    select * into v_session
-    from public.rangeforge_sessions
-    where id = v_job.session_id
-    for update;
-
     if v_job.job_type = 'provision' and v_session.state = 'queued' then
       update public.rangeforge_sessions
       set state = 'provisioning', updated_at = now()
       where id = v_session.id;
+
       insert into public.rangeforge_session_events (
         session_id, owner_id, actor_type, event_type, metadata
       ) values (
         v_session.id, v_session.owner_id, 'worker', 'provision_claimed',
-        jsonb_build_object('attempt', v_job.attempt_count)
+        jsonb_build_object(
+          'attempt', v_job.attempt_count,
+          'provider_idempotency_key', v_session.id::text
+        )
       );
-    elsif v_job.job_type = 'terminate' then
-      insert into public.rangeforge_session_events (
-        session_id, owner_id, actor_type, event_type, metadata
-      ) values (
-        v_session.id, v_session.owner_id, 'worker', 'termination_claimed',
-        jsonb_build_object('attempt', v_job.attempt_count)
-      );
+    elsif v_job.job_type = 'terminate' and v_session.state = 'failed' then
+      update public.rangeforge_sessions
+      set state = 'terminating', updated_at = now()
+      where id = v_session.id;
     end if;
 
     select b.provider_session_ref into v_provider_ref
     from public.rangeforge_worker_bindings as b
     where b.session_id = v_session.id;
 
+    -- session_id is the stable provider idempotency/reconciliation key.
+    -- A provider adapter must ensure retries do not create duplicate resources
+    -- and must search by this key before reporting cleanup as verified.
     return query
     select v_job.id, v_session.id, v_job.job_type, v_token,
            v_job.attempt_count, v_session.template_id,
@@ -603,8 +734,69 @@ begin
 end;
 $$;
 
--- A worker may report success only with its current, unexpired lease token.
--- Termination is not complete until the worker explicitly verifies cleanup.
+
+
+create or replace function public.rangeforge_renew_job_lease(
+  p_job_id uuid,
+  p_lease_token text,
+  p_lease_seconds integer default 120
+)
+returns timestamptz
+language plpgsql
+security definer
+set search_path = pg_catalog, public, extensions, pg_temp
+as $$
+declare
+  v_job public.rangeforge_jobs%rowtype;
+  v_session_id uuid;
+  v_new_expiry timestamptz;
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then
+    raise exception 'Worker service role required' using errcode = '42501';
+  end if;
+  if p_job_id is null or p_lease_token is null
+     or p_lease_token !~ '^[0-9a-f]{64}$'
+     or p_lease_seconds is null or p_lease_seconds not between 30 and 300 then
+    raise exception 'Invalid worker lease renewal payload' using errcode = '22023';
+  end if;
+
+  -- Read the parent ID without locking, then acquire locks in session -> job order.
+  select session_id into v_session_id
+  from public.rangeforge_jobs
+  where id = p_job_id;
+
+  if v_session_id is null then
+    raise exception 'Worker job not found' using errcode = 'P0002';
+  end if;
+
+  perform 1
+  from public.rangeforge_sessions
+  where id = v_session_id
+  for update;
+
+  select * into v_job
+  from public.rangeforge_jobs
+  where id = p_job_id
+  for update;
+
+  if not found
+     or v_job.session_id <> v_session_id
+     or v_job.state <> 'leased'
+     or v_job.lease_expires_at <= now()
+     or v_job.lease_token_digest <> extensions.digest(p_lease_token, 'sha256') then
+    raise exception 'Worker lease is invalid or expired' using errcode = '42501';
+  end if;
+
+  v_new_expiry := now() + make_interval(secs => p_lease_seconds);
+  update public.rangeforge_jobs
+  set lease_expires_at = v_new_expiry,
+      updated_at = now()
+  where id = p_job_id;
+
+  return v_new_expiry;
+end;
+$$;
+
 create or replace function public.rangeforge_complete_job(
   p_job_id uuid,
   p_lease_token text,
@@ -644,15 +836,13 @@ begin
     raise exception 'Invalid provider name' using errcode = '22023';
   end if;
 
+  -- Lock order is session -> job everywhere in the control plane.
   select * into v_job
   from public.rangeforge_jobs
-  where id = p_job_id
-  for update;
+  where id = p_job_id;
 
-  if not found or v_job.state <> 'leased'
-     or v_job.lease_expires_at <= now()
-     or v_job.lease_token_digest <> extensions.digest(p_lease_token, 'sha256') then
-    raise exception 'Worker lease is invalid or expired' using errcode = '42501';
+  if not found then
+    raise exception 'Worker job not found' using errcode = 'P0002';
   end if;
 
   select * into v_session
@@ -660,7 +850,28 @@ begin
   where id = v_job.session_id
   for update;
 
+  if not found then
+    raise exception 'Worker session not found' using errcode = 'P0002';
+  end if;
+
+  select * into v_job
+  from public.rangeforge_jobs
+  where id = p_job_id
+  for update;
+
+  if not found
+     or v_job.session_id <> v_session.id
+     or v_job.state <> 'leased'
+     or v_job.lease_expires_at <= now()
+     or v_job.lease_token_digest <> extensions.digest(p_lease_token, 'sha256') then
+    raise exception 'Worker lease is invalid or expired' using errcode = '42501';
+  end if;
+
   select * into v_settings from public.rangeforge_settings where singleton = true;
+  if not found then
+    raise exception 'RangeForge policy is unavailable' using errcode = '55000';
+  end if;
+
   v_error_code := case
     when p_error_code in ('provisioning_failed','cleanup_failed','worker_unavailable','resource_limit','lease_expired')
       then p_error_code
@@ -685,17 +896,31 @@ begin
           cleanup_verified_at = null;
 
     update public.rangeforge_jobs
-    set state = 'completed', lease_token_digest = null,
-        lease_expires_at = null, completed_at = now(), updated_at = now()
+    set state = 'completed',
+        lease_token_digest = null,
+        lease_expires_at = null,
+        completed_at = now(),
+        updated_at = now()
     where id = v_job.id;
 
-    if v_session.state = 'terminating' then
+    if v_session.state in ('terminating','failed') then
+      update public.rangeforge_sessions
+      set state = 'terminating',
+          failure_code = coalesce(failure_code, 'lease_expired'),
+          updated_at = now()
+      where id = v_session.id;
+
       insert into public.rangeforge_jobs (session_id, job_type)
       values (v_session.id, 'terminate')
       on conflict (session_id, job_type) do update
-        set state = 'pending', attempt_count = 0, available_at = now(),
-            lease_token_digest = null, lease_expires_at = null,
-            last_error_code = null, completed_at = null, updated_at = now()
+        set state = 'pending',
+            attempt_count = 0,
+            available_at = now(),
+            lease_token_digest = null,
+            lease_expires_at = null,
+            last_error_code = null,
+            completed_at = null,
+            updated_at = now()
         where public.rangeforge_jobs.state in ('dead','cancelled');
     else
       update public.rangeforge_sessions
@@ -710,22 +935,32 @@ begin
       session_id, owner_id, actor_type, event_type, metadata
     ) values (
       v_session.id, v_session.owner_id, 'worker', 'provision_completed',
-      jsonb_build_object('termination_pending', v_session.state = 'terminating')
+      jsonb_build_object('termination_pending', v_session.state in ('terminating','failed'))
     );
 
   elsif v_job.job_type = 'terminate' and p_cleanup_verified then
+    -- A provider must verify absence by the stable session ID, even when the
+    -- original create call crashed before a provider reference was recorded.
     update public.rangeforge_worker_bindings
     set cleanup_verified_at = now()
     where session_id = v_session.id;
 
     update public.rangeforge_sessions
-    set state = 'terminated', terminated_at = now(),
-        failure_code = null, updated_at = now()
+    set state = 'terminated',
+        terminated_at = now(),
+        failure_code = case
+          when failure_code = 'provisioning_failed' then 'provisioning_failed'
+          else null
+        end,
+        updated_at = now()
     where id = v_session.id;
 
     update public.rangeforge_jobs
-    set state = 'completed', lease_token_digest = null,
-        lease_expires_at = null, completed_at = now(), updated_at = now()
+    set state = 'completed',
+        lease_token_digest = null,
+        lease_expires_at = null,
+        completed_at = now(),
+        updated_at = now()
     where id = v_job.id;
 
     insert into public.rangeforge_session_events (
@@ -740,51 +975,80 @@ begin
       v_session.id, v_session.owner_id, 'worker', 'session_terminated', '{}'::jsonb
     );
 
-  elsif v_job.job_type = 'provision' and not p_succeeded
-        and p_provider_session_ref is not null and not p_cleanup_verified then
-    -- Partial provisioning created a resource. Record it privately and enqueue
-    -- cleanup instead of retrying a second provision against an unknown orphan.
-    insert into public.rangeforge_worker_bindings (
-      session_id, provider_name, provider_session_ref, assigned_at
-    ) values (
-      v_session.id, coalesce(p_provider_name, 'unclassified-provider'),
-      p_provider_session_ref, now()
-    )
-    on conflict (session_id) do update
-      set provider_name = excluded.provider_name,
-          provider_session_ref = excluded.provider_session_ref,
-          assigned_at = now(),
-          cleanup_verified_at = null;
+  elsif v_job.job_type = 'provision' and not p_succeeded and not p_cleanup_verified then
+    -- Never retry provisioning while a prior attempt may have left a resource.
+    -- Reconcile/clean by stable session ID before any future launch is allowed.
+    if p_provider_session_ref is not null then
+      insert into public.rangeforge_worker_bindings (
+        session_id, provider_name, provider_session_ref, assigned_at
+      ) values (
+        v_session.id, coalesce(p_provider_name, 'unclassified-provider'),
+        p_provider_session_ref, now()
+      )
+      on conflict (session_id) do update
+        set provider_name = excluded.provider_name,
+            provider_session_ref = excluded.provider_session_ref,
+            assigned_at = now(),
+            cleanup_verified_at = null;
+    end if;
 
     update public.rangeforge_jobs
-    set state = 'completed', lease_token_digest = null,
-        lease_expires_at = null, completed_at = now(),
-        last_error_code = v_error_code, updated_at = now()
+    set state = 'completed',
+        lease_token_digest = null,
+        lease_expires_at = null,
+        completed_at = now(),
+        last_error_code = v_error_code,
+        updated_at = now()
     where id = v_job.id;
 
     update public.rangeforge_sessions
-    set state = 'terminating', failure_code = 'provisioning_failed', updated_at = now()
+    set state = 'terminating',
+        failure_code = 'provisioning_failed',
+        updated_at = now()
     where id = v_session.id;
 
     insert into public.rangeforge_jobs (session_id, job_type)
     values (v_session.id, 'terminate')
     on conflict (session_id, job_type) do update
-      set state = 'pending', attempt_count = 0, available_at = now(),
-          lease_token_digest = null, lease_expires_at = null,
-          last_error_code = null, completed_at = null, updated_at = now()
+      set state = 'pending',
+          attempt_count = 0,
+          available_at = now(),
+          lease_token_digest = null,
+          lease_expires_at = null,
+          last_error_code = null,
+          completed_at = null,
+          updated_at = now()
       where public.rangeforge_jobs.state in ('dead','cancelled');
 
+    insert into public.rangeforge_session_events (
+      session_id, owner_id, actor_type, event_type, metadata
+    ) values (
+      v_session.id, v_session.owner_id, 'worker', 'worker_job_retried',
+      jsonb_build_object(
+        'job_type', 'provision',
+        'reason', 'cleanup_reconciliation_enqueued',
+        'provider_reference_recorded', p_provider_session_ref is not null
+      )
+    );
+
   elsif v_job.job_type = 'provision' and not p_succeeded and p_cleanup_verified then
-    if v_session.state = 'terminating' or v_job.attempt_count >= v_settings.max_job_attempts then
+    -- Retrying is safe only after the provider confirms that no resource remains.
+    if v_session.state in ('terminating','failed')
+       or v_job.attempt_count >= v_settings.max_job_attempts then
       update public.rangeforge_sessions
-      set state = 'terminated', terminated_at = now(),
-          failure_code = 'provisioning_failed', updated_at = now()
+      set state = 'terminated',
+          terminated_at = now(),
+          failure_code = 'provisioning_failed',
+          updated_at = now()
       where id = v_session.id;
 
       update public.rangeforge_jobs
-      set state = 'completed', lease_token_digest = null,
-          lease_expires_at = null, completed_at = now(),
-          last_error_code = v_error_code, updated_at = now()
+      set state = 'completed',
+          lease_token_digest = null,
+          lease_expires_at = null,
+          completed_at = now(),
+          last_error_code = v_error_code,
+          updated_at = now()
       where id = v_job.id;
 
       insert into public.rangeforge_session_events (
@@ -795,15 +1059,19 @@ begin
       );
     else
       update public.rangeforge_sessions
-      set state = 'queued', updated_at = now()
+      set state = 'queued',
+          updated_at = now()
       where id = v_session.id;
 
       update public.rangeforge_jobs
-      set state = 'pending', available_at = now() + make_interval(
+      set state = 'pending',
+          available_at = now() + make_interval(
             secs => least(900, 15 * power(2, greatest(v_job.attempt_count - 1, 0))::integer)
           ),
-          lease_token_digest = null, lease_expires_at = null,
-          last_error_code = v_error_code, updated_at = now()
+          lease_token_digest = null,
+          lease_expires_at = null,
+          last_error_code = v_error_code,
+          updated_at = now()
       where id = v_job.id;
 
       insert into public.rangeforge_session_events (
@@ -815,16 +1083,19 @@ begin
     end if;
 
   else
-    -- A failed termination or an unverified cleanup must never release capacity.
+    -- A failed termination or unverified cleanup never releases session capacity.
     v_retry := v_job.attempt_count < v_settings.max_job_attempts;
 
     if v_retry then
       update public.rangeforge_jobs
-      set state = 'pending', available_at = now() + make_interval(
+      set state = 'pending',
+          available_at = now() + make_interval(
             secs => least(900, 15 * power(2, greatest(v_job.attempt_count - 1, 0))::integer)
           ),
-          lease_token_digest = null, lease_expires_at = null,
-          last_error_code = v_error_code, updated_at = now()
+          lease_token_digest = null,
+          lease_expires_at = null,
+          last_error_code = v_error_code,
+          updated_at = now()
       where id = v_job.id;
 
       insert into public.rangeforge_session_events (
@@ -833,10 +1104,14 @@ begin
         v_session.id, v_session.owner_id, 'worker', 'worker_job_retried',
         jsonb_build_object('job_type', v_job.job_type, 'attempt', v_job.attempt_count)
       );
+
     else
       update public.rangeforge_jobs
-      set state = 'dead', lease_token_digest = null,
-          lease_expires_at = null, last_error_code = v_error_code, updated_at = now()
+      set state = 'dead',
+          lease_token_digest = null,
+          lease_expires_at = null,
+          last_error_code = v_error_code,
+          updated_at = now()
       where id = v_job.id;
 
       update public.rangeforge_sessions
@@ -859,8 +1134,6 @@ begin
 end;
 $$;
 
--- Scheduler entry point. Expired or provisioning-timeout sessions are moved to
--- termination; queued jobs that no worker has claimed can be safely cancelled.
 create or replace function public.rangeforge_expire_sessions(p_limit integer default 100)
 returns integer
 language plpgsql
@@ -967,6 +1240,7 @@ revoke all on function public.rangeforge_claim_jobs(integer, integer) from publi
 revoke all on function public.rangeforge_complete_job(uuid, text, boolean, text, text, boolean, text)
   from public, anon, authenticated;
 revoke all on function public.rangeforge_expire_sessions(integer) from public, anon, authenticated;
+revoke all on function public.rangeforge_renew_job_lease(uuid, text, integer) from public, anon, authenticated;
 
 grant execute on function public.rangeforge_create_session(text, integer, text) to authenticated;
 grant execute on function public.rangeforge_list_sessions(integer) to authenticated;
@@ -976,6 +1250,7 @@ grant execute on function public.rangeforge_claim_jobs(integer, integer) to serv
 grant execute on function public.rangeforge_complete_job(uuid, text, boolean, text, text, boolean, text)
   to service_role;
 grant execute on function public.rangeforge_expire_sessions(integer) to service_role;
+grant execute on function public.rangeforge_renew_job_lease(uuid, text, integer) to service_role;
 
 comment on table public.rangeforge_sessions is
   'Account-owned RangeForge session metadata. No VM, container, shell or process is provisioned by this table.';
@@ -985,5 +1260,7 @@ comment on table public.rangeforge_worker_bindings is
   'Private opaque provider references. Never return this table or its values to learner clients.';
 comment on table public.rangeforge_settings is
   'Operator-controlled limits. RangeForge is disabled with zero capacity by default.';
+comment on function public.rangeforge_renew_job_lease(uuid, text, integer) is
+  'Server-only worker heartbeat. Extends only the current unexpired lease token.';
 comment on function public.rangeforge_complete_job(uuid, text, boolean, text, text, boolean, text) is
   'Server-only job completion. A session is terminated only after explicit worker cleanup verification.';
