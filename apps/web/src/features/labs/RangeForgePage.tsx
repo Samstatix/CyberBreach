@@ -94,7 +94,7 @@ export default function RangeForgePage() {
 
   async function launchSession() {
     if (!supabase || !user || !status?.enabled || !status.worker_ready || !selectedTemplate) return;
-    if (!Number.isInteger(duration) || duration < 1 || duration > status.max_session_minutes) {
+    if (!Number.isInteger(duration) || duration < 1 || duration > maxDuration) {
       setError("Choose a valid session duration within the configured limit.");
       return;
     }
@@ -146,6 +146,9 @@ export default function RangeForgePage() {
   const enabledTemplates = status?.templates.filter((template) => template.enabled) || [];
   const selected = enabledTemplates.find((template) => template.template_id === selectedTemplate);
   const maxDuration = Math.min(status?.max_session_minutes || 60, selected?.max_session_minutes || 60);
+  useEffect(() => {
+    setDuration((current) => Math.min(Math.max(1, current), maxDuration));
+  }, [maxDuration]);
   const canLaunch = Boolean(status?.enabled && status.worker_ready && selected && !busy);
 
   if (authLoading) {
