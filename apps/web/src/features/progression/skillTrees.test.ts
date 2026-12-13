@@ -31,10 +31,10 @@ describe("CyberBreach operator skill trees", () => {
     ]);
   });
 
-  it("connects all twelve guided rooms to a dedicated practice progression path", () => {
+  it("connects all sixteen guided rooms to a dedicated practice progression path", () => {
     const practice = skillTrees.find((tree) => tree.id === "guided-practice");
     const nodes = practice?.nodes ?? [];
-    expect(nodes).toHaveLength(12);
+    expect(nodes).toHaveLength(16);
     expect(nodes.every((node) => node.kind === "practice")).toBe(true);
     expect(nodes.map((node) => node.reference)).toEqual(practicalMissions.map((mission) => mission.id));
   });
