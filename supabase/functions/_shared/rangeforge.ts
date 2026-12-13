@@ -38,6 +38,7 @@ export type RangeForgeCompletion = {
 
 export interface RangeForgeProviderAdapter {
   readonly providerName: string;
+  healthCheck(): Promise<boolean>;
   provisionOrFind(input: {
     sessionId: string;
     idempotencyKey: string;
@@ -51,7 +52,21 @@ export interface RangeForgeProviderAdapter {
   }): Promise<RangeForgeCleanupResult>;
 }
 
+export interface RangeForgeRpcClient {
+  rpc(
+    functionName: string,
+    args?: Record<string, unknown>,
+  ): Promise<{ data: unknown; error: unknown | null }>;
+}
+
 export interface RangeForgeWorkerPort {
+  heartbeat(input: {
+    workerId: string;
+    workerName: string;
+    providerName: string;
+    ready: boolean;
+  }): Promise<void>;
+  claimJobs(input: { limit: number; leaseSeconds: number }): Promise<RangeForgeWorkerJob[]>;
   renewJobLease(input: {
     jobId: string;
     leaseToken: string;
@@ -79,11 +94,23 @@ function assertWorkerJob(job: RangeForgeWorkerJob): void {
   if (!Number.isInteger(job.attemptCount) || job.attemptCount < 1 || job.attemptCount > 10) {
     throw new Error("Invalid RangeForge attempt count");
   }
+  if (!Number.isInteger(job.requestedMinutes) || job.requestedMinutes < 1 || job.requestedMinutes > 60) {
+    throw new Error("Invalid RangeForge requested duration");
+  }
 }
 
 function assertProviderName(value: string): void {
   if (typeof value !== "string" || value.trim().length < 2 || value.trim().length > 60 || CONTROL_CHARACTERS.test(value)) {
     throw new Error("Provider adapter has an invalid provider name");
+  }
+}
+
+function assertWorkerIdentity(workerId: string, workerName: string): void {
+  if (!UUID_PATTERN.test(workerId)
+      || workerName.trim().length < 3
+      || workerName.trim().length > 80
+      || CONTROL_CHARACTERS.test(workerName)) {
+    throw new Error("Invalid RangeForge worker identity");
   }
 }
 
@@ -107,6 +134,97 @@ function normalizeCleanupResult(value: unknown, fallbackReference: string | null
     verifiedAbsent: result.verifiedAbsent,
     providerSessionRef: safeProviderReference(result.providerSessionRef) ?? fallbackReference,
   };
+}
+
+function parseClaimedJob(value: unknown): RangeForgeWorkerJob {
+  if (!value || typeof value !== "object") {
+    throw new Error("RangeForge worker returned a malformed job");
+  }
+  const row = value as Record<string, unknown>;
+  const job: RangeForgeWorkerJob = {
+    jobId: typeof row.job_id === "string" ? row.job_id : "",
+    sessionId: typeof row.session_id === "string" ? row.session_id : "",
+    jobType: row.job_type === "terminate" ? "terminate" : row.job_type === "provision" ? "provision" : "invalid" as RangeForgeJobType,
+    leaseToken: typeof row.lease_token === "string" ? row.lease_token : "",
+    attemptCount: typeof row.attempt_count === "number" ? row.attempt_count : Number.NaN,
+    templateId: typeof row.template_id === "string" ? row.template_id : "",
+    requestedMinutes: typeof row.requested_minutes === "number" ? row.requested_minutes : Number.NaN,
+    providerSessionRef: typeof row.provider_session_ref === "string"
+      ? safeProviderReference(row.provider_session_ref)
+      : null,
+  };
+  assertWorkerJob(job);
+  return job;
+}
+
+async function invokeRpc(client: RangeForgeRpcClient, functionName: string, args: Record<string, unknown>): Promise<unknown> {
+  const result = await client.rpc(functionName, args);
+  if (result.error) {
+    throw new Error("RangeForge worker RPC failed: " + functionName);
+  }
+  return result.data;
+}
+
+export class SupabaseRangeForgeWorkerPort implements RangeForgeWorkerPort {
+  constructor(private readonly client: RangeForgeRpcClient) {}
+
+  async heartbeat(input: {
+    workerId: string;
+    workerName: string;
+    providerName: string;
+    ready: boolean;
+  }): Promise<void> {
+    assertWorkerIdentity(input.workerId, input.workerName);
+    assertProviderName(input.providerName);
+    await invokeRpc(this.client, "rangeforge_worker_heartbeat", {
+      p_worker_id: input.workerId,
+      p_worker_name: input.workerName,
+      p_provider_name: input.providerName,
+      p_ready: input.ready,
+    });
+  }
+
+  async claimJobs(input: { limit: number; leaseSeconds: number }): Promise<RangeForgeWorkerJob[]> {
+    if (!Number.isInteger(input.limit) || input.limit < 1 || input.limit > 10
+        || !Number.isInteger(input.leaseSeconds) || input.leaseSeconds < 30 || input.leaseSeconds > 300) {
+      throw new Error("Invalid RangeForge claim limits");
+    }
+    const data = await invokeRpc(this.client, "rangeforge_claim_jobs", {
+      p_limit: input.limit,
+      p_lease_seconds: input.leaseSeconds,
+    });
+    if (!Array.isArray(data)) {
+      throw new Error("RangeForge worker returned an invalid job batch");
+    }
+    return data.map(parseClaimedJob);
+  }
+
+  async renewJobLease(input: { jobId: string; leaseToken: string; leaseSeconds: number }): Promise<void> {
+    if (!UUID_PATTERN.test(input.jobId) || !LEASE_PATTERN.test(input.leaseToken)
+        || !Number.isInteger(input.leaseSeconds) || input.leaseSeconds < 30 || input.leaseSeconds > 300) {
+      throw new Error("Invalid RangeForge lease renewal");
+    }
+    await invokeRpc(this.client, "rangeforge_renew_job_lease", {
+      p_job_id: input.jobId,
+      p_lease_token: input.leaseToken,
+      p_lease_seconds: input.leaseSeconds,
+    });
+  }
+
+  async completeJob(input: RangeForgeCompletion): Promise<void> {
+    if (!UUID_PATTERN.test(input.jobId) || !LEASE_PATTERN.test(input.leaseToken)) {
+      throw new Error("Invalid RangeForge job completion identity");
+    }
+    await invokeRpc(this.client, "rangeforge_complete_job", {
+      p_job_id: input.jobId,
+      p_lease_token: input.leaseToken,
+      p_succeeded: input.succeeded,
+      p_provider_name: input.providerName ?? null,
+      p_provider_session_ref: safeProviderReference(input.providerSessionRef),
+      p_cleanup_verified: input.cleanupVerified,
+      p_error_code: input.errorCode ?? null,
+    });
+  }
 }
 
 async function withLeaseHeartbeat<T>(
@@ -253,4 +371,39 @@ export async function processRangeForgeJob(
     errorCode: verified ? undefined : "cleanup_failed",
   });
   return verified ? "terminated" : "cleanup_pending";
+}
+
+export async function runRangeForgeWorkerBatch(
+  input: {
+    workerId: string;
+    workerName: string;
+    limit?: number;
+    leaseSeconds?: number;
+    heartbeatIntervalMs?: number;
+  },
+  provider: RangeForgeProviderAdapter,
+  port: RangeForgeWorkerPort,
+  templates: Readonly<Record<string, RangeForgeTemplatePolicy>>,
+): Promise<RangeForgeJobOutcome[]> {
+  assertWorkerIdentity(input.workerId, input.workerName);
+  assertProviderName(provider.providerName);
+
+  const healthy = await provider.healthCheck().catch(() => false);
+  await port.heartbeat({
+    workerId: input.workerId,
+    workerName: input.workerName,
+    providerName: provider.providerName,
+    ready: healthy,
+  });
+
+  if (!healthy) return [];
+
+  const limit = input.limit ?? 5;
+  const leaseSeconds = input.leaseSeconds ?? 120;
+  const jobs = await port.claimJobs({ limit, leaseSeconds });
+  const heartbeatIntervalMs = input.heartbeatIntervalMs ?? 30_000;
+
+  return await Promise.all(
+    jobs.map((job) => processRangeForgeJob(job, provider, port, templates, heartbeatIntervalMs)),
+  );
 }
