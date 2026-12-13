@@ -53,7 +53,7 @@ Audited against the competitive-platform-foundation branch on 14 December 2026.
 | Area | Current evidence | Gap |
 |---|---|---|
 | Academy | 16 course records and 43 lesson records | More complete, sequenced, assessed curricula are needed |
-| CTF Arena | 36 catalogue entries: 30 published and six draft, across six categories | No easy difficulty tier; beginner on-ramp is missing |
+| CTF Arena | 36 catalogue entries: 30 published and six draft, across six categories | No easy scored tier; beginner warm-up missions are now linked from all six category pages |
 | Labs | Broad browser-based lab and simulation catalogue | Many experiences use constrained or synthetic logic, not isolated live systems |
 | Operations | Fictional incident-response cases and response workbenches | Scenarios need deeper shared evidence, multi-stage consequences and report assessment |
 | CYRO | Authenticated AI assistant and deterministic adaptive study-plan engine | Adaptation is early; plans mostly sequence lessons, one practice room and challenges |
@@ -114,7 +114,8 @@ Completion, mastery and professional certification must remain distinct. XP is m
 ### P1 — Beginner on-ramp
 
 - Add an explicit easy tier to all six CTF disciplines.
-- Author at least two original, genuinely beginner-accessible challenges per discipline as the first batch (12 total).
+- Four new foundation practice rooms now cover cryptography, reverse engineering, binary safety and OSINT; existing web and forensics rooms are linked as warm-ups from all six CTF category pages. These are unscored browser practice, not easy CTFs.
+- Author at least two original, genuinely beginner-accessible scored challenges per discipline as the first batch (12 total).
 - Add guided starter missions for Linux, networking, web requests, basic cryptography, file analysis and OSINT reasoning.
 - Link each challenge to prerequisites, a relevant lesson, progressive hints, a post-solve explanation and a defensive or professional takeaway.
 - Create clear beginner, intermediate and advanced progression without hiding the advanced catalogue.
