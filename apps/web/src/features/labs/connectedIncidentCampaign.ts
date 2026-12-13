@@ -191,17 +191,24 @@ export function assessCampaignResponse(selectedIds: readonly CampaignResponseAct
   const missing = required.filter((id) => !selected.has(id));
   const unsafeSelected = unsafe.filter((id) => selected.has(id));
   const evidencePreserved = selected.has("preserve-evidence");
+  const evidenceIndex = selectedIds.indexOf("preserve-evidence");
+  const containmentIndexes = selectedIds
+    .map((id, index) => ({ id, index }))
+    .filter(({ id }) => id === "suspend-account" || id === "isolate-endpoint" || id === "revoke-cloud-key")
+    .map(({ index }) => index);
+  const firstContainmentIndex = containmentIndexes.length ? Math.min(...containmentIndexes) : Number.POSITIVE_INFINITY;
+  const containmentOrderValid = evidencePreserved && evidenceIndex < firstContainmentIndex;
   const score = Math.max(
     0,
-    100 - missing.length * 15 - unsafeSelected.length * 20,
+    100 - missing.length * 15 - unsafeSelected.length * 20 - (containmentOrderValid ? 0 : 15),
   );
   return {
     score,
     missing,
     unsafeSelected,
     evidencePreserved,
-    complete: missing.length === 0 && unsafeSelected.length === 0,
-    containmentOrderValid: evidencePreserved,
+    complete: missing.length === 0 && unsafeSelected.length === 0 && containmentOrderValid,
+    containmentOrderValid,
   };
 }
 
@@ -258,6 +265,7 @@ export function buildConnectedIncidentReport(input: {
       : ["No response actions selected."]),
     "Response decision score: " + responseReview.score + "/100",
     "Evidence preservation selected: " + (responseReview.evidencePreserved ? "Yes" : "No"),
+    "Evidence preserved before containment: " + (responseReview.containmentOrderValid ? "Yes" : "No"),
     "Unsafe or disproportionate actions selected: " + (responseReview.unsafeSelected.join(", ") || "None"),
     "",
     "6. ANALYST NOTES",
