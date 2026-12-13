@@ -359,7 +359,7 @@ export default function ConnectedIncidentCampaignPage() {
           <ArrowLeft size={14} /> PREVIOUS
         </button>
         <span>{currentIndex + 1} OF {steps.length}</span>
-        <button type="button" className="primary-button" disabled={currentIndex === steps.length - 1} onClick={() => setActiveStep(steps[currentIndex + 1].id)}>
+        <button type="button" className="primary-button" disabled={currentIndex === steps.length - 1} onClick={() => setActiveStep(steps[currentIndex + 1]?.id ?? "report")}>
           NEXT STAGE <ArrowRight size={14} />
         </button>
       </div>
