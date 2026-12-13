@@ -23,6 +23,7 @@ begin
     'rangeforge_templates',
     'rangeforge_sessions',
     'rangeforge_worker_bindings',
+    'rangeforge_workers',
     'rangeforge_jobs',
     'rangeforge_session_events'
   ] loop
@@ -85,6 +86,7 @@ begin
 
   foreach v_function in array array[
     'public.rangeforge_session_payload(uuid,uuid,boolean)',
+    'public.rangeforge_worker_heartbeat(uuid,text,text,boolean)',
     'public.rangeforge_get_status()',
     'public.rangeforge_create_session(text,integer,text)',
     'public.rangeforge_list_sessions(integer)',
@@ -117,6 +119,13 @@ begin
       raise exception 'RangeForge function has an unsafe or missing search_path: %', v_function;
     end if;
   end loop;
+
+  -- Worker heartbeat is service-role-only.
+  if has_function_privilege('anon', 'public.rangeforge_worker_heartbeat(uuid,text,text,boolean)', 'EXECUTE')
+     or has_function_privilege('authenticated', 'public.rangeforge_worker_heartbeat(uuid,text,text,boolean)', 'EXECUTE')
+     or not has_function_privilege('service_role', 'public.rangeforge_worker_heartbeat(uuid,text,text,boolean)', 'EXECUTE') then
+    raise exception 'Worker heartbeat RPC must be service-role-only';
+  end if;
 
   -- Learner-facing RPCs are authenticated-only.
   if has_function_privilege('anon', 'public.rangeforge_get_status()', 'EXECUTE')
@@ -154,8 +163,23 @@ begin
     raise exception 'Internal session payload helper must not be executable by API roles';
   end if;
 
-  v_definition := lower(pg_get_functiondef('public.rangeforge_claim_jobs(integer,integer)'::regprocedure));
+  v_definition := lower(pg_get_functiondef('public.rangeforge_worker_heartbeat(uuid,text,text,boolean)'::regprocedure));
   if position('auth.role()' in v_definition) = 0
+     or position('service_role' in v_definition) = 0
+     or position('last_heartbeat_at' in v_definition) = 0 then
+    raise exception 'Worker heartbeat must be authenticated and timestamped';
+  end if;
+
+  v_definition := lower(pg_get_functiondef('public.rangeforge_get_status()'::regprocedure));
+  if position('worker_ready' in v_definition) = 0
+     or position('last_heartbeat_at' in v_definition) = 0 then
+    raise exception 'Learner status must expose only fresh worker readiness';
+  end if;
+
+  v_definition := lower(pg_get_functiondef('public.rangeforge_claim_jobs(integer,integer)'::regprocedure));
+  if position('rangeforge_workers' in v_definition) = 0
+     or position('interval ''90 seconds''' in v_definition) = 0
+     or position('auth.role()' in v_definition) = 0
      or position('service_role' in v_definition) = 0
      or position('v_settings.enabled' in v_definition) = 0
      or position('provider idempotency' in v_definition) = 0 then
