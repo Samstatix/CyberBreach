@@ -201,6 +201,57 @@ $$;
 revoke all on function public.rangeforge_session_payload(uuid, uuid, boolean)
   from public, anon, authenticated, service_role;
 
+create or replace function public.rangeforge_get_status()
+returns jsonb
+language plpgsql
+stable
+security definer
+set search_path = pg_catalog, public, extensions, pg_temp
+as $
+declare
+  v_user_id uuid := auth.uid();
+  v_settings public.rangeforge_settings%rowtype;
+  v_templates jsonb;
+begin
+  if v_user_id is null then
+    raise exception 'Authentication required' using errcode = '28000';
+  end if;
+
+  select * into v_settings
+  from public.rangeforge_settings
+  where singleton = true;
+
+  if not found then
+    raise exception 'RangeForge policy is unavailable' using errcode = '55000';
+  end if;
+
+  -- Expose the catalogue and learner-safe limits, never provider references,
+  -- global occupancy, worker secrets or private queue metadata.
+  select coalesce(
+    jsonb_agg(
+      jsonb_build_object(
+        'template_id', t.template_id,
+        'display_name', t.display_name,
+        'description', t.description,
+        'max_session_minutes', t.max_session_minutes,
+        'enabled', t.enabled
+      )
+      order by t.display_name
+    ),
+    '[]'::jsonb
+  )
+  into v_templates
+  from public.rangeforge_templates as t;
+
+  return jsonb_build_object(
+    'enabled', v_settings.enabled and v_settings.max_global_sessions > 0,
+    'max_session_minutes', v_settings.max_session_minutes,
+    'max_sessions_per_user', v_settings.max_sessions_per_user,
+    'templates', v_templates
+  );
+end;
+$;
+
 create or replace function public.rangeforge_create_session(
   p_template_id text,
   p_requested_minutes integer,
@@ -1238,6 +1289,7 @@ begin
 end;
 $$;
 
+revoke all on function public.rangeforge_get_status() from public, anon;
 revoke all on function public.rangeforge_create_session(text, integer, text) from public, anon;
 revoke all on function public.rangeforge_list_sessions(integer) from public, anon;
 revoke all on function public.rangeforge_get_session(uuid) from public, anon;
@@ -1248,6 +1300,7 @@ revoke all on function public.rangeforge_complete_job(uuid, text, boolean, text,
 revoke all on function public.rangeforge_expire_sessions(integer) from public, anon, authenticated;
 revoke all on function public.rangeforge_renew_job_lease(uuid, text, integer) from public, anon, authenticated;
 
+grant execute on function public.rangeforge_get_status() to authenticated;
 grant execute on function public.rangeforge_create_session(text, integer, text) to authenticated;
 grant execute on function public.rangeforge_list_sessions(integer) to authenticated;
 grant execute on function public.rangeforge_get_session(uuid) to authenticated;
