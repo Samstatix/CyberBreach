@@ -182,8 +182,9 @@ begin
 
   -- The first lock is the session row; the next lock is the associated job row.
   v_session_lock := position('for update' in v_definition);
-  v_job_lock := position('for update' in substring(v_definition from v_session_lock + 1));
-  if v_session_lock = 0 or v_job_lock = 0 or v_session_lock >= v_job_lock then
+  v_job_lock := v_session_lock
+    + position('for update' in substring(v_definition from v_session_lock + 1));
+  if v_session_lock = 0 or v_job_lock <= v_session_lock then
     raise exception 'Worker completion must lock session rows before job rows';
   end if;
 
