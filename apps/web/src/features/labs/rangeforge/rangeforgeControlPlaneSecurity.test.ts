@@ -39,6 +39,8 @@ describe("RangeForge persistent control-plane security contract", () => {
   });
 
   it("uses owner-scoped idempotent session requests and bounded learner RPCs", () => {
+    expect(migration).toContain("create or replace function public.rangeforge_get_status()");
+    expect(migration).toContain("grant execute on function public.rangeforge_get_status() to authenticated");
     expect(migration).toContain("unique (owner_id, request_key)");
     expect(migration).toContain("idempotency key was reused for a different request");
     expect(migration).toContain("where s.id = p_session_id and s.owner_id = p_owner_id");
@@ -100,6 +102,7 @@ describe("RangeForge persistent control-plane security contract", () => {
     expect(verification).toContain("has_table_privilege");
     expect(verification).toContain("has_function_privilege");
     expect(verification).toContain("worker claim must lock session rows before job rows");
+    expect(runtime).toContain("default rangeforge status unexpectedly exposes an enabled launch target");
     expect(runtime).toContain("cross-account session lookup unexpectedly succeeded");
     expect(runtime).toContain("expired worker token unexpectedly completed a job");
     expect(runtime).toContain("unverified cleanup incorrectly released capacity");
