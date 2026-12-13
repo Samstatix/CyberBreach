@@ -176,6 +176,12 @@ begin
     raise exception 'Learner status must expose only fresh worker readiness';
   end if;
 
+  v_definition := lower(pg_get_functiondef('public.rangeforge_create_session(text,integer,text)'::regprocedure));
+  if position('rangeforge_workers' in v_definition) = 0
+     or position('interval ''90 seconds''' in v_definition) = 0 then
+    raise exception 'Learner session creation must require a fresh trusted worker heartbeat';
+  end if;
+
   v_definition := lower(pg_get_functiondef('public.rangeforge_claim_jobs(integer,integer)'::regprocedure));
   if position('rangeforge_workers' in v_definition) = 0
      or position('interval ''90 seconds''' in v_definition) = 0
