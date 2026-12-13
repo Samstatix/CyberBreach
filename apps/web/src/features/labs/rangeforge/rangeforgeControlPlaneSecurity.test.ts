@@ -25,8 +25,8 @@ describe("RangeForge persistent control-plane security contract", () => {
       "rangeforge_jobs",
       "rangeforge_session_events",
     ]) {
-      expect(migration).toContain(\`alter table public.\${table} enable row level security\`);
-      expect(migration).toContain(\`revoke all on public.\${table} from public, anon, authenticated, service_role\`);
+      expect(migration).toContain("alter table public." + table + " enable row level security");
+      expect(migration).toContain("revoke all on public." + table + " from public, anon, authenticated, service_role");
     }
   });
 
@@ -35,7 +35,7 @@ describe("RangeForge persistent control-plane security contract", () => {
     expect(migration).toContain("max_global_sessions integer not null default 0");
     expect(migration).toContain("values (true, false, 0, 1, 60, 10, 30, 5)");
     expect(migration).toContain("'linux-foundations-microvm'");
-    expect(migration).toContain("30,\\n  false");
+    expect(migration).toContain("30,\n  false");
   });
 
   it("uses owner-scoped idempotent session requests and bounded learner RPCs", () => {
@@ -53,9 +53,11 @@ describe("RangeForge persistent control-plane security contract", () => {
       "rangeforge_complete_job(uuid, text, boolean, text, text, boolean, text)",
       "rangeforge_expire_sessions(integer)",
     ]) {
-      expect(migration).toContain(\`to service_role\`);
-      expect(migration).toContain(\`revoke all on function public.\${fn}\`);
+      expect(migration).toContain("revoke all on function public." + fn);
     }
+    expect(migration).toContain("grant execute on function public.rangeforge_claim_jobs(integer, integer) to service_role");
+    expect(migration).toContain("grant execute on function public.rangeforge_renew_job_lease(uuid, text, integer) to service_role");
+    expect(migration).toContain("grant execute on function public.rangeforge_complete_job(uuid, text, boolean, text, text, boolean, text)");
     expect(migration).toContain("extensions.digest(v_token, 'sha256')");
     expect(migration).toContain("extensions.digest(p_lease_token, 'sha256')");
     expect(migration).toContain("lease_expires_at <= now()");
@@ -73,7 +75,7 @@ describe("RangeForge persistent control-plane security contract", () => {
     expect(claim.indexOf("for update of s skip locked")).toBeGreaterThanOrEqual(0);
     expect(claim.indexOf("for update of s skip locked")).toBeLessThan(claim.indexOf("for update of j skip locked"));
     expect(complete.indexOf("from public.rangeforge_sessions")).toBeLessThan(complete.lastIndexOf("for update"));
-    expect(complete).toContain("from public.rangeforge_jobs\\n  for update");
+    expect(complete).toContain("from public.rangeforge_jobs\n  where id = p_job_id\n  for update");
   });
 
   it("requires cleanup reconciliation before retrying a failed provision", () => {
@@ -86,7 +88,7 @@ describe("RangeForge persistent control-plane security contract", () => {
 
   it("cancels queued work when the platform or selected template is disabled", () => {
     expect(migration).toContain("not v_settings.enabled");
-    expect(migration).toContain("not exists (\\n          select 1 from public.rangeforge_templates as t");
+    expect(migration).toContain("not exists (\n          select 1 from public.rangeforge_templates as t");
     expect(migration).toContain("rangeforge_disabled_before_worker_claim");
   });
 
