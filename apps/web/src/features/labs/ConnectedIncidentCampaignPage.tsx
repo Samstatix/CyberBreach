@@ -81,7 +81,7 @@ export default function ConnectedIncidentCampaignPage() {
   }), [selectedEvidence, selectedRules, selectedActions, analystNotes, confidence]);
 
   const currentIndex = steps.findIndex((step) => step.id === activeStep);
-  const active = steps[currentIndex];
+  const active = steps[currentIndex]!;
 
   function goToStep(step: CampaignStep) {
     setActiveStep(step);
@@ -221,7 +221,7 @@ export default function ConnectedIncidentCampaignPage() {
                   <input
                     type="checkbox"
                     checked={selectedEvidence.includes(event.id)}
-                    onChange={() => setSelectedEvidence((current) => toggleSelection(current, event.id))}
+                    onChange={() => { setReportDownloaded(false); setSelectedEvidence((current) => toggleSelection(current, event.id)); }}
                   />
                   <span className="campaign-event-time">{new Date(event.timestamp).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "UTC" })}</span>
                   <span className="campaign-event-main">
@@ -259,7 +259,7 @@ export default function ConnectedIncidentCampaignPage() {
                   <input
                     type="checkbox"
                     checked={selectedRules.includes(rule.id)}
-                    onChange={() => setSelectedRules((current) => toggleSelection(current, rule.id))}
+                    onChange={() => { setReportDownloaded(false); setSelectedRules((current) => toggleSelection(current, rule.id)); }}
                   />
                   <span className="campaign-rule-copy">
                     <strong>{rule.id} · {rule.name}</strong>
@@ -289,7 +289,7 @@ export default function ConnectedIncidentCampaignPage() {
                   <input
                     type="checkbox"
                     checked={selectedActions.includes(action.id)}
-                    onChange={() => setSelectedActions((current) => toggleSelection(current, action.id))}
+                    onChange={() => { setReportDownloaded(false); setSelectedActions((current) => toggleSelection(current, action.id)); }}
                   />
                   <span>
                     <strong>{action.label}</strong>
@@ -317,7 +317,7 @@ export default function ConnectedIncidentCampaignPage() {
             <div className="campaign-report-fields">
               <label>
                 Assessment confidence
-                <select value={confidence} onChange={(event) => setConfidence(event.target.value as "low" | "medium" | "high")}>
+                <select value={confidence} onChange={(event) => { setReportDownloaded(false); setConfidence(event.target.value as "low" | "medium" | "high"); }}>
                   <option value="low">Low — evidence is incomplete</option>
                   <option value="medium">Medium — multiple sources corroborate activity</option>
                   <option value="high">High — strong corroboration, limited unresolved gaps</option>
@@ -327,7 +327,7 @@ export default function ConnectedIncidentCampaignPage() {
                 Analyst notes and rationale
                 <textarea
                   value={analystNotes}
-                  onChange={(event) => setAnalystNotes(event.target.value)}
+                  onChange={(event) => { setReportDownloaded(false); setAnalystNotes(event.target.value); }}
                   rows={5}
                   placeholder="Summarise what happened, cite evidence IDs, explain uncertainty, record business impact and justify your proposed response…"
                 />
@@ -355,7 +355,7 @@ export default function ConnectedIncidentCampaignPage() {
       </div>
 
       <div className="campaign-footer-nav">
-        <button type="button" className="secondary-button" disabled={currentIndex === 0} onClick={() => setActiveStep(steps[currentIndex - 1].id)}>
+        <button type="button" className="secondary-button" disabled={currentIndex === 0} onClick={() => setActiveStep(steps[currentIndex - 1]?.id ?? "briefing")}>
           <ArrowLeft size={14} /> PREVIOUS
         </button>
         <span>{currentIndex + 1} OF {steps.length}</span>
