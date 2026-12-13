@@ -337,6 +337,8 @@ begin
   -- A scheduled expiry moves ready sessions to termination; cleanup remains mandatory.
   update public.rangeforge_templates set enabled = true
   where template_id = 'linux-foundations-microvm';
+  perform set_config('request.jwt.claim.role', 'authenticated', true);
+  perform set_config('request.jwt.claim.sub', v_user::text, true);
   v_payload := public.rangeforge_create_session(
     'linux-foundations-microvm', 10, 'runtime-test-request-0007'
   );
