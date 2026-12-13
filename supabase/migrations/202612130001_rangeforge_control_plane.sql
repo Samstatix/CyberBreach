@@ -207,7 +207,7 @@ language plpgsql
 stable
 security definer
 set search_path = pg_catalog, public, extensions, pg_temp
-as $
+as $rangeforge_status$
 declare
   v_user_id uuid := auth.uid();
   v_settings public.rangeforge_settings%rowtype;
@@ -250,7 +250,7 @@ begin
     'templates', v_templates
   );
 end;
-$;
+$rangeforge_status$;
 
 create or replace function public.rangeforge_create_session(
   p_template_id text,
