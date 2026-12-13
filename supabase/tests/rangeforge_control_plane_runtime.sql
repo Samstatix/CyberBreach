@@ -30,6 +30,14 @@ begin
   perform set_config('request.jwt.claim.role', 'authenticated', true);
   perform set_config('request.jwt.claim.sub', v_user::text, true);
 
+  -- Learners can inspect safe availability metadata without receiving provider internals.
+  v_payload := public.rangeforge_get_status();
+  if coalesce((v_payload->>'enabled')::boolean, true)
+     or jsonb_array_length(v_payload->'templates') <> 1
+     or coalesce((v_payload->'templates'->0->>'enabled')::boolean, true) then
+    raise exception 'Default RangeForge status unexpectedly exposes an enabled launch target';
+  end if;
+
   -- Default deny: the launch RPC must reject all requests while disabled.
   begin
     perform public.rangeforge_create_session(
