@@ -11,6 +11,7 @@ do $$
 declare
   v_user uuid := '11111111-1111-4111-8111-111111111111';
   v_other_user uuid := '22222222-2222-4222-8222-222222222222';
+  v_worker uuid := '33333333-3333-4333-8333-333333333333';
   v_payload jsonb;
   v_session_id uuid;
   v_ready_session_id uuid;
@@ -33,6 +34,7 @@ begin
   -- Learners can inspect safe availability metadata without receiving provider internals.
   v_payload := public.rangeforge_get_status();
   if coalesce((v_payload->>'enabled')::boolean, true)
+     or coalesce((v_payload->>'worker_ready')::boolean, true)
      or jsonb_array_length(v_payload->'templates') <> 1
      or coalesce((v_payload->'templates'->0->>'enabled')::boolean, true) then
     raise exception 'Default RangeForge status unexpectedly exposes an enabled launch target';
@@ -66,6 +68,31 @@ begin
   update public.rangeforge_templates
   set enabled = true
   where template_id = 'linux-foundations-microvm';
+
+  -- Even an enabled policy must fail closed until a trusted worker reports readiness.
+  begin
+    perform public.rangeforge_create_session(
+      'linux-foundations-microvm', 10, 'runtime-test-no-worker-0001'
+    );
+    raise exception 'Expected launch to be blocked without a healthy worker';
+  exception when sqlstate '55000' then
+    null;
+  end;
+
+  if exists (select 1 from public.rangeforge_sessions) then
+    raise exception 'Worker-unavailable launch unexpectedly created a session';
+  end if;
+
+  perform set_config('request.jwt.claim.role', 'service_role', true);
+  perform public.rangeforge_worker_heartbeat(
+    v_worker, 'ci-rangeforge-worker', 'test-provider', true
+  );
+  perform set_config('request.jwt.claim.role', 'authenticated', true);
+
+  v_payload := public.rangeforge_get_status();
+  if coalesce((v_payload->>'worker_ready')::boolean, false) is not true then
+    raise exception 'Fresh worker heartbeat was not reflected in learner status';
+  end if;
 
   -- Idempotent learner request: retry returns the same session and one job.
   v_payload := public.rangeforge_create_session(
@@ -129,7 +156,35 @@ begin
   );
   v_ready_session_id := (v_payload->>'id')::uuid;
 
+  -- A stale worker heartbeat blocks claims and new launches; recovery restores them.
   perform set_config('request.jwt.claim.role', 'service_role', true);
+  update public.rangeforge_workers
+  set last_heartbeat_at = now() - interval '2 minutes'
+  where worker_id = v_worker;
+  select * into v_job from public.rangeforge_claim_jobs(1, 120);
+  if found then
+    raise exception 'Stale worker unexpectedly claimed a job';
+  end if;
+
+  perform set_config('request.jwt.claim.role', 'authenticated', true);
+  v_payload := public.rangeforge_get_status();
+  if coalesce((v_payload->>'worker_ready')::boolean, true) then
+    raise exception 'Expired worker heartbeat still appeared healthy';
+  end if;
+
+  begin
+    perform public.rangeforge_create_session(
+      'linux-foundations-microvm', 10, 'runtime-test-stale-worker-0001'
+    );
+    raise exception 'Expected launch to be blocked after worker heartbeat expiry';
+  exception when sqlstate '55000' then
+    null;
+  end;
+
+  perform set_config('request.jwt.claim.role', 'service_role', true);
+  perform public.rangeforge_worker_heartbeat(
+    v_worker, 'ci-rangeforge-worker', 'test-provider', true
+  );
   select * into v_job from public.rangeforge_claim_jobs(1, 120);
   if not found or v_job.job_type <> 'provision' or length(v_job.lease_token) <> 64 then
     raise exception 'Worker did not receive a valid provisioning lease';
