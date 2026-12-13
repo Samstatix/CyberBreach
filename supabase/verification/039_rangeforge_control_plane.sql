@@ -190,8 +190,9 @@ begin
   v_definition := lower(pg_get_functiondef('public.rangeforge_expire_sessions(integer)'::regprocedure));
   if position('for update skip locked' in v_definition) = 0
      or position('lease_expired' in v_definition) = 0
-     or position('cleanup_verified' in v_definition) = 0 then
-    raise exception 'Expiry processing must use skip-locked batches and verified cleanup';
+     or position('insert into public.rangeforge_jobs' in v_definition) = 0
+     or position('terminate' in v_definition) = 0 then
+    raise exception 'Expiry processing must use skip-locked batches and enqueue termination';
   end if;
 end;
 $$;
