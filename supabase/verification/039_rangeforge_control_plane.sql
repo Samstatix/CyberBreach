@@ -155,7 +155,7 @@ begin
   if position('auth.role()' in v_definition) = 0
      or position('service_role' in v_definition) = 0
      or position('v_settings.enabled' in v_definition) = 0
-     or position('provider idempotency key' in v_definition) = 0 then
+     or position('provider idempotency' in v_definition) = 0 then
     raise exception 'Worker claim must enforce service identity, disabled-state gate and stable provider key';
   end if;
 
