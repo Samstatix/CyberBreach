@@ -1,5 +1,8 @@
 import {
   processRangeForgeJob,
+  runRangeForgeWorkerBatch,
+  SupabaseRangeForgeWorkerPort,
+  type RangeForgeRpcClient,
   type RangeForgeCleanupResult,
   type RangeForgeCompletion,
   type RangeForgeProviderAdapter,
@@ -39,6 +42,7 @@ function makeJob(overrides: Partial<RangeForgeWorkerJob> = {}): RangeForgeWorker
 class FakeProvider implements RangeForgeProviderAdapter {
   readonly providerName = "test-provider";
   readonly resources = new Map<string, RangeForgeProviderResource>();
+  healthy = true;
   provisionCalls = 0;
   cleanupCalls = 0;
   failAfterCreate = false;
@@ -46,6 +50,10 @@ class FakeProvider implements RangeForgeProviderAdapter {
   delayMs = 0;
   lastProvision: { sessionId: string; idempotencyKey: string; templateId: string; durationMinutes: number } | null = null;
   lastCleanup: { sessionId: string; idempotencyKey: string; providerSessionRef: string | null } | null = null;
+
+  async healthCheck(): Promise<boolean> {
+    return this.healthy;
+  }
 
   async provisionOrFind(input: {
     sessionId: string;
@@ -95,6 +103,16 @@ class FakeProvider implements RangeForgeProviderAdapter {
 class FakePort implements RangeForgeWorkerPort {
   renewals = 0;
   completions: RangeForgeCompletion[] = [];
+  heartbeats: { workerId: string; workerName: string; providerName: string; ready: boolean }[] = [];
+  claimedJobs: RangeForgeWorkerJob[] = [];
+
+  async heartbeat(input: { workerId: string; workerName: string; providerName: string; ready: boolean }): Promise<void> {
+    this.heartbeats.push(input);
+  }
+
+  async claimJobs(): Promise<RangeForgeWorkerJob[]> {
+    return this.claimedJobs;
+  }
 
   async renewJobLease(): Promise<void> {
     this.renewals += 1;
@@ -209,6 +227,96 @@ Deno.test("worker renews its lease while a provider operation is running", async
   await processRangeForgeJob(job, provider, port, templatePolicy, 250);
 
   assert(port.renewals >= 1, "expected at least one worker lease heartbeat during the provider operation");
+});
+
+Deno.test("worker health failure publishes not-ready and prevents job claims", async () => {
+  const provider = new FakeProvider();
+  const port = new FakePort();
+  provider.healthy = false;
+  port.claimedJobs = [makeJob()];
+
+  const outcomes = await runRangeForgeWorkerBatch({
+    workerId: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+    workerName: "ci-rangeforge-worker",
+    heartbeatIntervalMs: 250,
+  }, provider, port, templatePolicy);
+
+  assertEquals(outcomes.length, 0, "unhealthy worker has no outcomes");
+  assertEquals(port.heartbeats[0].ready, false, "unhealthy heartbeat");
+  assertEquals(provider.provisionCalls, 0, "unhealthy worker did not provision");
+});
+
+Deno.test("healthy worker heartbeats before claiming and processing a batch", async () => {
+  const provider = new FakeProvider();
+  const port = new FakePort();
+  port.claimedJobs = [makeJob()];
+
+  const outcomes = await runRangeForgeWorkerBatch({
+    workerId: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+    workerName: "ci-rangeforge-worker",
+    limit: 3,
+    leaseSeconds: 120,
+    heartbeatIntervalMs: 250,
+  }, provider, port, templatePolicy);
+
+  assertEquals(port.heartbeats[0].ready, true, "healthy heartbeat");
+  assertEquals(outcomes, ["ready"], "worker batch outcome");
+  assertEquals(provider.resources.size, 1, "batch provisioned one resource");
+});
+
+Deno.test("Supabase worker port maps heartbeat, claim, renew and completion RPCs", async () => {
+  const calls: { name: string; args: Record<string, unknown> }[] = [];
+  const client: RangeForgeRpcClient = {
+    async rpc(name, args = {}) {
+      calls.push({ name, args });
+      if (name === "rangeforge_claim_jobs") {
+        return {
+          data: [{
+            job_id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            session_id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+            job_type: "provision",
+            lease_token: "c".repeat(64),
+            attempt_count: 1,
+            template_id: "linux-foundations-microvm",
+            requested_minutes: 20,
+            provider_session_ref: null,
+          }],
+          error: null,
+        };
+      }
+      return { data: null, error: null };
+    },
+  };
+  const port = new SupabaseRangeForgeWorkerPort(client);
+
+  await port.heartbeat({
+    workerId: "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+    workerName: "ci-rangeforge-worker",
+    providerName: "test-provider",
+    ready: true,
+  });
+  const jobs = await port.claimJobs({ limit: 2, leaseSeconds: 120 });
+  await port.renewJobLease({ jobId: jobs[0].jobId, leaseToken: jobs[0].leaseToken, leaseSeconds: 120 });
+  await port.completeJob({
+    jobId: jobs[0].jobId,
+    leaseToken: jobs[0].leaseToken,
+    succeeded: true,
+    providerName: "test-provider",
+    providerSessionRef: "provider-ref-1",
+    cleanupVerified: false,
+  });
+
+  assertEquals(jobs.length, 1, "mapped job count");
+  assertEquals(jobs[0].sessionId, "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb", "mapped session id");
+  assertEquals(calls.map((call) => call.name), [
+    "rangeforge_worker_heartbeat",
+    "rangeforge_claim_jobs",
+    "rangeforge_renew_job_lease",
+    "rangeforge_complete_job",
+  ], "RPC sequence");
+  assertEquals(calls[0].args.p_ready, true, "heartbeat readiness argument");
+  assertEquals(calls[1].args.p_limit, 2, "claim batch limit");
+  assertEquals(calls[3].args.p_cleanup_verified, false, "completion cleanup argument");
 });
 
 Deno.test("malformed lease tokens are rejected before provider operations", async () => {
