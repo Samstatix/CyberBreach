@@ -3,15 +3,15 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const migration = readFileSync(
-  fileURLToPath(new URL("../../../../../supabase/migrations/202612130001_rangeforge_control_plane.sql", import.meta.url)),
+  fileURLToPath(new URL("../../../../../../supabase/migrations/202612130001_rangeforge_control_plane.sql", import.meta.url)),
   "utf8",
 ).toLowerCase();
 const verification = readFileSync(
-  fileURLToPath(new URL("../../../../../supabase/verification/039_rangeforge_control_plane.sql", import.meta.url)),
+  fileURLToPath(new URL("../../../../../../supabase/verification/039_rangeforge_control_plane.sql", import.meta.url)),
   "utf8",
 ).toLowerCase();
 const runtime = readFileSync(
-  fileURLToPath(new URL("../../../../../supabase/tests/rangeforge_control_plane_runtime.sql", import.meta.url)),
+  fileURLToPath(new URL("../../../../../../supabase/tests/rangeforge_control_plane_runtime.sql", import.meta.url)),
   "utf8",
 ).toLowerCase();
 
