@@ -308,6 +308,10 @@ export const skillTrees: SkillTree[] = [
       ["wireless-iot", "Connected Device Review"],
       ["malware", "Safe Malware Triage"],
       ["incident-response", "Incident Containment"],
+      ["crypto", "Cryptography Warm-up"],
+      ["reverse", "Reverse Engineering Warm-up"],
+      ["pwn", "Memory Safety Warm-up"],
+      ["osint", "Source Verification Warm-up"],
     ]),
   }
   ];
