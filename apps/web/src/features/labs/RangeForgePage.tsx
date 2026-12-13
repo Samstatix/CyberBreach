@@ -14,6 +14,7 @@ type RangeForgeTemplate = {
 
 type RangeForgeStatus = {
   enabled: boolean;
+  worker_ready: boolean;
   max_session_minutes: number;
   max_sessions_per_user: number;
   templates: RangeForgeTemplate[];
@@ -92,7 +93,7 @@ export default function RangeForgePage() {
   }, [authLoading, load]);
 
   async function launchSession() {
-    if (!supabase || !user || !status?.enabled || !selectedTemplate) return;
+    if (!supabase || !user || !status?.enabled || !status.worker_ready || !selectedTemplate) return;
     if (!Number.isInteger(duration) || duration < 1 || duration > status.max_session_minutes) {
       setError("Choose a valid session duration within the configured limit.");
       return;
@@ -145,7 +146,7 @@ export default function RangeForgePage() {
   const enabledTemplates = status?.templates.filter((template) => template.enabled) || [];
   const selected = enabledTemplates.find((template) => template.template_id === selectedTemplate);
   const maxDuration = Math.min(status?.max_session_minutes || 60, selected?.max_session_minutes || 60);
-  const canLaunch = Boolean(status?.enabled && selected && !busy);
+  const canLaunch = Boolean(status?.enabled && status.worker_ready && selected && !busy);
 
   if (authLoading) {
     return <section className="section-page"><p>Checking your account…</p></section>;
@@ -215,13 +216,19 @@ export default function RangeForgePage() {
       <article className="rf-panel">
         <div className="eyebrow">RUNTIME AVAILABILITY</div>
         <div className="rf-status">
-          <span className={"rf-dot" + (status?.enabled ? " ready" : "")} />
-          <strong>{status?.enabled ? "Hosted session requests enabled" : "Hosted session requests disabled"}</strong>
+          <span className={"rf-dot" + (status?.enabled && status.worker_ready ? " ready" : "")} />
+          <strong>
+            {!status ? "Checking hosted runtime…" : !status.enabled
+              ? "Hosted session requests disabled"
+              : status.worker_ready ? "Hosted worker online" : "No healthy worker heartbeat"}
+          </strong>
         </div>
         <p className="rf-muted">
-          {status?.enabled
-            ? "The operator has enabled the session control plane. Only templates explicitly enabled by the operator can be requested."
-            : "The control plane is implemented and tested, but hosted launches are deliberately disabled until an isolated worker/provider is deployed, reviewed and approved. No virtual machines or containers will be started."}
+          {!status?.enabled
+            ? "The control plane is implemented and tested, but hosted launches are deliberately disabled until an isolated worker/provider is deployed, reviewed and approved. No virtual machines or containers will be started."
+            : status.worker_ready
+              ? "A trusted worker has reported readiness recently. Only templates explicitly enabled by the operator can be requested."
+              : "The operator has enabled the policy, but no trusted worker has reported readiness in the last 90 seconds. Launches remain blocked until a healthy worker heartbeat is received."}
         </p>
 
         {loading ? (
