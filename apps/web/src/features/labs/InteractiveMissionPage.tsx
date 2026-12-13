@@ -108,7 +108,7 @@ export default function InteractiveMissionPage() {
       <Link className="back-link" to="/labs"><ArrowLeft size={14}/> BACK TO CYBER LABS</Link>
       <div className="eyebrow">PRACTICE / INTERACTIVE MISSION ROOMS</div>
       <h1>Investigate the evidence. Complete the room.</h1>
-      <p className="section-description">Twelve guided rooms across Linux, networking, web security, SOC operations, forensics, Python, cloud, identity, DevSecOps, connected devices, malware triage and incident response. Six advanced rooms contain three linked checkpoints each.</p>
+      <p className="section-description">Sixteen guided rooms across Linux, networking, web security, SOC operations, forensics, Python, cloud, identity, DevSecOps, connected devices, malware triage, incident response, cryptography, reverse engineering, binary safety and OSINT. Six advanced rooms contain three linked checkpoints each.</p>
       <div className="workbench-safety-note"><ShieldCheck size={17}/><span>Training simulation only. Every record is fictional and fixed in the browser. No real host, network, account, binary or external website is contacted. Room completion is practice feedback, not a certification or competitive CTF score.</span></div>
       <div className="course-progress-panel">
         <div className="course-progress-copy"><div><strong>Room progress</strong><span>{completedRooms} of {practicalMissions.length} investigations completed</span></div><strong>{Math.round(completedRooms / practicalMissions.length * 100)}%</strong></div>
