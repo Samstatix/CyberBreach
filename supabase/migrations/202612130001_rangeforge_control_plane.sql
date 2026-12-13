@@ -99,6 +99,18 @@ create table if not exists public.rangeforge_worker_bindings (
   cleanup_verified_at timestamptz
 );
 
+create table if not exists public.rangeforge_workers (
+  worker_id uuid primary key,
+  worker_name text not null
+    check (length(trim(worker_name)) between 3 and 80),
+  provider_name text not null
+    check (length(trim(provider_name)) between 2 and 60),
+  ready boolean not null default false,
+  last_heartbeat_at timestamptz not null default now(),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
 create table if not exists public.rangeforge_jobs (
   id uuid primary key default gen_random_uuid(),
   session_id uuid not null
@@ -157,6 +169,7 @@ alter table public.rangeforge_settings enable row level security;
 alter table public.rangeforge_templates enable row level security;
 alter table public.rangeforge_sessions enable row level security;
 alter table public.rangeforge_worker_bindings enable row level security;
+alter table public.rangeforge_workers enable row level security;
 alter table public.rangeforge_jobs enable row level security;
 alter table public.rangeforge_session_events enable row level security;
 
@@ -166,6 +179,7 @@ revoke all on public.rangeforge_settings from public, anon, authenticated, servi
 revoke all on public.rangeforge_templates from public, anon, authenticated, service_role;
 revoke all on public.rangeforge_sessions from public, anon, authenticated, service_role;
 revoke all on public.rangeforge_worker_bindings from public, anon, authenticated, service_role;
+revoke all on public.rangeforge_workers from public, anon, authenticated, service_role;
 revoke all on public.rangeforge_jobs from public, anon, authenticated, service_role;
 revoke all on public.rangeforge_session_events from public, anon, authenticated, service_role;
 
@@ -200,6 +214,50 @@ $$;
 
 revoke all on function public.rangeforge_session_payload(uuid, uuid, boolean)
   from public, anon, authenticated, service_role;
+
+create or replace function public.rangeforge_worker_heartbeat(
+  p_worker_id uuid,
+  p_worker_name text,
+  p_provider_name text,
+  p_ready boolean
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = pg_catalog, public, extensions, pg_temp
+as $rangeforge_worker_heartbeat$
+begin
+  if coalesce(auth.role(), '') <> 'service_role' then
+    raise exception 'Worker service role required' using errcode = '42501';
+  end if;
+  if p_worker_id is null
+     or p_worker_name is null
+     or length(trim(p_worker_name)) not between 3 and 80
+     or p_provider_name is null
+     or length(trim(p_provider_name)) not between 2 and 60
+     or p_ready is null then
+    raise exception 'Invalid worker heartbeat payload' using errcode = '22023';
+  end if;
+
+  insert into public.rangeforge_workers (
+    worker_id, worker_name, provider_name, ready, last_heartbeat_at, created_at, updated_at
+  ) values (
+    p_worker_id, trim(p_worker_name), trim(p_provider_name), p_ready, now(), now(), now()
+  )
+  on conflict (worker_id) do update
+    set worker_name = excluded.worker_name,
+        provider_name = excluded.provider_name,
+        ready = excluded.ready,
+        last_heartbeat_at = now(),
+        updated_at = now();
+
+  return jsonb_build_object(
+    'worker_id', p_worker_id,
+    'ready', p_ready,
+    'last_heartbeat_at', now()
+  );
+end;
+$rangeforge_worker_heartbeat$;
 
 create or replace function public.rangeforge_get_status()
 returns jsonb
@@ -245,6 +303,10 @@ begin
 
   return jsonb_build_object(
     'enabled', v_settings.enabled and v_settings.max_global_sessions > 0,
+    'worker_ready', exists (
+      select 1 from public.rangeforge_workers as w
+      where w.ready and w.last_heartbeat_at > now() - interval '90 seconds'
+    ),
     'max_session_minutes', v_settings.max_session_minutes,
     'max_sessions_per_user', v_settings.max_sessions_per_user,
     'templates', v_templates
@@ -309,6 +371,13 @@ begin
 
   if not v_settings.enabled or v_settings.max_global_sessions < 1 then
     raise exception 'RangeForge sessions are not enabled' using errcode = '55000';
+  end if;
+
+  if not exists (
+    select 1 from public.rangeforge_workers as w
+    where w.ready and w.last_heartbeat_at > now() - interval '90 seconds'
+  ) then
+    raise exception 'No healthy RangeForge worker is available' using errcode = '55000';
   end if;
 
   select * into v_template
@@ -614,6 +683,13 @@ begin
         jsonb_build_object('reason', 'rangeforge_disabled_before_worker_claim')
       );
   end loop;
+
+  if not exists (
+    select 1 from public.rangeforge_workers as w
+    where w.ready and w.last_heartbeat_at > now() - interval '90 seconds'
+  ) then
+    return;
+  end if;
 
   for v_session in
     select s.*
@@ -1289,6 +1365,7 @@ begin
 end;
 $$;
 
+revoke all on function public.rangeforge_worker_heartbeat(uuid, text, text, boolean) from public, anon, authenticated;
 revoke all on function public.rangeforge_get_status() from public, anon;
 revoke all on function public.rangeforge_create_session(text, integer, text) from public, anon;
 revoke all on function public.rangeforge_list_sessions(integer) from public, anon;
@@ -1300,6 +1377,7 @@ revoke all on function public.rangeforge_complete_job(uuid, text, boolean, text,
 revoke all on function public.rangeforge_expire_sessions(integer) from public, anon, authenticated;
 revoke all on function public.rangeforge_renew_job_lease(uuid, text, integer) from public, anon, authenticated;
 
+grant execute on function public.rangeforge_worker_heartbeat(uuid, text, text, boolean) to service_role;
 grant execute on function public.rangeforge_get_status() to authenticated;
 grant execute on function public.rangeforge_create_session(text, integer, text) to authenticated;
 grant execute on function public.rangeforge_list_sessions(integer) to authenticated;
