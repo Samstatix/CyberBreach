@@ -519,21 +519,28 @@ begin
   -- expiry processing and worker completion, avoiding lock-order deadlocks.
   -- When the operator disables RangeForge, safely cancel only queued jobs
   -- that no worker has claimed. In-flight work is reconciled through cleanup.
-  if not v_settings.enabled or v_settings.max_global_sessions < 1 then
-    for v_session in
-      select s.*
-      from public.rangeforge_sessions as s
-      where s.state = 'queued'
-        and exists (
-          select 1 from public.rangeforge_jobs as j
-          where j.session_id = s.id
-            and j.job_type = 'provision'
-            and j.state = 'pending'
+  for v_session in
+    select s.*
+    from public.rangeforge_sessions as s
+    where s.state = 'queued'
+      and (
+        not v_settings.enabled
+        or v_settings.max_global_sessions < 1
+        or not exists (
+          select 1 from public.rangeforge_templates as t
+          where t.template_id = s.template_id and t.enabled
         )
-      order by s.created_at
-      for update of s skip locked
-      limit 100
-    loop
+      )
+      and exists (
+        select 1 from public.rangeforge_jobs as j
+        where j.session_id = s.id
+          and j.job_type = 'provision'
+          and j.state = 'pending'
+      )
+    order by s.created_at
+    for update of s skip locked
+    limit 100
+  loop
       update public.rangeforge_jobs
       set state = 'cancelled',
           lease_token_digest = null,
@@ -555,8 +562,7 @@ begin
         v_session.id, v_session.owner_id, 'system', 'session_terminated',
         jsonb_build_object('reason', 'rangeforge_disabled_before_worker_claim')
       );
-    end loop;
-  end if;
+  end loop;
 
   for v_session in
     select s.*
