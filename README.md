@@ -12,7 +12,7 @@ CyberBreach is developed independently in this personal repository. It is design
 
 - **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking.
 - **CTF Arena** — solve original challenges across Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and Network Forensics, and OSINT & Misc.
-- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, and guided technical exercises, including web/API, infrastructure, identity, cloud, wireless, mobile and IoT security.
+- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, guided technical exercises, and connected incident campaigns such as Operation: Silent Ledger, which links identity, endpoint and cloud evidence to detection, response planning and analyst reporting. Experiences are clearly labelled as simulations unless a separately reviewed real environment is explicitly provided.
 - **Incident Response Operations** — investigate fictional security incidents, interpret evidence, and choose proportionate defensive actions.
 - **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
 - **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
