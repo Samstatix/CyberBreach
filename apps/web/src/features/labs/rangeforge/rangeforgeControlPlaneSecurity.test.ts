@@ -43,6 +43,9 @@ describe("RangeForge persistent control-plane security contract", () => {
   });
 
   it("uses owner-scoped idempotent session requests and bounded learner RPCs", () => {
+    expect(migration).toContain("create table if not exists public.rangeforge_workers");
+    expect(migration).toContain("create or replace function public.rangeforge_worker_heartbeat(");
+    expect(migration).toContain("last_heartbeat_at > now() - interval '90 seconds'");
     expect(migration).toContain("create or replace function public.rangeforge_get_status()");
     expect(migration).toContain("grant execute on function public.rangeforge_get_status() to authenticated");
     expect(migration).toContain("unique (owner_id, request_key)");
@@ -108,6 +111,8 @@ describe("RangeForge persistent control-plane security contract", () => {
     expect(page).toContain('supabase.rpc("rangeforge_create_session"');
     expect(page).toContain('supabase.rpc("rangeforge_terminate_session"');
     expect(page).toContain("!status?.enabled");
+    expect(page).toContain("status.worker_ready");
+    expect(page).toContain("90 seconds");
     expect(page).toContain("no virtual machines or containers will be started");
     expect(page).not.toContain("service_role");
     expect(page).not.toContain("provider_session_ref");
@@ -118,6 +123,8 @@ describe("RangeForge persistent control-plane security contract", () => {
     expect(verification).toContain("has_function_privilege");
     expect(verification).toContain("worker claim must lock session rows before job rows");
     expect(runtime).toContain("default rangeforge status unexpectedly exposes an enabled launch target");
+    expect(runtime).toContain("fresh worker heartbeat was not reflected in learner status");
+    expect(runtime).toContain("stale worker unexpectedly claimed a job");
     expect(runtime).toContain("cross-account session lookup unexpectedly succeeded");
     expect(runtime).toContain("expired worker token unexpectedly completed a job");
     expect(runtime).toContain("unverified cleanup incorrectly released capacity");
