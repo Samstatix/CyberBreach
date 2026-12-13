@@ -14,6 +14,10 @@ const runtime = readFileSync(
   fileURLToPath(new URL("../../../../../../supabase/tests/rangeforge_control_plane_runtime.sql", import.meta.url)),
   "utf8",
 ).toLowerCase();
+const page = readFileSync(
+  fileURLToPath(new URL("../RangeForgePage.tsx", import.meta.url)),
+  "utf8",
+).toLowerCase();
 
 describe("RangeForge persistent control-plane security contract", () => {
   it("keeps all control-plane tables behind RLS and denies direct role access", () => {
@@ -96,6 +100,17 @@ describe("RangeForge persistent control-plane security contract", () => {
       "not exists (" + String.fromCharCode(10) + "          select 1 from public.rangeforge_templates as t",
     );
     expect(migration).toContain("rangeforge_disabled_before_worker_claim");
+  });
+
+  it("keeps the learner console on authenticated RPCs and hides launch controls while disabled", () => {
+    expect(page).toContain('supabase.rpc("rangeforge_get_status")');
+    expect(page).toContain('supabase.rpc("rangeforge_list_sessions"');
+    expect(page).toContain('supabase.rpc("rangeforge_create_session"');
+    expect(page).toContain('supabase.rpc("rangeforge_terminate_session"');
+    expect(page).toContain("!status?.enabled");
+    expect(page).toContain("no virtual machines or containers will be started");
+    expect(page).not.toContain("service_role");
+    expect(page).not.toContain("provider_session_ref");
   });
 
   it("ships structural and PostgreSQL runtime tests for the critical lifecycle", () => {
