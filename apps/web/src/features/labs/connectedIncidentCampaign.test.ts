@@ -86,6 +86,19 @@ describe("CyberBreach connected incident campaign", () => {
     expect(unsafe.score).toBe(0);
   });
 
+  it("requires evidence preservation to be selected before containment actions", () => {
+    const outOfOrder = assessCampaignResponse([
+      "suspend-account",
+      "preserve-evidence",
+      "isolate-endpoint",
+      "revoke-cloud-key",
+      "notify-owner",
+    ]);
+    expect(outOfOrder.evidencePreserved).toBe(true);
+    expect(outOfOrder.containmentOrderValid).toBe(false);
+    expect(outOfOrder.complete).toBe(false);
+  });
+
   it("requires analyst notes before declaring the campaign complete", () => {
     const input = {
       evidenceIds: [...primaryIncidentEvidenceIds],
