@@ -130,3 +130,10 @@ Run `036_company_unified_security_operations.sql` after migration `202612040016_
 ## Phase 101 — Student Battle Arena
 
 Run `037_student_battle_arena.sql` after `202612040017_student_battle_arena.sql`. Validate table RLS, no direct browser write grants, authenticated RPC execution, invitation ownership, fixed team rosters, 1–8 member constraints, rate limiting, one challenge claim per battle, global first-solve XP and opt-in public battle rankings.
+
+
+## Phase 102 — RangeForge isolated lab control plane
+
+Apply \`202612130001_rangeforge_control_plane.sql\` only in a disposable or staging Supabase project after reviewing the migration. Run \`039_rangeforge_control_plane.sql\` as the database owner to check RLS, direct privileges, RPC grants, default-deny settings, worker lease controls, lock ordering and verified cleanup. The verification script is structural and does not replace provider-specific isolation tests.
+
+The CI database contract job bootstraps a minimal Supabase-compatible auth schema in disposable PostgreSQL, applies the migration, runs the structural verification and executes \`supabase/tests/rangeforge_control_plane_runtime.sql\`. This does not deploy or provision a real lab. A production worker still requires an approved provider adapter, stable provider idempotency, resource discovery, network isolation, hard resource ceilings, verified teardown and independent security review.
