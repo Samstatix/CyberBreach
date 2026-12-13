@@ -297,7 +297,7 @@ export default function RangeForgePage() {
               <button
                 className="rf-button"
                 type="button"
-                disabled={busySessionId === session.id || session.state === "terminating"}
+                disabled={Boolean(busySessionId) || session.state === "terminating"}
                 onClick={() => void stopSession(session)}
               >
                 <Square size={12} /> {busySessionId === session.id ? "SENDING…" : session.state === "failed" ? "RETRY CLEANUP" : "REQUEST STOP"}
