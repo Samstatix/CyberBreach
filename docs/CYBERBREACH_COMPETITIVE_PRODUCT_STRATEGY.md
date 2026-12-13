@@ -53,7 +53,7 @@ Audited against the competitive-platform-foundation branch on 14 December 2026.
 | Area | Current evidence | Gap |
 |---|---|---|
 | Academy | 16 course records and 43 lesson records | More complete, sequenced, assessed curricula are needed |
-| CTF Arena | 36 catalogue entries, 35 published, across six categories | No easy difficulty tier; beginner on-ramp is missing |
+| CTF Arena | 36 catalogue entries: 30 published and six draft, across six categories | No easy difficulty tier; beginner on-ramp is missing |
 | Labs | Broad browser-based lab and simulation catalogue | Many experiences use constrained or synthetic logic, not isolated live systems |
 | Operations | Fictional incident-response cases and response workbenches | Scenarios need deeper shared evidence, multi-stage consequences and report assessment |
 | CYRO | Authenticated AI assistant and deterministic adaptive study-plan engine | Adaptation is early; plans mostly sequence lessons, one practice room and challenges |
