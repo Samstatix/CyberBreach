@@ -85,6 +85,7 @@ begin
 
   foreach v_function in array array[
     'public.rangeforge_session_payload(uuid,uuid,boolean)',
+    'public.rangeforge_get_status()',
     'public.rangeforge_create_session(text,integer,text)',
     'public.rangeforge_list_sessions(integer)',
     'public.rangeforge_get_session(uuid)',
@@ -118,7 +119,9 @@ begin
   end loop;
 
   -- Learner-facing RPCs are authenticated-only.
-  if has_function_privilege('anon', 'public.rangeforge_create_session(text,integer,text)', 'EXECUTE')
+  if has_function_privilege('anon', 'public.rangeforge_get_status()', 'EXECUTE')
+     or not has_function_privilege('authenticated', 'public.rangeforge_get_status()', 'EXECUTE')
+     or has_function_privilege('anon', 'public.rangeforge_create_session(text,integer,text)', 'EXECUTE')
      or not has_function_privilege('authenticated', 'public.rangeforge_create_session(text,integer,text)', 'EXECUTE')
      or has_function_privilege('anon', 'public.rangeforge_list_sessions(integer)', 'EXECUTE')
      or not has_function_privilege('authenticated', 'public.rangeforge_list_sessions(integer)', 'EXECUTE')
