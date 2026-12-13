@@ -696,9 +696,9 @@ begin
 
     v_token := encode(extensions.gen_random_bytes(32), 'hex');
 
-    update public.rangeforge_jobs
+    update public.rangeforge_jobs as target
     set state = 'leased',
-        attempt_count = attempt_count + 1,
+        attempt_count = target.attempt_count + 1,
         lease_token_digest = extensions.digest(v_token, 'sha256'),
         lease_expires_at = now() + make_interval(secs => p_lease_seconds),
         updated_at = now()
