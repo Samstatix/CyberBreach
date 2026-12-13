@@ -193,7 +193,9 @@ Completion, mastery and professional certification must remain distinct. XP is m
 
 Do not start another broad feature phase.
 
-The next flagship should be **P2: the connected incident campaign**, with P1 beginner accessibility delivered alongside its learning prerequisites.
+The first connected incident campaign vertical slice is now implemented as Operation: Silent Ledger. It reuses the existing SOC event, detection and correlation engines and adds a learner workflow for evidence selection, detection coverage, proportionate response planning and downloadable reporting. It is deliberately labelled as a fixed synthetic browser simulation; it does not connect to live systems, award competitive points or claim certification.
+
+The next step is to harden and extend this vertical slice with account-backed evidence persistence, a genuine beginner learning prerequisite, rubric feedback and additional roles. P1 beginner CTF accessibility remains a priority; the first batch should be 12 original easy challenges, two per discipline, after private answer provisioning is ready.
 
 The first vertical slice should be small but complete:
 
