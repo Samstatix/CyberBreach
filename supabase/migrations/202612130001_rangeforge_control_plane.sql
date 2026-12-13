@@ -541,14 +541,14 @@ begin
     for update of s skip locked
     limit 100
   loop
-      update public.rangeforge_jobs
+      update public.rangeforge_jobs as queued_job
       set state = 'cancelled',
           lease_token_digest = null,
           lease_expires_at = null,
           updated_at = now()
-      where session_id = v_session.id
-        and job_type = 'provision'
-        and state = 'pending';
+      where queued_job.session_id = v_session.id
+        and queued_job.job_type = 'provision'
+        and queued_job.state = 'pending';
 
       update public.rangeforge_sessions
       set state = 'terminated',
