@@ -89,10 +89,24 @@ function assertProviderName(value: string): void {
 
 function safeProviderReference(value: string | null | undefined): string | null {
   if (value == null) return null;
-  if (typeof value !== "string" || value.length < 1 || value.length > 200 || CONTROL_CHARACTERS.test(value)) {
+  if (typeof value !== "string" || !value.trim() || value.length > 200 || CONTROL_CHARACTERS.test(value)) {
     return null;
   }
   return value;
+}
+
+function normalizeCleanupResult(value: unknown, fallbackReference: string | null): RangeForgeCleanupResult {
+  if (!value || typeof value !== "object") {
+    return { verifiedAbsent: false, providerSessionRef: fallbackReference };
+  }
+  const result = value as Partial<RangeForgeCleanupResult>;
+  if (typeof result.verifiedAbsent !== "boolean") {
+    return { verifiedAbsent: false, providerSessionRef: fallbackReference };
+  }
+  return {
+    verifiedAbsent: result.verifiedAbsent,
+    providerSessionRef: safeProviderReference(result.providerSessionRef) ?? fallbackReference,
+  };
 }
 
 async function withLeaseHeartbeat<T>(
@@ -140,11 +154,12 @@ async function reconcileFailedProvision(
 ): Promise<RangeForgeJobOutcome> {
   let cleanup: RangeForgeCleanupResult = { verifiedAbsent: false };
   try {
-    cleanup = await withLeaseHeartbeat(job, port, () => provider.terminateAndVerify({
+    const result = await withLeaseHeartbeat(job, port, () => provider.terminateAndVerify({
       sessionId: job.sessionId,
       idempotencyKey: job.sessionId,
       providerSessionRef: knownReference ?? job.providerSessionRef,
     }), intervalMs);
+    cleanup = normalizeCleanupResult(result, knownReference ?? job.providerSessionRef);
   } catch {
     cleanup = { verifiedAbsent: false, providerSessionRef: knownReference ?? job.providerSessionRef };
   }
@@ -192,8 +207,16 @@ export async function processRangeForgeJob(
       return await reconcileFailedProvision(job, provider, port, null, heartbeatIntervalMs);
     }
 
-    if (resource.providerName !== provider.providerName || !safeProviderReference(resource.providerSessionRef)) {
-      return await reconcileFailedProvision(job, provider, port, safeProviderReference(resource.providerSessionRef), heartbeatIntervalMs);
+    if (!resource || typeof resource !== "object"
+      || resource.providerName !== provider.providerName
+      || !safeProviderReference(resource.providerSessionRef)) {
+      return await reconcileFailedProvision(
+        job,
+        provider,
+        port,
+        safeProviderReference(resource?.providerSessionRef),
+        heartbeatIntervalMs,
+      );
     }
 
     await port.completeJob({
@@ -209,11 +232,12 @@ export async function processRangeForgeJob(
 
   let cleanup: RangeForgeCleanupResult;
   try {
-    cleanup = await withLeaseHeartbeat(job, port, () => provider.terminateAndVerify({
+    const result = await withLeaseHeartbeat(job, port, () => provider.terminateAndVerify({
       sessionId: job.sessionId,
       idempotencyKey: job.sessionId,
       providerSessionRef: safeProviderReference(job.providerSessionRef),
     }), heartbeatIntervalMs);
+    cleanup = normalizeCleanupResult(result, job.providerSessionRef);
   } catch {
     cleanup = { verifiedAbsent: false, providerSessionRef: job.providerSessionRef };
   }
