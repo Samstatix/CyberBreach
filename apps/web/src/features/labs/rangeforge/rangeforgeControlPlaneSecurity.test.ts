@@ -35,7 +35,7 @@ describe("RangeForge persistent control-plane security contract", () => {
     expect(migration).toContain("max_global_sessions integer not null default 0");
     expect(migration).toContain("values (true, false, 0, 1, 60, 10, 30, 5)");
     expect(migration).toContain("'linux-foundations-microvm'");
-    expect(migration).toContain("30,\n  false");
+    expect(migration).toContain("30," + String.fromCharCode(10) + "  false");
   });
 
   it("uses owner-scoped idempotent session requests and bounded learner RPCs", () => {
@@ -75,7 +75,9 @@ describe("RangeForge persistent control-plane security contract", () => {
     expect(claim.indexOf("for update of s skip locked")).toBeGreaterThanOrEqual(0);
     expect(claim.indexOf("for update of s skip locked")).toBeLessThan(claim.indexOf("for update of j skip locked"));
     expect(complete.indexOf("from public.rangeforge_sessions")).toBeLessThan(complete.lastIndexOf("for update"));
-    expect(complete).toContain("from public.rangeforge_jobs\n  where id = p_job_id\n  for update");
+    expect(complete).toContain(
+      "from public.rangeforge_jobs" + String.fromCharCode(10) + "  where id = p_job_id" + String.fromCharCode(10) + "  for update",
+    );
   });
 
   it("requires cleanup reconciliation before retrying a failed provision", () => {
@@ -88,7 +90,9 @@ describe("RangeForge persistent control-plane security contract", () => {
 
   it("cancels queued work when the platform or selected template is disabled", () => {
     expect(migration).toContain("not v_settings.enabled");
-    expect(migration).toContain("not exists (\n          select 1 from public.rangeforge_templates as t");
+    expect(migration).toContain(
+      "not exists (" + String.fromCharCode(10) + "          select 1 from public.rangeforge_templates as t",
+    );
     expect(migration).toContain("rangeforge_disabled_before_worker_claim");
   });
 
