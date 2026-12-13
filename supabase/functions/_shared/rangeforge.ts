@@ -141,10 +141,13 @@ function parseClaimedJob(value: unknown): RangeForgeWorkerJob {
     throw new Error("RangeForge worker returned a malformed job");
   }
   const row = value as Record<string, unknown>;
+  if (row.job_type !== "provision" && row.job_type !== "terminate") {
+    throw new Error("RangeForge worker returned an unsupported job type");
+  }
   const job: RangeForgeWorkerJob = {
     jobId: typeof row.job_id === "string" ? row.job_id : "",
     sessionId: typeof row.session_id === "string" ? row.session_id : "",
-    jobType: row.job_type === "terminate" ? "terminate" : row.job_type === "provision" ? "provision" : "invalid" as RangeForgeJobType,
+    jobType: row.job_type,
     leaseToken: typeof row.lease_token === "string" ? row.lease_token : "",
     attemptCount: typeof row.attempt_count === "number" ? row.attempt_count : Number.NaN,
     templateId: typeof row.template_id === "string" ? row.template_id : "",
@@ -388,6 +391,13 @@ export async function runRangeForgeWorkerBatch(
   assertWorkerIdentity(input.workerId, input.workerName);
   assertProviderName(provider.providerName);
 
+  const limit = input.limit ?? 5;
+  const leaseSeconds = input.leaseSeconds ?? 120;
+  if (!Number.isInteger(limit) || limit < 1 || limit > 10
+      || !Number.isInteger(leaseSeconds) || leaseSeconds < 30 || leaseSeconds > 300) {
+    throw new Error("Invalid RangeForge worker batch limits");
+  }
+
   const healthy = await provider.healthCheck().catch(() => false);
   await port.heartbeat({
     workerId: input.workerId,
@@ -398,8 +408,6 @@ export async function runRangeForgeWorkerBatch(
 
   if (!healthy) return [];
 
-  const limit = input.limit ?? 5;
-  const leaseSeconds = input.leaseSeconds ?? 120;
   const jobs = await port.claimJobs({ limit, leaseSeconds });
   const heartbeatIntervalMs = input.heartbeatIntervalMs ?? 30_000;
 
