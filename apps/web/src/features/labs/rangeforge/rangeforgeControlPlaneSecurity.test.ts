@@ -57,7 +57,7 @@ describe("RangeForge persistent control-plane security contract", () => {
     }
     expect(migration).toContain("grant execute on function public.rangeforge_claim_jobs(integer, integer) to service_role");
     expect(migration).toContain("grant execute on function public.rangeforge_renew_job_lease(uuid, text, integer) to service_role");
-    expect(migration).toContain("grant execute on function public.rangeforge_complete_job(uuid, text, boolean, text, text, boolean, text) to service_role");
+    expect(migration).toContain("grant execute on function public.rangeforge_complete_job(uuid, text, boolean, text, text, boolean, text)" + String.fromCharCode(10) + "  to service_role");
     expect(migration).toContain("extensions.digest(v_token, 'sha256')");
     expect(migration).toContain("extensions.digest(p_lease_token, 'sha256')");
     expect(migration).toContain("lease_expires_at <= now()");
