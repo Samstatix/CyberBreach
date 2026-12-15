@@ -1914,7 +1914,7 @@ const professionalAcademyCourses: AcademyCourse[] = [
  }
 ];
 
-export const academyCourses: AcademyCourse[] = [...additionalCourses, ...foundationAcademyCourses, ...professionalAcademyCourses, ctfFoundationsCourse];
+export const academyCourses: AcademyCourse[] = [...foundationAcademyCourses, ...professionalAcademyCourses, ctfFoundationsCourse];
 
 export type CyroLessonContext = {
   courseTitle: string;
