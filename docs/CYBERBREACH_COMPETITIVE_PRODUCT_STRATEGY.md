@@ -73,6 +73,27 @@ The competitive-platform-foundation branch now contains:
 
 The twelve easy challenges are not included in the published count until that release gate passes. The current learner-facing scored catalogue therefore remains at 30 published challenges during this development stage.
 
+## 3B. Content factory — 10,000 challenges and 1,000 labs
+
+The new content target is 10,000 original scored CTF challenges and 1,000 guided practical labs. The target is deliberately larger than the first 12-challenge beginner batch. It is not a claim that the target has already been reached.
+
+The content factory now includes:
+- A 30-source public register with per-source license, commercial-use, redistribution, attribution, safety and subcollection metadata.
+- Ten CTF disciplines: the original six plus Network & Protocol Analysis, Cloud/Containers/DevSecOps, ICS/IoT/Embedded Security and AI/LLM/Model Security.
+- A CISA KEV generator that creates original multi-record vulnerability-triage candidates from unique public CVE records after checking the official CC0 license file.
+- An Atomic Red Team generator that turns the MIT-licensed test index into original static detection-lab candidates. The source index snapshot reviewed contained 2,468 test rows and 355 technique YAML files. The generator excludes source commands, scripts, binaries and payloads.
+- A separate private-answer pack for flags, lab answers and walkthroughs.
+- A bulk importer that validates rights, source lineage, canonical hashes, public/private slug matching and content completeness before importing draft/candidate records.
+- Database release gates, source provenance tables, secure lab answer storage, idempotent completion and private post-completion walkthrough access.
+
+The source registry also records link-only platforms. Hack The Box, TryHackMe, PortSwigger, LetsDefend, CyberDefenders, Blue Team Labs Online and OverTheWire are external learner destinations and product benchmarks, not content to scrape or adapt. Non-commercial and per-file restricted CISA President's Cup content remains excluded unless the exact subpath and rights evidence permit use.
+
+The next acquisition streams are MITRE ATT&CK STIX, NIST NVD/CWE, NIST CFReDS, OTRF Security Datasets, NIST NICE and rights-cleared CISA competition subpaths. Each stream requires its own provenance, rights, safety and originality review.
+
+**Counting rule:** source records, raw Atomic tests, generated candidates, external links, duplicates and drafts do not count as published learner content. Only items that pass rights review, originality checks, technical validation, pedagogy review and staging acceptance count toward the 10,000/1,000 target.
+
+The generator outputs have not yet been run against the full source snapshots and imported into authenticated Supabase staging. The current state is a working acquisition/import foundation, not a completed 10k/1k library.
+
 ## 4. Positioning: the connected cyber range
 
 ### Proposed product promise
@@ -123,8 +144,8 @@ Completion, mastery and professional certification must remain distinct. XP is m
 
 ### P1 — Beginner on-ramp
 
-- Add an explicit easy tier to all six CTF disciplines.
-- Four new foundation practice rooms now cover cryptography, reverse engineering, binary safety and OSINT; existing web and forensics rooms are linked as warm-ups from all six CTF category pages. These are unscored browser practice, not easy CTFs.
+- Add an explicit easy tier to all ten CTF disciplines.
+- All ten discipline pages now have a beginner warm-up route. Four browser-safe foundation rooms were added earlier; the new AI prompt-boundary warm-up uses synthetic evidence. Warm-ups are unscored browser practice, not easy CTFs.
 - Author at least two original, genuinely beginner-accessible scored challenges per discipline as the first batch (12 total).
 - Add guided starter missions for Linux, networking, web requests, basic cryptography, file analysis and OSINT reasoning.
 - Link each challenge to prerequisites, a relevant lesson, progressive hints, a post-solve explanation and a defensive or professional takeaway.
