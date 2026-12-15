@@ -93,7 +93,7 @@ end;
 $$;
 
 -- The easy tier must be accepted, while an unknown tier must remain rejected.
-do $
+do $$
 declare
   v_category_id uuid;
 begin
@@ -118,4 +118,4 @@ begin
     null;
   end;
 end;
-$;
+$$;
