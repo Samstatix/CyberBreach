@@ -1,4 +1,4 @@
-import { ArrowUpRight, Binary, Bug, Eye, Fingerprint, KeyRound, Search } from "lucide-react";
+import { ArrowUpRight, Binary, Bug, Cloud, Cpu, Eye, Fingerprint, KeyRound, Network, Search } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getChallengeCounts, getChallengesForCategory } from "./challengeCatalog";
 
@@ -8,7 +8,11 @@ const categories = [
   { slug: "reverse-engineering", number: "03", title: "Reverse Engineering", detail: "Work backwards from a program to understand what it does.", examples: "Disassembly · Debugging · File formats", icon: Binary },
   { slug: "binary-exploitation", number: "04", title: "Binary Exploitation (Pwn)", detail: "Study memory safety and exploit intentionally vulnerable programs.", examples: "Stack bugs · Heap · ROP · Format strings", icon: Fingerprint },
   { slug: "forensics", number: "05", title: "Forensics & Network Forensics", detail: "Reconstruct what happened from files, memory and network evidence.", examples: "Disk · Memory · PCAP · Logs", icon: Eye },
-  { slug: "osint-misc", number: "06", title: "OSINT & Misc", detail: "Solve investigation tasks and unusual technical puzzles.", examples: "Public information · Steganography · Scripting", icon: Search },
+  { slug: "osint-misc", number: "06", title: "OSINT & Threat Intelligence", detail: "Correlate public threat data and assess source reliability.", examples: "IOC analysis · Threat reports · Provenance", icon: Search },
+  { slug: "network-protocol-analysis", number: "07", title: "Network & Protocol Analysis", detail: "Investigate network traffic, protocol behavior and intrusion evidence.", examples: "PCAP · DNS · HTTP · IDS", icon: Network },
+  { slug: "cloud-container-devsecops", number: "08", title: "Cloud, Containers & DevSecOps", detail: "Review cloud identity, container boundaries and software supply chains.", examples: "IAM · Kubernetes · CI/CD · SBOM", icon: Cloud },
+  { slug: "ics-iot-security", number: "09", title: "ICS, IoT & Embedded Security", detail: "Understand industrial protocols, device security and constrained systems.", examples: "OT · Modbus · Firmware · IoT", icon: Cpu },
+  { slug: "ai-llm-security", number: "10", title: "AI, LLM & Model Security", detail: "Investigate prompt injection, model boundaries and AI application risks.", examples: "LLM apps · RAG · Agents · Model safety", icon: Cpu },
 ];
 
 export default function CTFArenaPage() {
