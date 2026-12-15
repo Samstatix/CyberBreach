@@ -160,6 +160,7 @@ jobs:
       - name: Check content acquisition and import scripts
         run: |
           node --check scripts/generate-cisa-kev-candidates.mjs
+          node --check scripts/generate-atomic-red-team-labs.mjs
           node --check scripts/sync-content-source-registry.mjs
           node --check scripts/import-content-pack.mjs
 
