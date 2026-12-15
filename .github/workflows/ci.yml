@@ -157,6 +157,9 @@ jobs:
       - name: Validate public content sources, rights and 10k/1k targets
         run: npm run content:sources:validate
 
+      - name: Test public-data CTF candidate generator
+        run: npm run content:test:generators
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
