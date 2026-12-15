@@ -46,8 +46,12 @@ create table public.xp_ledger (
 
 create or replace function public.sync_user_achievements(p_user_id uuid)
 returns void
-language sql
-as $$ select; $$;
+language plpgsql
+as $
+begin
+  return;
+end;
+$;
 
 -- Minimal PostgreSQL 16 schema for testing the beginner CTF metadata migration.
 -- This is a disposable CI fixture, not a production database schema.
