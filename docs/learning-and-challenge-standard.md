@@ -24,9 +24,10 @@
 - Six additional expert CTF prompts are held as drafts, one per agreed category. Drafts are hidden from category counts and direct challenge routes.
 - Draft metadata may be committed; flags, hashes and walkthroughs must never be committed.
 - Promote a draft only after creating a fresh high-entropy flag, private reproducible walkthrough and defensive notes, then independently solving and testing the complete authenticated submission/reveal flow.
-- Keep the administrator-only private-content loader's exact published-challenge ID check intact. Drafts must not be added to the private-content file until they are promoted to published.
+- Keep the exact-ID check for already-published challenge entries. Only explicitly selected draft entries with publishAfterProvision=true may be included in a private batch; the loader must verify that each exists as a draft, provision all private answers and walkthroughs, and then promote only those selected records.
+- Keep browser catalogue entries marked draft until the separate local promotion command verifies the database status, active release-2 secret and private walkthrough for every challenge.
 
-## Phase 108 — Beginner CTF batch 2
+## Batch 2 — Beginner CTF release
 
 - Adds an explicit easy tier to the database constraint and learner-facing difficulty taxonomy.
 - Authors twelve original easy challenges: two each for Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and OSINT & Misc.
