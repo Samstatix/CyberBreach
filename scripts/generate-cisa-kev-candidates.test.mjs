@@ -28,8 +28,8 @@ test("generates one original candidate per unique source CVE without exposing an
   assert.equal(privatePack.challenges.length, 6);
 
   const publicText = JSON.stringify(publicPack);
-  assert.equal(publicText.includes("CB{"), false);
   assert.equal(publicText.includes("walkthroughMd"), false);
+  for (const answer of privatePack.challenges) assert.equal(publicText.includes(answer.flag), false);
   assert.equal(publicText.includes('"flag"'), false);
 
   assert.equal(new Set(publicPack.challenges.map((item) => item.slug)).size, 6);
