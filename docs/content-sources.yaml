@@ -1,0 +1,39 @@
+version: 1
+updated: 2026-12-15
+purpose: Curated public-source registry for CyberBreach 10K CTF tasks and 1K challenge/lab targets. Public availability is not permission to copy.
+reuse_policy:
+  default: reference_only
+  rules:
+    - Verify repository-level and per-challenge licenses before copying source, binaries, flags, writeups or walkthroughs.
+    - When rights are unclear, retain metadata and a link to the original; create an original exercise without copying protected expression or artifacts.
+    - Respect platform terms, rate limits, robots rules and API conditions; do not scrape gated or paid content.
+    - Use inert fixtures and isolated sandboxes; do not publish live-target instructions or weaponized malware.
+    - Preserve author, source URL, source commit, license and attribution.
+    - Deduplicate by upstream ID, artifact hash, normalized title and semantic review.
+    - Events, writeups, links and course pages are not runnable challenges.
+sources:
+  - {id: pwncollege-ctf-archive, name: pwn.college CTF Archive, url: https://github.com/pwncollege/ctf-archive, type: challenge_archive, coverage: multi_discipline, reuse: verify_per_challenge, priority: high}
+  - {id: hackropole, name: Hackropole, url: https://hackropole.fr/, type: runnable_challenge_archive, coverage: multi_discipline, reuse: verify_per_challenge, priority: high}
+  - {id: google-ctf, name: Google CTF, url: https://github.com/google/google-ctf, type: competition_source_archive, coverage: multi_discipline, reuse: verify_repository_and_challenge_license, priority: high}
+  - {id: sajjadium-ctf-archives, name: Sajjadium CTF Archives, url: https://github.com/sajjadium/ctf-archives, type: event_index, coverage: multi_discipline, reuse: verify_original_source, priority: high}
+  - {id: ctftime, name: CTFtime, url: https://ctftime.org/, type: event_and_writeup_index, coverage: multi_discipline, reuse: reference_only_unless_authorized, priority: high}
+  - {id: picoctf-cylab, name: CyLab Security Academy / picoCTF, url: https://picoctf.org/, type: learning_platform, coverage: multi_discipline, reuse: reference_only_unless_authorized, priority: high}
+  - {id: root-me, name: Root-Me, url: https://www.root-me.org/, type: challenge_platform, coverage: multi_discipline, reuse: reference_only_unless_authorized, priority: high}
+  - {id: overthewire, name: OverTheWire, url: https://overthewire.org/wargames/, type: wargame_platform, coverage: linux_web_crypto_binary, reuse: reference_only_unless_authorized, priority: high}
+  - {id: portswigger-academy, name: PortSwigger Web Security Academy, url: https://portswigger.net/web-security, type: guided_lab_platform, coverage: web_api, reuse: reference_only_unless_authorized, priority: high}
+  - {id: owasp-juice-shop, name: OWASP Juice Shop, url: https://github.com/juice-shop/juice-shop, type: vulnerable_application, coverage: web_api, reuse: verify_repository_license_and_branding, priority: high}
+  - {id: owasp-webgoat, name: OWASP WebGoat, url: https://github.com/WebGoat/WebGoat, type: guided_lab_application, coverage: web_api, reuse: verify_repository_license, priority: high}
+  - {id: owasp-crapi, name: OWASP crAPI, url: https://github.com/OWASP/crAPI, type: vulnerable_application, coverage: api, reuse: verify_repository_license, priority: high}
+  - {id: cyberdefenders, name: CyberDefenders, url: https://cyberdefenders.org/, type: blue_team_lab_platform, coverage: soc_forensics_threat_hunting, reuse: reference_only_unless_authorized, priority: high}
+  - {id: blue-team-labs-online, name: Blue Team Labs Online, url: https://blueteamlabs.online/, type: blue_team_lab_platform, coverage: soc_forensics, reuse: reference_only_unless_authorized, priority: medium}
+  - {id: unb-cic, name: Canadian Institute for Cybersecurity datasets, url: https://www.unb.ca/cic/datasets/, type: research_dataset, coverage: network_ids_malware_phishing, reuse: verify_dataset_license_and_terms, priority: high}
+  - {id: nist-cfreds, name: NIST CFReDS, url: https://cfreds.nist.gov/, type: forensic_reference_dataset, coverage: digital_forensics, reuse: verify_dataset_specific_terms, priority: high}
+  - {id: digital-corpora, name: Digital Corpora, url: https://digitalcorpora.org/, type: forensic_corpus, coverage: digital_forensics, reuse: verify_dataset_specific_terms, priority: high}
+  - {id: malware-traffic-analysis, name: Malware-Traffic-Analysis.net, url: https://www.malware-traffic-analysis.net/, type: packet_capture_training, coverage: network_forensics, reuse: verify_each_archive_terms_and_keep_inert, priority: high}
+  - {id: exploit-education, name: Exploit Education, url: https://exploit.education/, type: vulnerable_vm_and_course, coverage: binary_linux, reuse: verify_project_license, priority: high}
+  - {id: pwnable-kr, name: pwnable.kr, url: https://pwnable.kr/, type: challenge_platform, coverage: binary_exploitation, reuse: reference_only_unless_authorized, priority: medium}
+  - {id: crackmes-one, name: crackmes.one, url: https://crackmes.one/, type: community_reversing_challenges, coverage: reverse_engineering, reuse: per_author_permission_required, priority: medium}
+  - {id: cryptohack, name: CryptoHack, url: https://cryptohack.org/, type: learning_and_challenge_platform, coverage: cryptography, reuse: reference_only_unless_authorized, priority: medium}
+  - {id: osintdojo, name: OSINT Dojo, url: https://www.osintdojo.com/, type: course_and_exercise_resources, coverage: osint, reuse: reference_only_unless_authorized, priority: medium}
+  - {id: google-gruyere, name: Google Gruyere, url: https://google-gruyere.appspot.com/, type: guided_vulnerable_app, coverage: web, reuse: reference_only_unless_authorized, priority: medium}
+  - {id: hackthissite, name: Hack This Site, url: https://www.hackthissite.org/, type: challenge_platform, coverage: web_misc, reuse: reference_only_unless_authorized, priority: medium}
