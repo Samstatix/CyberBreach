@@ -319,100 +319,104 @@ await postRows("content_source_catalog", sourceRows(), "source_id");
 const categories = await api("challenge_categories?select=id,slug");
 const categoryIds = new Map((categories || []).map((item) => [item.slug, item.id]));
 
-const challengeSlugs = publicPack.challenges.map((item) => item.slug);
-const existingChallenges = await getRows("challenges", "id,slug,canonical_content_hash", "slug", challengeSlugs);
-const existingChallengeMap = new Map(existingChallenges.map((item) => [item.slug, item]));
-const newChallengeRows = [];
+if (challengeCount > 0) {
+  const challengeSlugs = publicPack.challenges.map((item) => item.slug);
+  const existingChallenges = await getRows("challenges", "id,slug,canonical_content_hash", "slug", challengeSlugs);
+  const existingChallengeMap = new Map(existingChallenges.map((item) => [item.slug, item]));
+  const newChallengeRows = [];
 
-for (const item of publicPack.challenges) {
-  const existing = existingChallengeMap.get(item.slug);
-  if (existing) {
-    if (existing.canonical_content_hash !== item.canonical_content_hash) {
-      throw new Error("Existing challenge slug has different content; create a reviewed new version: " + item.slug);
+  for (const item of publicPack.challenges) {
+    const existing = existingChallengeMap.get(item.slug);
+    if (existing) {
+      if (existing.canonical_content_hash !== item.canonical_content_hash) {
+        throw new Error("Existing challenge slug has different content; create a reviewed new version: " + item.slug);
+      }
+      continue;
     }
-    continue;
-  }
-  const categoryId = categoryIds.get(item.category);
-  if (!categoryId) throw new Error("Database is missing challenge category " + item.category);
-  const rights = validation.challengeRights.get(item.slug).rights;
-  newChallengeRows.push({
-    category_id: categoryId,
-    slug: item.slug,
-    title: item.title,
-    summary: item.summary,
-    description_md: item.description_md,
-    difficulty: item.difficulty,
-    points: item.points,
-    estimated_minutes: item.estimated_minutes,
-    tags: item.tags,
-    prerequisites: item.prerequisites,
-    hints: item.hints,
-    status: "draft",
-    content_payload: item.content_payload,
-    content_blueprint_id: item.content_blueprint_id,
-    content_variant_id: item.content_variant_id,
-    canonical_content_hash: item.canonical_content_hash,
-    source_id: item.source_id || publicPack.source?.sourceId || null,
-    source_path: item.source_path || null,
-    source_revision: item.source_revision || null,
-    source_retrieved_at: item.source_retrieved_at || null,
-    source_license: item.source_license || null,
-    attribution_text: item.attribution_text || null,
-    rights_evidence: item.rights_evidence || {},
-    rights_status: rights,
-    validation_status: "pending",
-  });
-}
-await postRows("challenges", newChallengeRows);
-
-const challengeRows = await getRows("challenges", "id,slug,canonical_content_hash", "slug", challengeSlugs);
-const challengeIdBySlug = new Map(challengeRows.map((item) => [item.slug, item.id]));
-if (challengeIdBySlug.size !== challengeSlugs.length) throw new Error("Not all challenge records could be verified after import.");
-
-const challengeIds = challengeSlugs.map((slug) => challengeIdBySlug.get(slug));
-const [existingSecrets, existingSolutions] = await Promise.all([
-  getRows("challenge_secrets", "challenge_id,release_version,flag_hash,is_active", "challenge_id", challengeIds),
-  getRows("challenge_solutions", "challenge_id,walkthrough_md,defensive_notes_md,reflection_question", "challenge_id", challengeIds),
-]);
-const secretRows = [];
-const solutionRows = [];
-
-for (const answer of privatePack.challenges) {
-  const challengeId = challengeIdBySlug.get(answer.slug);
-  const flagHash = sha256(answer.flag);
-  const secrets = existingSecrets.filter((item) => item.challenge_id === challengeId);
-  const active = secrets.filter((item) => item.is_active);
-  if (active.length > 1) throw new Error("More than one active secret exists for " + answer.slug);
-  if (active.length === 1) {
-    if (active[0].flag_hash !== flagHash) throw new Error("Active private answer conflicts with the existing release for " + answer.slug);
-  } else {
-    const releaseVersion = Math.max(0, ...secrets.map((item) => Number(item.release_version) || 0)) + 1;
-    secretRows.push({
-      challenge_id: challengeId,
-      release_version: releaseVersion,
-      flag_hash: flagHash,
-      is_active: true,
+    const categoryId = categoryIds.get(item.category);
+    if (!categoryId) throw new Error("Database is missing challenge category " + item.category);
+    const rights = validation.challengeRights.get(item.slug).rights;
+    newChallengeRows.push({
+      category_id: categoryId,
+      slug: item.slug,
+      title: item.title,
+      summary: item.summary,
+      description_md: item.description_md,
+      difficulty: item.difficulty,
+      points: item.points,
+      estimated_minutes: item.estimated_minutes,
+      tags: item.tags,
+      prerequisites: item.prerequisites,
+      hints: item.hints,
+      status: "draft",
+      content_payload: item.content_payload,
+      content_blueprint_id: item.content_blueprint_id,
+      content_variant_id: item.content_variant_id,
+      canonical_content_hash: item.canonical_content_hash,
+      source_id: item.source_id || publicPack.source?.sourceId || null,
+      source_path: item.source_path || null,
+      source_revision: item.source_revision || null,
+      source_retrieved_at: item.source_retrieved_at || null,
+      source_license: item.source_license || null,
+      attribution_text: item.attribution_text || null,
+      rights_evidence: item.rights_evidence || {},
+      rights_status: rights,
+      validation_status: "pending",
     });
   }
+  await postRows("challenges", newChallengeRows);
 
-  const solution = existingSolutions.find((item) => item.challenge_id === challengeId);
-  if (solution) {
-    if (solution.walkthrough_md !== answer.walkthroughMd ||
-        solution.defensive_notes_md !== answer.defensiveNotesMd ||
-        solution.reflection_question !== answer.reflectionQuestion) {
-      throw new Error("Private walkthrough conflicts with the existing solution for " + answer.slug);
+  const challengeRows = await getRows("challenges", "id,slug,canonical_content_hash", "slug", challengeSlugs);
+  const challengeIdBySlug = new Map(challengeRows.map((item) => [item.slug, item.id]));
+  if (challengeIdBySlug.size !== challengeSlugs.length) throw new Error("Not all challenge records could be verified after import.");
+
+  const challengeIds = challengeSlugs.map((slug) => challengeIdBySlug.get(slug));
+  const [existingSecrets, existingSolutions] = await Promise.all([
+    getRows("challenge_secrets", "challenge_id,release_version,flag_hash,is_active", "challenge_id", challengeIds),
+    getRows("challenge_solutions", "challenge_id,walkthrough_md,defensive_notes_md,reflection_question", "challenge_id", challengeIds),
+  ]);
+  const secretRows = [];
+  const solutionRows = [];
+
+  for (const answer of privatePack.challenges) {
+    const challengeId = challengeIdBySlug.get(answer.slug);
+    const flagHash = sha256(answer.flag);
+    const secrets = existingSecrets.filter((item) => item.challenge_id === challengeId);
+    const active = secrets.filter((item) => item.is_active);
+    if (active.length > 1) throw new Error("More than one active secret exists for " + answer.slug);
+    if (active.length === 1) {
+      if (active[0].flag_hash !== flagHash) throw new Error("Active private answer conflicts with the existing release for " + answer.slug);
+    } else {
+      const releaseVersion = Math.max(0, ...secrets.map((item) => Number(item.release_version) || 0)) + 1;
+      secretRows.push({
+        challenge_id: challengeId,
+        release_version: releaseVersion,
+        flag_hash: flagHash,
+        is_active: true,
+      });
     }
-  } else {
-    solutionRows.push({
-      challenge_id: challengeId,
-      walkthrough_md: answer.walkthroughMd,
-      defensive_notes_md: answer.defensiveNotesMd,
-      reflection_question: answer.reflectionQuestion,
-    });
+
+    const solution = existingSolutions.find((item) => item.challenge_id === challengeId);
+    if (solution) {
+      if (solution.walkthrough_md !== answer.walkthroughMd ||
+          solution.defensive_notes_md !== answer.defensiveNotesMd ||
+          solution.reflection_question !== answer.reflectionQuestion) {
+        throw new Error("Private walkthrough conflicts with the existing solution for " + answer.slug);
+      }
+    } else {
+      solutionRows.push({
+        challenge_id: challengeId,
+        walkthrough_md: answer.walkthroughMd,
+        defensive_notes_md: answer.defensiveNotesMd,
+        reflection_question: answer.reflectionQuestion,
+      });
+    }
   }
+  await postRows("challenge_secrets", secretRows, "challenge_id,release_version");
+  await postRows("challenge_solutions", solutionRows, "challenge_id");
+
+
 }
-await postRows("challenge_secrets", secretRows, "challenge_id,release_version");
-await postRows("challenge_solutions", solutionRows, "challenge_id");
 
 const labSlugs = publicPack.labs.map((item) => item.slug);
 if (labSlugs.length) {
