@@ -452,7 +452,7 @@ on conflict (slug) do update set
   estimated_minutes = excluded.estimated_minutes,
   tags = excluded.tags,
   prerequisites = excluded.prerequisites,
-  status = 'draft',
+  status = case when public.challenges.status = 'published' then 'published' else 'draft' end,
   hints = excluded.hints;
 
 comment on constraint challenges_difficulty_check on public.challenges is
