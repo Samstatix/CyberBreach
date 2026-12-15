@@ -194,7 +194,6 @@ export function buildAtomicLabPack(csvText, options = {}) {
     const objective = "Map a test definition to its ATT&CK technique, identify a useful synthetic telemetry signal, and propose a defensive detection hypothesis.";
     const scenario = "You are a SOC analyst reviewing a synthetic endpoint event associated with a published Atomic Red Team test definition. The test commands and payloads are intentionally not included. Your task is to map the activity and explain how it could be detected safely.";
     const task = "Select the ATT&CK technique ID that matches the supplied technique name and tactic. Then compute the first 12 lowercase hexadecimal characters of SHA-256 of the exact Test GUID. Submit CB{TECHNIQUE-ID-hashprefix}.";
-    const task = "Select the ATT&CK technique ID that matches the supplied technique name and tactic. Then compute the first 12 lowercase hexadecimal characters of SHA-256 of the exact Test GUID. Submit CB{TECHNIQUE-ID-hashprefix}.";
     const safety = "Static defensive exercise only. No Atomic Red Team commands, scripts, binaries, payloads or execution instructions are included. Do not run the source test on a real system. The synthetic telemetry is fictional and contains no network target or outbound activity.";
     const objectives = [
       "Identify the correct ATT&CK technique ID from the supplied source metadata.",
