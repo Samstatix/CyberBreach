@@ -90,18 +90,35 @@ async function api(path, options = {}) {
 const challenges = requireArray(source.challenges, "challenges");
 const operations = requireArray(source.operationsMissions, "operationsMissions");
 const labs = requireArray(source.labTasks, "labTasks");
+const promotionEntries = challenges.filter((entry) => entry.publishAfterProvision === true);
+const alreadyPublishedEntries = challenges.filter((entry) => entry.publishAfterProvision !== true);
 
-const [publishedChallenges, activeMissions, activeLabs] = await Promise.all([
-  api("challenges?select=id,slug&status=eq.published"),
+if (challenges.some((entry) =>
+  entry.publishAfterProvision !== undefined && typeof entry.publishAfterProvision !== "boolean"
+)) {
+  throw new Error("publishAfterProvision must be true or false when supplied.");
+}
+
+const [allChallenges, activeMissions, activeLabs] = await Promise.all([
+  api("challenges?select=id,slug,status&status=in.(published,draft)"),
   api("operations_mission_catalog?select=mission_id&is_active=eq.true"),
   api("lab_task_catalog?select=task_id&is_active=eq.true"),
 ]);
 
+const publishedChallenges = allChallenges.filter((item) => item.status === "published");
 assertExactIds(
   publishedChallenges.map((item) => item.slug),
-  challenges.map((item) => requireText(item.slug, "challenge slug", 100)),
+  alreadyPublishedEntries.map((item) => requireText(item.slug, "published challenge slug", 100)),
   "Published challenge content",
 );
+
+for (const entry of promotionEntries) {
+  const slug = requireText(entry.slug, "draft challenge slug", 100);
+  const challenge = allChallenges.find((item) => item.slug === slug);
+  if (!challenge || challenge.status !== "draft") {
+    throw new Error("Challenge " + slug + " must exist as a draft before private provisioning.");
+  }
+}
 assertExactIds(
   activeMissions.map((item) => item.mission_id),
   operations.map((item) => requireText(item.missionId, "mission id", 100)),
@@ -126,7 +143,8 @@ for (const entry of challenges) {
   const walkthroughMd = requireText(entry.walkthroughMd, "walkthrough for " + slug, 20000);
   const defensiveNotesMd = requireText(entry.defensiveNotesMd, "defensive notes for " + slug, 20000);
   const reflectionQuestion = requireText(entry.reflectionQuestion, "reflection question for " + slug, 1000);
-  const challenge = publishedChallenges.find((item) => item.slug === slug);
+  const challenge = allChallenges.find((item) => item.slug === slug);
+  if (!challenge) throw new Error("Challenge " + slug + " was not found in the database.");
   const flagHash = createHash("sha256").update(flag, "utf8").digest("hex");
 
   await api(
@@ -155,6 +173,24 @@ for (const entry of challenges) {
   });
 }
 
+// Promote selected draft challenges only after every private flag and solution
+// has been validated and provisioned successfully. Other drafts remain untouched.
+for (const entry of promotionEntries) {
+  const slug = requireText(entry.slug, "draft challenge slug", 100);
+  const challenge = allChallenges.find((item) => item.slug === slug);
+  const updated = await api(
+    "challenges?id=eq." + encodeURIComponent(challenge.id) + "&status=eq.draft",
+    {
+      method: "PATCH",
+      body: { status: "published" },
+      prefer: "return=representation",
+    },
+  );
+  if (!Array.isArray(updated) || !updated.some((item) => item.id === challenge.id && item.status === "published")) {
+    throw new Error("Challenge " + slug + " could not be verified as published after private provisioning.");
+  }
+}
+
 for (const entry of operations) {
   const missionId = requireText(entry.missionId, "mission id", 100);
   const answerId = requireText(entry.correctOptionId, "correct option for " + missionId, 72);
@@ -178,5 +214,6 @@ for (const entry of labs) {
 
 console.log(
   "Private content loaded successfully: " + challenges.length + " CTF challenges, " +
+  promotionEntries.length + " selected drafts promoted, " +
   operations.length + " Operations missions and " + labs.length + " browser-lab tasks.",
 );
