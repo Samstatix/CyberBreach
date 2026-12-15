@@ -24,3 +24,6 @@ Thumbs.db
 /supabase/private-content.*.json
 /private/
 /private-content/
+
+# Locally generated public candidate packs (review before committing)
+/content/generated/
