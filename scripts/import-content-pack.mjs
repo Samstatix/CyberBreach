@@ -87,6 +87,10 @@ function validateRights(item, source, packSource) {
     if (!subcollection || !/rehost/i.test(subcollection.mode) || subcollection.commercialUse !== true) {
       throw new Error("CISA challenge does not map to a commercially reusable subcollection: " + item.slug);
     }
+    if (/file_review|file_level_provenance/i.test(subcollection.mode) &&
+        !String(evidence.scope).includes(path)) {
+      throw new Error("CISA file-level rights evidence must name the exact source path: " + item.slug);
+    }
     return rights;
   }
 
