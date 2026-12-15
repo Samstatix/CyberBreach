@@ -5,7 +5,7 @@ import { beginnerChallengeBatch } from "./beginnerChallengeBatch";
  * evidence and progressive hints only. Flags and full walkthroughs stay server-side.
  */
 export type ChallengeDifficulty = "easy" | "medium" | "hard" | "expert";
-export type ChallengeCategory = "web-exploitation" | "cryptography" | "reverse-engineering" | "binary-exploitation" | "forensics" | "osint-misc";
+export type ChallengeCategory = "web-exploitation" | "cryptography" | "reverse-engineering" | "binary-exploitation" | "forensics" | "osint-misc" | "network-protocol-analysis" | "cloud-container-devsecops" | "ics-iot-security" | "ai-llm-security";
 export type Challenge = {
   id: string; slug: string; category: ChallengeCategory; title: string;
   difficulty: ChallengeDifficulty; points: number; estimatedMinutes: number;
