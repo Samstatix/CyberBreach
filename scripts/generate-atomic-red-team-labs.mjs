@@ -204,7 +204,7 @@ export function buildAtomicLabPack(csvText, options = {}) {
       {
         id: "map-technique",
         title: "Map the technique",
-        instructions: "Compare the tactic and technique name in the case metadata with the four candidate mappings. Select the matching ATT&CK external ID. Then hash the exact Test GUID with SHA-256, take the first 12 lowercase hexadecimal characters and submit CB{TECHNIQUE-ID-hashprefix}.",
+        instructions: "Compare the tactic and technique name in the case metadata with the four candidate mappings. Select the matching ATT&CK external ID. Then hash the exact Test GUID with SHA-256, take the first 16 lowercase hexadecimal characters and submit CB{TECHNIQUE-ID-hashprefix}.",
         expectedOutcome: "One correct ATT&CK technique ID is selected.",
       },
       {
@@ -267,7 +267,7 @@ export function buildAtomicLabPack(csvText, options = {}) {
     const walkthrough = [
       "The source index maps this test to " + row.techniqueId + " (" + row.techniqueName + ").",
       "The tactic is " + row.tactic + ". Compare the four candidate mappings and select the entry with the matching technique name and tactic.",
-      "The flag suffix is the first 12 lowercase hexadecimal characters of SHA-256 of the exact Test GUID. The full flag is " + flag + ".",
+      "The flag suffix is the first 16 lowercase hexadecimal characters of SHA-256 of the exact Test GUID. The full flag is " + flag + ".",
       "For the detection exercise, use the synthetic process event only. A real detection should be validated against authorized telemetry and tuned for expected benign behavior.",
     ].join("\n\n");
 
