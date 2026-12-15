@@ -12,6 +12,7 @@ reuse_policy:
     - Deduplicate by upstream ID, artifact hash, normalized title and semantic review.
     - Events, writeups, links and course pages are not runnable challenges.
 sources:
+  - {id: ctfhoard, name: ctfhoard normalized CTF corpus, url: https://github.com/own2pwn-fr/ctfhoard, type: provenance_and_license_tracked_aggregator, coverage: multi_discipline, acquisition: inspect_connector_and_reuse_as_reference_architecture, reuse: AGPL_3_for_tool_and_per_challenge_rights_for_data, priority: high}
   - {id: pwncollege-ctf-archive, name: pwn.college CTF Archive, url: https://github.com/pwncollege/ctf-archive, type: challenge_archive, coverage: multi_discipline, reuse: verify_per_challenge, priority: high}
   - {id: hackropole, name: Hackropole, url: https://hackropole.fr/, type: runnable_challenge_archive, coverage: multi_discipline, reuse: verify_per_challenge, priority: high}
   - {id: google-ctf, name: Google CTF, url: https://github.com/google/google-ctf, type: competition_source_archive, coverage: multi_discipline, reuse: verify_repository_and_challenge_license, priority: high}
@@ -28,6 +29,7 @@ sources:
   - {id: blue-team-labs-online, name: Blue Team Labs Online, url: https://blueteamlabs.online/, type: blue_team_lab_platform, coverage: soc_forensics, reuse: reference_only_unless_authorized, priority: medium}
   - {id: unb-cic, name: Canadian Institute for Cybersecurity datasets, url: https://www.unb.ca/cic/datasets/, type: research_dataset, coverage: network_ids_malware_phishing, reuse: verify_dataset_license_and_terms, priority: high}
   - {id: nist-cfreds, name: NIST CFReDS, url: https://cfreds.nist.gov/, type: forensic_reference_dataset, coverage: digital_forensics, reuse: verify_dataset_specific_terms, priority: high}
+  - {id: cfreds-archive, name: NIST CFReDS Archive, url: https://cfreds-archive.nist.gov/, type: forensic_reference_dataset, coverage: disk_memory_mobile_network_forensics, reuse: verify_dataset_specific_terms, priority: high}
   - {id: digital-corpora, name: Digital Corpora, url: https://digitalcorpora.org/, type: forensic_corpus, coverage: digital_forensics, reuse: verify_dataset_specific_terms, priority: high}
   - {id: malware-traffic-analysis, name: Malware-Traffic-Analysis.net, url: https://www.malware-traffic-analysis.net/, type: packet_capture_training, coverage: network_forensics, reuse: verify_each_archive_terms_and_keep_inert, priority: high}
   - {id: exploit-education, name: Exploit Education, url: https://exploit.education/, type: vulnerable_vm_and_course, coverage: binary_linux, reuse: verify_project_license, priority: high}
