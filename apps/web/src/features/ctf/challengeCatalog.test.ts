@@ -7,15 +7,33 @@ import {
 const categories = ["web-exploitation", "cryptography", "reverse-engineering", "binary-exploitation", "forensics", "osint-misc"] as const;
 
 describe("CyberBreach CTF catalogue", () => {
-  it("keeps thirty published challenges across the six agreed disciplines until the private release gate", () => {
-    for (const category of categories) expect(getChallengesForCategory(category)).toHaveLength(5);
-    expect(getPublishedChallenges()).toHaveLength(30);
-    expect(getChallengeCounts()).toEqual({ total: 30, easy: 0, medium: 12, hard: 12, expert: 6 });
+  it("counts the published catalogue correctly before and after the beginner release gate", () => {
+    const published = getPublishedChallenges();
+    const easyPublished = published.filter((challenge) => challenge.difficulty === "easy");
+    for (const category of categories) {
+      const categoryEasy = easyPublished.filter((challenge) => challenge.category === category).length;
+      expect(getChallengesForCategory(category)).toHaveLength(5 + categoryEasy);
+    }
+    expect(published).toHaveLength(30 + easyPublished.length);
+    expect(getChallengeCounts()).toEqual({
+      total: 30 + easyPublished.length,
+      easy: easyPublished.length,
+      medium: 12,
+      hard: 12,
+      expert: 6,
+    });
   });
 
-  it("covers medium, hard and expert reasoning in every published category", () => {
+  it("covers all three existing tiers in every category and easy when that batch is released", () => {
     for (const category of categories) {
-      expect(new Set(getChallengesForCategory(category).map((challenge) => challenge.difficulty))).toEqual(new Set(["medium", "hard", "expert"]));
+      const difficulties = new Set(getChallengesForCategory(category).map((challenge) => challenge.difficulty));
+      expect(difficulties.has("medium")).toBe(true);
+      expect(difficulties.has("hard")).toBe(true);
+      expect(difficulties.has("expert")).toBe(true);
+      const hasPublishedEasy = challengeCatalog.some(
+        (challenge) => challenge.category === category && challenge.difficulty === "easy" && challenge.status !== "draft",
+      );
+      expect(difficulties.has("easy")).toBe(hasPublishedEasy);
     }
   });
 
@@ -33,15 +51,13 @@ describe("CyberBreach CTF catalogue", () => {
     }
   });
 
-  it("authors twelve easy challenges, two per discipline, but keeps them hidden until private answers are provisioned", () => {
-    const beginnerDrafts = challengeCatalog.filter(
-      (challenge) => challenge.status === "draft" && challenge.difficulty === "easy",
-    );
-    expect(beginnerDrafts).toHaveLength(12);
+  it("authors twelve easy challenges, two per discipline, and hides only unreleased entries", () => {
+    const beginnerEntries = challengeCatalog.filter((challenge) => challenge.difficulty === "easy");
+    expect(beginnerEntries).toHaveLength(12);
     for (const category of categories) {
-      expect(beginnerDrafts.filter((challenge) => challenge.category === category)).toHaveLength(2);
+      expect(beginnerEntries.filter((challenge) => challenge.category === category)).toHaveLength(2);
     }
-    for (const challenge of beginnerDrafts) {
+    for (const challenge of beginnerEntries) {
       expect(challenge.points).toBe(75);
       expect(challenge.estimatedMinutes).toBeGreaterThanOrEqual(10);
       expect(challenge.estimatedMinutes).toBeLessThanOrEqual(20);
@@ -52,8 +68,13 @@ describe("CyberBreach CTF catalogue", () => {
       expect(challenge.artifact).not.toContain("CB{");
       expect(challenge).not.toHaveProperty("flag");
       expect(challenge).not.toHaveProperty("walkthrough");
+      if (challenge.status === "draft") {
+        expect(getChallengesForCategory(challenge.category)).not.toContain(challenge);
+        expect(findChallenge(challenge.slug)).toBeUndefined();
+      } else {
+        expect(findChallenge(challenge.slug)).toBeDefined();
+      }
     }
-    expect(getPublishedChallenges()).toHaveLength(30);
   });
 
   it("keeps six new expert challenges in draft until private answers are provisioned", () => {
