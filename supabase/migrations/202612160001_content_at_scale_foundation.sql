@@ -90,10 +90,16 @@ begin
         using errcode = '23514';
     end if;
     if jsonb_typeof(new.content_payload) <> 'object'
-       or not (new.content_payload ?& array['objective', 'scenario', 'artifact', 'task', 'hints', 'safety'])
-       or jsonb_typeof(new.content_payload -> 'hints') <> 'array'
-       or jsonb_array_length(new.content_payload -> 'hints') <> 3 then
-      raise exception 'Challenge content payload is incomplete or does not contain three progressive hints'
+       or not (new.content_payload ?& array['objective', 'scenario', 'artifact', 'task', 'hints', 'safety']) then
+      raise exception 'Challenge content payload is incomplete'
+        using errcode = '23514';
+    end if;
+    if jsonb_typeof(new.content_payload -> 'hints') <> 'array' then
+      raise exception 'Challenge hints must be a JSON array'
+        using errcode = '23514';
+    end if;
+    if jsonb_array_length(new.content_payload -> 'hints') <> 3 then
+      raise exception 'Challenge must contain exactly three progressive hints'
         using errcode = '23514';
     end if;
   end if;
@@ -169,10 +175,13 @@ begin
         using errcode = '23514';
     end if;
     if jsonb_typeof(new.content_payload) <> 'object'
-       or not (new.content_payload ?& array['objectives', 'environment', 'steps', 'evidence', 'rubric', 'resetPlan', 'safety'])
-       or jsonb_typeof(new.content_payload -> 'steps') <> 'array'
-       or jsonb_array_length(new.content_payload -> 'steps') = 0 then
+       or not (new.content_payload ?& array['objectives', 'environment', 'steps', 'evidence', 'rubric', 'resetPlan', 'safety']) then
       raise exception 'Lab content payload is missing objectives, environment, steps, evidence, rubric, reset plan or safety scope'
+        using errcode = '23514';
+    end if;
+    if jsonb_typeof(new.content_payload -> 'steps') <> 'array'
+       or jsonb_array_length(new.content_payload -> 'steps') = 0 then
+      raise exception 'Lab must contain at least one structured step'
         using errcode = '23514';
     end if;
   end if;
@@ -234,13 +243,16 @@ create policy "lab_experience_completions_read_own"
 
 revoke all on public.content_source_catalog from public, anon, authenticated;
 grant select on public.content_source_catalog to anon, authenticated;
+grant all on public.content_source_catalog to service_role;
 
 revoke all on public.lab_experience_catalog from public, anon, authenticated;
 grant select on public.lab_experience_catalog to anon, authenticated;
+grant all on public.lab_experience_catalog to service_role;
 
 revoke all on public.lab_experience_secrets, public.lab_experience_solutions
   from public, anon, authenticated;
 revoke all on public.lab_experience_completions from public, anon, authenticated;
+grant all on public.lab_experience_secrets, public.lab_experience_solutions, public.lab_experience_completions to service_role;
 grant select on public.lab_experience_completions to authenticated;
 
 create or replace function public.complete_lab_experience(p_lab_id uuid, p_answer text)
