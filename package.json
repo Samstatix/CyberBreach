@@ -15,7 +15,9 @@
     "security:scan": "node scripts/check-public-secret-leaks.mjs",
     "security:test": "node --test scripts/check-public-secret-leaks.test.mjs",
     "private:merge:ctf-batch-02": "node scripts/merge-private-challenge-batch.mjs",
-    "private:promote:ctf-batch-02": "node scripts/promote-beginner-ctf-batch.mjs"
+    "private:promote:ctf-batch-02": "node scripts/promote-beginner-ctf-batch.mjs",
+    "content:validate": "node scripts/validate-content-corpus.mjs",
+    "content:validate:help": "node scripts/validate-content-corpus.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
