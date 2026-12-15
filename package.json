@@ -13,7 +13,9 @@
     "dev:web": "npm run dev --workspace @cyberbreach/web",
     "private:load": "node scripts/load-private-content.mjs",
     "security:scan": "node scripts/check-public-secret-leaks.mjs",
-    "security:test": "node --test scripts/check-public-secret-leaks.test.mjs"
+    "security:test": "node --test scripts/check-public-secret-leaks.test.mjs",
+    "private:merge:ctf-batch-02": "node scripts/merge-private-challenge-batch.mjs",
+    "private:promote:ctf-batch-02": "node scripts/promote-beginner-ctf-batch.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
