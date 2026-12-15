@@ -152,6 +152,9 @@ jobs:
       - name: Test private-content security scanner
         run: npm run security:test
 
+      - name: Test 10K CTF and 1K lab corpus validator
+        run: npm run content:validate:test
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
