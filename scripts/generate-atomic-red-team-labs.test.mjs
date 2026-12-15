@@ -34,8 +34,8 @@ test("generates one separate safe detection lab per Atomic test index row", () =
   assert.equal(new Set(privatePack.labs.map((lab) => lab.answer)).size, 5);
 
   const publicText = JSON.stringify(publicPack);
-  assert.equal(publicText.includes("CB{"), false);
   assert.equal(publicText.includes("walkthroughMd"), false);
+  for (const answer of privatePack.labs) assert.equal(publicText.includes(answer.answer), false);
   assert.equal(publicText.includes("Attack Commands"), false);
   assert.equal(publicText.includes("powershell -"), false);
 
