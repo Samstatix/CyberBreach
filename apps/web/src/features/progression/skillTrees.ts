@@ -95,10 +95,27 @@ export const skillTrees: SkillTree[] = [
     title: "Networking",
     description: "Learn how devices address one another and exchange information.",
     accent: "INFRASTRUCTURE",
-    nodes: lessons([
-      ["ip-ports-protocols", "IP addresses, ports and protocols"],
-      ["dns-and-http", "DNS and HTTP: opening a website"],
-    ]),
+    nodes: [
+      ...lessons([
+        ["ip-ports-protocols", "IP addresses, ports and protocols"],
+        ["dns-and-http", "DNS and HTTP: opening a website"],
+      ]),
+      ...challenges("network-protocol-analysis"),
+    ],
+  },
+  {
+    id: "cloud-container-devsecops",
+    title: "Cloud, Containers and DevSecOps",
+    description: "Assess cloud identity, workload isolation and software delivery controls.",
+    accent: "CLOUD SECURITY",
+    nodes: challenges("cloud-container-devsecops"),
+  },
+  {
+    id: "ics-iot-security",
+    title: "ICS, IoT and Embedded Security",
+    description: "Investigate industrial protocols, device boundaries and embedded evidence safely.",
+    accent: "OT AND EMBEDDED",
+    nodes: challenges("ics-iot-security"),
   },
   {
     id: "linux-systems",
@@ -155,11 +172,14 @@ export const skillTrees: SkillTree[] = [
     title: "AI Security",
     description: "Explore prompt injection, tool permissions and retrieval risks.",
     accent: "EMERGING",
-    nodes: lessons([
-      ["ai-prompt-injection", "Prompt injection in plain language"],
-      ["ai-tool-permissions", "Give AI tools only what they need"],
-      ["ai-retrieval-data-protection", "Protect data in retrieval systems"],
-    ]),
+    nodes: [
+      ...lessons([
+        ["ai-prompt-injection", "Prompt injection in plain language"],
+        ["ai-tool-permissions", "Give AI tools only what they need"],
+        ["ai-retrieval-data-protection", "Protect data in retrieval systems"],
+      ]),
+      ...challenges("ai-llm-security"),
+    ],
   },
   {
     id: "reverse-engineering",
