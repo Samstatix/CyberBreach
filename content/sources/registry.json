@@ -28,7 +28,31 @@
       "licenseStatus": "mixed_verified",
       "subcollections": [
         {
-          "path": "pc1/ through pc4/",
+          "path": "pc1/",
+          "license": "MIT (SEI)-style",
+          "commercialUse": true,
+          "redistribution": true,
+          "mode": "rehost_with_notice",
+          "conditions": "Retain copyright and license notices; inspect third-party dependencies and each artifact's own terms."
+        },
+        {
+          "path": "pc2/",
+          "license": "MIT (SEI)-style",
+          "commercialUse": true,
+          "redistribution": true,
+          "mode": "rehost_with_notice",
+          "conditions": "Retain copyright and license notices; inspect third-party dependencies and each artifact's own terms."
+        },
+        {
+          "path": "pc3/",
+          "license": "MIT (SEI)-style",
+          "commercialUse": true,
+          "redistribution": true,
+          "mode": "rehost_with_notice",
+          "conditions": "Retain copyright and license notices; inspect third-party dependencies and each artifact's own terms."
+        },
+        {
+          "path": "pc4/",
           "license": "MIT (SEI)-style",
           "commercialUse": true,
           "redistribution": true,
