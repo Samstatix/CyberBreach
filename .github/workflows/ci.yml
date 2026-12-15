@@ -277,3 +277,13 @@ jobs:
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612150001_phase108_beginner_ctf_batch.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/ctf_batch_release_verification.sql
+
+      - name: Apply content-at-scale migration to PostgreSQL 16
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612160001_content_at_scale_foundation.sql
+
+      - name: Verify content rights gates, ten disciplines and secure lab completion
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/content_at_scale_release_verification.sql
