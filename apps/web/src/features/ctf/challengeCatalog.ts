@@ -1,8 +1,10 @@
+import { beginnerChallengeBatch } from "./beginnerChallengeBatch";
+
 /**
  * Original CyberBreach CTF content. This browser-safe catalogue contains prompts,
  * evidence and progressive hints only. Flags and full walkthroughs stay server-side.
  */
-export type ChallengeDifficulty = "medium" | "hard" | "expert";
+export type ChallengeDifficulty = "easy" | "medium" | "hard" | "expert";
 export type ChallengeCategory = "web-exploitation" | "cryptography" | "reverse-engineering" | "binary-exploitation" | "forensics" | "osint-misc";
 export type Challenge = {
   id: string; slug: string; category: ChallengeCategory; title: string;
@@ -13,6 +15,7 @@ export type Challenge = {
 };
 
 export const challengeCatalog: Challenge[] = [
+  ...beginnerChallengeBatch,
   {
     "id": "ad9a78d4-ce0b-5688-9f20-8cf7a6d4b840",
     "slug": "web-broken-badge",
@@ -1046,6 +1049,7 @@ export function getChallengeCounts() {
   const published = getPublishedChallenges();
   return {
     total: published.length,
+    easy: published.filter((challenge) => challenge.difficulty === "easy").length,
     medium: published.filter((challenge) => challenge.difficulty === "medium").length,
     hard: published.filter((challenge) => challenge.difficulty === "hard").length,
     expert: published.filter((challenge) => challenge.difficulty === "expert").length,
