@@ -239,6 +239,114 @@
       "walkthroughMd": "REPLACE_ME_WITH_A_PRIVATE_WALKTHROUGH_WITH_REPRODUCIBLE_STEPS",
       "defensiveNotesMd": "REPLACE_ME_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
       "reflectionQuestion": "Why is a cryptographic digest or immutable artifact ID more reliable than a version label for matching files?"
+    },
+    {
+      "slug": "web-cookie-boundary",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "web-role-matrix",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "crypto-byte-encoding",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "crypto-hash-match",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "reverse-header-triage",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "reverse-branch-trace",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "pwn-buffer-boundary",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "pwn-mitigation-map",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "forensics-timeline-order",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "forensics-integrity-chain",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "osint-source-provenance",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
+    },
+    {
+      "slug": "osint-metadata-context",
+      "releaseVersion": 2,
+      "publishAfterProvision": true,
+      "flag": "CB{REPLACE_WITH_A_NEW_RANDOM_FLAG_AT_LEAST_24_BYTES}",
+      "walkthroughMd": "REPLACE_WITH_A_PRIVATE_REPRODUCIBLE_WALKTHROUGH",
+      "defensiveNotesMd": "REPLACE_WITH_PRIVATE_DEFENSIVE_NOTES_AND_MITIGATIONS",
+      "reflectionQuestion": "REPLACE_WITH_A_REFLECTION_QUESTION"
     }
   ],
   "operationsMissions": [
