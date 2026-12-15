@@ -32,13 +32,13 @@ begin
   insert into public.challenges (
     category_id, slug, title, summary, description_md, difficulty, points,
     estimated_minutes, status, content_blueprint_id, content_variant_id,
-    canonical_content_hash, source_id, rights_status, validation_status,
+    canonical_content_hash, source_id, rights_evidence, rights_status, validation_status,
     content_payload
   ) values (
     v_category_id, 'ci-content-gate-challenge', 'CI Content Gate Challenge',
     'Verifies rights and quality gates.', 'CI-only description.',
     'medium', 100, 25, 'draft', 'ci-blueprint', 'variant-001',
-    repeat('a', 64), 'ci-test-source', 'pending', 'pending',
+    repeat('a', 64), 'ci-test-source', '{}'::jsonb, 'pending', 'pending',
     jsonb_build_object(
       'objective', 'Test a release gate.',
       'scenario', 'Synthetic CI scenario.',
@@ -62,6 +62,24 @@ begin
   set rights_status = 'cleared', validation_status = 'passed'
   where slug = 'ci-content-gate-challenge';
 
+  begin
+    update public.challenges
+    set status = 'published'
+    where slug = 'ci-content-gate-challenge';
+    raise exception 'Challenge release gate unexpectedly allowed missing rights evidence';
+  exception when check_violation then
+    null;
+  end;
+
+  update public.challenges
+  set rights_evidence = jsonb_build_object(
+    'license_url', 'https://example.test/license',
+    'reviewed_at', current_date::text,
+    'reviewer', 'ci-reviewer',
+    'scope', 'CI synthetic source file'
+  )
+  where slug = 'ci-content-gate-challenge';
+
   update public.challenges
   set status = 'published'
   where slug = 'ci-content-gate-challenge';
@@ -76,12 +94,12 @@ begin
   insert into public.lab_experience_catalog (
     slug, title, discipline, difficulty, summary, estimated_minutes,
     xp_reward, content_blueprint_id, content_variant_id, canonical_content_hash,
-    source_id, rights_status, validation_status, status, content_payload
+    source_id, rights_evidence, rights_status, validation_status, status, content_payload
   ) values (
     'ci-content-gate-lab', 'CI Content Gate Lab', 'network-protocol-analysis',
     'easy', 'Verifies the standalone lab release contract.', 20, 100,
     'ci-lab-blueprint', 'variant-001', repeat('b', 64),
-    'ci-test-source', 'pending', 'pending', 'candidate',
+    'ci-test-source', '{}'::jsonb, 'pending', 'pending', 'candidate',
     jsonb_build_object(
       'objectives', jsonb_build_array('Inspect a synthetic packet record.'),
       'environment', jsonb_build_object('type', 'static-evidence'),
@@ -104,7 +122,29 @@ begin
   end;
 
   update public.lab_experience_catalog
-  set rights_status = 'cleared', validation_status = 'passed', status = 'published'
+  set rights_status = 'cleared', validation_status = 'passed'
+  where id = v_lab_id;
+
+  begin
+    update public.lab_experience_catalog
+    set status = 'published'
+    where id = v_lab_id;
+    raise exception 'Lab release gate unexpectedly allowed missing rights evidence';
+  exception when check_violation then
+    null;
+  end;
+
+  update public.lab_experience_catalog
+  set rights_evidence = jsonb_build_object(
+    'license_url', 'https://example.test/license',
+    'reviewed_at', current_date::text,
+    'reviewer', 'ci-reviewer',
+    'scope', 'CI synthetic source file'
+  )
+  where id = v_lab_id;
+
+  update public.lab_experience_catalog
+  set status = 'published'
   where id = v_lab_id;
 
   if not exists (
