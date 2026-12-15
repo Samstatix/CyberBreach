@@ -49,7 +49,7 @@ test("generates one separate safe detection lab per Atomic test index row", () =
   }
 
   for (const answer of privatePack.labs) {
-    assert.match(answer.answer, /^CB\{T\d{4}(?:\.\d{3})?-[a-f0-9]{12}\}$/);
+    assert.match(answer.answer, /^CB\{T\d{4}(?:\.\d{3})?-[a-f0-9]{16}\}$/);
     assert.equal(Buffer.byteLength(answer.answer, "utf8") >= 24, true);
     assert.equal(answer.walkthroughMd.length > 50, true);
   }
