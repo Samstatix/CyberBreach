@@ -152,6 +152,9 @@ jobs:
       - name: Test private-content security scanner
         run: npm run security:test
 
+      - name: Validate public content sources, rights and 10k/1k targets
+        run: npm run content:sources:validate
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
