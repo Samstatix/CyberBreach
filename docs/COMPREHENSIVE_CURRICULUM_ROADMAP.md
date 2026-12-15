@@ -8,7 +8,7 @@ The curriculum therefore teaches offensive security and defensive security toget
 
 ## Current baseline
 
-At the current programme baseline, the repository contains the Academy course and lesson catalogue, 30 published CTF challenges across six categories, six additional expert CTF drafts held back from the learner catalogue until private answers are provisioned, twelve guided browser mission rooms (six single-checkpoint foundation rooms and six three-checkpoint advanced rooms), a 13-module simulated workbench, and seven scored Linux investigations. These are a useful starting point, not yet a complete professional curriculum.
+At the current programme baseline on the competitive-platform-foundation branch, the learner-facing Academy exports 17 courses and 55 original lessons. This includes seven foundation courses that had previously been authored but omitted from the exported course list, plus a new 12-lesson CTF Foundations path. The CTF catalogue contains 30 published challenges, six expert drafts and twelve newly authored easy drafts (two per discipline) awaiting private-answer provisioning and the controlled release gate. The guided practice catalogue contains 16 browser-based rooms (ten foundation rooms and six advanced three-checkpoint rooms), alongside a 13-module simulated workbench and seven scored Linux investigations. The twelve easy challenges are not counted as published until their private answers and walkthroughs have been provisioned and verified.
 
 Phase 32 adds a five-lesson Security Assessment & Penetration Testing Methodology course. This teaches permission, scope, planning, evidence and reporting before learners move into more advanced technical assessment.
 
