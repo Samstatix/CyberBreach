@@ -102,3 +102,23 @@
 @media(max-width:600px){.learner-progress-card{padding:15px}.learner-progress-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.learner-progress-heading{align-items:flex-start;flex-direction:column}.learner-progress-foot{font-size:7px}}
 
 .skill-tree-node:has(svg[data-lucide="flask-conical"]){border-left:2px solid rgba(54,185,237,.25)}
+
+/* Evidence-based pathway recommendation */
+.progression-learning-next{margin:24px 0 30px;padding:18px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface-1)}
+.progression-learning-next-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.progression-learning-next-heading h2{margin:6px 0 0;color:var(--text-0);font-size:18px}
+.progression-recommendation{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px;border:1px solid rgba(54,185,237,.22);border-radius:var(--radius-md);background:linear-gradient(120deg,rgba(54,185,237,.075),transparent 70%),var(--bg-1)}
+.progression-recommendation-copy{flex:1;min-width:0}
+.progression-recommendation-label{color:var(--accent);font:8px var(--font-mono);letter-spacing:.8px}
+.progression-recommendation h3{margin:7px 0 5px;color:var(--text-0);font-size:15px}
+.progression-recommendation p{margin:0;color:var(--text-2);font-size:10px;line-height:1.7}
+.progression-recommendation-meta{display:flex;flex-wrap:wrap;gap:7px 16px;margin:12px 0;color:var(--text-2);font:8px var(--font-mono)}
+.progression-recommendation-copy>.skill-tree-track{margin:10px 0}
+.progression-recommendation-link{display:inline-flex;align-items:center;gap:7px;margin-top:9px;color:var(--accent);font-size:10px;font-weight:650;text-decoration:none}
+.progression-recommendation-link:hover{text-decoration:underline;text-underline-offset:3px}
+.progression-recommendation-count{display:grid;gap:4px;justify-items:end;flex:0 0 auto}
+.progression-recommendation-count strong{color:var(--text-0);font:23px var(--font-mono);font-variant-numeric:tabular-nums}
+.progression-recommendation-count span{color:var(--text-2);font:7px var(--font-mono);letter-spacing:.8px}
+.progression-learning-disclaimer{margin:11px 0 0;color:var(--text-2);font-size:9px;line-height:1.7}
+.progression-recommendation-empty{justify-content:flex-start}
+@media(max-width:560px){.progression-learning-next{padding:14px}.progression-learning-next-heading{align-items:flex-start;flex-direction:column}.progression-recommendation{align-items:flex-start;flex-direction:column}.progression-recommendation-count{justify-items:start}}

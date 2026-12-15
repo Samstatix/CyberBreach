@@ -7,7 +7,7 @@ import { getCompletedLessonIds, loadCompletedLessonIds } from "../../lib/academy
 import { useAuth } from "../auth/AuthProvider";
 
 const courseIcons:Record<string,LucideIcon>={"cybersecurity-fundamentals":Shield,"networking-essentials":Network,"linux-foundations":Terminal,
-  "web-security-foundations":Globe,
+  "web-security-foundations":Globe,"reverse-engineering-foundations":FileSearch,"binary-exploitation-foundations":HardDrive,"osint-foundations":ScanSearch,"ctf-foundations":ShieldCheck,
   "cryptography-foundations":KeyRound,
   "digital-forensics-foundations":ScanSearch,
   "ai-security-foundations":BrainCircuit,"security-assessment-methodology":ShieldCheck,"python-for-security-automation":Code2,

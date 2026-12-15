@@ -7,12 +7,13 @@ import {
 const expectedIds = [
   "linux", "network", "web", "soc", "forensics", "python",
   "cloud", "identity", "supply-chain", "wireless-iot", "malware", "incident-response",
+  "crypto", "reverse", "pwn", "osint",
 ];
 
 describe("interactive practical mission rooms", () => {
-  it("provides twelve distinct browser-safe investigation rooms", () => {
+  it("provides sixteen distinct browser-safe investigation rooms", () => {
     expect(practicalMissions.map((mission) => mission.id)).toEqual(expectedIds);
-    expect(new Set(practicalMissions.map((mission) => mission.id)).size).toBe(12);
+    expect(new Set(practicalMissions.map((mission) => mission.id)).size).toBe(16);
   });
 
   it("gives every room evidence, progressive hints and a useful debrief", () => {
@@ -28,6 +29,15 @@ describe("interactive practical mission rooms", () => {
         expect(stage.takeaway.length).toBeGreaterThan(20);
       }
     }
+  });
+
+  it("provides a foundation warm-up for each CTF discipline that lacked one", () => {
+    const warmups = practicalMissions.filter((mission) =>
+      ["crypto", "reverse", "pwn", "osint"].includes(mission.id),
+    );
+    expect(warmups).toHaveLength(4);
+    expect(warmups.every((mission) => mission.level === "FOUNDATION")).toBe(true);
+    expect(warmups.every((mission) => getMissionStages(mission).length === 1)).toBe(true);
   });
 
   it("adds six advanced rooms with three sequential checkpoints each", () => {

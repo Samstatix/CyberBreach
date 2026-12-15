@@ -15,6 +15,8 @@ const LearningPathFinderPage=lazy(()=>import("../features/academy/LearningPathFi
 const CTFCategoryPage=lazy(()=>import("../features/ctf/CTFCategoryPage"));
 const ChallengePage=lazy(()=>import("../features/ctf/ChallengePage"));
 const LabsPage=lazy(()=>import("../features/labs/LabsPage"));
+const RangeForgePage=lazy(()=>import("../features/labs/RangeForgePage"));
+const ConnectedIncidentCampaignPage=lazy(()=>import("../features/labs/ConnectedIncidentCampaignPage"));
 const AcademyCoursePage=lazy(()=>import("../features/academy/AcademyCoursePage"));
 const AcademyLessonPage=lazy(()=>import("../features/academy/AcademyLessonPage"));
 const PhishingHunterPage=lazy(()=>import("../features/academy/PhishingHunterPage"));
@@ -120,6 +122,8 @@ export default function App(){
   <Route path="ctf/challenge/:slug" element={<ChallengePage/>}/>
   <Route path="ctf/:category" element={<CTFCategoryPage/>}/>
   <Route path="labs" element={<LabsPage/>}/>
+  <Route path="labs/rangeforge" element={<RangeForgePage/>}/>
+  <Route path="labs/campaigns/silent-ledger" element={<ConnectedIncidentCampaignPage/>}/>
   <Route path="labs/linux-terminal" element={<TerminalSimulatorPage/>}/>
   <Route path="labs/networking-foundations" element={<NetworkingFoundationsLabPage/>}/>
   <Route path="labs/linux-foundations" element={<LinuxFoundationsLabPage/>}/>

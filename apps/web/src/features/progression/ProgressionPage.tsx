@@ -1,9 +1,10 @@
-import { Activity, Award, BookOpen, CheckCircle2, Flag, FlaskConical, LockKeyhole, ShieldCheck, Sparkles, TerminalSquare, Trophy } from "lucide-react";
+import { Activity, ArrowRight, Award, BookOpen, CheckCircle2, Flag, FlaskConical, LockKeyhole, ShieldCheck, Sparkles, TerminalSquare, Trophy } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { achievementCatalog } from "./achievementCatalog";
 import { skillTrees } from "./skillTrees";
 import { usePlayerProgress } from "./progressionService";
+import { buildPathwayCoverage, getRecommendedNextPathway } from "./learningEvidence";
 
 export default function ProgressionPage() {
   const { user } = useAuth();
@@ -14,6 +15,14 @@ export default function ProgressionPage() {
   const completedPracticeRooms = new Set(progress.completedInteractiveMissionIds);
   const completedLabTasks = new Set(progress.completedLabTaskIds);
   const unlockedAchievements = new Set(progress.achievements.map((achievement) => achievement.slug));
+  const pathwayCoverage = buildPathwayCoverage(skillTrees, {
+    completedLessonIds: progress.completedLessonIds,
+    solvedChallengeSlugs: progress.solvedChallengeSlugs,
+    completedMissionIds: progress.completedMissionIds,
+    completedInteractiveMissionIds: progress.completedInteractiveMissionIds,
+    completedLabTaskIds: progress.completedLabTaskIds,
+  });
+  const recommendedPathway = getRecommendedNextPathway(pathwayCoverage);
 
   return (
     <section className="section-page progression-page">
@@ -43,6 +52,34 @@ export default function ProgressionPage() {
         <article><TerminalSquare size={18}/><strong>{progress.labTasksCompleted}</strong><span>LAB TASKS COMPLETED</span></article>
         <article><Award size={18}/><strong>{progress.achievements.length}</strong><span>ACHIEVEMENTS</span></article>
       </div>
+
+      <section className="progression-learning-next" aria-labelledby="progression-learning-next-title">
+        <div className="progression-learning-next-heading">
+          <div><span className="eyebrow">EVIDENCE-BASED LEARNING</span><h2 id="progression-learning-next-title">Your next step</h2></div>
+          <span className="section-note">{pathwayCoverage.filter((path) => path.state === "pathway-complete").length} PATHWAYS COMPLETED</span>
+        </div>
+        {recommendedPathway?.nextActivity ? (
+          <article className="progression-recommendation">
+            <div className="progression-recommendation-copy">
+              <span className="progression-recommendation-label">RECOMMENDED PATHWAY · {recommendedPathway.completionPercent}% COVERED</span>
+              <h3>{recommendedPathway.title}</h3>
+              <p>{recommendedPathway.description}</p>
+              <div className="progression-recommendation-meta">
+                <span>{recommendedPathway.theoryCompleted} theory activities completed</span>
+                <span>{recommendedPathway.practicalCompleted} practical activities completed</span>
+              </div>
+              <div className="skill-tree-track" role="progressbar" aria-label={recommendedPathway.title + " activity coverage"} aria-valuenow={recommendedPathway.completionPercent} aria-valuemin={0} aria-valuemax={100}><span style={{ width: recommendedPathway.completionPercent + "%" }}/></div>
+              <Link className="progression-recommendation-link" to={recommendedPathway.nextActivity.href}>Continue: {recommendedPathway.nextActivity.title} <ArrowRight size={15}/></Link>
+            </div>
+            <div className="progression-recommendation-count"><strong>{recommendedPathway.completedActivities}/{recommendedPathway.totalActivities}</strong><span>ACTIVITIES</span></div>
+          </article>
+        ) : (
+          <article className="progression-recommendation progression-recommendation-empty">
+            <div><h3>All listed pathways completed</h3><p>Explore another specialisation or attempt an independent challenge to extend your practice.</p><Link className="progression-recommendation-link" to="/ctf">Explore CTF Arena <ArrowRight size={15}/></Link></div>
+          </article>
+        )}
+        <p className="progression-learning-disclaimer">Coverage reflects recorded activity in the listed lessons, labs, missions and challenges. It is not a certification or a claim of independent professional competency.</p>
+      </section>
 
       <div className="section-heading progression-section-heading">
         <div><span className="eyebrow">SPECIALIZATION PATHS</span><h2>Your skill trees</h2></div>
