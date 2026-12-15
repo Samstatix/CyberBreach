@@ -33,7 +33,7 @@
 - Authors twelve original easy challenges: two each for Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and OSINT & Misc.
 - Each challenge includes a fictional scenario, evidence artifact, objective, exact task, prerequisites, three progressive hints, safety boundary and private post-solve teaching material.
 - Adds a twelve-lesson CTF Foundations Academy course, with two lessons aligned to each discipline.
-- Restores seven previously authored Academy courses that were not included in the exported learner-facing course array. The exported catalogue now contains 17 courses and 55 lessons.
+- Adds the CTF Foundations path to the existing Academy catalogue. The exported learner-facing catalogue now contains 17 courses and 55 lessons.
 - New challenge metadata is inserted as draft. Flags, hashes and walkthroughs remain outside Git in the administrator-owned private-content file.
 - The private loader retains exact matching for existing published challenges and supports explicit publishAfterProvision entries. It validates each selected draft, provisions its private answer and walkthrough, then promotes only those selected records.
 - The local promotion command verifies all twelve database records, active release-2 secrets and private walkthroughs before changing the browser catalogue from draft to published.
