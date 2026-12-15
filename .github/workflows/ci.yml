@@ -157,6 +157,12 @@ jobs:
       - name: Validate public content sources, rights and 10k/1k targets
         run: npm run content:sources:validate
 
+      - name: Check content acquisition and import scripts
+        run: |
+          node --check scripts/generate-cisa-kev-candidates.mjs
+          node --check scripts/sync-content-source-registry.mjs
+          node --check scripts/import-content-pack.mjs
+
       - name: Test public-data CTF candidate generator
         run: npm run content:test:generators
 
