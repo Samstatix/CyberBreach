@@ -11,6 +11,8 @@ CyberBreach is developed independently in this personal repository. It is design
 ## What learners can do
 
 - **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking. The CTF Foundations path adds twelve original lessons covering two starter topics in each CTF discipline.
+- **Ten CTF disciplines** — Web/API, Cryptography, Reverse Engineering, Binary/Systems, Forensics, OSINT/Threat Intelligence, Network/Protocol, Cloud/DevSecOps, ICS/IoT and AI/LLM security.
+- **Content factory** — rights-aware CISA KEV challenge and Atomic Red Team detection-lab candidate generators, separate private answer packs, and a bulk draft/candidate importer. The long-term target is 10,000 CTF challenges and 1,000 labs; generated candidates are not counted as published content.
 - **CTF Arena** — solve original challenges across Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and Network Forensics, and OSINT & Misc. Each discipline links to an unscored beginner warm-up before the scored challenge catalogue.
 - **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, guided technical exercises, and connected incident campaigns such as Operation: Silent Ledger, which links identity, endpoint and cloud evidence to detection, response planning and analyst reporting. Experiences are clearly labelled as simulations unless a separately reviewed real environment is explicitly provided.
 - **Incident Response Operations** — investigate fictional security incidents, interpret evidence, and choose proportionate defensive actions.
