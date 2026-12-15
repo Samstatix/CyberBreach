@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-15",
+  "targets": {
+    "publishedCtfChallenges": 10000,
+    "standaloneChallengesAndLabs": 1000
+  },
+  "currentBranchBaseline": {
+    "publishedCtfChallenges": 30,
+    "draftCtfChallenges": 18,
+    "guidedPracticeRooms": 16,
+    "scoredLinuxInvestigations": 7,
+    "workbenchModulesNotCountedAsLabs": 13,
+    "academyCourses": 17,
+    "academyLessons": 55,
+    "note": "Counts describe the current development branch. The twelve beginner challenges and six expert challenges are drafts and do not count as published."
+  },
+  "remaining": {
+    "publishedCtfChallenges": 9970,
+    "standaloneChallengesAndLabs": 977
+  },
+  "ctfAllocation": [
+    {
+      "discipline": "web-api-appsec",
+      "target": 1600
+    },
+    {
+      "discipline": "cryptography",
+      "target": 1000
+    },
+    {
+      "discipline": "reverse-engineering",
+      "target": 1000
+    },
+    {
+      "discipline": "binary-and-systems",
+      "target": 1000
+    },
+    {
+      "discipline": "digital-forensics",
+      "target": 1700
+    },
+    {
+      "discipline": "network-and-protocol-analysis",
+      "target": 1200
+    },
+    {
+      "discipline": "osint-and-threat-intelligence",
+      "target": 1000
+    },
+    {
+      "discipline": "cloud-container-and-devsecops",
+      "target": 700
+    },
+    {
+      "discipline": "ics-iot-and-embedded",
+      "target": 400
+    },
+    {
+      "discipline": "ai-llm-and-model-security",
+      "target": 400
+    }
+  ],
+  "labAllocation": [
+    {
+      "discipline": "web-api-and-application-security",
+      "target": 150
+    },
+    {
+      "discipline": "digital-forensics-and-dfir",
+      "target": 150
+    },
+    {
+      "discipline": "network-soc-and-detection",
+      "target": 150
+    },
+    {
+      "discipline": "cryptography-reverse-engineering-and-binary",
+      "target": 120
+    },
+    {
+      "discipline": "linux-and-windows-administration",
+      "target": 80
+    },
+    {
+      "discipline": "cloud-container-and-kubernetes",
+      "target": 80
+    },
+    {
+      "discipline": "vulnerability-management-and-threat-intelligence",
+      "target": 80
+    },
+    {
+      "discipline": "ics-iot-and-ot-security",
+      "target": 70
+    },
+    {
+      "discipline": "safe-malware-analysis",
+      "target": 50
+    },
+    {
+      "discipline": "ai-llm-and-application-security",
+      "target": 40
+    },
+    {
+      "discipline": "governance-secure-sdlc-and-risk",
+      "target": 30
+    }
+  ],
+  "countingRules": {
+    "ctfChallenge": "One published, rights-cleared challenge record with a unique objective, evidence artifact, solve path, private answer, reproducible validation test and safety scope. A variant only counts separately when the evidence and reasoning path materially change; cosmetic substitutions do not count.",
+    "lab": "One separately playable guided practical exercise with its own environment or evidence pack, objectives, learner actions, expected outcomes, reset path, assessment rubric and safety controls.",
+    "neverCount": [
+      "unreviewed source links",
+      "duplicate or cosmetic variants",
+      "drafts",
+      "broken or untested tasks",
+      "items with unresolved reuse rights",
+      "solution-only writeups",
+      "course lessons without a practical task",
+      "external labs merely linked from CyberBreach"
+    ]
+  },
+  "publicationStates": [
+    "candidate",
+    "rights_review",
+    "content_review",
+    "technical_validation",
+    "staging",
+    "published",
+    "retired"
+  ]
+}
