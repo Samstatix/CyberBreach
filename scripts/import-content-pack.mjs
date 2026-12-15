@@ -56,6 +56,12 @@ function validateRights(item, source, packSource) {
   if (rights !== "cleared") return rights;
 
   if (!source) throw new Error("A cleared item must reference a known source: " + item.slug);
+  const evidence = item.rights_evidence;
+  if (!evidence || typeof evidence !== "object" ||
+      !evidence.license_url || !String(evidence.license_url).startsWith("https://") ||
+      !evidence.reviewed_at || !evidence.reviewer || !evidence.scope) {
+    throw new Error("A cleared source-based item requires license URL, review date, reviewer and scope evidence: " + item.slug);
+  }
   if (source.commercialUse === false) {
     throw new Error("Non-commercial source cannot be imported as cleared for a commercial product: " + source.id);
   }
@@ -348,6 +354,7 @@ for (const item of publicPack.challenges) {
     source_retrieved_at: item.source_retrieved_at || null,
     source_license: item.source_license || null,
     attribution_text: item.attribution_text || null,
+    rights_evidence: item.rights_evidence || {},
     rights_status: rights,
     validation_status: "pending",
   });
@@ -436,6 +443,7 @@ if (labSlugs.length) {
       source_retrieved_at: item.source_retrieved_at || null,
       source_license: item.source_license || null,
       attribution_text: item.attribution_text || null,
+      rights_evidence: item.rights_evidence || {},
       rights_status: rights,
       validation_status: "pending",
       status: "candidate",
