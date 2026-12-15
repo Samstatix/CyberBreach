@@ -66,7 +66,11 @@ const challengeCategoryTitles: Record<ChallengeCategory, string> = {
  "reverse-engineering": "Reverse Engineering",
  "binary-exploitation": "Binary Exploitation",
  forensics: "Digital Forensics",
- "osint-misc": "OSINT & Misc",
+ "osint-misc": "OSINT & Threat Intelligence",
+ "network-protocol-analysis": "Network & Protocol Analysis",
+ "cloud-container-devsecops": "Cloud, Containers & DevSecOps",
+ "ics-iot-security": "ICS, IoT & Embedded Security",
+ "ai-llm-security": "AI, LLM & Model Security",
 };
 
 export function buildLearningPlan(goal:LearningGoal,experience:LearningExperience,weeklyTime:WeeklyTime):RecommendedLearningPlan{
