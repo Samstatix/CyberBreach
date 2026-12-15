@@ -4,13 +4,25 @@ import {
   getPublishedChallenges,
 } from "./challengeCatalog";
 
-const categories = ["web-exploitation", "cryptography", "reverse-engineering", "binary-exploitation", "forensics", "osint-misc"] as const;
+const legacyCategories = ["web-exploitation", "cryptography", "reverse-engineering", "binary-exploitation", "forensics", "osint-misc"] as const;
+const categories = [
+  ...legacyCategories,
+  "network-protocol-analysis",
+  "cloud-container-devsecops",
+  "ics-iot-security",
+  "ai-llm-security",
+] as const;
 
 describe("CyberBreach CTF catalogue", () => {
+  it("defines ten disciplines for the scaled CTF catalogue", () => {
+    expect(categories).toHaveLength(10);
+    expect(new Set(categories).size).toBe(10);
+  });
+
   it("counts the published catalogue correctly before and after the beginner release gate", () => {
     const published = getPublishedChallenges();
     const easyPublished = published.filter((challenge) => challenge.difficulty === "easy");
-    for (const category of categories) {
+    for (const category of legacyCategories) {
       const categoryEasy = easyPublished.filter((challenge) => challenge.category === category).length;
       expect(getChallengesForCategory(category)).toHaveLength(5 + categoryEasy);
     }
@@ -88,7 +100,7 @@ describe("CyberBreach CTF catalogue", () => {
   it("keeps six new expert challenges in draft until private answers are provisioned", () => {
     const drafts = challengeCatalog.filter((challenge) => challenge.status === "draft" && challenge.difficulty === "expert");
     expect(drafts).toHaveLength(6);
-    expect(new Set(drafts.map((challenge) => challenge.category))).toEqual(new Set(categories));
+    expect(new Set(drafts.map((challenge) => challenge.category))).toEqual(new Set(legacyCategories));
     for (const draft of drafts) {
       expect(draft.difficulty).toBe("expert");
       expect(draft.points).toBe(500);
