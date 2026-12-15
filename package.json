@@ -16,7 +16,9 @@
     "security:test": "node --test scripts/check-public-secret-leaks.test.mjs",
     "private:merge:ctf-batch-02": "node scripts/merge-private-challenge-batch.mjs",
     "private:promote:ctf-batch-02": "node scripts/promote-beginner-ctf-batch.mjs",
-    "content:sources:validate": "node scripts/validate-content-source-registry.mjs"
+    "content:sources:validate": "node scripts/validate-content-source-registry.mjs",
+    "content:generate:cisa-kev": "node scripts/generate-cisa-kev-candidates.mjs",
+    "content:test:generators": "node --test scripts/generate-cisa-kev-candidates.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
