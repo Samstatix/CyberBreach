@@ -153,7 +153,7 @@ export function buildKevCandidatePack(feed, options = {}) {
     const values = selection.values;
     const evidence = formatEvidence(group, fields, values, caseNumber);
     const answer = evidence.answer;
-    const slug = "kev-triage-" + String(caseNumber).padStart(5, "0");
+    const slug = "kev-triage-" + stableDigest(answer).slice(0, 16);
     const objective = "Correlate multiple vulnerability-catalogue fields to identify the single record that matches an analyst's remediation clue.";
     const scenario = "A fictional vulnerability-management team is reviewing a four-record remediation queue derived from public vulnerability metadata. Your job is to identify the exact CVE record that matches the investigation clue.";
     const flagSuffix = stableDigest(answer).slice(0, 12);
@@ -192,7 +192,7 @@ export function buildKevCandidatePack(feed, options = {}) {
       canonical_content_hash: canonicalContentHash,
       content_payload: contentPayload,
       source_id: SOURCE_ID,
-      source_path: "vulnerabilities/record-" + String(caseNumber).padStart(5, "0"),
+      source_path: "vulnerabilities/record-" + stableDigest(answer).slice(0, 16),
       source_revision: text(feed.catalogVersion, text(feed.dateReleased, "unknown")),
       source_retrieved_at: retrievedAt,
       source_license: "CC0-1.0",
