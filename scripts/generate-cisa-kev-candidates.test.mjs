@@ -49,7 +49,8 @@ test("generates one original candidate per unique source CVE without exposing an
   }
 
   for (const answer of privatePack.challenges) {
-    assert.match(answer.flag, /^CB\{CVE-2026-\d+\}$/);
+    assert.match(answer.flag, /^CB\{CVE-2026-\d+-[a-f0-9]{12}\}$/);
+    assert.equal(Buffer.byteLength(answer.flag, "utf8") >= 24, true);
     assert.equal(answer.walkthroughMd.length > 40, true);
     assert.equal(answer.defensiveNotesMd.length > 40, true);
   }
