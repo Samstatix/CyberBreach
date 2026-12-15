@@ -56,6 +56,10 @@ function validateRights(item, source, packSource) {
   if (rights !== "cleared") return rights;
 
   if (!source) throw new Error("A cleared item must reference a known source: " + item.slug);
+  if (source.id === "cisa-kev" &&
+      (!packSource || packSource.licenseVerified !== true || packSource.license !== "CC0-1.0")) {
+    throw new Error("CISA KEV rights are not cleared until the official CC0 1.0 license file is verified.");
+  }
   const evidence = item.rights_evidence;
   if (!evidence || typeof evidence !== "object" ||
       !evidence.license_url || !String(evidence.license_url).startsWith("https://") ||
@@ -71,12 +75,7 @@ function validateRights(item, source, packSource) {
     throw new Error("Link-only or permission-required source cannot be imported as cleared: " + source.id);
   }
 
-  if (source.id === "cisa-kev") {
-    if (!packSource || packSource.licenseVerified !== true || packSource.license !== "CC0-1.0") {
-      throw new Error("CISA KEV rights are not cleared until the official CC0 1.0 license file is verified.");
-    }
-    return rights;
-  }
+  if (source.id === "cisa-kev") return rights;
 
   if (source.id === "cisa-presidents-cup") {
     const path = String(item.source_path || "");
