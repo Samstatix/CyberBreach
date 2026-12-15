@@ -1,3 +1,54 @@
+-- Minimal Supabase-compatible auth and scoring surface for content migration tests.
+-- This is a disposable PostgreSQL 16 CI fixture, not a production database schema.
+
+create role anon nologin;
+create role authenticated nologin;
+create role service_role nologin bypassrls;
+
+create schema auth;
+create schema extensions;
+create extension pgcrypto with schema extensions;
+
+create table auth.users (
+  id uuid primary key
+);
+
+create or replace function auth.uid()
+returns uuid
+language sql
+stable
+as $$
+  select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid;
+$$;
+
+create or replace function auth.role()
+returns text
+language sql
+stable
+as $$
+  select nullif(current_setting('request.jwt.claim.role', true), '');
+$$;
+
+grant usage on schema auth to anon, authenticated, service_role;
+grant execute on function auth.uid() to anon, authenticated, service_role;
+grant execute on function auth.role() to anon, authenticated, service_role;
+grant usage on schema public to anon, authenticated, service_role;
+
+create table public.xp_ledger (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id),
+  event_type text not null,
+  reference_id uuid not null,
+  points integer not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, event_type, reference_id)
+);
+
+create or replace function public.sync_user_achievements(p_user_id uuid)
+returns void
+language sql
+as $$ select; $$;
+
 -- Minimal PostgreSQL 16 schema for testing the beginner CTF metadata migration.
 -- This is a disposable CI fixture, not a production database schema.
 
