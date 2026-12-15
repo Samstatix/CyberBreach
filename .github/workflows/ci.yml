@@ -74,6 +74,7 @@ on:
       - phase-60-company-platform-enterprise-foundation
       - phase-61-guided-learning-experience
       - competitive-platform-foundation
+      - content-factory-10k
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
       - phase-55-enterprise-incident-response-soc
@@ -108,6 +109,7 @@ on:
       - phase-57-identity-zero-trust
       - phase-58-cloud-security-zero-trust-infrastructure
       - main
+      - competitive-platform-foundation
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
