@@ -194,6 +194,7 @@ export function buildAtomicLabPack(csvText, options = {}) {
     const objective = "Map a test definition to its ATT&CK technique, identify a useful synthetic telemetry signal, and propose a defensive detection hypothesis.";
     const scenario = "You are a SOC analyst reviewing a synthetic endpoint event associated with a published Atomic Red Team test definition. The test commands and payloads are intentionally not included. Your task is to map the activity and explain how it could be detected safely.";
     const task = "Select the ATT&CK technique ID that matches the supplied technique name and tactic. Then compute the first 12 lowercase hexadecimal characters of SHA-256 of the exact Test GUID. Submit CB{TECHNIQUE-ID-hashprefix}.";
+    const task = "Select the ATT&CK technique ID that matches the supplied technique name and tactic. Then compute the first 12 lowercase hexadecimal characters of SHA-256 of the exact Test GUID. Submit CB{TECHNIQUE-ID-hashprefix}.";
     const safety = "Static defensive exercise only. No Atomic Red Team commands, scripts, binaries, payloads or execution instructions are included. Do not run the source test on a real system. The synthetic telemetry is fictional and contains no network target or outbound activity.";
     const objectives = [
       "Identify the correct ATT&CK technique ID from the supplied source metadata.",
@@ -204,7 +205,7 @@ export function buildAtomicLabPack(csvText, options = {}) {
       {
         id: "map-technique",
         title: "Map the technique",
-        instructions: "Compare the tactic and technique name in the case metadata with the four candidate mappings. Select the matching ATT&CK external ID.",
+        instructions: "Compare the tactic and technique name in the case metadata with the four candidate mappings. Select the matching ATT&CK external ID. Then hash the exact Test GUID with SHA-256, take the first 12 lowercase hexadecimal characters and submit CB{TECHNIQUE-ID-hashprefix}.",
         expectedOutcome: "One correct ATT&CK technique ID is selected.",
       },
       {
@@ -257,6 +258,7 @@ export function buildAtomicLabPack(csvText, options = {}) {
       },
       steps,
       evidence,
+      task,
       rubric,
       resetPlan: "This lab is an immutable static evidence pack. Reset by restoring the original JSON fixture; no machine state or external resource is created.",
       safety,
@@ -357,7 +359,7 @@ async function main() {
   const result = buildAtomicLabPack(csvText, {
     licenseVerified: true,
     retrievedAt: new Date().toISOString(),
-    sourceRevision: process.env.CYBERBREACH_ATOMIC_SOURCE_REVISION || "master-index",
+    sourceRevision: process.env.CYBERBREACH_ATOMIC_SOURCE_REVISION || "index-sha256-" + sha256(csvText).slice(0, 16),
   });
   const publicPath = resolve(process.env.CYBERBREACH_ATOMIC_PUBLIC_OUT || "content/generated/atomic-red-team-labs.json");
   const privatePath = resolve(process.env.CYBERBREACH_ATOMIC_PRIVATE_OUT || "supabase/private-content.atomic-red-team.json");
