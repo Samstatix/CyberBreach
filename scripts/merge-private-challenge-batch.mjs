@@ -69,7 +69,7 @@ for (const entry of batch.challenges) {
     throw new Error("Challenge " + slug + " is not present as a draft in the public catalogue.");
   }
   const challengeBlock = catalogueSource.slice(challengeStart, challengeEnd);
-  const artifactMatch = challengeBlock.match(/artifact:\\s*("(?:\\\\.|[^"\\\\])*")/s);
+  const artifactMatch = challengeBlock.match(/artifact:\s*("(?:\\.|[^"\\])*")/s);
   if (!artifactMatch) throw new Error("Challenge " + slug + " has no parseable evidence artifact.");
   const artifact = JSON.parse(artifactMatch[1]);
   if (artifact.includes(flag)) throw new Error("Plaintext flag must not appear in the public evidence artifact.");
