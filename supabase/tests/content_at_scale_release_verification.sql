@@ -115,7 +115,7 @@ begin
   end if;
 
   insert into public.lab_experience_secrets (lab_id, answer_hash)
-  values (v_lab_id, encode(extensions.digest('CB{lab-proof}', 'sha256'), 'hex'));
+  values (v_lab_id, encode(extensions.digest(lower('CB{lab-proof}'), 'sha256'), 'hex'));
 
   insert into public.lab_experience_solutions (
     lab_id, walkthrough_md, defensive_notes_md, reflection_question
