@@ -198,6 +198,12 @@ export function buildKevCandidatePack(feed, options = {}) {
       source_license: "CC0-1.0",
       attribution_text: "Source facts: CISA Known Exploited Vulnerabilities Catalog. This challenge is independently authored by CyberBreach from catalogue metadata. CyberBreach is not endorsed by CISA or DHS.",
       rights_status: licenseVerified ? "cleared" : "pending",
+      rights_evidence: licenseVerified ? {
+        license_url: KEV_LICENSE_URL,
+        reviewed_at: retrievedAt,
+        reviewer: "automated-official-license-check",
+        scope: "CISA KEV JSON feed; CC0 1.0 verified from the official license file",
+      } : {},
       validation_status: "pending",
       status: "draft",
     });
