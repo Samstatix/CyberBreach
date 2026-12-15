@@ -68,6 +68,14 @@ describe("CyberBreach CTF catalogue", () => {
       expect(challenge.artifact).not.toContain("CB{");
       expect(challenge).not.toHaveProperty("flag");
       expect(challenge).not.toHaveProperty("walkthrough");
+      const proofTokens = [...challenge.artifact.matchAll(/proof_b64=([A-Za-z0-9+/=]+)/g)].map((match) => match[1]);
+      if (challenge.difficulty === "easy") {
+        const decodedFlags = proofTokens
+          .map((token) => Buffer.from(token, "base64").toString("utf8"))
+          .filter((value) => /^CB\{[a-f0-9]{32}\}$/.test(value));
+        expect(proofTokens.length).toBeGreaterThanOrEqual(3);
+        expect(decodedFlags).toHaveLength(1);
+      }
       if (challenge.status === "draft") {
         expect(getChallengesForCategory(challenge.category)).not.toContain(challenge);
         expect(findChallenge(challenge.slug)).toBeUndefined();
