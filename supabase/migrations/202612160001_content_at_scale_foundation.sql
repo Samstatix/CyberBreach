@@ -179,8 +179,11 @@ begin
       raise exception 'Lab content payload is missing objectives, environment, steps, evidence, rubric, reset plan or safety scope'
         using errcode = '23514';
     end if;
-    if jsonb_typeof(new.content_payload -> 'steps') <> 'array'
-       or jsonb_array_length(new.content_payload -> 'steps') = 0 then
+    if jsonb_typeof(new.content_payload -> 'steps') <> 'array' then
+      raise exception 'Lab steps must be a JSON array'
+        using errcode = '23514';
+    end if;
+    if jsonb_array_length(new.content_payload -> 'steps') = 0 then
       raise exception 'Lab must contain at least one structured step'
         using errcode = '23514';
     end if;
