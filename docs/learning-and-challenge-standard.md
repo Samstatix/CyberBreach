@@ -26,6 +26,18 @@
 - Promote a draft only after creating a fresh high-entropy flag, private reproducible walkthrough and defensive notes, then independently solving and testing the complete authenticated submission/reveal flow.
 - Keep the administrator-only private-content loader's exact published-challenge ID check intact. Drafts must not be added to the private-content file until they are promoted to published.
 
+## Phase 108 — Beginner CTF batch 2
+
+- Adds an explicit easy tier to the database constraint and learner-facing difficulty taxonomy.
+- Authors twelve original easy challenges: two each for Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and OSINT & Misc.
+- Each challenge includes a fictional scenario, evidence artifact, objective, exact task, prerequisites, three progressive hints, safety boundary and private post-solve teaching material.
+- Adds a twelve-lesson CTF Foundations Academy course, with two lessons aligned to each discipline.
+- Restores seven previously authored Academy courses that were not included in the exported learner-facing course array. The exported catalogue now contains 17 courses and 55 lessons.
+- New challenge metadata is inserted as draft. Flags, hashes and walkthroughs remain outside Git in the administrator-owned private-content file.
+- The private loader retains exact matching for existing published challenges and supports explicit publishAfterProvision entries. It validates each selected draft, provisions its private answer and walkthrough, then promotes only those selected records.
+- The local promotion command verifies all twelve database records, active release-2 secrets and private walkthroughs before changing the browser catalogue from draft to published.
+- Do not merge or deploy the challenge catalogue as published until the migration, private loader and local promotion verification have all succeeded.
+
 ## Phase 108 — Connected learning pathways
 
 - A recommended path should connect a relevant Academy course sequence, a goal-matched guided practice room and one or more related published CTF categories.
@@ -33,9 +45,10 @@
 - Guided room completion is a local browser practice milestone only. It must not award XP, competitive points or imply a server-verified assessment.
 - The recommended CTF shortcut is shown as ready only after the recommended course sequence and practice room are complete. This is a learning recommendation, not a restriction on the main CTF Arena.
 - Keep local practice progress separate from Academy XP, scored lab tasks, Operations missions and competitive CTF solves.
-- The operator skill tree must include all twelve guided practice rooms and must use the published challenge catalogue only. Draft challenges must not appear in learner-facing progression.
+- The operator skill tree must include all sixteen guided practice rooms and must use the published challenge catalogue only. Draft challenges must not appear in learner-facing progression.
 
 ## Challenge difficulty
+- **Easy:** teaches one clearly scoped concept with a small, self-contained artifact and a direct, reproducible solve path. The learner should be able to complete it after the relevant beginner lesson.
 - **Medium:** applies one core concept with a clear evidence trail.
 - **Hard:** combines multiple concepts or requires the learner to adapt a technique.
 - **Expert:** requires independent investigation, multi-step reasoning and validation.
