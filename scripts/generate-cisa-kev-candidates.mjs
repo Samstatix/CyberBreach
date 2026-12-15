@@ -126,7 +126,7 @@ export function buildKevCandidatePack(feed, options = {}) {
   const retrievedAt = options.retrievedAt || new Date().toISOString();
   const licenseVerified = options.licenseVerified === true;
   const raw = Array.isArray(feed && feed.vulnerabilities) ? feed.vulnerabilities : [];
-  if (raw.length < 4) throw new Error("The KEV feed must contain at least four vulnerability records.");
+  if (raw.length < 4) throw new Error("The KEV feed must contain at least four unique CVE records.");
 
   const byCve = new Map();
   for (const entry of raw) {
