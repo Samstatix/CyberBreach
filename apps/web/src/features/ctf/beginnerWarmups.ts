@@ -38,4 +38,24 @@ export const beginnerWarmups: Record<ChallengeCategory, BeginnerWarmup> = {
     title: "Source verification basics",
     description: "Compare fictional public-source records and identify the strongest evidence of authenticity.",
   },
+  "network-protocol-analysis": {
+    missionId: "network",
+    title: "Network protocol foundations",
+    description: "Read a synthetic network service inventory and distinguish service ports from exposure boundaries.",
+  },
+  "cloud-container-devsecops": {
+    missionId: "cloud",
+    title: "Cloud access foundations",
+    description: "Review a fictional cloud policy and identify an over-broad permission.",
+  },
+  "ics-iot-security": {
+    missionId: "wireless-iot",
+    title: "IoT and device security foundations",
+    description: "Inspect a simulated device inventory and identify a weak network boundary.",
+  },
+  "ai-llm-security": {
+    missionId: "ai-security",
+    title: "AI application security foundations",
+    description: "Distinguish untrusted retrieved text from system instructions in a synthetic AI workflow.",
+  },
 };
