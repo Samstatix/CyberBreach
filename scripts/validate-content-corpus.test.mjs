@@ -98,5 +98,5 @@ test("rejects duplicate IDs and duplicate content fingerprints", async () => {
   const second = record({ id: "test-ctf-002" });
   const result = await runValidator([first, second]);
   assert.notEqual(result.status, 0);
-  assert.ok(result.report.problems[1].issues.includes("duplicate_fingerprint"));
+  assert.ok(result.report.problems[0].issues.includes("duplicate_fingerprint"));
 });
