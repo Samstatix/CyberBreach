@@ -41,6 +41,7 @@ alter table public.challenges
   add column if not exists source_retrieved_at timestamptz,
   add column if not exists source_license text,
   add column if not exists attribution_text text,
+  add column if not exists rights_evidence jsonb not null default '{}'::jsonb,
   add column if not exists rights_status text not null default 'independent',
   add column if not exists validation_status text not null default 'passed';
 
@@ -81,6 +82,14 @@ set search_path = public
 as $$
 begin
   if new.content_blueprint_id is not null and new.status = 'published' then
+    if new.rights_status = 'cleared' then
+      if new.source_id is null
+         or jsonb_typeof(new.rights_evidence) <> 'object'
+         or not (new.rights_evidence ?& array['license_url', 'reviewed_at', 'reviewer', 'scope']) then
+        raise exception 'Source-based challenge needs recorded file-level rights evidence before publication'
+          using errcode = '23514';
+      end if;
+    end if;
     if new.rights_status not in ('independent', 'cleared') then
       raise exception 'Challenge cannot be published before source rights are cleared'
         using errcode = '23514';
@@ -132,6 +141,7 @@ create table if not exists public.lab_experience_catalog (
   source_retrieved_at timestamptz,
   source_license text,
   attribution_text text,
+  rights_evidence jsonb not null default '{}'::jsonb,
   rights_status text not null default 'pending'
     check (rights_status in ('independent', 'cleared', 'pending', 'restricted', 'permission_required', 'noncommercial')),
   validation_status text not null default 'pending'
@@ -166,6 +176,14 @@ set search_path = public
 as $$
 begin
   if new.status = 'published' then
+    if new.rights_status = 'cleared' then
+      if new.source_id is null
+         or jsonb_typeof(new.rights_evidence) <> 'object'
+         or not (new.rights_evidence ?& array['license_url', 'reviewed_at', 'reviewer', 'scope']) then
+        raise exception 'Source-based lab needs recorded file-level rights evidence before publication'
+          using errcode = '23514';
+      end if;
+    end if;
     if new.rights_status not in ('independent', 'cleared') then
       raise exception 'Lab cannot be published before source rights are cleared'
         using errcode = '23514';
