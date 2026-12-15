@@ -292,7 +292,7 @@ begin
     raise exception 'Lab answer is not configured' using errcode = 'P0002';
   end if;
 
-  if encode(extensions.digest(lower(btrim(p_answer)), 'sha256'), 'hex') <> v_answer_hash then
+  if encode(extensions.digest(btrim(p_answer), 'sha256'), 'hex') <> v_answer_hash then
     return jsonb_build_object(
       'correct', false,
       'completed', false,
