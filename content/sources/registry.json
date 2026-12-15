@@ -267,14 +267,15 @@
       "name": "Atomic Red Team",
       "url": "https://github.com/redcanaryco/atomic-red-team",
       "material": "MIT-licensed library of portable tests mapped to ATT&CK. Repository-tree review found 355 technique YAML files; many YAML files contain multiple atomic tests.",
-      "sourceScale": "355 technique YAML files observed in the repository tree at review time.",
+      "sourceScale": "355 technique YAML files and 2,468 test rows in atomics/Indexes/Indexes-CSV/index.csv observed at review time; many YAML files contain multiple tests.",
       "ingestionMode": "rehost_test_definitions_with_notice_and_sandbox",
       "licenseStatus": "verified",
       "license": "MIT",
       "commercialUse": true,
       "redistribution": true,
       "attribution": "Retain Red Canary MIT copyright and license notice.",
-      "safety": "Never run tests on CyberBreach production, learner devices or public infrastructure. Convert to simulation or execute only in ephemeral, egress-restricted lab VMs after risk review."
+      "safety": "Never run tests on CyberBreach production, learner devices or public infrastructure. Convert to simulation or execute only in ephemeral, egress-restricted lab VMs after risk review.",
+      "licenseUrl": "https://github.com/redcanaryco/atomic-red-team/blob/master/LICENSE.txt"
     },
     {
       "id": "otrf-security-datasets",
