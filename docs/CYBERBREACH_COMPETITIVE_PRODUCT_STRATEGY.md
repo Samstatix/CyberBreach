@@ -52,8 +52,8 @@ Audited against the competitive-platform-foundation branch on 14 December 2026.
 
 | Area | Current evidence | Gap |
 |---|---|---|
-| Academy | 16 course records and 43 lesson records | More complete, sequenced, assessed curricula are needed |
-| CTF Arena | 36 catalogue entries: 30 published and six draft, across six categories | No easy scored tier; beginner warm-up missions are now linked from all six category pages |
+| Academy | 17 learner-facing courses and 55 original lessons; seven previously omitted courses restored, plus a 12-lesson CTF Foundations path | Expand toward 150+ lessons with deeper assessments and sequenced practical outcomes |
+| CTF Arena | 48 catalogue records: 30 published, six expert drafts and twelve easy drafts (two per discipline) | The easy batch is authored but remains hidden until private answer provisioning and the controlled release gate pass |
 | Labs | Broad browser-based lab and simulation catalogue | Many experiences use constrained or synthetic logic, not isolated live systems |
 | Operations | Fictional incident-response cases and response workbenches | Scenarios need deeper shared evidence, multi-stage consequences and report assessment |
 | CYRO | Authenticated AI assistant and deterministic adaptive study-plan engine | Adaptation is early; plans mostly sequence lessons, one practice room and challenges |
@@ -62,6 +62,17 @@ Audited against the competitive-platform-foundation branch on 14 December 2026.
 | RangeForge | Persistent database control plane, queue, leases, worker heartbeat, learner console and provider-neutral contract | No production worker or real provider adapter is deployed |
 
 The biggest product gap is not another menu item. The current parts do not yet behave as one continuous, evidence-producing learning system.
+
+## 3A. Content expansion milestone — beginner batch 2
+
+The competitive-platform-foundation branch now contains:
+- A learner-facing Academy catalogue of 17 courses and 55 original lessons.
+- A new 12-lesson CTF Foundations path, with two lessons aligned to each of the six CTF disciplines.
+- Twelve original easy CTF challenge drafts, two per discipline, with static evidence, progressive hints, prerequisites, defensive outcomes and private post-solve teaching material.
+- An explicit easy difficulty tier in the database schema, catalogue types, tests and Arena interface.
+- A controlled private-answer release workflow. The twelve new challenge rows remain drafts until an administrator merges the private answer pack, applies the migration, runs the private loader and verifies the browser-catalogue promotion.
+
+The twelve easy challenges are not included in the published count until that release gate passes. The current learner-facing scored catalogue therefore remains at 30 published challenges during this development stage.
 
 ## 4. Positioning: the connected cyber range
 
