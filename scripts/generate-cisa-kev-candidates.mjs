@@ -156,11 +156,12 @@ export function buildKevCandidatePack(feed, options = {}) {
     const slug = "kev-triage-" + String(caseNumber).padStart(5, "0");
     const objective = "Correlate multiple vulnerability-catalogue fields to identify the single record that matches an analyst's remediation clue.";
     const scenario = "A fictional vulnerability-management team is reviewing a four-record remediation queue derived from public vulnerability metadata. Your job is to identify the exact CVE record that matches the investigation clue.";
-    const task = "Identify the one candidate record matching every field below, then submit its CVE identifier inside the standard CB{...} flag wrapper.\n\n" + evidence.clue;
+    const flagSuffix = stableDigest(answer).slice(0, 12);
+    const task = "Identify the one candidate record matching every field below. Then calculate the first 12 lowercase hexadecimal characters of SHA-256 of its exact uppercase CVE identifier. Submit CB{CVE-ID-hashprefix}.\n\n" + evidence.clue;
     const hints = [
       "Do not rely on the vendor or product alone. Compare every clue field against all four records.",
       "A candidate must match the complete combination of fields, including the date and any listed ransomware-use or CWE value.",
-      "Only one record matches all clue fields. Submit that record's CVE identifier as CB{CVE-YYYY-NNNN}.",
+      "Only one record matches all clue fields. Hash its exact uppercase CVE identifier with SHA-256 and take the first 12 lowercase hexadecimal characters.",
     ];
     const safety = "Metadata-only vulnerability triage. No exploit code, live target, network request or malware sample is supplied. A KEV listing is a prioritization signal; always confirm affected product versions and exposure before real remediation decisions.";
     const contentPayload = { objective, scenario, artifact: evidence.artifact, task, hints, safety };
@@ -170,7 +171,7 @@ export function buildKevCandidatePack(feed, options = {}) {
     const walkthroughMd = [
       "The matching record is " + answer + ".",
       "Compare " + fields.join(", ") + " across the four candidate records.",
-      "The target record is the only row matching every supplied clue. The flag is the CVE identifier wrapped in CB{...}.",
+      "The target record is the only row matching every supplied clue. Compute SHA-256 of the exact uppercase CVE identifier and take the first 12 lowercase hexadecimal characters. The flag is CB{" + answer + "-" + flagSuffix + "}.",
       "The evidence is derived from the CISA KEV catalogue snapshot identified in the source metadata.",
     ].join("\n\n");
 
@@ -203,7 +204,7 @@ export function buildKevCandidatePack(feed, options = {}) {
 
     privateAnswers.push({
       slug,
-      flag: "CB{" + answer + "}",
+      flag: "CB{" + answer + "-" + flagSuffix + "}",
       walkthroughMd,
       defensiveNotesMd: "A KEV entry signals known exploitation, but does not by itself prove that a particular organization is vulnerable. Confirm the affected product and version, exposure, compensating controls, vendor guidance and patch availability. Prioritize remediation using business context and verified asset inventory.",
       reflectionQuestion: "Which additional asset, exposure and business-impact details would you need before turning this catalogue clue into a real remediation priority?",
