@@ -1,0 +1,89 @@
+name: CyberBreach Security Assurance
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-assurance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  supply-chain-and-code-review:
+    name: Secret, SAST, dependency and configuration assurance
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Check out complete Git history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+
+      - name: Create report directory
+        run: mkdir -p security-reports
+
+      - name: Scan Git history for exposed secrets
+        id: gitleaks
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v "${PWD}:/repo" -w /repo \
+            ghcr.io/gitleaks/gitleaks@sha256:b5918eb91b8d2473cec722f066abb4352e4ffdc4ec9f4283ec143aba9ec9ebc4 \
+            git --redact --report-format json \
+            --report-path security-reports/gitleaks.json \
+            --exit-code 1 --log-opts="--all" .
+
+      - name: Install locked JavaScript dependencies without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Fail on high or critical vulnerable dependencies
+        run: npm audit --audit-level=high
+
+      - name: Generate CycloneDX software bill of materials
+        run: npm sbom --sbom-format=cyclonedx > security-reports/cyberbreach.cdx.json
+
+      - name: Run Semgrep security rules (report-only baseline)
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v "${PWD}:/src" -w /src \
+            semgrep/semgrep@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8 \
+            semgrep scan --config p/security-audit --config p/secrets \
+            --json --output security-reports/semgrep.json /src
+
+      - name: Scan repository for vulnerabilities, secrets and IaC misconfiguration
+        continue-on-error: true
+        run: |
+          docker run --rm \
+            -v "${PWD}:/repo" -w /repo \
+            aquasec/trivy@sha256:665030f4d33a82c1e8d9d5e0453365842236723c1ee5cc3becca698268e66a56 \
+            fs --scanners vuln,misconfig,secret \
+            --severity HIGH,CRITICAL \
+            --skip-dirs .git --skip-dirs node_modules --skip-dirs apps/web/node_modules \
+            --format json --output /repo/security-reports/trivy.json \
+            --exit-code 0 /repo
+
+      - name: Validate security assurance workflow contract
+        run: node --test scripts/security-assurance-workflow.test.mjs
+
+      - name: Retain machine-readable security reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cyberbreach-security-assurance-${{ github.run_id }}
+          path: security-reports/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Enforce historical secret scan result after retaining reports
+        if: always() && steps.gitleaks.outcome == 'failure'
+        run: |
+          echo "Gitleaks detected historical secret-pattern matches. Review the restricted, redacted workflow artifact."
+          echo "Confirm whether each finding is a real credential; rotate real secrets and document false positives."
+          exit 1

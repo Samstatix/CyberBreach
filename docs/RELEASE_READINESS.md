@@ -76,3 +76,65 @@ The final code candidate has passed the repository workflow, including Deno chec
 Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/46071999878
 
 This evidence covers repository checks only. It does not certify the deployed Supabase project, Vercel environment, Ollama host, email delivery or the main CollabCircle application.
+
+
+## Phase 701 — platform security baseline (code change, deployment still unverified)
+
+- [x] Add Vercel response headers for HSTS, MIME sniffing protection, referrer policy, same-origin framing, restrictive browser permissions and opener isolation.
+- [x] Add a Content-Security-Policy-Report-Only baseline covering script, style, connection, worker, frame, object and base URI sources. This is deliberately report-only until actual production browser reports are reviewed; it is not yet an enforced CSP.
+- [x] Add automated tests that parse the actual Vercel configuration and fail if these baseline headers or core CSP directives disappear.
+- [ ] Deploy the configuration to the actual production domain and verify response headers with an external header inspection.
+- [ ] Review CSP reports on every supported route and integration; remove unsafe-inline/unsafe-eval where possible; then move to an enforced CSP with a nonce/hash strategy.
+- [ ] Confirm Supabase Auth redirect allowlists, Edge Function JWT verification, CORS origin, database migrations, RLS and function grants in the actual production project.
+- [ ] Enable GitHub branch protection, required reviews and status checks; verify Actions permissions, secret scanning and dependency automation.
+- [ ] Run an independent authorised web application security assessment against staging and fix all high/critical findings before production release.
+
+**Important:** adding response headers is a baseline improvement, not a penetration test and not a claim that the application is secure. Production remains NOT YET CERTIFIED until the unchecked external checks are evidenced.
+
+## Phase 702 — public data, metadata and error resilience
+
+- [x] Add a curated public cybersecurity data source catalogue with publisher, use cases, access method and safe-handling guidance.
+- [x] Add a public-data library route and landing-page navigation entry.
+- [x] Add custom 404 experience instead of silently redirecting unknown routes to the home page.
+- [x] Add a React error boundary that avoids exposing stack traces, request headers, database errors or user data to visitors.
+- [x] Improve public HTML metadata and social preview tags without publishing internal infrastructure configuration.
+- [x] Add crawler guidance for non-public application routes, with explicit documentation that robots.txt is not access control.
+- [x] Add CI validation for dataset source IDs, HTTPS URLs, attribution/handling notes and metadata hygiene.
+- [ ] Verify the public route and metadata against the deployed production domain.
+- [ ] Run a full browser-visible metadata review, including response headers, source maps, JS/CSS bundles, manifests, error responses and network requests.
+- [ ] Confirm no private IPs, internal hostnames, deployment secrets, service-role keys, model credentials or user records appear in emitted production assets.
+- [ ] Confirm public-data licensing and terms before any source is mirrored, cached or redistributed.
+- [ ] Add a canonical URL and XML sitemap only after the production domain is confirmed.
+
+**Release status remains NOT YET CERTIFIED.** Public routes, metadata and robots directives do not provide access control; server-side RLS and authorisation remain mandatory.
+
+- [x] Add an opt-in live CISA KEV feed explorer using a fixed CISA-maintained GitHub mirror, with response size/time limits, schema validation and text-only rendering.
+- [x] Bind Vite development server to loopback and explicitly disable production source maps.
+- [ ] Verify the CISA mirror's CORS behavior and feed freshness in the deployed browser environment.
+- [ ] Add server-side cached feed ingestion with source provenance, timestamps and freshness monitoring before introducing additional live feeds.
+
+## Phase 703 — database exposure audit
+
+- [x] Add a read-only SQL inventory for public schema grants, table and column privileges, RLS policies, SECURITY DEFINER functions, fixed search_path, view security mode and sequence privileges.
+- [x] Add structural tests and CI validation for inventory coverage.
+- [ ] Execute the inventory against staging Supabase as database owner and classify every result.
+- [ ] Test with separate anon, learner, second learner, workspace member, workspace admin and service-role identities.
+- [ ] Remediate confirmed findings through reviewed migrations and add negative regression tests.
+- [ ] Repeat the inventory after migrations and before production release.
+
+The inventory SQL is diagnostic only and has not been run against the live Supabase project.
+
+## Phases 704–706 — CYRO, public tools and teaching quality
+
+- [x] Add exact browser-origin validation to CYRO; requests without Origin still require a valid Supabase JWT.
+- [x] Add no-store, nosniff, referrer and Vary response headers for CYRO.
+- [x] Replace unbounded request.json() parsing with a streaming byte-limited JSON reader that also checks declared Content-Length.
+- [x] Add Deno tests for origin allow/deny, response headers, valid/invalid JSON and oversized chunked requests.
+- [x] Add an open-source toolbox with official project and documentation links, tasks and safe-use notes.
+- [x] Add public network PCAP, UNSW-NB15, NIST CFReDS, OWASP Juice Shop and CloudGoat learning resources.
+- [x] Add guided learning blueprints with objectives, time estimates, tool/data mapping, ordered steps, deliverables and assessment criteria.
+- [x] Define the CyberBreach internal security operations and teaching quality standards.
+- [ ] Run CYRO tests in CI and verify Edge Function deployment configuration in Supabase staging.
+- [ ] Test AI abuse limits, prompt injection, cross-user context isolation, model endpoint network exposure and concurrency/cost controls.
+- [ ] Verify each public resource's current licence/terms before any mirroring or redistribution.
+- [ ] Test all learning blueprints end-to-end with a beginner and an instructor reviewer.

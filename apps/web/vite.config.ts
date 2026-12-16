@@ -3,8 +3,10 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  server: { host: "0.0.0.0" },
+  server: { host: "127.0.0.1" },
   build: {
+    // Do not publish production source maps; review any future diagnostic need before enabling.
+    sourcemap: false,
     // App routes are already lazy-loaded in App.tsx. Keep heavyweight shared
     // runtime dependencies in separately cacheable chunks as well.
     rolldownOptions: {

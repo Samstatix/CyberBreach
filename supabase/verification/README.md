@@ -130,3 +130,8 @@ Run `036_company_unified_security_operations.sql` after migration `202612040016_
 ## Phase 101 — Student Battle Arena
 
 Run `037_student_battle_arena.sql` after `202612040017_student_battle_arena.sql`. Validate table RLS, no direct browser write grants, authenticated RPC execution, invitation ownership, fixed team rosters, 1–8 member constraints, rate limiting, one challenge claim per battle, global first-solve XP and opt-in public battle rankings.
+
+
+## Phase 703 — Database exposure inventory
+
+Run 032_database_exposure_inventory.sql in a staging Supabase project as the database owner. It is read-only and inventories schema/table/column/sequence privileges, RLS policies, SECURITY DEFINER functions, function search_path and grants, views and anonymous-readable objects. Treat the output as sensitive internal security evidence. This is an inventory, not a pass/fail certification; manually classify each result and follow with negative tests using separate account roles.
