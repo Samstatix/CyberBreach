@@ -5,16 +5,20 @@
  */
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-const input = process.argv[2];
-if (!input) throw new Error("Provide a JSONL corpus path.");
-const lines = (await readFile(input, "utf8")).split(/\r?\n/).filter((line) => line.trim());
+const inputs = process.argv.slice(2);
+if (!inputs.length) throw new Error("Provide one or more JSONL corpus paths.");
+const lines = (await Promise.all(inputs.map(async (file) =>
+  (await readFile(file, "utf8")).split(/\r?\n/).filter((line) => line.trim())
+    .map((text, index) => ({ file, line: index + 1, text }))
+))).flat();
 const ids = new Set(), fingerprints = new Map();
 const counts = { total:0, approved:0, hostedTasks:0, hostedChallengesAndLabs:0, referenceOnly:0, byKind:{}, byDiscipline:{}, rejected:0 };
 const problems = [];
 for (let index=0; index<lines.length; index+=1) {
   counts.total += 1;
+  const sourceLine = lines[index];
   let record;
-  try { record=JSON.parse(lines[index]); } catch { problems.push({line:index+1,issue:"invalid_json"}); counts.rejected+=1; continue; }
+  try { record=JSON.parse(sourceLine.text); } catch { problems.push({file:sourceLine.file,line:sourceLine.line,issue:"invalid_json"}); counts.rejected+=1; continue; }
   const errors=[];
   for (const key of ["id","kind","title","discipline","difficulty","provenance","rights","quality"]) if (record?.[key] == null) errors.push("missing:"+key);
   if (record?.id && ids.has(record.id)) errors.push("duplicate_id");
@@ -30,7 +34,7 @@ for (let index=0; index<lines.length; index+=1) {
     artifact:record?.artifact??null, upstream_id:record?.provenance?.upstream_id??null
   })).digest("hex");
   if (fingerprints.has(fingerprint)) errors.push("duplicate_fingerprint"); else fingerprints.set(fingerprint,record?.id);
-  if (errors.length) { counts.rejected+=1; problems.push({line:index+1,id:record?.id??null,issues:errors}); continue; }
+  if (errors.length) { counts.rejected+=1; problems.push({file:sourceLine.file,line:sourceLine.line,id:record?.id??null,issues:errors}); continue; }
   counts.byKind[record.kind]=(counts.byKind[record.kind]||0)+1;
   counts.byDiscipline[record.discipline]=(counts.byDiscipline[record.discipline]||0)+1;
   if (record.quality.status==="approved") {
