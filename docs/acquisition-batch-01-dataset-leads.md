@@ -10,7 +10,7 @@ Status: metadata-only discovery; no dataset files downloaded, copied, hosted or 
 - Dataset file size / record count is not a challenge count. Any exercise proposed below is a future original task, contingent on rights and evidence availability.
 - Malware and vehicle-network evidence must remain inert/offline. Never run malware or replay CAN traffic on a real vehicle.
 
-## A. BCCC dataset leads (20 catalogue entries)
+## A. BCCC dataset leads (23 catalogue entries)
 
 | # | Dataset | Year | Area | Potential original CyberBreach exercise | Status |
 |---:|---|---:|---|---|---|
