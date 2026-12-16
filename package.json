@@ -18,7 +18,9 @@
     "private:promote:ctf-batch-02": "node scripts/promote-beginner-ctf-batch.mjs",
     "content:validate": "node scripts/validate-content-corpus.mjs",
     "content:validate:help": "node scripts/validate-content-corpus.mjs",
-    "content:validate:test": "node --test scripts/validate-content-corpus.test.mjs"
+    "content:validate:test": "node --test scripts/validate-content-corpus.test.mjs",
+    "source-candidates:validate": "node scripts/validate-source-candidate-index.mjs",
+    "source-candidates:validate:test": "node --test scripts/validate-source-candidate-index.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
