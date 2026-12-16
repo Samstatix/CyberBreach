@@ -405,7 +405,7 @@ export default function LabWorkbenchPage() {
         {active === "professional-pathways" && <ProfessionalPathwaysLab/>}
       </div>
       {active !== "infrastructure" && active !== "identity" && active !== "webapi" && active !== "cloud" && active !== "wireless" && active !== "advanced-os" && active !== "professional-pathways" && <GuidedExercisePanel key={active} exerciseId={active}/>}
-      <div className="workbench-next-step"><div><span className="eyebrow">READY FOR A CHALLENGE?</span><strong>Practice the concept, then solve an original CTF task.</strong></div><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
+      <div className="workbench-next-step"><div><span className="eyebrow">MORE INVESTIGATIONS</span><strong>Explore original evidence-based investigations.</strong></div><Link className="secondary-button" to="/labs/original-evidence">OPEN 20 ORIGINAL LABS <ArrowRight size={14}/></Link><Link className="secondary-button" to="/ctf">OPEN CTF ARENA <ArrowRight size={14}/></Link></div>
     </section>
   );
 }
