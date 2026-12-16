@@ -25,7 +25,7 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Validate original CTF candidate corpus
-        run: node scripts/validate-content-corpus.mjs content/corpus/original-batch-001.jsonl
+        run: node scripts/validate-content-corpus.mjs content/corpus/original-batch-*.jsonl
       - name: Validate original lab candidate corpus
         run: node scripts/validate-lab-corpus.mjs content/labs/original-lab-batch-001.jsonl
       - name: Test lab validator quality gates
