@@ -4,7 +4,11 @@ create table if not exists public.original_evidence_lab_progress (
   user_id uuid not null references auth.users(id) on delete cascade,
   lab_id text not null check (lab_id ~ '^cb-lab-original-[0-9]{4}$'),
   responses jsonb not null default '{}'::jsonb
-    check (jsonb_typeof(responses) = 'object' and pg_column_size(responses) <= 65536),
+    check (
+      jsonb_typeof(responses) = 'object'
+      and pg_column_size(responses) <= 65536
+      and responses - array['step-1','step-2','step-3','step-4']::text[] = '{}'::jsonb
+    ),
   reviewed_step_ids text[] not null default '{}'
     check (
       cardinality(reviewed_step_ids) <= 4
@@ -12,6 +16,7 @@ create table if not exists public.original_evidence_lab_progress (
     ),
   status text not null default 'in_progress'
     check (status in ('in_progress','completed')),
+  check (status <> 'completed' or cardinality(reviewed_step_ids) = 4),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   primary key (user_id, lab_id)
