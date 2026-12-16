@@ -12,7 +12,7 @@ Updated 16 December 2026. This is a conservative baseline; only items visible in
 | Academy lessons | 55 | Supporting learning library |
 | Imported, rights-cleared CTF tasks in new corpus pipeline | 0 | 10,000+ |
 | Imported, rights-cleared labs in new corpus pipeline | 0 | 1,000+ |
-| Original CTF candidate records awaiting private answer provisioning and QA | 10 | 10,000+ |
+| Original CTF candidate records awaiting private answer provisioning and QA | 30 | 10,000+ |
 | Original synthetic evidence-lab candidates awaiting QA | 20 | 1,000+ |
 | External dataset metadata leads in acquisition batch 01 | 38 | Acquisition queue only |
 
