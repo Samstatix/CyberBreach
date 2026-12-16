@@ -15,7 +15,7 @@ This is an acquisition queue, not a claim that external items are imported or li
 |---|---|---|---|
 | OWASP Vulnerable Web Applications Directory | Discovery index for vulnerable web/mobile apps | Directory is not blanket permission; verify each app's licence and terms. | https://vwad.owasp.org/ |
 | NIST CFReDS | Forensic images, simulated incidents, CTF datasets and evidence bundles | Review terms on each dataset detail page and contributor terms. | https://cfreds.nist.gov/all |
-| York University BCCC datasets | IoT, IDS, encrypted traffic, DNS, malware and source-code datasets | Check each dataset licence, privacy and redistribution terms. | https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/ |
+| York University BCCC datasets | IoT, IDS, encrypted traffic, DNS, malware and source-code datasets | BCCC's published terms allow non-commercial research/education but prohibit redistribution, resale or public hosting of original or modified datasets without prior written authorisation; commercial use requires separate written authorisation. Treat as metadata/reference and build original tasks only after confirming terms. | https://www.yorku.ca/research/bccc/ucs-technical/cybersecurity-datasets-cds/ |
 | pwn.college CTF Archive | Historical CTF challenge source | Per-challenge dependencies, author rights and licence review required. | https://github.com/pwncollege/ctf-archive |
 | Google CTF | Competition challenge repositories | Verify repository and per-challenge dependencies; retain attribution. | https://github.com/google/google-ctf |
 | Hackropole | Runnable French CTF archive | Verify original author/licence; otherwise reference-only. | https://hackropole.fr/ |
