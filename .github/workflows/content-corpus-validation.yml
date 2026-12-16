@@ -1,0 +1,32 @@
+name: Content corpus validation
+
+on:
+  push:
+    branches:
+      - expansion-10k-ctf-1k-labs-phase-2
+  pull_request:
+    branches:
+      - expansion-10k-ctf-1k-labs-phase-1
+
+permissions:
+  contents: read
+
+jobs:
+  validate-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate original CTF candidate corpus
+        run: node scripts/validate-content-corpus.mjs content/corpus/original-batch-*.jsonl
+      - name: Validate original lab candidate corpus
+        run: node scripts/validate-lab-corpus.mjs content/labs/original-lab-batch-001.jsonl
+      - name: Test lab validator quality gates
+        run: node --test scripts/validate-lab-corpus.test.mjs

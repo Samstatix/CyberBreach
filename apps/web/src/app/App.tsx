@@ -39,6 +39,7 @@ const CloudAuditInvestigationPage=lazy(()=>import("../features/labs/CloudAuditIn
 const DevSecOpsSupplyChainPage=lazy(()=>import("../features/labs/DevSecOpsSupplyChainPage"));
 const GrcRiskManagementPage=lazy(()=>import("../features/labs/GrcRiskManagementPage"));
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
+const OriginalEvidenceLabsPage=lazy(()=>import("../features/labs/OriginalEvidenceLabsPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
 const PurpleTeamOperationsPage=lazy(()=>import("../features/labs/PurpleTeamOperationsPage"));
@@ -154,6 +155,7 @@ export default function App(){
   <Route path="labs/cloud-security" element={<CloudSecurityPage/>}/>
   <Route path="labs/security-automation" element={<SecurityAutomationPage/>}/>
   <Route path="labs/workbench" element={<LabWorkbenchPage/>}/>
+  <Route path="labs/original-evidence" element={<OriginalEvidenceLabsPage/>}/>
   <Route path="progression" element={<ProgressionPage/>}/>
   <Route path="battles" element={<BattleArenaPage/>}/>
   <Route path="factions" element={<FactionCommandPage/>}/>

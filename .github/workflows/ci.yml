@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - expansion-10k-ctf-1k-labs-phase-2
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -79,6 +80,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - expansion-10k-ctf-1k-labs-phase-1
       - phase-107-challenge-and-room-expansion
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
@@ -127,6 +129,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+
+  original-evidence-progress-postgres-contract:
+    name: Original evidence lab learner-progress RLS contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cyberbreach_lab_progress_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cyberbreach_lab_progress_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Bootstrap disposable auth schema
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_lab_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/original_evidence_lab_progress_bootstrap.sql
+      - name: Apply learner-progress migration
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_lab_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612160001_original_evidence_lab_progress.sql
+      - name: Verify RLS, account isolation and data constraints
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_lab_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/original_evidence_lab_progress_postgres.sql
+
   web-quality:
     name: Web typecheck, tests and production build
     runs-on: ubuntu-latest

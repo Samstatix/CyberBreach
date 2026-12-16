@@ -20,7 +20,9 @@
     "content:validate:help": "node scripts/validate-content-corpus.mjs",
     "content:validate:test": "node --test scripts/validate-content-corpus.test.mjs",
     "source-candidates:validate": "node scripts/validate-source-candidate-index.mjs",
-    "source-candidates:validate:test": "node --test scripts/validate-source-candidate-index.test.mjs"
+    "source-candidates:validate:test": "node --test scripts/validate-source-candidate-index.test.mjs",
+    "labs:validate": "node scripts/validate-lab-corpus.mjs",
+    "labs:validate:test": "node --test scripts/validate-lab-corpus.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",

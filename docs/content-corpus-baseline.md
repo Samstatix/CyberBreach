@@ -1,6 +1,6 @@
 # Content corpus baseline and progress
 
-Updated 15 December 2026. This is a conservative baseline; only items visible in the current learner-facing catalogue are counted. Public-source discoveries are not counted as CyberBreach content.
+Updated 16 December 2026. This is a conservative baseline; only items visible in the current learner-facing catalogue are counted. Public-source discoveries are not counted as CyberBreach content.
 
 | Measure | Current verified baseline | Target |
 |---|---:|---:|
@@ -12,6 +12,9 @@ Updated 15 December 2026. This is a conservative baseline; only items visible in
 | Academy lessons | 55 | Supporting learning library |
 | Imported, rights-cleared CTF tasks in new corpus pipeline | 0 | 10,000+ |
 | Imported, rights-cleared labs in new corpus pipeline | 0 | 1,000+ |
+| Original CTF candidate records awaiting private answer provisioning and QA | 30 | 10,000+ |
+| Original synthetic evidence-lab candidates awaiting QA | 20 | 1,000+ |
+| External dataset metadata leads in acquisition batch 01 | 38 | Acquisition queue only |
 
 ## Important count distinctions
 
@@ -33,3 +36,14 @@ Updated 15 December 2026. This is a conservative baseline; only items visible in
 ## Next technical milestone
 
 Build a reproducible acquisition pipeline with one connector per source, immutable source snapshots, license/attribution records, content hashing, deduplication, malware/safety screening, answer verification and an approval queue. Generate separate dashboards for hosted tasks, hosted labs, original content and reference-only links.
+
+
+## Phase 2 work delivered on expansion branch (not yet production)
+
+- Added 38 metadata-only dataset leads: 23 BCCC catalogue entries and 15 NIST CFReDS leads. No external dataset files are redistributed.
+- Added 10 original CTF candidate records. They remain needs_review; private answer keys, scoring integration and independent QA are outstanding.
+- Added 20 original synthetic evidence-lab candidate records across forensics, network, SOC, web, API, cloud, DevSecOps, AI security, IoT and GRC.
+- Added a lab corpus validator and tests for evidence presence, minimum workflow steps, rubric, hints, reset, duplicate IDs, network isolation and approval gates.
+- Added a browser-first interactive investigation library route at /labs/original-evidence. It is a local-session preview; it does not yet persist progress or award points.
+- Added GitHub Actions workflow content-corpus-validation.yml. A workflow run has not yet been observed for the latest branch commit.
+- These candidates do not change the learner-facing published baseline. Do not count them as published until review, answer verification, staging and release gates pass.
