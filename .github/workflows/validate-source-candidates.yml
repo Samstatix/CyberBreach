@@ -1,0 +1,36 @@
+name: Validate CTF source candidate indexes
+
+on:
+  pull_request:
+    paths:
+      - "data/source-candidates/**"
+      - "scripts/validate-source-candidate-index*"
+      - ".github/workflows/validate-source-candidates.yml"
+  push:
+    branches:
+      - main
+      - competitive-platform-foundation
+    paths:
+      - "data/source-candidates/**"
+      - "scripts/validate-source-candidate-index*"
+      - ".github/workflows/validate-source-candidates.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-source-indexes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate batch 1
+        run: node scripts/validate-source-candidate-index.mjs data/source-candidates/ctf-archive-candidates-2026-12-16.jsonl
+      - name: Validate batch 2
+        run: node scripts/validate-source-candidate-index.mjs data/source-candidates/ctf-archive-candidates-batch-02-2026-12-16.jsonl
+      - name: Run validator tests
+        run: node --test scripts/validate-source-candidate-index.test.mjs
