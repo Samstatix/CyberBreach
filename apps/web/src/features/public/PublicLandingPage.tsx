@@ -118,6 +118,7 @@ export default function PublicLandingPage() {
           <a href="#cyro" onClick={() => setMobileMenuOpen(false)}>CYRO</a>
           <a href="#guardians" onClick={() => setMobileMenuOpen(false)}>GUARDIANS</a>
           <a href="#about" onClick={() => setMobileMenuOpen(false)}>ABOUT</a>
+          <Link to="/public-data" onClick={() => setMobileMenuOpen(false)}>PUBLIC DATA</Link>
         </nav>
         <div className="cb-nav-actions">
           <Link to="/account?mode=sign-in" className="cb-login">LOG IN</Link>

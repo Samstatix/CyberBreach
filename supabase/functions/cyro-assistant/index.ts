@@ -1,12 +1,8 @@
+import { isAllowedBrowserOrigin, readBoundedJson, securityHeaders } from "./security.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.119.2";
 
 const allowedOrigin = Deno.env.get("CYBERBREACH_ALLOWED_ORIGIN") ?? "";
-const corsHeaders = {
-  ...(allowedOrigin ? { "Access-Control-Allow-Origin": allowedOrigin, "Vary": "Origin" } : {}),
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Content-Type": "application/json",
-};
+const corsHeaders = securityHeaders(allowedOrigin || null, allowedOrigin);
 const json = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: corsHeaders });
 
@@ -99,8 +95,8 @@ const systemPrompt = "You are CYRO (Cybernetic Response & Operator), the neutral
 
 Deno.serve(async (request: Request) => {
   const origin = request.headers.get("Origin");
-  if (origin && (!allowedOrigin || origin !== allowedOrigin)) return new Response("Origin not allowed", { status: 403 });
-  if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+  if (!isAllowedBrowserOrigin(origin, allowedOrigin)) return new Response("Origin not allowed", { status: 403, headers: securityHeaders(null, allowedOrigin) });
+  if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
   const authorization = request.headers.get("Authorization");
   if (!authorization?.startsWith("Bearer ")) return json({ error: "Sign in to use CYRO." }, 401);
@@ -167,11 +163,12 @@ Deno.serve(async (request: Request) => {
   const configuredTokens = Number(Deno.env.get("CYRO_MAX_TOKENS") ?? "500");
   const maxTokens = Number.isFinite(configuredTokens) ? Math.max(100, Math.min(800, Math.trunc(configuredTokens))) : 500;
 
-  const contentLength = Number(request.headers.get("Content-Length") ?? "0");
-  if (contentLength > 32_768) return json({ error: "Request is too large." }, 413);
-  let body: { messages?: ChatMessage[]; page?: string; mode?: TeachingMode; hintLevel?: number; lessonContext?: unknown; practicalLabContext?: unknown; challengeContext?: unknown };
-  try { body = await request.json(); } catch { return json({ error: "Invalid request body." }, 400); }
-  if (JSON.stringify(body).length > 32_768) return json({ error: "Request is too large." }, 413);
+  const parsedBody = await readBoundedJson(request);
+  if (!parsedBody.ok) return json({ error: parsedBody.error }, parsedBody.status);
+  if (!parsedBody.value || typeof parsedBody.value !== "object" || Array.isArray(parsedBody.value)) {
+    return json({ error: "Invalid request body." }, 400);
+  }
+  const body = parsedBody.value as { messages?: ChatMessage[]; page?: string; mode?: TeachingMode; hintLevel?: number; lessonContext?: unknown; practicalLabContext?: unknown; challengeContext?: unknown };
   if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 12) {
     return json({ error: "Send between 1 and 12 chat messages." }, 400);
   }
