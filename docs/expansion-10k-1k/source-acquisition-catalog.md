@@ -88,3 +88,18 @@ Updated: 2026-12-16. Discovery catalog only; no source is automatically cleared 
 
 ## Counting rule
 A platform is not a challenge. A course page is not a lab. A writeup is not a runnable CTF. A dataset row, PCAP, disk image, CVE or event page is not automatically a challenge. Record source ID, URL, commit/version/date, license decision, content type, verified record count, import/link/adapt/reject status and dedupe report. This catalogue is a discovery backlog, not an import-completion claim.
+
+## Newly mined repository archives (Phase 2)
+
+The following repositories have now been inspected through their official Git trees. Their challenge candidates are indexed in the dated JSONL snapshots; none are automatically cleared for redistribution.
+
+| Repository | Snapshot candidates | Repository license | Rights / duplication notes |
+|---|---:|---|---|
+| [j00ru/ctf-tasks](https://github.com/j00ru/ctf-tasks) | 15 | Apache-2.0 | Verify challenge-level artifacts and dependencies |
+| [uclaacm/lactf-archive](https://github.com/uclaacm/lactf-archive) | 10 | MIT | Verify third-party challenge assets and attribution |
+| [corCTF 2023 archive](https://github.com/Crusaders-of-Rust/corCTF-2023-public-challenge-archive) | 39 | AGPL-3.0 | Review source-distribution obligations and dependencies |
+| [corCTF 2022 archive](https://github.com/Crusaders-of-Rust/corCTF-2022-public-challenge-archive) | 45 | AGPL-3.0 | Review source-distribution obligations and dependencies |
+| [ImaginaryCTF 2022 challenges](https://github.com/ImaginaryCTF/ImaginaryCTF-2022-Challenges) | 55 | No repository-level license declared | Reference-only until item-level permission is established |
+
+Batch 2 contains 164 records. Twenty titles overlap with the first batch under a simple normalized-title heuristic and are flagged for human review. These are discovery records, not additional playable CyberBreach content.
+
