@@ -2,13 +2,11 @@ name: Content corpus validation
 
 on:
   push:
-    branches:
-      - expansion-10k-ctf-1k-labs-phase-2
-      - expansion-phase-3-content-platform
+    paths:
+      - 'content/**'
+      - 'scripts/validate-*corpus*'
+      - '.github/workflows/content-corpus-validation.yml'
   pull_request:
-    branches:
-      - expansion-10k-ctf-1k-labs-phase-1
-      - expansion-phase-3-content-platform
 
 permissions:
   contents: read
@@ -26,10 +24,8 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Validate original CTF candidate corpus batch 01
-        run: node scripts/validate-content-corpus.mjs content/corpus/original-batch-001.jsonl
-      - name: Validate original CTF candidate corpus batch 02
-        run: node scripts/validate-content-corpus.mjs content/corpus/original-batch-002.jsonl
+      - name: Validate both CTF batches together
+        run: node scripts/validate-content-corpus.mjs content/corpus/original-batch-001.jsonl content/corpus/original-batch-002.jsonl
       - name: Validate original lab candidate corpus
         run: node scripts/validate-lab-corpus.mjs content/labs/original-lab-batch-001.jsonl
       - name: Test CTF corpus quality gates
