@@ -109,6 +109,7 @@ on:
       - phase-57-identity-zero-trust
       - phase-58-cloud-security-zero-trust-infrastructure
       - main
+      - expansion-10k-ctf-1k-labs-phase-2
       - expansion-phase-3-content-platform
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
