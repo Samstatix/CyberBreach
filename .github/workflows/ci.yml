@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - expansion-phase-3-content-platform
+      - expansion-phase-4-practice-engine
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
