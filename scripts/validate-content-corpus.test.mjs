@@ -17,7 +17,7 @@ function record(overrides = {}) {
     summary: "Identify the anomalous event in a fictional log.",
     estimated_minutes: 8,
     learning_objectives: ["Read and correlate synthetic event logs"],
-    artifact: "event=login\nresult=failed",
+    artifact: { type:"text_puzzle", prompt:"Identify the result.", evidence:"event=login\nresult=failed", answer_format:"One word", hints:["Look at result","Read the value"], answer_storage:"private_answer_key_required_before_scoring" },
     provenance: {
       source_id: "cyberbreach-original",
       source_url: "https://cyberbreach.example/tasks/test-ctf-001",
@@ -99,4 +99,12 @@ test("rejects duplicate IDs and duplicate content fingerprints", async () => {
   const result = await runValidator([first, second]);
   assert.notEqual(result.status, 0);
   assert.ok(result.report.problems[0].issues.includes("duplicate_fingerprint"));
+});
+
+test("rejects shifted artifact fields and null hints", async () => {
+  const item=record(); item.artifact={...item.artifact,evidence:"Submit an account name.",hints:["Check the log",null]};
+  const result=await runValidator([item]);
+  assert.notEqual(result.status,0);
+  assert.ok(result.report.problems[0].issues.includes("invalid_original_task_artifact"));
+  assert.ok(result.report.problems[0].issues.includes("evidence_looks_like_submission_instruction"));
 });
