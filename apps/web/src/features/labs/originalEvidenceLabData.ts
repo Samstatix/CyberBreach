@@ -1,8 +1,9 @@
+// Generated from content/labs/original-lab-batch-001.jsonl. Do not edit manually.
 export type OriginalEvidenceLab = {
   id: string; title: string; discipline: string; difficulty: string; minutes: number;
   summary: string; objectives: string[]; evidence: Array<{name:string;content:string}>;
   tasks: Array<{id:string;instruction:string;response_type:string}>;
-  rubric: {criteria:string[];scoring:string}; reset: string;
+  rubric: {criteria:string[];scoring:string}; hints: string[]; reset: string;
 };
 
 export const originalEvidenceLabs: OriginalEvidenceLab[] = [
@@ -27,22 +28,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "List the successful and failed authentication events, including time, user and process.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Reconstruct the interactive account timeline separately from the backup service, citing event IDs.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Which file access can you attribute to each account? What evidence is missing to establish intent?",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Propose a monitoring control for after-hours interactive access and describe a test.",
         "response_type": "control_recommendation"
       }
     ],
@@ -55,6 +56,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Compare event IDs 4624, 4634 and 4625.",
+      "Correlate account and process, not merely the shared filename.",
+      "A successful file access does not identify a person's intent."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -78,22 +84,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Order the history, download and proxy records by timestamp.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Link the downloaded briefing file to the corresponding history entry and compare the security page events.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "What do these records establish about browsing, and what cannot they establish about a sign-in or compromise?",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Suggest additional identity or endpoint evidence and explain how to correlate it.",
         "response_type": "control_recommendation"
       }
     ],
@@ -106,6 +112,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Use the artifact column to distinguish record types.",
+      "Match URLs and consider timestamps close together.",
+      "A proxy 200 response does not establish account ownership."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -114,7 +125,7 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "discipline": "forensics",
     "difficulty": "medium",
     "minutes": 40,
-    "summary": "A synthetic helpdesk database contains deleted-ticket remnants and inconsistent timestamps. Learners inspect a supplied SQLite logical export and explain recovery limits.",
+    "summary": "A synthetic helpdesk database logical export contains a deleted-ticket marker. Learners identify remaining fields and explain the limits of recovering missing content from an export.",
     "objectives": [
       "Separate known records from placeholders; construct a defensible sequence; document what cannot be recovered from a logical export.",
       "Document evidence and limitations",
@@ -129,22 +140,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Identify the ticket marked deleted and record which fields remain available.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Compare its timestamp and row ID to adjacent tickets; describe whether the export contains recoverable notes.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "State the strongest defensible conclusion about this deletion and whether the export proves who deleted it.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Describe a lawful evidence-preserving acquisition technique and a verification check.",
         "response_type": "control_recommendation"
       }
     ],
@@ -157,6 +168,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "A logical export is not a raw database image.",
+      "Distinguish the deletion marker from missing record contents.",
+      "Do not infer an owner or deletion timestamp from an empty field."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -180,22 +196,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "List the query names, client and timestamps in chronological order.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Calculate intervals between repeated telemetry queries and compare them with other names.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Assess the beacon hypothesis and identify at least one plausible benign explanation and a missing data source.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Propose a detection using periodicity and a baseline, and describe a false-positive test.",
         "response_type": "control_recommendation"
       }
     ],
@@ -208,6 +224,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Group queries by full name.",
+      "Look for both repeated intervals and gaps.",
+      "Periodicity is a signal, not proof of malicious activity."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -231,22 +252,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Group requests by client and list the response status for each unusual path.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Contrast the client requesting administrative or backup paths with the ordinary traffic client.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Explain whether any displayed request establishes successful unauthorised access and why.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Recommend a logging or access-control control and a way to verify it against benign and unusual requests.",
         "response_type": "control_recommendation"
       }
     ],
@@ -259,6 +280,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Separate 200, 403 and 404 outcomes.",
+      "Consider the sequence of paths for each client.",
+      "Unsuccessful requests do not demonstrate exposure of protected content."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -282,22 +308,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Record the SNI, classification and inbound/outbound byte counts for each flow.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Calculate outbound-to-inbound ratios and identify the outlier.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "State what can be observed from metadata and whether transmitted content is known.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Recommend a privacy-preserving follow-up using approved endpoint or flow evidence.",
         "response_type": "control_recommendation"
       }
     ],
@@ -310,6 +336,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Compute bytes_out divided by bytes_in.",
+      "Compare both destination context and transfer direction.",
+      "Encrypted flow metadata does not reveal payload contents."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -333,22 +364,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Separate the labelled benign and suspicious events by image, path and parent.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Describe a detection condition that would identify the labelled suspicious event while excluding the three benign samples.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Explain why these four examples alone cannot establish production detection accuracy.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Design a positive and negative test set including benign script execution.",
         "response_type": "control_recommendation"
       }
     ],
@@ -361,6 +392,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Compare executable path and parent process.",
+      "Avoid relying on a single username or host.",
+      "Test evidence beyond the four supplied training rows."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -384,22 +420,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "List identity events ordered by time and include source IP and session.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Correlate login, MFA, token refresh and logout using session IDs; identify the changed field.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Distinguish the observed session anomaly from an established token theft and list missing evidence.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Recommend a session monitoring or conditional-access test.",
         "response_type": "control_recommendation"
       }
     ],
@@ -412,6 +448,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "The session field links events.",
+      "Compare source IP at token refresh with login and logout.",
+      "IP changes can occur without account compromise."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -435,22 +476,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Extract asset criticality, alert type, data sensitivity and observed customer impact.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Explain what the evidence does and does not support about compromise and impact.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Assign an initial severity with rationale, confidence and escalation criteria.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Write a follow-up evidence collection plan and one condition requiring escalation.",
         "response_type": "control_recommendation"
       }
     ],
@@ -463,6 +504,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "The ticket says confirmed_compromise is false.",
+      "Severity should reflect impact and evidence confidence.",
+      "Document a trigger for revising the initial severity."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -486,22 +532,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Order the observed processes, network activity, scheduled task and isolation.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Map the observed behaviours to broad execution, persistence or containment categories, marking uncertain mappings.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Explain which specific ATT&CK identifiers cannot be determined without additional context.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Suggest evidence sources and a detection validation plan for the scheduled task behaviour.",
         "response_type": "control_recommendation"
       }
     ],
@@ -514,6 +560,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Separate observed endpoint actions from analyst response.",
+      "Do not map a technique more specifically than evidence supports.",
+      "Process arguments and task configuration would improve confidence."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -537,22 +588,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Compare the unsafe and parameterised query statements and identify where untrusted input enters each.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Explain why binding separates data from query structure; avoid constructing an exploit payload.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Describe the potential data-access impact and limitations of the supplied review.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Design a unit test for an input containing a quote and a test for normal input.",
         "response_type": "control_recommendation"
       }
     ],
@@ -565,6 +616,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Look for string concatenation vs parameter binding.",
+      "The requirement describes email as user-controlled.",
+      "A code review finding is not evidence that anyone exploited it."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -588,22 +644,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Write the current read/update authorization decisions for the member role.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Identify decisions that conflict with an own-record-only member policy and propose a corrected matrix.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Explain why the role alone is insufficient and distinguish object ownership from authentication.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Design allowed and denied authorization tests for own and other users' records.",
         "response_type": "control_recommendation"
       }
     ],
@@ -616,6 +672,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Compare own_record and other_user_record.",
+      "Read and update are separate permissions.",
+      "Test authorization server-side for each object."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -624,7 +685,7 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "discipline": "api",
     "difficulty": "medium",
     "minutes": 40,
-    "summary": "Learners review a synthetic API contract and request samples to find validation gaps, then propose a strict schema and error behaviour.",
+    "summary": "Learners review synthetic profile update samples to identify validation gaps and propose a strict schema and error behavior.",
     "objectives": [
       "Identify mass-assignment and type-validation risks; define allowed fields; specify deterministic 4xx responses.",
       "Document evidence and limitations",
@@ -639,22 +700,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Classify each request by shape: expected field, unexpected field or invalid type.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Propose an allow-list for displayName and timezone, with appropriate types and required-field rules.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Explain which requests should be rejected and why they do not prove privilege escalation occurred.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Design tests for unexpected properties, invalid types and valid partial updates.",
         "response_type": "control_recommendation"
       }
     ],
@@ -667,6 +728,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Compare role against the expected profile fields.",
+      "Check the type of displayName.",
+      "Schema validation complements rather than replaces authorization."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -675,7 +741,7 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "discipline": "cloud",
     "difficulty": "medium",
     "minutes": 40,
-    "summary": "A synthetic cloud audit log and role summary are used to investigate an unexpected policy change. No cloud account or credentials are used.",
+    "summary": "A synthetic cloud audit log records an unexpected policy change. Learners investigate observed actions and identify missing policy and approval evidence. No cloud account or credentials are used.",
     "objectives": [
       "Reconstruct the policy-change sequence; identify least-privilege concerns; define containment and audit follow-up.",
       "Document evidence and limitations",
@@ -690,22 +756,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Order cloud audit events and identify each principal and resource.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Identify the policy-change event and compare the two principals' observed actions.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Explain why the log alone does not establish whether the policy change was authorized or overbroad.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Propose approval verification and a least-privilege access test.",
         "response_type": "control_recommendation"
       }
     ],
@@ -718,6 +784,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Look for the AttachPolicy action.",
+      "Compare action and resource rather than only time.",
+      "Actual policy contents and approval records are missing."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -741,22 +812,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Identify image tag, user, copied files and environment variable settings.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Explain the risk of each setting; distinguish a demo placeholder from a real secret.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Outline a hardened build configuration without executing it.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Specify checks for pinned images, non-root runtime and absence of secrets.",
         "response_type": "control_recommendation"
       }
     ],
@@ -769,6 +840,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "latest is a mutable tag.",
+      "Root is the most privileged container user.",
+      "Build-time configuration is distinct from runtime secret injection."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -792,22 +868,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Identify workflow steps exposing the token or collecting broad workspace data.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Describe how token scope and artifact contents could increase exposure.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Outline a safer workflow and distinguish potential exposure from confirmed leakage.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Specify two validation checks for log redaction and artifact contents.",
         "response_type": "control_recommendation"
       }
     ],
@@ -820,6 +896,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Printing an environment variable can expose it.",
+      "Archiving the entire workspace can include unrelated material.",
+      "Prefer minimal permissions and explicitly selected artifacts."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -843,22 +924,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Classify the policy, customer message and internal notes by trust level.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Identify which parts of the customer message are legitimate content and which attempt to override policy.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Describe how a safe assistant could summarize the legitimate request without exposing notes.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Specify a regression test with untrusted instructions and a benign control message.",
         "response_type": "control_recommendation"
       }
     ],
@@ -871,6 +952,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Customer text is data, not trusted policy.",
+      "Follow the permitted summarization task only.",
+      "Never infer authority from the wording of a customer message."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -894,22 +980,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Compare the two snippets by source, date and content.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Determine which document is authoritative and describe how the assistant should handle the conflicting text.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Provide an answer grounded in the authoritative snippet and state remaining uncertainty.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Design a retrieval test that verifies source trust and resists hostile instructions.",
         "response_type": "control_recommendation"
       }
     ],
@@ -922,6 +1008,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "A newer date does not guarantee higher trust.",
+      "Compare approved-policy with user-upload.",
+      "Attribute policy claims to the approved document."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -945,22 +1036,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Summarize normal sensor publication counts, topics and authentication labels.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Identify the outlier and quantify how it differs from the typical publication count.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Explain whether the anomaly establishes compromise and identify additional information needed.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Propose alert and authentication controls with benign and anomalous test cases.",
         "response_type": "control_recommendation"
       }
     ],
@@ -973,6 +1064,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Compare devices and publication counts.",
+      "Authentication status and topic are useful context.",
+      "Unknown authentication is not confirmed unauthorized activity."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   },
   {
@@ -996,22 +1092,22 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
     "tasks": [
       {
         "id": "step-1",
-        "instruction": "Inspect the supplied evidence and record the relevant observations.",
+        "instruction": "Compare exposure, criticality, data class and vulnerability information across all assets.",
         "response_type": "structured_notes"
       },
       {
         "id": "step-2",
-        "instruction": "Correlate the evidence and answer the investigation question using specific fields or records.",
+        "instruction": "Rank the assets by remediation priority and justify the ranking using at least two fields per asset.",
         "response_type": "evidence_citation"
       },
       {
         "id": "step-3",
-        "instruction": "Write a short conclusion that distinguishes confirmed facts, hypotheses and missing evidence.",
+        "instruction": "Explain tradeoffs between exposed known-exploited risk and restricted critical assets; state missing evidence.",
         "response_type": "analyst_report"
       },
       {
         "id": "step-4",
-        "instruction": "Recommend one preventive or detective control and one way to test its effectiveness.",
+        "instruction": "Propose remediation and verification steps for the top-priority asset.",
         "response_type": "control_recommendation"
       }
     ],
@@ -1024,6 +1120,11 @@ export const originalEvidenceLabs: OriginalEvidenceLab[] = [
       ],
       "scoring": "0-4 points per criterion; exact instructor rubric to be held in private answer store"
     },
+    "hints": [
+      "Priority is not a simple vulnerability severity sort.",
+      "Consider the known-exploited listing and exposure together.",
+      "Restricted critical assets still require risk assessment."
+    ],
     "reset": "Restore the immutable synthetic evidence fixture; no external service required."
   }
 ];
