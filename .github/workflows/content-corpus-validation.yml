@@ -5,6 +5,8 @@ on:
     paths:
       - 'content/**'
       - 'scripts/validate-*corpus*'
+      - 'scripts/build-original-evidence-labs.mjs'
+      - 'apps/web/src/features/labs/originalEvidenceLabData.ts'
       - '.github/workflows/content-corpus-validation.yml'
   pull_request:
 
@@ -28,6 +30,8 @@ jobs:
         run: node scripts/validate-content-corpus.mjs content/corpus/original-batch-001.jsonl content/corpus/original-batch-002.jsonl
       - name: Validate original lab candidate corpus
         run: node scripts/validate-lab-corpus.mjs content/labs/original-lab-batch-001.jsonl
+      - name: Check lab data source consistency
+        run: node scripts/build-original-evidence-labs.mjs --check
       - name: Test CTF corpus quality gates
         run: node --test scripts/validate-content-corpus.test.mjs
       - name: Test lab validator quality gates
