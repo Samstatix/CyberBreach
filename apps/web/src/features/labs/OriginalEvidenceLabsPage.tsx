@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, RotateCcw, ShieldCheck, ClipboardList, FileText, Save } from "lucide-react";
+import { Download, ArrowLeft, ArrowRight, RotateCcw, ShieldCheck, ClipboardList, FileText, Save } from "lucide-react";
 import { Link } from "react-router-dom";
 import { supabase } from "../../lib/supabase";
 import { useAuth } from "../auth/AuthProvider";
@@ -10,6 +10,13 @@ export default function OriginalEvidenceLabsPage() {
   const { user, loading } = useAuth();
   if (loading) return <section className="section-page"><p role="status">Loading account...</p></section>;
   return <LabWorkspace key={user?.id ?? "guest"} userId={user?.id ?? null}/>;
+}
+
+function downloadText(name:string,content:string) {
+  const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));
+  const link=document.createElement("a");
+  link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function LabWorkspace({userId}:{userId:string|null}) {
@@ -111,12 +118,13 @@ function LabWorkspace({userId}:{userId:string|null}) {
         <div className="workbench-result-card">
           <div className="workbench-module-heading"><span className="eyebrow">{selected.discipline.replaceAll("_"," ").toUpperCase()} / INVESTIGATION</span><h2>{selected.title}</h2><p>{selected.summary}</p></div>
           <div className="workbench-evidence-list"><small><FileText size={13}/> EVIDENCE PACK</small>
-            {selected.evidence.map(file => <details key={file.name} open><summary>{file.name}</summary><pre className="web-security-code">{file.content}</pre></details>)}
+            {selected.evidence.map(file => <details key={file.name} open><summary>{file.name}</summary><button type="button" className="secondary-button" onClick={()=>downloadText(file.name,file.content)}><Download size={14}/> DOWNLOAD EVIDENCE</button><pre className="web-security-code">{file.content}</pre></details>)}
           </div>
         </div>
       </div>
       <div className="workbench-control-card">
         <span className="eyebrow"><ClipboardList size={14}/> INVESTIGATION WORKFLOW</span>
+        <div key={selected.id}><h3>Investigation hints</h3>{selected.hints.map((hint,i)=><details key={hint}><summary>Hint {i+1}</summary><p>{hint}</p></details>)}</div>
         {selected.tasks.map((task,index) => {
           const key = prefix + task.id;
           return <article className="guided-exercise" key={task.id}>
@@ -128,6 +136,7 @@ function LabWorkspace({userId}:{userId:string|null}) {
       </div>
       <div className="workbench-learning">
         <strong>Assessment rubric</strong>
+        <button type="button" disabled={!ready || saving} className="secondary-button" onClick={()=>downloadText(selected.id+"-report.json",JSON.stringify({labId:selected.id,title:selected.title,report:selected.tasks.map(task=>({question:task.instruction,reviewed:!!checked[prefix+task.id],notes:responses[prefix+task.id]??""}))},null,2))}><Download size={14}/> EXPORT MY REPORT</button>
         <p>{selected.rubric.scoring}</p>
         <ul>{selected.rubric.criteria.map(item => <li key={item}>{item}</li>)}</ul>
         <p><strong>Reset behaviour:</strong> {selected.reset}</p>
