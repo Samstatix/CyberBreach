@@ -32,6 +32,10 @@ jobs:
         run: node scripts/validate-lab-corpus.mjs content/labs/original-lab-batch-001.jsonl
       - name: Check lab data source consistency
         run: node scripts/build-original-evidence-labs.mjs --check
+      - name: Validate Phase 5 substantial lab seed batch
+        run: node scripts/validate-substantial-labs.mjs content/labs/original-lab-batch-002.jsonl
+      - name: Test Phase 5 substantial lab quality gates
+        run: node --test scripts/validate-substantial-labs.test.mjs
       - name: Test CTF corpus quality gates
         run: node --test scripts/validate-content-corpus.test.mjs
       - name: Test lab validator quality gates
