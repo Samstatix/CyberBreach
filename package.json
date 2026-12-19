@@ -26,7 +26,9 @@
     "labs:substantial:validate": "node scripts/validate-substantial-labs.mjs",
     "labs:substantial:test": "node --test scripts/validate-substantial-labs.test.mjs",
     "datasets:validate": "node scripts/validate-dataset-source-registry.mjs",
-    "datasets:test": "node --test scripts/validate-dataset-source-registry.test.mjs"
+    "datasets:test": "node --test scripts/validate-dataset-source-registry.test.mjs",
+    "connectors:github": "node scripts/discover-github-resources.mjs",
+    "connectors:github:test": "node --test scripts/discover-github-resources.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
