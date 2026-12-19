@@ -24,7 +24,9 @@
     "labs:validate": "node scripts/validate-lab-corpus.mjs",
     "labs:validate:test": "node --test scripts/validate-lab-corpus.test.mjs",
     "labs:substantial:validate": "node scripts/validate-substantial-labs.mjs",
-    "labs:substantial:test": "node --test scripts/validate-substantial-labs.test.mjs"
+    "labs:substantial:test": "node --test scripts/validate-substantial-labs.test.mjs",
+    "datasets:validate": "node scripts/validate-dataset-source-registry.mjs",
+    "datasets:test": "node --test scripts/validate-dataset-source-registry.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
