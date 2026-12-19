@@ -22,7 +22,9 @@
     "source-candidates:validate": "node scripts/validate-source-candidate-index.mjs",
     "source-candidates:validate:test": "node --test scripts/validate-source-candidate-index.test.mjs",
     "labs:validate": "node scripts/validate-lab-corpus.mjs",
-    "labs:validate:test": "node --test scripts/validate-lab-corpus.test.mjs"
+    "labs:validate:test": "node --test scripts/validate-lab-corpus.test.mjs",
+    "labs:substantial:validate": "node scripts/validate-substantial-labs.mjs",
+    "labs:substantial:test": "node --test scripts/validate-substantial-labs.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
