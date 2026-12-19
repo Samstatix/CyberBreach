@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - 'content/**'
+      - 'data/datasets/**'
+      - 'schemas/dataset-source.schema.json'
+      - 'docs/phase-6-dataset-intelligence.md'
+      - 'scripts/validate-dataset-source-registry*'
       - 'scripts/validate-*corpus*'
       - 'scripts/build-original-evidence-labs.mjs'
       - 'apps/web/src/features/labs/originalEvidenceLabData.ts'
@@ -36,6 +40,10 @@ jobs:
         run: node scripts/validate-substantial-labs.mjs content/labs/original-lab-batch-002.jsonl
       - name: Test Phase 5 substantial lab quality gates
         run: node --test scripts/validate-substantial-labs.test.mjs
+      - name: Validate Phase 6 dataset source registry
+        run: node scripts/validate-dataset-source-registry.mjs data/datasets/source-registry.jsonl
+      - name: Test Phase 6 dataset intake quality gates
+        run: node --test scripts/validate-dataset-source-registry.test.mjs
       - name: Test CTF corpus quality gates
         run: node --test scripts/validate-content-corpus.test.mjs
       - name: Test lab validator quality gates
