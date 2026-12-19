@@ -5,6 +5,9 @@ on:
     paths:
       - 'content/**'
       - 'data/datasets/**'
+      - 'data/connectors/**'
+      - 'docs/phase-7-resource-intelligence.md'
+      - 'scripts/discover-github-resources*'
       - 'schemas/dataset-source.schema.json'
       - 'docs/phase-6-dataset-intelligence.md'
       - 'scripts/validate-dataset-source-registry*'
@@ -44,6 +47,8 @@ jobs:
         run: node scripts/validate-dataset-source-registry.mjs data/datasets/source-registry.jsonl
       - name: Test Phase 6 dataset intake quality gates
         run: node --test scripts/validate-dataset-source-registry.test.mjs
+      - name: Test Phase 7 GitHub resource connector
+        run: node --test scripts/discover-github-resources.test.mjs
       - name: Test CTF corpus quality gates
         run: node --test scripts/validate-content-corpus.test.mjs
       - name: Test lab validator quality gates
