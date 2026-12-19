@@ -88,12 +88,12 @@ async function main() {
   const registry = JSON.parse(await readFile(registryPath, "utf8"));
   const results = await runConnectors(registry);
   for (const result of results) {
-    if (result.ok) process.stdout.write(JSON.stringify(result.record) + "\\n");
-    else process.stderr.write(JSON.stringify({ source_id: result.source_id, error: result.error }) + "\\n");
+    if (result.ok) process.stdout.write(JSON.stringify(result.record) + "\n");
+    else process.stderr.write(JSON.stringify({ source_id: result.source_id, error: result.error }) + "\n");
   }
   if (results.some((r) => !r.ok)) process.exitCode = 1;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  main().catch((error) => { process.stderr.write(String(error?.message ?? error) + "\\n"); process.exitCode = 1; });
+  main().catch((error) => { process.stderr.write(String(error?.message ?? error) + "\n"); process.exitCode = 1; });
 }
