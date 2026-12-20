@@ -50,7 +50,7 @@ export function buildIncidentReconstruction(
   const ids = new Set<string>();
   for (const event of events) {
     if (!event.id || ids.has(event.id) || !event.source || !event.actor || !event.asset ||
-      !Number.isFinite(Date.parse(event.time)) || !Number.isFinite(Date.parse(event.time)) ||
+      !Number.isFinite(Date.parse(event.time)) ||
       !["id", "time", "actor", "asset", "action", "outcome", "source"].every(key => typeof event[key as keyof EvidenceEvent] === "string")) {
       throw new Error("Incident reconstruction contains invalid or duplicate events");
     }
