@@ -100,7 +100,7 @@ function ratio(numerator: number, denominator: number): number | null {
   return denominator === 0 ? null : numerator / denominator;
 }
 
-function metrics(tp: number, fp: number, tn: number, fn: number) {
+function metrics(tp: number, fp: number, fn: number) {
   const precision = ratio(tp, tp + fp);
   const recall = ratio(tp, tp + fn);
   const f1 = precision === null || recall === null || precision + recall === 0
@@ -138,7 +138,7 @@ export function evaluateRuleEffectiveness(
   return {
     ruleId: rule.id, ruleName: rule.name,
     truePositives: tp, falsePositives: fp, trueNegatives: tn, falseNegatives: fn,
-    ...metrics(tp, fp, tn, fn),
+    ...metrics(tp, fp, fn),
     scenarioCount: scenarios.length,
     caveat: "Metrics describe this small, explicitly labelled synthetic test pack only. They are not estimates of production performance."
   };
