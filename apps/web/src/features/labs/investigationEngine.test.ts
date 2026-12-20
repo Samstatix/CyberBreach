@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { datasetInvestigations } from "./datasetInvestigationData";
 import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigationDraft, newDraft, parseEvents, plans, toggleId, type InvestigationDraft } from "./investigationEngine";
 import { buildCorrelationGraph } from "./investigationCorrelation";
+import { verifyEvidenceProvenance } from "./investigationProvenance";
 
 const labs = datasetInvestigations;
 function readyDraft(index: number): InvestigationDraft {
@@ -121,6 +122,28 @@ describe("Advanced investigation engine", () => {
     expect(() => buildCorrelationGraph(events, -1)).toThrow("Correlation window");
     expect(() => buildCorrelationGraph([...events, events[0]])).toThrow("invalid or duplicate");
     expect(() => buildCorrelationGraph(Array.from({ length: 1001 }, (_, index) => ({ ...events[0], id: "E-" + index })))).toThrow("1000 events");
+  });
+  it("verifies known SHA-256 bytes and reports per-file event coverage", async () => {
+    const lab = structuredClone(labs[0]);
+    lab.evidence = [{ name: "abc.txt", content: "abc", sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" }];
+    const events = [{ ...parseEvents(labs[0])[0], source: "abc.txt" }];
+    const report = await verifyEvidenceProvenance(lab, events);
+    expect(report.artifacts[0].status).toBe("verified");
+    expect(report.summary.verified).toBe(1);
+    expect(report.artifacts[0].eventCount).toBe(1);
+  });
+  it("detects tampered content, malformed manifests and unavailable crypto", async () => {
+    const lab = structuredClone(labs[0]);
+    lab.evidence = [
+      { name: "tampered.txt", content: "different", sha256: "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" },
+      { name: "bad.txt", content: "x", sha256: "not-a-digest" },
+      { name: "unavailable.txt", content: "x", sha256: "a".repeat(64) }
+    ];
+    const report = await verifyEvidenceProvenance(lab, []);
+    expect(report.artifacts.map(item => item.status)).toEqual(["mismatch", "invalid_manifest", "mismatch"]);
+    const unavailable = await verifyEvidenceProvenance(lab, [], async () => { throw new Error("no crypto"); });
+    expect(unavailable.artifacts[0].status).toBe("mismatch");
+    expect(unavailable.artifacts[2].status).toBe("unavailable");
   });
   it("toggles selections without mutating input", () => {
     const ids = ["a"];
