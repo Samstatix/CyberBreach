@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { datasetInvestigations } from "./datasetInvestigationData";
 import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigationDraft, newDraft, parseEvents, plans, toggleId, type InvestigationDraft } from "./investigationEngine";
+import { buildCorrelationGraph } from "./investigationCorrelation";
 
 const labs = datasetInvestigations;
 function readyDraft(index: number): InvestigationDraft {
@@ -101,6 +102,25 @@ describe("Advanced investigation engine", () => {
     const file = exportInvestigationDraft(lab, plan, draft, events);
     expect(() => importInvestigationDraft({ ...file, draft: { ...file.draft, claims: { [plan.hypotheses[0].id]: { ...file.draft.claims[plan.hypotheses[0].id], confidence: "certain" } } } }, lab, plan, events)).toThrow("Invalid hypothesis");
     expect(() => importInvestigationDraft({ ...file, draft: { ...file.draft, limitations: "x".repeat(2001) } }, lab, plan, events)).toThrow("invalid selections");
+  });
+  it("builds explicit actor and asset nodes with evidence-backed direct relationships", () => {
+    const graph = buildCorrelationGraph(parseEvents(labs[0]));
+    expect(graph.summary.actors).toBeGreaterThan(0);
+    expect(graph.summary.assets).toBeGreaterThan(0);
+    expect(graph.edges.filter(edge => edge.kind === "performed")).toHaveLength(9);
+    expect(graph.edges.filter(edge => edge.interpretation === "directly_observed").every(edge => edge.evidenceIds.length === 1)).toBe(true);
+  });
+  it("only links adjacent same-entity events within the configured window", () => {
+    const events = parseEvents(labs[0]);
+    const graph = buildCorrelationGraph(events, 3);
+    expect(graph.edges.filter(edge => edge.interpretation === "temporal_association").every(edge => edge.intervalMinutes !== null && edge.intervalMinutes <= 3 && edge.evidenceIds.length === 2)).toBe(true);
+    expect(buildCorrelationGraph(events, 0).summary.temporalAssociations).toBe(0);
+  });
+  it("rejects invalid windows, duplicate event IDs and oversized graphs", () => {
+    const events = parseEvents(labs[0]);
+    expect(() => buildCorrelationGraph(events, -1)).toThrow("Correlation window");
+    expect(() => buildCorrelationGraph([...events, events[0]])).toThrow("invalid or duplicate");
+    expect(() => buildCorrelationGraph(Array.from({ length: 1001 }, (_, index) => ({ ...events[0], id: "E-" + index })))).toThrow("1000 events");
   });
   it("toggles selections without mutating input", () => {
     const ids = ["a"];
