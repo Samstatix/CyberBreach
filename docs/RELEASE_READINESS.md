@@ -104,20 +104,31 @@ Evidence:
 This integration is complete on the Phase 8.2 development branch. It is **not yet merged into `main` and is not production-release certified**. The broader development branch has substantial divergence from `main`; reconcile that history and run full release validation before creating a production release.
 
 
-## Phase 11 — Main-branch reconciliation and release candidate
+## Phase 11 — Main-branch integration completed
 
-- [x] Open full release-candidate PR #218 targeting `main`: https://github.com/Samstatix/CyberBreach/pull/218.
-- [x] Confirm the Vercel preview deployment for PR #218 is Ready: https://vercel.com/samstatix/cyberbreach/7jb4oEAeAzegE1NiE7KsJ4Rs5JJ9.
-- [x] Record the integration-branch comparison: 291 commits ahead, 6 commits behind, 147 changed files.
-- [ ] Resolve GitHub's reported merge conflict (`mergeable_state=dirty`) with the six main-only commits; do not force-update `main` or merge while conflicts remain.
-- [ ] Obtain a successful main-target GitHub Actions run for PR #218. No PR workflow run was present at the last check.
-- [ ] Re-run all repository quality gates on the resolved PR head: secret scan, Deno checks, typecheck, full tests, dependency audit and production build.
-- [ ] Review all Supabase migrations and RLS/grants against the actual production project before applying anything.
-- [ ] Complete end-to-end smoke tests for auth, learning, CTF scoring, progress, investigations and account deletion.
-- [ ] Keep RangeForge hosted execution disabled until its isolation, authorization, resource limits and cleanup controls are independently reviewed and verified.
+- [x] Reconcile the six main-only commits and resolve the release-candidate merge conflicts.
+- [x] Preserve the main-branch decision to exclude the unapproved RangeForge prototype; remove its route, Labs card, worker, migrations and CI jobs from this release.
+- [x] Merge release-candidate PR #218 (130 changed files) into `main`.
+- [x] Confirm the PR head passed CyberBreach CI run #2301 (run ID 50676074659): Edge Function checks, SIEM/EDR normalizer tests, frontend typecheck, full application tests, high-severity dependency audit, and production frontend build.
+- [x] Confirm Content corpus validation run #76 (run ID 50676074618) passed.
+- [x] Confirm source-candidate validation run #5 (run ID 50676074622) passed.
+- [x] Confirm the Vercel preview for the validated PR head was Ready.
+- [ ] Confirm post-merge production deployment and run the deployed application smoke tests.
+- [ ] Verify the actual production Supabase migration state, RLS/grants and Edge Function configuration.
+- [ ] Verify production Auth redirects/email, CYRO/Ollama connectivity, rate limits and monitoring.
+- [ ] Complete end-to-end acceptance for registration, learning, CTF scoring, progression, investigations and account deletion.
+- [ ] Complete final security review and approve production release.
 
-**Main release status: OPEN RELEASE-CANDIDATE PR; NOT MERGED.** Vercel preview readiness is not production acceptance. The six-commit divergence and merge conflict must be resolved before integration can proceed safely.
+**Main integration status: MERGED. Production release status: NOT YET CERTIFIED.**
 
+Integration merge commit: `010a7d708f3870ab83fe7ff16838519d2dd1af8f`.
+
+Validation evidence:
+- PR #218: https://github.com/Samstatix/CyberBreach/pull/218
+- CyberBreach CI run #2301: https://github.com/Samstatix/CyberBreach/actions/runs/50676074659
+- Content corpus run #76: https://github.com/Samstatix/CyberBreach/actions/runs/50676074618
+- Source candidate validation run #5: https://github.com/Samstatix/CyberBreach/actions/runs/50676074622
+- Vercel preview: https://vercel.com/samstatix/cyberbreach/9LhyyEMiG2RgpZC94pgCQjAoV2ab
 
 ## RangeForge release boundary
 
