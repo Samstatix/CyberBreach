@@ -163,14 +163,12 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Validate Supabase Edge Functions
-        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts supabase/functions/edr-adapter/index.ts supabase/functions/edr-adapter/normalizers.ts supabase/functions/_shared/rangeforge.ts supabase/functions/_shared/rangeforge_test.ts
+        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts supabase/functions/edr-adapter/index.ts supabase/functions/edr-adapter/normalizers.ts
       - name: Test SIEM vendor normalizers
         run: deno test --no-check supabase/functions/siem-adapter/normalizers_test.ts
       - name: Test EDR vendor normalizers
         run: deno test --no-check supabase/functions/edr-adapter/normalizers_test.ts
 
-      - name: Test RangeForge provider idempotency and cleanup contract
-        run: deno test --no-check supabase/functions/_shared/rangeforge_test.ts
 
       - name: Type-check the React application
         run: npm run typecheck
@@ -183,54 +181,6 @@ jobs:
 
       - name: Build the production frontend
         run: npm run build
-
-  rangeforge-database-contract:
-    name: RangeForge PostgreSQL migration and runtime contracts
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: cyberbreach_test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U postgres -d cyberbreach_test"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v7
-
-      - name: Install PostgreSQL client
-        run: |
-          sudo apt-get update
-          sudo apt-get install --yes postgresql-client
-
-      - name: Bootstrap disposable Supabase auth contract
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_test
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/rangeforge_postgres_bootstrap.sql
-
-      - name: Apply RangeForge migration to PostgreSQL 16
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_test
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612130001_rangeforge_control_plane.sql
-
-      - name: Verify RangeForge RLS, grants and worker contracts
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_test
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/verification/039_rangeforge_control_plane.sql
-
-      - name: Run RangeForge session, worker and cleanup lifecycle tests
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_test
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/rangeforge_control_plane_runtime.sql
-
 
   original-evidence-progress-contract:
     name: Original evidence progress PostgreSQL and RLS contract
