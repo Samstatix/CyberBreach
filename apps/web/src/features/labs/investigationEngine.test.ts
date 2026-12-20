@@ -142,7 +142,7 @@ describe("Advanced investigation engine", () => {
     const report = await verifyEvidenceProvenance(lab, []);
     expect(report.artifacts.map(item => item.status)).toEqual(["mismatch", "invalid_manifest", "mismatch"]);
     const unavailable = await verifyEvidenceProvenance(lab, [], async () => { throw new Error("no crypto"); });
-    expect(unavailable.artifacts[0].status).toBe("mismatch");
+    expect(unavailable.artifacts[0].status).toBe("unavailable");
     expect(unavailable.artifacts[2].status).toBe("unavailable");
   });
   it("toggles selections without mutating input", () => {
