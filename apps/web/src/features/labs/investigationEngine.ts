@@ -18,6 +18,13 @@ export type InvestigationDraft = {
   limitations: string;
   nextSteps: string;
 };
+type DraftPackage = {
+  schemaVersion: 1;
+  caseId: string;
+  sourceDigest: string;
+  draft: InvestigationDraft;
+  practiceOnly: true;
+};
 
 export const plans: Record<string, CasePlan> = {
   "factory-auth-01": {
@@ -64,7 +71,9 @@ export function parseEvents(lab: DatasetInvestigation): EvidenceEvent[] {
     const event = JSON.parse(line) as Omit<EvidenceEvent, "source">;
     if (!event || ["id", "time", "actor", "asset", "action", "outcome"].some(key =>
       typeof event[key as keyof typeof event] !== "string" || !event[key as keyof typeof event]) ||
-      !Number.isFinite(Date.parse(event.time)) || ids.has(event.id)) {
+      !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(event.time) ||
+      !Number.isFinite(Date.parse(event.time)) ||
+      new Date(event.time).toISOString().replace(".000Z", "Z") !== event.time || ids.has(event.id)) {
       throw new Error("Invalid bundled event");
     }
     ids.add(event.id);
@@ -79,6 +88,80 @@ export function newDraft(): InvestigationDraft {
 
 export function toggleId(ids: string[], id: string): string[] {
   return ids.includes(id) ? ids.filter(item => item !== id) : [...ids, id];
+}
+
+function validateDraftShape(value: unknown, plan: CasePlan, events: EvidenceEvent[]): InvestigationDraft {
+  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Draft must be an object");
+  const input = value as Record<string, unknown>;
+  const keys = ["pinned", "claims", "decision", "decisionEvidence", "decisionRationale", "limitations", "nextSteps"];
+  if (Object.keys(input).length !== keys.length || keys.some(key => !Object.hasOwn(input, key))) throw new Error("Draft fields do not match this version");
+  const eventIds = new Set(events.map(event => event.id));
+  const validIds = (ids: unknown): ids is string[] =>
+    Array.isArray(ids) && ids.length <= events.length && new Set(ids).size === ids.length &&
+    ids.every(id => typeof id === "string" && eventIds.has(id));
+  const boundedText = (text: unknown, max = 2000): text is string =>
+    typeof text === "string" && text.length <= max;
+  if (!validIds(input.pinned) || !validIds(input.decisionEvidence) ||
+      !boundedText(input.decision) || (input.decision !== "" && !plan.decisions.some(item => item.id === input.decision)) ||
+      !boundedText(input.decisionRationale) || !boundedText(input.limitations) || !boundedText(input.nextSteps)) {
+    throw new Error("Draft contains invalid selections or text");
+  }
+  if (!input.claims || typeof input.claims !== "object" || Array.isArray(input.claims)) throw new Error("Draft claims are invalid");
+  const claimEntries = Object.entries(input.claims);
+  if (claimEntries.length > plan.hypotheses.length || claimEntries.some(([id]) => !plan.hypotheses.some(item => item.id === id))) {
+    throw new Error("Draft contains an unknown hypothesis");
+  }
+  const claims: Record<string, Claim> = {};
+  for (const [id, raw] of claimEntries) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("Invalid hypothesis assessment");
+    const claim = raw as Record<string, unknown>;
+    if (Object.keys(claim).length !== 4 ||
+      !["assessment", "confidence", "evidence", "rationale"].every(key => Object.hasOwn(claim, key)) ||
+      !["supported", "contradicted", "inconclusive"].includes(String(claim.assessment)) ||
+      !["low", "medium", "high"].includes(String(claim.confidence)) ||
+      !validIds(claim.evidence) || !boundedText(claim.rationale)) {
+      throw new Error("Invalid hypothesis assessment");
+    }
+    claims[id] = {
+      assessment: claim.assessment as Assessment,
+      confidence: claim.confidence as Confidence,
+      evidence: claim.evidence,
+      rationale: claim.rationale
+    };
+  }
+  return {
+    pinned: input.pinned,
+    claims,
+    decision: input.decision,
+    decisionEvidence: input.decisionEvidence,
+    decisionRationale: input.decisionRationale,
+    limitations: input.limitations,
+    nextSteps: input.nextSteps
+  };
+}
+
+export function exportInvestigationDraft(
+  lab: DatasetInvestigation, plan: CasePlan, draft: InvestigationDraft, events: EvidenceEvent[]
+): DraftPackage {
+  return {
+    schemaVersion: 1,
+    caseId: lab.id,
+    sourceDigest: lab.sourceDigest,
+    practiceOnly: true,
+    draft: validateDraftShape(draft, plan, events)
+  };
+}
+
+export function importInvestigationDraft(
+  payload: unknown, lab: DatasetInvestigation, plan: CasePlan, events: EvidenceEvent[]
+): InvestigationDraft {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("Draft file must contain a JSON object");
+  const file = payload as Record<string, unknown>;
+  if (Object.keys(file).length !== 5 || file.schemaVersion !== 1 || file.caseId !== lab.id ||
+      file.sourceDigest !== lab.sourceDigest || file.practiceOnly !== true || !Object.hasOwn(file, "draft")) {
+    throw new Error("Draft version, case identity or evidence digest does not match this investigation");
+  }
+  return validateDraftShape(file.draft, plan, events);
 }
 
 export function assessDraft(draft: InvestigationDraft, plan: CasePlan, events: EvidenceEvent[]) {

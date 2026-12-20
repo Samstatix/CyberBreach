@@ -76,3 +76,30 @@ The final code candidate has passed the repository workflow, including Deno chec
 Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/46071999878
 
 This evidence covers repository checks only. It does not certify the deployed Supabase project, Vercel environment, Ollama host, email delivery or the main CollabCircle application.
+
+
+## Investigation Engine release gate (Phases 8.3–8.10)
+
+The investigation feature stack now includes portable drafts, event correlation, evidence integrity checks, conservative ATT&CK candidates, rule evaluation, incident reconstruction, synthetic detection effectiveness metrics, and a starter coverage-gap report. These features are still a release candidate until the stacked pull requests are integrated and the exact final commit passes typecheck, tests, security checks and production build.
+
+- [ ] Integrate PRs #214–#217 in dependency order after required checks pass.
+- [x] Confirm CI run #73 includes the Phase 8.9 type fixes (unused metric parameter and Web Crypto ArrayBuffer typing) and the Phase 8.10 coverage changes; the validation job completed successfully.
+- [ ] Verify all investigation-engine tests on the final integrated commit (the current PR workflow passed its content-corpus checks and learner-interface typecheck; the final integrated commit still needs a full release run).
+- [ ] Review all three synthetic investigation fixtures and confirm UI language consistently distinguishes evidence, candidate mappings, rule matches and conclusions.
+- [ ] Validate keyboard and responsive behavior of the expanded investigation workspace.
+- [ ] Confirm JSON exports contain no unintended secrets or private production data.
+- [ ] Confirm the deployed investigation workspace is smoke-tested. (The Phase 8.10 Vercel status check succeeded.)
+
+**Investigation feature status: IMPLEMENTED IN OPEN, STACKED PULL REQUESTS — CURRENT PR VALIDATION PASSED; NOT YET MERGED OR RELEASE-CERTIFIED.**
+
+The previous release-candidate CI evidence above is historical and does not validate Phases 8.9 or 8.10. Record new workflow URLs and the exact release commit after integration.
+
+
+### Latest investigation PR validation — 20 December 2026
+
+- Phase 8.10 pull-request workflow run #73: **success** (run ID 50671233169). The validation job completed all corpus checks and the learner-interface TypeScript check successfully.
+- Vercel status for the Phase 8.10 head commit: **success**.
+- Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/50671233169
+- Vercel deployment check: https://vercel.com/samstatix/cyberbreach/J9z4mu3mCbWKtFtA9w3pzwrfmBG1
+- PRs #210–#217 remain open and stacked. Their base/head chain must be integrated in dependency order; no merge is claimed here.
+- This is PR-level validation only. It does not replace the final integrated-branch test suite, production Supabase checks, or a deployed application smoke test.
