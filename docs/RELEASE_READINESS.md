@@ -101,7 +101,7 @@ Evidence:
 - Successful PR validation run #74: https://github.com/Samstatix/CyberBreach/actions/runs/50671922145
 - Vercel status check: https://vercel.com/samstatix/cyberbreach/5R8rf3QAuySDfiQSTnTDpULbSFqY
 
-This integration is complete on the Phase 8.2 development branch. It is **not yet merged into `main` and is not production-release certified**. The broader development branch has substantial divergence from `main`; reconcile that history and run full release validation before creating a production release.
+This integration was subsequently merged into `main` through PR #218 (see Phase 11 below). It remains **not production-release certified**.
 
 
 ## Phase 11 — Main-branch integration completed
