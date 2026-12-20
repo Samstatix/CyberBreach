@@ -1,0 +1,94 @@
+import { useMemo, useState } from "react";
+import type { DatasetInvestigation } from "./datasetInvestigationData";
+import { assessDraft, buildHandover, newDraft, parseEvents, plans, toggleId, type Assessment, type Confidence, type Claim, type EvidenceEvent } from "./investigationEngine";
+
+const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
+function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
+  return <fieldset><legend>Evidence citations</legend>
+    {events.map(event => <label key={event.id} style={{ display: "block" }}>
+      <input type="checkbox" checked={selected.includes(event.id)} onChange={() => onChange(toggleId(selected, event.id))} />
+      {" "}{event.id} · {event.source} · {event.actor} · {event.action} · {event.outcome}
+    </label>)}
+  </fieldset>;
+}
+function saveReport(name: string, content: unknown) {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(content, null, 2)], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetInvestigation }) {
+  const plan = plans[lab.id];
+  const events = useMemo(() => parseEvents(lab), [lab]);
+  const [draft, setDraft] = useState(newDraft);
+  const [tab, setTab] = useState<"timeline" | "hypotheses" | "response" | "handover">("timeline");
+  const [feedback, setFeedback] = useState(false);
+  if (!plan) return null;
+  const review = assessDraft(draft, plan, events);
+  const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
+    ...previous, claims: { ...previous.claims, [id]: { ...blankClaim, ...previous.claims[id], ...patch } }
+  }));
+  const tabs = ["timeline", "hypotheses", "response", "handover"] as const;
+
+  return <section className="workbench-control-card" aria-label="Advanced investigation engine">
+    <h3>Advanced Investigation Engine</h3>
+    <p>Build an evidence-backed case, evaluate alternative explanations and prepare a professional handover. Fictional, unscored practice only.</p>
+    <div role="group" aria-label="Investigation stages">
+      {tabs.map(name => <button type="button" key={name} className="secondary-button" aria-pressed={tab === name} onClick={() => setTab(name)}>{name[0].toUpperCase() + name.slice(1)}</button>)}
+    </div>
+    {tab === "timeline" && <>
+      <h4>Construct your timeline</h4>
+      <p>Select relevant events from at least two independent sources. Correlation is not proof of causation.</p>
+      <div style={{ overflowX: "auto" }}><table>
+        <thead><tr><th scope="col">Pin</th><th scope="col">UTC</th><th scope="col">Event / source</th><th scope="col">Actor / asset</th><th scope="col">Action / outcome</th></tr></thead>
+        <tbody>{events.map(event => <tr key={event.id}>
+          <td><input type="checkbox" aria-label={"Pin " + event.id} checked={draft.pinned.includes(event.id)} onChange={() => setDraft(previous => ({ ...previous, pinned: toggleId(previous.pinned, event.id) }))} /></td>
+          <td>{event.time}</td><td>{event.id} · {event.source}</td><td>{event.actor} · {event.asset}</td><td>{event.action} · {event.outcome}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <p role="status">{review.timeline.length} pinned events · {review.sources} sources</p>
+      <ol>{review.timeline.map(event => <li key={event.id}>{event.time} — {event.id}: {event.action} / {event.outcome}</li>)}</ol>
+      <button type="button" className="secondary-button" onClick={() => setTab("hypotheses")}>Evaluate hypotheses</button>
+    </>}
+    {tab === "hypotheses" && <>
+      <h4>Compare competing explanations</h4>
+      {plan.hypotheses.map(hypothesis => {
+        const claim = draft.claims[hypothesis.id] ?? blankClaim;
+        return <article className="guided-exercise" key={hypothesis.id}>
+          <h5>{hypothesis.title}</h5><p>{hypothesis.prompt}</p>
+          <label>Assessment <select value={claim.assessment} onChange={event => patchClaim(hypothesis.id, { assessment: event.target.value as Assessment })}>
+            <option value="inconclusive">Inconclusive</option><option value="supported">Supported</option><option value="contradicted">Contradicted</option>
+          </select></label>
+          <label>Confidence <select value={claim.confidence} onChange={event => patchClaim(hypothesis.id, { confidence: event.target.value as Confidence })}>
+            <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+          </select></label>
+          <Citations events={events} selected={claim.evidence} onChange={evidence => patchClaim(hypothesis.id, { evidence })} />
+          <label>Reasoning and alternative explanations<textarea rows={3} maxLength={2000} value={claim.rationale} onChange={event => patchClaim(hypothesis.id, { rationale: event.target.value })} /></label>
+        </article>;
+      })}
+      <button type="button" className="secondary-button" onClick={() => setTab("response")}>Plan response</button>
+    </>}
+    {tab === "response" && <>
+      <h4>Choose a proportionate defensive response</h4>
+      {plan.decisions.map(decision => <label key={decision.id} style={{ display: "block" }}>
+        <input type="radio" name={"decision-" + lab.id} checked={draft.decision === decision.id} onChange={() => { setDraft(previous => ({ ...previous, decision: decision.id })); setFeedback(false); }} /> {decision.title}
+      </label>)}
+      <Citations events={events} selected={draft.decisionEvidence} onChange={decisionEvidence => setDraft(previous => ({ ...previous, decisionEvidence }))} />
+      <label>Justification<textarea rows={3} maxLength={2000} value={draft.decisionRationale} onChange={event => setDraft(previous => ({ ...previous, decisionRationale: event.target.value }))} /></label>
+      <button type="button" className="secondary-button" disabled={!draft.decision} onClick={() => setFeedback(!feedback)}>{feedback ? "Hide response feedback" : "Review response"}</button>
+      {feedback && <p role="status">{plan.decisions.find(decision => decision.id === draft.decision)?.feedback}</p>}
+      <label>Evidence limitations<textarea rows={3} maxLength={2000} value={draft.limitations} onChange={event => setDraft(previous => ({ ...previous, limitations: event.target.value }))} /></label>
+      <label>Follow-up plan<textarea rows={3} maxLength={2000} value={draft.nextSteps} onChange={event => setDraft(previous => ({ ...previous, nextSteps: event.target.value }))} /></label>
+      <button type="button" className="secondary-button" onClick={() => setTab("handover")}>Prepare handover</button>
+    </>}
+    {tab === "handover" && <>
+      <h4>Case handover</h4>
+      <p role="status">{review.ready ? "All structural requirements met. This does not validate the correctness of your reasoning." : "Complete the following before exporting a handover:"}</p>
+      {!review.ready && <ul>{review.missing.map(item => <li key={item}>{item}</li>)}</ul>}
+      <details><summary>Analyst self-review guidance</summary><p>{plan.review}</p><ul>{lab.rubric.map(item => <li key={item}>{item}</li>)}</ul></details>
+      <button type="button" className="secondary-button" disabled={!review.ready} onClick={() => saveReport(lab.id + "-advanced-handover.json", buildHandover(lab, plan, draft, events))}>Export structured handover</button>
+    </>}
+    <p>Drafts remain in this session only and award no XP or competitive credit. Export before leaving or switching cases.</p>
+    <button type="button" className="secondary-button" onClick={() => { setDraft(newDraft()); setTab("timeline"); setFeedback(false); }}>Reset investigation draft</button>
+  </section>;
+}
