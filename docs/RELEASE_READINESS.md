@@ -76,3 +76,20 @@ The final code candidate has passed the repository workflow, including Deno chec
 Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/46071999878
 
 This evidence covers repository checks only. It does not certify the deployed Supabase project, Vercel environment, Ollama host, email delivery or the main CollabCircle application.
+
+
+## Investigation Engine release gate (Phases 8.3–8.10)
+
+The investigation feature stack now includes portable drafts, event correlation, evidence integrity checks, conservative ATT&CK candidates, rule evaluation, incident reconstruction, synthetic detection effectiveness metrics, and a starter coverage-gap report. These features are still a release candidate until the stacked pull requests are integrated and the exact final commit passes typecheck, tests, security checks and production build.
+
+- [ ] Integrate PRs #214–#217 in dependency order after required checks pass.
+- [ ] Confirm the latest CI run includes the current Phase 8.9 type fixes (unused metric parameter and Web Crypto ArrayBuffer typing) and the Phase 8.10 coverage changes.
+- [ ] Verify all investigation-engine tests on the final integrated commit.
+- [ ] Review all three synthetic investigation fixtures and confirm UI language consistently distinguishes evidence, candidate mappings, rule matches and conclusions.
+- [ ] Validate keyboard and responsive behavior of the expanded investigation workspace.
+- [ ] Confirm JSON exports contain no unintended secrets or private production data.
+- [ ] Confirm Vercel deployment succeeds and the deployed investigation workspace is smoke-tested.
+
+**Investigation feature status: IMPLEMENTED IN OPEN, STACKED PULL REQUESTS — NOT YET MERGED OR RELEASE-CERTIFIED.**
+
+The previous release-candidate CI evidence above is historical and does not validate Phases 8.9 or 8.10. Record new workflow URLs and the exact release commit after integration.
