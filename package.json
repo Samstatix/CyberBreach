@@ -30,7 +30,8 @@
     "connectors:github": "node scripts/discover-github-resources.mjs",
     "connectors:github:test": "node --test scripts/discover-github-resources.test.mjs",
     "datasets:investigations:build": "node scripts/build-dataset-investigations.mjs",
-    "datasets:investigations:test": "node --test scripts/build-dataset-investigations.test.mjs"
+    "datasets:investigations:test": "node --test scripts/build-dataset-investigations.test.mjs",
+    "soc:test": "npm run test --workspace @cyberbreach/web -- src/features/labs/socSimulation.test.ts"
   },
   "engines": {
     "node": ">=22.12.0",
