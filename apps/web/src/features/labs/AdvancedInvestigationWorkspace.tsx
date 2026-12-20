@@ -4,7 +4,7 @@ import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigati
 import { buildCorrelationGraph } from "./investigationCorrelation";
 import { verifyEvidenceProvenance, type ProvenanceReport } from "./investigationProvenance";
 import { mapMitreCandidates } from "./investigationMitre";
-import { evaluateDetectionLibrary, type DetectionFinding } from "./investigationDetection";
+import { evaluateDetectionLibrary } from "./investigationDetection";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
