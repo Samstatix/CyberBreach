@@ -11,6 +11,9 @@ on:
       - 'scripts/build-dataset-investigations*'
       - 'apps/web/src/features/labs/DatasetInvestigationPanel.tsx'
       - 'apps/web/src/features/labs/SocSimulationPanel.tsx'
+      - 'apps/web/src/features/labs/VirtualRangePanel.tsx'
+      - 'apps/web/src/features/labs/virtualRange*'
+      - 'docs/phase-10-virtual-range.md'
       - 'apps/web/src/features/labs/socSimulation*'
       - 'docs/phase-9-soc-simulator.md'
       - 'apps/web/src/features/labs/datasetInvestigationData.ts'
@@ -62,6 +65,8 @@ jobs:
         run: node scripts/build-dataset-investigations.mjs --check
       - name: Test SOC simulator shift engine
         run: npm run soc:test
+      - name: Test virtual range policy engine
+        run: npm run range:test
       - name: Typecheck learner interface
         run: npm run typecheck
       - name: Test CTF corpus quality gates
