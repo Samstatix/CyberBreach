@@ -3,6 +3,7 @@ import type { DatasetInvestigation } from "./datasetInvestigationData";
 import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigationDraft, newDraft, parseEvents, plans, toggleId, type Assessment, type Confidence, type Claim, type EvidenceEvent } from "./investigationEngine";
 import { buildCorrelationGraph } from "./investigationCorrelation";
 import { verifyEvidenceProvenance, type ProvenanceReport } from "./investigationProvenance";
+import { mapMitreCandidates } from "./investigationMitre";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
@@ -23,8 +24,9 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const plan = plans[lab.id];
   const events = useMemo(() => parseEvents(lab), [lab]);
   const graph = useMemo(() => buildCorrelationGraph(events), [events]);
+  const mitreCandidates = useMemo(() => mapMitreCandidates(events), [events]);
   const [draft, setDraft] = useState(newDraft);
-  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "hypotheses" | "response" | "handover">("timeline");
+  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "hypotheses" | "response" | "handover">("timeline");
   const [feedback, setFeedback] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
   const [provenance, setProvenance] = useState<ProvenanceReport | null>(null);
@@ -41,7 +43,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
     ...previous, claims: { ...previous.claims, [id]: { ...blankClaim, ...previous.claims[id], ...patch } }
   }));
-  const tabs = ["timeline", "correlations", "provenance", "hypotheses", "response", "handover"] as const;
+  const tabs = ["timeline", "correlations", "provenance", "mitre", "hypotheses", "response", "handover"] as const;
 
   async function loadDraft(file?: File) {
     if (!file) return;
@@ -120,6 +122,24 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
         </table></div>
         <h5>What this does not prove</h5><ul>{provenance.interpretation.slice(1).map(item => <li key={item}>{item}</li>)}</ul>
       </>}
+    </>}
+    {tab === "mitre" && <>
+      <h4>MITRE ATT&CK technique candidates</h4>
+      <p>These are evidence-linked investigation leads, not confirmed techniques or detections. A normal administrative or user action may resemble a technique's behavior without being malicious.</p>
+      {mitreCandidates.length === 0 ? <p>No current event fields support a cautious ATT&CK candidate. This does not prove that no adversary behavior occurred.</p> : <>
+        <p>{mitreCandidates.length} candidate mapping(s) require analyst review.</p>
+        {mitreCandidates.map(candidate => <article className="guided-exercise" key={candidate.techniqueId}>
+          <h5>{candidate.techniqueId} · {candidate.techniqueName}</h5>
+          <p><strong>Potential tactics:</strong> {candidate.tactic}</p>
+          <p>{candidate.rationale}</p>
+          <p><strong>Supporting records:</strong> {candidate.evidenceIds.join(", ")}</p>
+          <p><strong>Required corroboration:</strong></p>
+          <ul>{candidate.requiredCorroboration.map(item => <li key={item}>{item}</li>)}</ul>
+          <p><strong>Important limitation:</strong> {candidate.caveat}</p>
+          <p><a href={candidate.reference} target="_blank" rel="noreferrer">MITRE ATT&CK technique reference</a></p>
+        </article>)}
+      </>}
+      <button type="button" className="secondary-button" onClick={() => setTab("hypotheses")}>Compare investigation hypotheses</button>
     </>}
     {tab === "hypotheses" && <>
       <h4>Compare competing explanations</h4>
