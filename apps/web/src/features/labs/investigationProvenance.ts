@@ -74,6 +74,8 @@ export async function verifyEvidenceProvenance(
 
 async function defaultDigest(bytes: Uint8Array): Promise<string> {
   if (!globalThis.crypto?.subtle) throw new Error("Web Crypto SHA-256 is unavailable in this context");
-  const hash = await globalThis.crypto.subtle.digest("SHA-256", bytes);
+  const ownedBuffer = new ArrayBuffer(bytes.byteLength);
+  new Uint8Array(ownedBuffer).set(bytes);
+  const hash = await globalThis.crypto.subtle.digest("SHA-256", ownedBuffer);
   return [...new Uint8Array(hash)].map(value => value.toString(16).padStart(2, "0")).join("");
 }
