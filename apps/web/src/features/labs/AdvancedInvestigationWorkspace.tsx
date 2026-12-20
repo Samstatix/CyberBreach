@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { DatasetInvestigation } from "./datasetInvestigationData";
-import { assessDraft, buildHandover, newDraft, parseEvents, plans, toggleId, type Assessment, type Confidence, type Claim, type EvidenceEvent } from "./investigationEngine";
+import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigationDraft, newDraft, parseEvents, plans, toggleId, type Assessment, type Confidence, type Claim, type EvidenceEvent } from "./investigationEngine";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
@@ -23,6 +23,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const [draft, setDraft] = useState(newDraft);
   const [tab, setTab] = useState<"timeline" | "hypotheses" | "response" | "handover">("timeline");
   const [feedback, setFeedback] = useState(false);
+  const [draftMessage, setDraftMessage] = useState("");
   if (!plan) return null;
   const review = assessDraft(draft, plan, events);
   const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
@@ -30,9 +31,31 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   }));
   const tabs = ["timeline", "hypotheses", "response", "handover"] as const;
 
+  async function loadDraft(file?: File) {
+    if (!file) return;
+    try {
+      if (file.size > 100_000) throw new Error("Draft file is larger than the 100 KB limit");
+      const payload: unknown = JSON.parse(await file.text());
+      const restored = importInvestigationDraft(payload, lab, plan, events);
+      setDraft(restored);
+      setDraftMessage("Draft restored. Review its evidence and reasoning before continuing.");
+      setTab("timeline");
+      setFeedback(false);
+    } catch (error) {
+      setDraftMessage(error instanceof Error ? error.message : "Unable to restore this draft");
+    }
+  }
+
   return <section className="workbench-control-card" aria-label="Advanced investigation engine">
     <h3>Advanced Investigation Engine</h3>
     <p>Build an evidence-backed case, evaluate alternative explanations and prepare a professional handover. Fictional, unscored practice only.</p>
+    <div className="investigation-draft-tools">
+      <button type="button" className="secondary-button" onClick={() => saveReport(lab.id + "-investigation-draft.json", exportInvestigationDraft(lab, plan, draft, events))}>Save working draft</button>
+      <label>Restore a saved draft
+        <input type="file" accept="application/json,.json" onChange={event => { void loadDraft(event.target.files?.[0]); event.currentTarget.value = ""; }} />
+      </label>
+      <p role="status" aria-live="polite">{draftMessage || "Draft files are local exports. No account sync or server storage is used."}</p>
+    </div>
     <div role="group" aria-label="Investigation stages">
       {tabs.map(name => <button type="button" key={name} className="secondary-button" aria-pressed={tab === name} onClick={() => setTab(name)}>{name[0].toUpperCase() + name.slice(1)}</button>)}
     </div>
@@ -88,7 +111,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
       <details><summary>Analyst self-review guidance</summary><p>{plan.review}</p><ul>{lab.rubric.map(item => <li key={item}>{item}</li>)}</ul></details>
       <button type="button" className="secondary-button" disabled={!review.ready} onClick={() => saveReport(lab.id + "-advanced-handover.json", buildHandover(lab, plan, draft, events))}>Export structured handover</button>
     </>}
-    <p>Drafts remain in this session only and award no XP or competitive credit. Export before leaving or switching cases.</p>
-    <button type="button" className="secondary-button" onClick={() => { setDraft(newDraft()); setTab("timeline"); setFeedback(false); }}>Reset investigation draft</button>
+    <p>Drafts remain local to your device and award no XP or competitive credit. Save a working draft before leaving or switching cases.</p>
+    <button type="button" className="secondary-button" onClick={() => { setDraft(newDraft()); setTab("timeline"); setFeedback(false); setDraftMessage("Investigation draft reset."); }}>Reset investigation draft</button>
   </section>;
 }
