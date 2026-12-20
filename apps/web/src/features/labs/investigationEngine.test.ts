@@ -6,6 +6,7 @@ import { verifyEvidenceProvenance } from "./investigationProvenance";
 import { mapMitreCandidates } from "./investigationMitre";
 import { detectionRules, evaluateDetectionLibrary, evaluateDetectionRule, validateDetectionRule } from "./investigationDetection";
 import { buildIncidentReconstruction } from "./investigationReconstruction";
+import { compareRuleConfigurations, detectionTestScenarios, evaluateDetectionEffectiveness, evaluateRuleEffectiveness } from "./investigationDetectionAnalytics";
 
 const labs = datasetInvestigations;
 function readyDraft(index: number): InvestigationDraft {
@@ -229,6 +230,37 @@ describe("Advanced investigation engine", () => {
     expect(() => buildIncidentReconstruction([], [], [], " ")).toThrow("title");
     const events = parseEvents(labs[0]);
     expect(() => buildIncidentReconstruction(Array.from({ length: 1001 }, (_, index) => ({ ...events[0], id: "R-" + index })), [], [])).toThrow("1000 events");
+  });
+  it("measures detection effectiveness against explicitly labelled synthetic scenarios", () => {
+    const results = evaluateDetectionEffectiveness();
+    expect(results).toHaveLength(detectionRules.length);
+    const auth = results.find(item => item.ruleId === "CB-DET-001")!;
+    expect(auth.truePositives).toBe(1);
+    expect(auth.falsePositives).toBe(0);
+    expect(auth.falseNegatives).toBe(0);
+    expect(auth.precision).toBe(1);
+    expect(auth.recall).toBe(1);
+    expect(auth.caveat).toContain("not estimates of production performance");
+    expect(detectionTestScenarios.every(item => item.id.length > 0)).toBe(true);
+  });
+  it("compares threshold and time-window variants without mutating active rules", () => {
+    const rule = detectionRules[0];
+    const before = structuredClone(rule);
+    const results = compareRuleConfigurations(rule, [1, 2, 3], [5, 10]);
+    expect(results).toHaveLength(6);
+    expect(results.some(item => item.threshold === 2 && item.windowMinutes === 10 && item.f1 !== null)).toBe(true);
+    expect(rule).toEqual(before);
+  });
+  it("returns undefined metrics when a labelled pack has no positive examples for a rule", () => {
+    const negatives = detectionTestScenarios.filter(item => item.label === "negative");
+    const result = evaluateRuleEffectiveness(detectionRules[0], negatives);
+    expect(result.recall).toBeNull();
+    expect(result.f1).toBeNull();
+    expect(result.trueNegatives).toBe(negatives.length);
+  });
+  it("rejects duplicate or malformed labelled scenarios", () => {
+    const duplicate = [detectionTestScenarios[0], detectionTestScenarios[0]];
+    expect(() => evaluateDetectionEffectiveness(duplicate)).toThrow("invalid or duplicate");
   });
   it("toggles selections without mutating input", () => {
     const ids = ["a"];
