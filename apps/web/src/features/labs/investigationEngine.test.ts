@@ -3,6 +3,7 @@ import { datasetInvestigations } from "./datasetInvestigationData";
 import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigationDraft, newDraft, parseEvents, plans, toggleId, type InvestigationDraft } from "./investigationEngine";
 import { buildCorrelationGraph } from "./investigationCorrelation";
 import { verifyEvidenceProvenance } from "./investigationProvenance";
+import { mapMitreCandidates } from "./investigationMitre";
 
 const labs = datasetInvestigations;
 function readyDraft(index: number): InvestigationDraft {
@@ -144,6 +145,26 @@ describe("Advanced investigation engine", () => {
     const unavailable = await verifyEvidenceProvenance(lab, [], async () => { throw new Error("no crypto"); });
     expect(unavailable.artifacts[0].status).toBe("unavailable");
     expect(unavailable.artifacts[2].status).toBe("unavailable");
+  });
+  it("maps successful sign-ins to a cautious Valid Accounts candidate with source IDs", () => {
+    const events = parseEvents(labs[0]);
+    const candidates = mapMitreCandidates(events);
+    const validAccounts = candidates.find(item => item.techniqueId === "T1078");
+    expect(validAccounts).toBeDefined();
+    expect(validAccounts?.status).toBe("candidate_for_review");
+    expect(validAccounts?.evidenceIds).toContain("I-04");
+    expect(validAccounts?.caveat).toContain("does not establish misuse");
+    expect(validAccounts?.requiredCorroboration.length).toBeGreaterThan(1);
+  });
+  it("maps generic successful grants only to parent Account Manipulation and demands context", () => {
+    const candidates = mapMitreCandidates(parseEvents(labs[1]));
+    const accountManipulation = candidates.find(item => item.techniqueId === "T1098");
+    expect(accountManipulation).toBeDefined();
+    expect(accountManipulation?.evidenceIds).toContain("A-03");
+    expect(accountManipulation?.caveat).toContain("does not identify a specific ATT&CK sub-technique");
+  });
+  it("does not infer ATT&CK candidates from backup events or time proximity", () => {
+    expect(mapMitreCandidates(parseEvents(labs[2]))).toEqual([]);
   });
   it("toggles selections without mutating input", () => {
     const ids = ["a"];
