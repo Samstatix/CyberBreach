@@ -5,6 +5,7 @@ import { buildCorrelationGraph } from "./investigationCorrelation";
 import { verifyEvidenceProvenance, type ProvenanceReport } from "./investigationProvenance";
 import { mapMitreCandidates } from "./investigationMitre";
 import { evaluateDetectionLibrary } from "./investigationDetection";
+import { buildIncidentReconstruction } from "./investigationReconstruction";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
@@ -27,8 +28,9 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const graph = useMemo(() => buildCorrelationGraph(events), [events]);
   const mitreCandidates = useMemo(() => mapMitreCandidates(events), [events]);
   const detectionResults = useMemo(() => evaluateDetectionLibrary(events), [events]);
+  const reconstruction = useMemo(() => buildIncidentReconstruction(events, detectionResults.flatMap(item => item.findings), mitreCandidates, lab.title), [events, detectionResults, mitreCandidates, lab.title]);
   const [draft, setDraft] = useState(newDraft);
-  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "detections" | "hypotheses" | "response" | "handover">("timeline");
+  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "detections" | "reconstruction" | "hypotheses" | "response" | "handover">("timeline");
   const [feedback, setFeedback] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
   const [provenance, setProvenance] = useState<ProvenanceReport | null>(null);
@@ -45,7 +47,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
     ...previous, claims: { ...previous.claims, [id]: { ...blankClaim, ...previous.claims[id], ...patch } }
   }));
-  const tabs = ["timeline", "correlations", "provenance", "mitre", "detections", "hypotheses", "response", "handover"] as const;
+  const tabs = ["timeline", "correlations", "provenance", "mitre", "detections", "reconstruction", "hypotheses", "response", "handover"] as const;
 
   async function loadDraft(file?: File) {
     if (!file) return;
@@ -163,6 +165,34 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
       </article>)}
       <p>Rule matches are not automatically escalated, scored, or treated as confirmed incidents. Production deployment would require source-specific field normalization, tuning, test fixtures and human approval.</p>
       <button type="button" className="secondary-button" onClick={() => setTab("mitre")}>Compare ATT&CK candidates</button>
+    </>}
+    {tab === "reconstruction" && <>
+      <h4>Incident reconstruction</h4>
+      <p>This view assembles a chronological evidence record and overlays detection-rule matches and ATT&CK candidates. It does not assume all events belong to one incident or establish causation.</p>
+      <ul>
+        <li>{reconstruction.scope.eventCount} events across {reconstruction.scope.sourceCount} sources.</li>
+        <li>Observed range: {reconstruction.scope.firstSeen ?? "No events"} to {reconstruction.scope.lastSeen ?? "No events"}.</li>
+        <li>{reconstruction.detectionReferences.length} detection-rule finding(s) · {reconstruction.mitreReferences.length} ATT&CK candidate(s).</li>
+      </ul>
+      <button type="button" className="secondary-button" onClick={() => saveReport(lab.id + "-incident-reconstruction.json", reconstruction)}>Export reconstruction JSON</button>
+      <h5>Chronological reconstruction</h5>
+      <ol>{reconstruction.timeline.map(item => <li key={item.event.id}>
+        <strong>{item.event.time} · {item.event.id}</strong>
+        <p>{item.event.source} · {item.event.actor} → {item.event.asset}</p>
+        <p>{item.event.action} / {item.event.outcome}</p>
+        {item.detectionRuleIds.length > 0 && <p><strong>Detection matches:</strong> {item.detectionRuleIds.join(", ")}</p>}
+        {item.mitreCandidateIds.length > 0 && <p><strong>ATT&CK candidates:</strong> {item.mitreCandidateIds.join(", ")}</p>}
+      </li>)}</ol>
+      <h5>Entity activity sequences</h5>
+      <div style={{ overflowX: "auto" }}><table>
+        <thead><tr><th scope="col">Entity type</th><th scope="col">Entity</th><th scope="col">Events</th><th scope="col">First observed</th><th scope="col">Last observed</th></tr></thead>
+        <tbody>{reconstruction.entitySequences.map(sequence => <tr key={sequence.entityType + sequence.entity}>
+          <td>{sequence.entityType}</td><td>{sequence.entity}</td><td>{sequence.eventIds.join(", ")}</td><td>{sequence.firstSeen}</td><td>{sequence.lastSeen}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <h5>Interpretation boundaries</h5>
+      <ul>{reconstruction.interpretation.map(item => <li key={item}>{item}</li>)}</ul>
+      <button type="button" className="secondary-button" onClick={() => setTab("handover")}>Prepare analyst handover</button>
     </>}
     {tab === "hypotheses" && <>
       <h4>Compare competing explanations</h4>
