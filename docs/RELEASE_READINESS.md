@@ -102,3 +102,18 @@ Evidence:
 - Vercel status check: https://vercel.com/samstatix/cyberbreach/5R8rf3QAuySDfiQSTnTDpULbSFqY
 
 This integration is complete on the Phase 8.2 development branch. It is **not yet merged into `main` and is not production-release certified**. The broader development branch has substantial divergence from `main`; reconcile that history and run full release validation before creating a production release.
+
+
+## Phase 11 — Main-branch reconciliation and release candidate
+
+- [x] Open full release-candidate PR #218 targeting `main`: https://github.com/Samstatix/CyberBreach/pull/218.
+- [x] Confirm the Vercel preview deployment for PR #218 is Ready: https://vercel.com/samstatix/cyberbreach/7jb4oEAeAzegE1NiE7KsJ4Rs5JJ9.
+- [x] Record the integration-branch comparison: 291 commits ahead, 6 commits behind, 147 changed files.
+- [ ] Resolve GitHub's reported merge conflict (`mergeable_state=dirty`) with the six main-only commits; do not force-update `main` or merge while conflicts remain.
+- [ ] Obtain a successful main-target GitHub Actions run for PR #218. No PR workflow run was present at the last check.
+- [ ] Re-run all repository quality gates on the resolved PR head: secret scan, Deno checks, typecheck, full tests, dependency audit and production build.
+- [ ] Review all Supabase migrations and RLS/grants against the actual production project before applying anything.
+- [ ] Complete end-to-end smoke tests for auth, learning, CTF scoring, progress, investigations and account deletion.
+- [ ] Keep RangeForge hosted execution disabled until its isolation, authorization, resource limits and cleanup controls are independently reviewed and verified.
+
+**Main release status: OPEN RELEASE-CANDIDATE PR; NOT MERGED.** Vercel preview readiness is not production acceptance. The six-commit divergence and merge conflict must be resolved before integration can proceed safely.
