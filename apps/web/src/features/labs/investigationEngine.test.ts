@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vitest";
+import { datasetInvestigations } from "./datasetInvestigationData";
+import { assessDraft, buildHandover, newDraft, parseEvents, plans, toggleId, type InvestigationDraft } from "./investigationEngine";
+
+const labs = datasetInvestigations;
+function readyDraft(index: number): InvestigationDraft {
+  const lab = labs[index];
+  const events = parseEvents(lab);
+  const plan = plans[lab.id];
+  const ids = events.map(event => event.id);
+  return {
+    pinned: ids,
+    claims: Object.fromEntries(plan.hypotheses.map(hypothesis => [hypothesis.id, {
+      assessment: "inconclusive" as const, confidence: "low" as const, evidence: ids.slice(0, 2),
+      rationale: "The observed records alone do not establish the full explanation."
+    }])),
+    decision: plan.decisions[0].id, decisionEvidence: ids.slice(0, 2),
+    decisionRationale: "The evidence requires independent validation before final disposition.",
+    limitations: "No independent verification of scope is available.",
+    nextSteps: "Request and review independent supporting evidence."
+  };
+}
+describe("Advanced investigation engine", () => {
+  it("supports every existing investigation and produces sorted, distinct rows", () => {
+    expect(labs.map(lab => parseEvents(lab).length)).toEqual([9, 9, 8]);
+    for (const lab of labs) {
+      expect(plans[lab.id].hypotheses.length).toBeGreaterThanOrEqual(2);
+      const events = parseEvents(lab);
+      expect(new Set(events.map(event => event.id)).size).toBe(events.length);
+      expect(events.map(event => event.time)).toEqual(events.map(event => event.time).sort());
+    }
+  });
+  it("rejects duplicated or malformed fixture records", () => {
+    const lab = structuredClone(labs[0]);
+    lab.evidence.push(lab.evidence[0]);
+    expect(() => parseEvents(lab)).toThrow("Invalid bundled event");
+    lab.evidence[0].content = '{"id":"bad"}';
+    expect(() => parseEvents(lab)).toThrow("Invalid bundled event");
+  });
+  it("requires citations, cross-source timeline and written reasoning", () => {
+    const lab = labs[0], events = parseEvents(lab), plan = plans[lab.id];
+    expect(assessDraft(newDraft(), plan, events).ready).toBe(false);
+    expect(() => buildHandover(lab, plan, newDraft(), events)).toThrow("Incomplete");
+    const draft = readyDraft(0);
+    draft.pinned = events.filter(event => event.source === events[0].source).map(event => event.id);
+    expect(assessDraft(draft, plan, events).ready).toBe(false);
+  });
+  it("rejects unknown, duplicated and foreign case citations", () => {
+    const lab = labs[0], events = parseEvents(lab), plan = plans[lab.id];
+    for (const ids of [["foreign-event"], [events[0].id, events[0].id], [parseEvents(labs[1])[0].id]]) {
+      const draft = readyDraft(0);
+      draft.claims[plan.hypotheses[0].id].evidence = ids;
+      expect(assessDraft(draft, plan, events).ready).toBe(false);
+    }
+  });
+  it("exports versioned practice-only reports with cited event records and artifact digests", () => {
+    labs.forEach((lab, index) => {
+      const plan = plans[lab.id], events = parseEvents(lab), draft = readyDraft(index);
+      expect(assessDraft(draft, plan, events).ready).toBe(true);
+      const report = buildHandover(lab, plan, draft, events);
+      expect(report.caseId).toBe(lab.id);
+      expect(report.practiceOnly).toBe(true);
+      expect(report.independentlyVerified).toBe(false);
+      expect(report.sourceDigest).toBe(lab.sourceDigest);
+      expect(report.timeline).toEqual(events);
+      expect(report.artifacts).toEqual(lab.evidence.map(({ name, sha256 }) => ({ name, sha256 })));
+      expect(report.hypotheses[0].citations).toEqual(events.slice(0, 2));
+    });
+  });
+  it("toggles selections without mutating input", () => {
+    const ids = ["a"];
+    expect(toggleId(ids, "b")).toEqual(["a", "b"]);
+    expect(toggleId(ids, "a")).toEqual([]);
+    expect(ids).toEqual(["a"]);
+  });
+});
