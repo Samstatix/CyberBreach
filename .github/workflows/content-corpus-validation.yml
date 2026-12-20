@@ -10,6 +10,9 @@ on:
       - 'scripts/discover-github-resources*'
       - 'scripts/build-dataset-investigations*'
       - 'apps/web/src/features/labs/DatasetInvestigationPanel.tsx'
+      - 'apps/web/src/features/labs/SocSimulationPanel.tsx'
+      - 'apps/web/src/features/labs/socSimulation*'
+      - 'docs/phase-9-soc-simulator.md'
       - 'apps/web/src/features/labs/datasetInvestigationData.ts'
       - 'apps/web/src/features/labs/OriginalEvidenceLabsPage.tsx'
       - 'schemas/dataset-source.schema.json'
@@ -57,6 +60,8 @@ jobs:
         run: node --test scripts/build-dataset-investigations.test.mjs
       - name: Verify generated dataset investigation assets
         run: node scripts/build-dataset-investigations.mjs --check
+      - name: Test SOC simulator shift engine
+        run: npm run soc:test
       - name: Typecheck learner interface
         run: npm run typecheck
       - name: Test CTF corpus quality gates
