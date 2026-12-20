@@ -8,6 +8,10 @@ on:
       - 'data/connectors/**'
       - 'docs/phase-7-resource-intelligence.md'
       - 'scripts/discover-github-resources*'
+      - 'scripts/build-dataset-investigations*'
+      - 'apps/web/src/features/labs/DatasetInvestigationPanel.tsx'
+      - 'apps/web/src/features/labs/datasetInvestigationData.ts'
+      - 'apps/web/src/features/labs/OriginalEvidenceLabsPage.tsx'
       - 'schemas/dataset-source.schema.json'
       - 'docs/phase-6-dataset-intelligence.md'
       - 'scripts/validate-dataset-source-registry*'
@@ -49,6 +53,12 @@ jobs:
         run: node --test scripts/validate-dataset-source-registry.test.mjs
       - name: Test Phase 7 GitHub resource connector
         run: node --test scripts/discover-github-resources.test.mjs
+      - name: Test synthetic dataset investigation factory
+        run: node --test scripts/build-dataset-investigations.test.mjs
+      - name: Verify generated dataset investigation assets
+        run: node scripts/build-dataset-investigations.mjs --check
+      - name: Typecheck learner interface
+        run: npm run typecheck
       - name: Test CTF corpus quality gates
         run: node --test scripts/validate-content-corpus.test.mjs
       - name: Test lab validator quality gates
