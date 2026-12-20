@@ -6,6 +6,8 @@ import { verifyEvidenceProvenance, type ProvenanceReport } from "./investigation
 import { mapMitreCandidates } from "./investigationMitre";
 import { evaluateDetectionLibrary } from "./investigationDetection";
 import { buildIncidentReconstruction } from "./investigationReconstruction";
+import { compareRuleConfigurations, detectionTestScenarios, evaluateDetectionEffectiveness } from "./investigationDetectionAnalytics";
+import { detectionRules } from "./investigationDetection";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
@@ -28,9 +30,11 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const graph = useMemo(() => buildCorrelationGraph(events), [events]);
   const mitreCandidates = useMemo(() => mapMitreCandidates(events), [events]);
   const detectionResults = useMemo(() => evaluateDetectionLibrary(events), [events]);
+  const detectionEffectiveness = useMemo(() => evaluateDetectionEffectiveness(), []);
+  const tuningResults = useMemo(() => compareRuleConfigurations(detectionRules[0], [1, 2, 3, 4], [5, 10, 15]), []);
   const reconstruction = useMemo(() => buildIncidentReconstruction(events, detectionResults.flatMap(item => item.findings), mitreCandidates, lab.title), [events, detectionResults, mitreCandidates, lab.title]);
   const [draft, setDraft] = useState(newDraft);
-  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "detections" | "reconstruction" | "hypotheses" | "response" | "handover">("timeline");
+  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "detections" | "effectiveness" | "reconstruction" | "hypotheses" | "response" | "handover">("timeline");
   const [feedback, setFeedback] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
   const [provenance, setProvenance] = useState<ProvenanceReport | null>(null);
@@ -47,7 +51,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
     ...previous, claims: { ...previous.claims, [id]: { ...blankClaim, ...previous.claims[id], ...patch } }
   }));
-  const tabs = ["timeline", "correlations", "provenance", "mitre", "detections", "reconstruction", "hypotheses", "response", "handover"] as const;
+  const tabs = ["timeline", "correlations", "provenance", "mitre", "detections", "effectiveness", "reconstruction", "hypotheses", "response", "handover"] as const;
 
   async function loadDraft(file?: File) {
     if (!file) return;
@@ -165,6 +169,37 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
       </article>)}
       <p>Rule matches are not automatically escalated, scored, or treated as confirmed incidents. Production deployment would require source-specific field normalization, tuning, test fixtures and human approval.</p>
       <button type="button" className="secondary-button" onClick={() => setTab("mitre")}>Compare ATT&CK candidates</button>
+    </>}
+    {tab === "effectiveness" && <>
+      <h4>Detection effectiveness & rule tuning</h4>
+      <p>Rules are evaluated against a small, explicitly labelled synthetic test pack. These metrics demonstrate the measurement method; they are not estimates of real-world detection performance.</p>
+      <p><strong>{detectionTestScenarios.length} labelled scenarios</strong> · {detectionTestScenarios.filter(item => item.label === "positive").length} positive · {detectionTestScenarios.filter(item => item.label === "negative").length} negative</p>
+      <div style={{ overflowX: "auto" }}><table>
+        <thead><tr><th scope="col">Rule</th><th scope="col">TP</th><th scope="col">FP</th><th scope="col">TN</th><th scope="col">FN</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+        <tbody>{detectionEffectiveness.map(item => <tr key={item.ruleId}>
+          <th scope="row">{item.ruleId} · {item.ruleName}</th>
+          <td>{item.truePositives}</td><td>{item.falsePositives}</td><td>{item.trueNegatives}</td><td>{item.falseNegatives}</td>
+          <td>{item.precision === null ? "N/A" : (item.precision * 100).toFixed(1) + "%"}</td>
+          <td>{item.recall === null ? "N/A" : (item.recall * 100).toFixed(1) + "%"}</td>
+          <td>{item.f1 === null ? "N/A" : (item.f1 * 100).toFixed(1) + "%"}</td>
+        </tr>)}</tbody>
+      </table></div>
+      {detectionEffectiveness.map(item => <p key={item.ruleId}><strong>{item.ruleId} limitation:</strong> {item.caveat}</p>)}
+      <h5>Threshold and time-window comparison</h5>
+      <p>Compare CB-DET-001 configurations against the same test scenarios. This is an offline experiment; it does not change the active rule.</p>
+      <div style={{ overflowX: "auto" }}><table>
+        <thead><tr><th scope="col">Threshold</th><th scope="col">Window (min)</th><th scope="col">TP</th><th scope="col">FP</th><th scope="col">TN</th><th scope="col">FN</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">F1</th></tr></thead>
+        <tbody>{tuningResults.map(item => <tr key={item.threshold + "-" + item.windowMinutes}>
+          <td>{item.threshold}</td><td>{item.windowMinutes}</td><td>{item.truePositives}</td><td>{item.falsePositives}</td><td>{item.trueNegatives}</td><td>{item.falseNegatives}</td>
+          <td>{item.precision === null ? "N/A" : (item.precision * 100).toFixed(1) + "%"}</td>
+          <td>{item.recall === null ? "N/A" : (item.recall * 100).toFixed(1) + "%"}</td>
+          <td>{item.f1 === null ? "N/A" : (item.f1 * 100).toFixed(1) + "%"}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <h5>Labelled scenarios</h5>
+      <ul>{detectionTestScenarios.map(item => <li key={item.id}><strong>{item.id} · {item.label.toUpperCase()}</strong> — {item.title}: {item.description}</li>)}</ul>
+      <p>False positives and false negatives are counted per scenario, not per event. A scenario is positive for a rule only when its label explicitly includes that rule ID. A production-quality evaluation requires a larger, independently labelled and representative dataset.</p>
+      <button type="button" className="secondary-button" onClick={() => setTab("detections")}>Return to detection rules</button>
     </>}
     {tab === "reconstruction" && <>
       <h4>Incident reconstruction</h4>
