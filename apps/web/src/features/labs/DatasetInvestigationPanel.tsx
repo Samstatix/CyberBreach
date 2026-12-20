@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import AdvancedInvestigationWorkspace from "./AdvancedInvestigationWorkspace";
 import { datasetInvestigations, type DatasetInvestigation, type DatasetQuestion } from "./datasetInvestigationData";
 
 type EvidenceEvent = {
@@ -123,10 +124,11 @@ function CaseWorkspace({ lab }: { lab: DatasetInvestigation }) {
     <p>{lab.summary}</p>
     <ul>{lab.objectives.map(item => <li key={item}>{item}</li>)}</ul>
     <EvidenceExplorer lab={lab} />
+    <AdvancedInvestigationWorkspace lab={lab} />
     <div className="workbench-evidence-list">
       <h3>Original evidence files</h3>
       {lab.evidence.map(file => <details key={file.name}>
-        <summary>{file.name} · SHA-256 verified fixture</summary>
+        <summary>{file.name} · SHA-256 fixture digest</summary>
         <button type="button" className="secondary-button" onClick={() => download(file.name, file.content)}>Download evidence</button>
         <pre className="web-security-code">{file.content}</pre>
         <p style={{ overflowWrap: "anywhere" }}>SHA-256: {file.sha256}</p>
@@ -161,7 +163,8 @@ function CaseWorkspace({ lab }: { lab: DatasetInvestigation }) {
       })),
       report
     }, null, 2))}>Export my report</button>
-    <button type="button" className="secondary-button" onClick={() => { setResponses({}); setResults({}); setReport(""); setRevealed({}); }}>Reset case</button>
+    <button type="button" className="secondary-button" onClick={() => { setResponses({}); setResults({}); setReport(""); setRevealed({}); }}>Reset evidence checks and report</button>
     <p>Switching cases or leaving this workspace clears session notes. Export your report first if needed.</p>
   </>;
 }
+
