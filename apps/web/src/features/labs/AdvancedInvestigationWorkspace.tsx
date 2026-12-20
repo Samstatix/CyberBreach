@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { DatasetInvestigation } from "./datasetInvestigationData";
 import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigationDraft, newDraft, parseEvents, plans, toggleId, type Assessment, type Confidence, type Claim, type EvidenceEvent } from "./investigationEngine";
+import { buildCorrelationGraph } from "./investigationCorrelation";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
@@ -20,8 +21,9 @@ function saveReport(name: string, content: unknown) {
 export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetInvestigation }) {
   const plan = plans[lab.id];
   const events = useMemo(() => parseEvents(lab), [lab]);
+  const graph = useMemo(() => buildCorrelationGraph(events), [events]);
   const [draft, setDraft] = useState(newDraft);
-  const [tab, setTab] = useState<"timeline" | "hypotheses" | "response" | "handover">("timeline");
+  const [tab, setTab] = useState<"timeline" | "correlations" | "hypotheses" | "response" | "handover">("timeline");
   const [feedback, setFeedback] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
   if (!plan) return null;
@@ -29,7 +31,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
     ...previous, claims: { ...previous.claims, [id]: { ...blankClaim, ...previous.claims[id], ...patch } }
   }));
-  const tabs = ["timeline", "hypotheses", "response", "handover"] as const;
+  const tabs = ["timeline", "correlations", "hypotheses", "response", "handover"] as const;
 
   async function loadDraft(file?: File) {
     if (!file) return;
@@ -71,6 +73,30 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
       </table></div>
       <p role="status">{review.timeline.length} pinned events · {review.sources} sources</p>
       <ol>{review.timeline.map(event => <li key={event.id}>{event.time} — {event.id}: {event.action} / {event.outcome}</li>)}</ol>
+      <button type="button" className="secondary-button" onClick={() => setTab("correlations")}>Explore relationships</button>
+    </>}
+    {tab === "correlations" && <>
+      <h4>Evidence relationship map</h4>
+      <p>Relationships are generated from recorded actor/asset fields and nearby timestamps. Temporal proximity is an association for review, not proof of causation, intent or compromise.</p>
+      <ul>
+        <li>{graph.summary.actors} actors · {graph.summary.assets} assets · {graph.summary.events} events</li>
+        <li>{graph.summary.temporalAssociations} temporal associations within 15 minutes</li>
+      </ul>
+      <h5>Entities</h5>
+      <div style={{ overflowX: "auto" }}><table>
+        <thead><tr><th scope="col">Type</th><th scope="col">Entity</th><th scope="col">Linked records</th></tr></thead>
+        <tbody>{graph.nodes.filter(node => node.kind !== "event").map(node => <tr key={node.id}>
+          <td>{node.kind}</td><td>{node.label}</td><td>{node.eventCount}</td>
+        </tr>)}</tbody>
+      </table></div>
+      <h5>Correlated event sequences</h5>
+      {graph.edges.filter(edge => edge.interpretation === "temporal_association").length === 0
+        ? <p>No event sequences meet the current time window.</p>
+        : <ul>{graph.edges.filter(edge => edge.interpretation === "temporal_association").map(edge => <li key={edge.id}>
+          <strong>{edge.kind === "same_actor_sequence" ? "Same actor" : "Same asset"}</strong>: {edge.evidenceIds[0]} → {edge.evidenceIds[1]} ({edge.intervalMinutes} minutes apart). Records: {edge.evidenceIds.join(", ")}.
+        </li>)}</ul>}
+      <h5>Directly recorded actions</h5>
+      <ul>{graph.edges.filter(edge => edge.kind === "performed").map(edge => <li key={edge.id}>{edge.evidenceIds[0]} records actor-to-asset activity. This is a field-level relationship, not an attribution of intent.</li>)}</ul>
       <button type="button" className="secondary-button" onClick={() => setTab("hypotheses")}>Evaluate hypotheses</button>
     </>}
     {tab === "hypotheses" && <>
