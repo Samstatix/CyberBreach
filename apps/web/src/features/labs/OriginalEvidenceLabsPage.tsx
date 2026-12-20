@@ -6,6 +6,7 @@ import { useAuth } from "../auth/AuthProvider";
 import { sanitizeLabProgress } from "./labProgress";
 import { originalEvidenceLabs } from "./originalEvidenceLabData";
 import DatasetInvestigationPanel from "./DatasetInvestigationPanel";
+import SocSimulationPanel from "./SocSimulationPanel";
 
 export default function OriginalEvidenceLabsPage() {
   const { user, loading } = useAuth();
@@ -101,6 +102,7 @@ function LabWorkspace({userId}:{userId:string|null}) {
       <h1>Investigation Lab Library</h1>
       <p className="section-description">Work through original synthetic evidence packs. Record observations, correlate artefacts and write a defensible analyst conclusion. No external targets, credentials or real personal data are used.</p>
       <div className="workbench-safety-note"><ShieldCheck size={17}/><span>Browser-first simulation. All evidence is fictional and static. Account sync stores your private notes and reviewed steps; it does not award competitive CTF points.</span></div>
+      <details className="workbench-control-card"><summary>SOC Analyst Shift — simulated alert queue</summary><SocSimulationPanel/></details>
       <details className="workbench-control-card"><summary>Dataset Investigation Practice — 3 new cases</summary><DatasetInvestigationPanel/></details>
       <div className="workbench-grid">
         <aside className="workbench-control-card">
