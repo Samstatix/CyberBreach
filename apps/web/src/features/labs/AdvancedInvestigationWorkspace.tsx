@@ -4,6 +4,7 @@ import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigati
 import { buildCorrelationGraph } from "./investigationCorrelation";
 import { verifyEvidenceProvenance, type ProvenanceReport } from "./investigationProvenance";
 import { mapMitreCandidates } from "./investigationMitre";
+import { evaluateDetectionLibrary, type DetectionFinding } from "./investigationDetection";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
@@ -25,8 +26,9 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const events = useMemo(() => parseEvents(lab), [lab]);
   const graph = useMemo(() => buildCorrelationGraph(events), [events]);
   const mitreCandidates = useMemo(() => mapMitreCandidates(events), [events]);
+  const detectionResults = useMemo(() => evaluateDetectionLibrary(events), [events]);
   const [draft, setDraft] = useState(newDraft);
-  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "hypotheses" | "response" | "handover">("timeline");
+  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "detections" | "hypotheses" | "response" | "handover">("timeline");
   const [feedback, setFeedback] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
   const [provenance, setProvenance] = useState<ProvenanceReport | null>(null);
@@ -43,7 +45,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
     ...previous, claims: { ...previous.claims, [id]: { ...blankClaim, ...previous.claims[id], ...patch } }
   }));
-  const tabs = ["timeline", "correlations", "provenance", "mitre", "hypotheses", "response", "handover"] as const;
+  const tabs = ["timeline", "correlations", "provenance", "mitre", "detections", "hypotheses", "response", "handover"] as const;
 
   async function loadDraft(file?: File) {
     if (!file) return;
@@ -140,6 +142,27 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
         </article>)}
       </>}
       <button type="button" className="secondary-button" onClick={() => setTab("hypotheses")}>Compare investigation hypotheses</button>
+    </>}
+    {tab === "detections" && <>
+      <h4>Detection engineering and rule validation</h4>
+      <p>Rules are evaluated deterministically against this fictional evidence set. A match means the configured pattern occurred; it does not prove malicious activity.</p>
+      <p><strong>{detectionResults.length} rules evaluated</strong> · {detectionResults.reduce((count, item) => count + item.findings.length, 0)} pattern match(es)</p>
+      {detectionResults.map(({ rule, findings }) => <article className="guided-exercise" key={rule.id}>
+        <h5>{rule.id} · {rule.name}</h5>
+        <p>{rule.description}</p>
+        <p><strong>Logic:</strong> {rule.conditions.map(condition => condition.field + " " + condition.operator + " " + condition.value).join(" AND ")}; threshold {rule.threshold} within {rule.windowMinutes} minutes, grouped by {rule.groupBy}.</p>
+        <p><strong>Result:</strong> {findings.length ? findings.length + " matching window(s)" : "No matching window in this evidence set."}</p>
+        {findings.map((finding, index) => <div key={finding.ruleId + finding.groupValue + index}>
+          <p><strong>{finding.groupValue}</strong> · {finding.matchedEventIds.join(", ")}</p>
+          <p><small>{finding.firstSeen} to {finding.lastSeen}</small></p>
+          <p>{finding.interpretation}</p>
+        </div>)}
+        <p><strong>Why this rule exists:</strong> {rule.rationale}</p>
+        <p><strong>False-positive and interpretation limits:</strong></p>
+        <ul>{rule.limitations.map(item => <li key={item}>{item}</li>)}</ul>
+      </article>)}
+      <p>Rule matches are not automatically escalated, scored, or treated as confirmed incidents. Production deployment would require source-specific field normalization, tuning, test fixtures and human approval.</p>
+      <button type="button" className="secondary-button" onClick={() => setTab("mitre")}>Compare ATT&CK candidates</button>
     </>}
     {tab === "hypotheses" && <>
       <h4>Compare competing explanations</h4>
