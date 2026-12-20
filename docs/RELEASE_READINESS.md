@@ -117,3 +117,8 @@ This integration is complete on the Phase 8.2 development branch. It is **not ye
 - [ ] Keep RangeForge hosted execution disabled until its isolation, authorization, resource limits and cleanup controls are independently reviewed and verified.
 
 **Main release status: OPEN RELEASE-CANDIDATE PR; NOT MERGED.** Vercel preview readiness is not production acceptance. The six-commit divergence and merge conflict must be resolved before integration can proceed safely.
+
+
+## RangeForge release boundary
+
+RangeForge hosted-session control-plane code, migrations, worker adapters and learner UI are intentionally excluded from this main-branch release candidate. The main branch contains an explicit prior decision to remove an unapproved RangeForge prototype. Reconsider this capability only in a separate reviewed proposal with verified isolation, provider authorization, network egress restrictions, quotas, lifecycle cleanup and production operational ownership. No hosted execution is enabled by this release candidate.
