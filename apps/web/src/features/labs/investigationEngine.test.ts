@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { datasetInvestigations } from "./datasetInvestigationData";
-import { assessDraft, buildHandover, newDraft, parseEvents, plans, toggleId, type InvestigationDraft } from "./investigationEngine";
+import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigationDraft, newDraft, parseEvents, plans, toggleId, type InvestigationDraft } from "./investigationEngine";
 
 const labs = datasetInvestigations;
 function readyDraft(index: number): InvestigationDraft {
@@ -66,6 +66,41 @@ describe("Advanced investigation engine", () => {
       expect(report.artifacts).toEqual(lab.evidence.map(({ name, sha256 }) => ({ name, sha256 })));
       expect(report.hypotheses[0].citations).toEqual(events.slice(0, 2));
     });
+  });
+  it("round-trips an unfinished draft without requiring a completed handover", () => {
+    const lab = labs[0], plan = plans[lab.id], events = parseEvents(lab);
+    const draft = newDraft();
+    draft.pinned = [events[0].id, events[2].id];
+    draft.claims[plan.hypotheses[0].id] = {
+      assessment: "inconclusive", confidence: "low", evidence: [events[0].id],
+      rationale: "More independent evidence is required."
+    };
+    const file = exportInvestigationDraft(lab, plan, draft, events);
+    expect(file.practiceOnly).toBe(true);
+    expect(importInvestigationDraft(file, lab, plan, events)).toEqual(draft);
+  });
+  it("rejects a draft from another case or changed evidence pack", () => {
+    const lab = labs[0], plan = plans[lab.id], events = parseEvents(lab);
+    const file = exportInvestigationDraft(lab, plan, newDraft(), events);
+    expect(() => importInvestigationDraft(file, labs[1], plans[labs[1].id], parseEvents(labs[1]))).toThrow("does not match");
+    expect(() => importInvestigationDraft({ ...file, sourceDigest: "changed" }, lab, plan, events)).toThrow("does not match");
+  });
+  it("rejects unknown event IDs, duplicate selections and unknown fields", () => {
+    const lab = labs[0], plan = plans[lab.id], events = parseEvents(lab);
+    const file = exportInvestigationDraft(lab, plan, newDraft(), events);
+    expect(() => importInvestigationDraft({ ...file, draft: { ...file.draft, pinned: ["unknown"] } }, lab, plan, events)).toThrow("invalid selections");
+    expect(() => importInvestigationDraft({ ...file, draft: { ...file.draft, pinned: [events[0].id, events[0].id] } }, lab, plan, events)).toThrow("invalid selections");
+    expect(() => importInvestigationDraft({ ...file, extra: true }, lab, plan, events)).toThrow("does not match");
+  });
+  it("rejects malformed claim assessments and oversized text", () => {
+    const lab = labs[0], plan = plans[lab.id], events = parseEvents(lab);
+    const draft = newDraft();
+    draft.claims[plan.hypotheses[0].id] = {
+      assessment: "inconclusive", confidence: "low", evidence: [], rationale: ""
+    };
+    const file = exportInvestigationDraft(lab, plan, draft, events);
+    expect(() => importInvestigationDraft({ ...file, draft: { ...file.draft, claims: { [plan.hypotheses[0].id]: { ...file.draft.claims[plan.hypotheses[0].id], confidence: "certain" } } } }, lab, plan, events)).toThrow("Invalid hypothesis");
+    expect(() => importInvestigationDraft({ ...file, draft: { ...file.draft, limitations: "x".repeat(2001) } }, lab, plan, events)).toThrow("invalid selections");
   });
   it("toggles selections without mutating input", () => {
     const ids = ["a"];
