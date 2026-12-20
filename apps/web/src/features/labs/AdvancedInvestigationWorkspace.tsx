@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { DatasetInvestigation } from "./datasetInvestigationData";
 import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigationDraft, newDraft, parseEvents, plans, toggleId, type Assessment, type Confidence, type Claim, type EvidenceEvent } from "./investigationEngine";
 import { buildCorrelationGraph } from "./investigationCorrelation";
+import { verifyEvidenceProvenance, type ProvenanceReport } from "./investigationProvenance";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
@@ -23,15 +24,24 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const events = useMemo(() => parseEvents(lab), [lab]);
   const graph = useMemo(() => buildCorrelationGraph(events), [events]);
   const [draft, setDraft] = useState(newDraft);
-  const [tab, setTab] = useState<"timeline" | "correlations" | "hypotheses" | "response" | "handover">("timeline");
+  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "hypotheses" | "response" | "handover">("timeline");
   const [feedback, setFeedback] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
+  const [provenance, setProvenance] = useState<ProvenanceReport | null>(null);
+  useEffect(() => {
+    let active = true;
+    setProvenance(null);
+    void verifyEvidenceProvenance(lab, events).then(report => {
+      if (active) setProvenance(report);
+    });
+    return () => { active = false; };
+  }, [lab, events]);
   if (!plan) return null;
   const review = assessDraft(draft, plan, events);
   const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
     ...previous, claims: { ...previous.claims, [id]: { ...blankClaim, ...previous.claims[id], ...patch } }
   }));
-  const tabs = ["timeline", "correlations", "hypotheses", "response", "handover"] as const;
+  const tabs = ["timeline", "correlations", "provenance", "hypotheses", "response", "handover"] as const;
 
   async function loadDraft(file?: File) {
     if (!file) return;
@@ -78,16 +88,10 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
     {tab === "correlations" && <>
       <h4>Evidence relationship map</h4>
       <p>Relationships are generated from recorded actor/asset fields and nearby timestamps. Temporal proximity is an association for review, not proof of causation, intent or compromise.</p>
-      <ul>
-        <li>{graph.summary.actors} actors · {graph.summary.assets} assets · {graph.summary.events} events</li>
-        <li>{graph.summary.temporalAssociations} temporal associations within 15 minutes</li>
-      </ul>
+      <ul><li>{graph.summary.actors} actors · {graph.summary.assets} assets · {graph.summary.events} events</li><li>{graph.summary.temporalAssociations} temporal associations within 15 minutes</li></ul>
       <h5>Entities</h5>
-      <div style={{ overflowX: "auto" }}><table>
-        <thead><tr><th scope="col">Type</th><th scope="col">Entity</th><th scope="col">Linked records</th></tr></thead>
-        <tbody>{graph.nodes.filter(node => node.kind !== "event").map(node => <tr key={node.id}>
-          <td>{node.kind}</td><td>{node.label}</td><td>{node.eventCount}</td>
-        </tr>)}</tbody>
+      <div style={{ overflowX: "auto" }}><table><thead><tr><th scope="col">Type</th><th scope="col">Entity</th><th scope="col">Linked records</th></tr></thead>
+        <tbody>{graph.nodes.filter(node => node.kind !== "event").map(node => <tr key={node.id}><td>{node.kind}</td><td>{node.label}</td><td>{node.eventCount}</td></tr>)}</tbody>
       </table></div>
       <h5>Correlated event sequences</h5>
       {graph.edges.filter(edge => edge.interpretation === "temporal_association").length === 0
@@ -97,7 +101,25 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
         </li>)}</ul>}
       <h5>Directly recorded actions</h5>
       <ul>{graph.edges.filter(edge => edge.kind === "performed").map(edge => <li key={edge.id}>{edge.evidenceIds[0]} records actor-to-asset activity. This is a field-level relationship, not an attribution of intent.</li>)}</ul>
-      <button type="button" className="secondary-button" onClick={() => setTab("hypotheses")}>Evaluate hypotheses</button>
+      <button type="button" className="secondary-button" onClick={() => setTab("provenance")}>Review evidence provenance</button>
+    </>}
+    {tab === "provenance" && <>
+      <h4>Evidence provenance and integrity</h4>
+      <p>SHA-256 checks compare each bundled evidence file with its declared manifest digest. A match verifies byte consistency only; it does not authenticate the collector, source system, completeness or chain of custody.</p>
+      {!provenance ? <p role="status">Checking bundled evidence integrity…</p> : <>
+        <ul>
+          <li>{provenance.summary.verified} of {provenance.summary.totalArtifacts} files match their declared SHA-256 digest.</li>
+          <li>{provenance.summary.events} parsed events across {provenance.summary.representedSources} named files.</li>
+          <li>{provenance.summary.mismatched} mismatches · {provenance.summary.unavailable} unavailable checks · {provenance.summary.invalidManifest} invalid manifest entries.</li>
+        </ul>
+        <div style={{ overflowX: "auto" }}><table>
+          <thead><tr><th scope="col">Artifact</th><th scope="col">Events</th><th scope="col">Integrity</th><th scope="col">Declared SHA-256</th></tr></thead>
+          <tbody>{provenance.artifacts.map(file => <tr key={file.name}>
+            <td>{file.name}</td><td>{file.eventCount}</td><td>{file.status.replace("_", " ")}</td><td><code>{file.expectedSha256}</code></td>
+          </tr>)}</tbody>
+        </table></div>
+        <h5>What this does not prove</h5><ul>{provenance.interpretation.slice(1).map(item => <li key={item}>{item}</li>)}</ul>
+      </>}
     </>}
     {tab === "hypotheses" && <>
       <h4>Compare competing explanations</h4>
@@ -112,6 +134,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
             <option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
           </select></label>
           <Citations events={events} selected={claim.evidence} onChange={evidence => patchClaim(hypothesis.id, { evidence })} />
+          <p>{claim.evidence.length} cited event records. Confidence is an analyst judgement, not an integrity score.</p>
           <label>Reasoning and alternative explanations<textarea rows={3} maxLength={2000} value={claim.rationale} onChange={event => patchClaim(hypothesis.id, { rationale: event.target.value })} /></label>
         </article>;
       })}
