@@ -4,10 +4,9 @@ import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigati
 import { buildCorrelationGraph } from "./investigationCorrelation";
 import { verifyEvidenceProvenance, type ProvenanceReport } from "./investigationProvenance";
 import { mapMitreCandidates } from "./investigationMitre";
-import { evaluateDetectionLibrary } from "./investigationDetection";
+import { detectionRules, evaluateDetectionLibrary } from "./investigationDetection";
 import { buildIncidentReconstruction } from "./investigationReconstruction";
 import { compareRuleConfigurations, detectionTestScenarios, evaluateDetectionEffectiveness } from "./investigationDetectionAnalytics";
-import { detectionRules } from "./investigationDetection";
 import { buildDetectionCoverageReport } from "./investigationCoverage";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
