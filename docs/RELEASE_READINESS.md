@@ -113,7 +113,9 @@ This integration is complete on the Phase 8.2 development branch. It is **not ye
 - [x] Confirm Content corpus validation run #76 (run ID 50676074618) passed.
 - [x] Confirm source-candidate validation run #5 (run ID 50676074622) passed.
 - [x] Confirm the Vercel preview for the validated PR head was Ready.
-- [ ] Confirm post-merge production deployment and run the deployed application smoke tests.
+- [x] Confirm post-merge main-branch CyberBreach CI run #2303 (run ID 50676244250) passed all three jobs, including application typecheck/tests/build and isolated PostgreSQL migration/RLS contracts.
+- [x] Confirm the post-merge Vercel deployment check on the latest main commit returned success.
+- [ ] Run the deployed application smoke tests across production routes and user journeys.
 - [ ] Verify the actual production Supabase migration state, RLS/grants and Edge Function configuration.
 - [ ] Verify production Auth redirects/email, CYRO/Ollama connectivity, rate limits and monitoring.
 - [ ] Complete end-to-end acceptance for registration, learning, CTF scoring, progression, investigations and account deletion.
@@ -133,3 +135,7 @@ Validation evidence:
 ## RangeForge release boundary
 
 RangeForge hosted-session control-plane code, migrations, worker adapters and learner UI are intentionally excluded from this main-branch release candidate. The main branch contains an explicit prior decision to remove an unapproved RangeForge prototype. Reconsider this capability only in a separate reviewed proposal with verified isolation, provider authorization, network egress restrictions, quotas, lifecycle cleanup and production operational ownership. No hosted execution is enabled by this release candidate.
+
+Post-merge main validation:
+- CyberBreach CI run #2303: https://github.com/Samstatix/CyberBreach/actions/runs/50676244250 (success)
+- Vercel status for the latest main documentation commit: success — https://vercel.com/samstatix/cyberbreach/A7h2hgn3Eqm6bcMrvjAMeRxBkXf3
