@@ -8,6 +8,7 @@ import { evaluateDetectionLibrary } from "./investigationDetection";
 import { buildIncidentReconstruction } from "./investigationReconstruction";
 import { compareRuleConfigurations, detectionTestScenarios, evaluateDetectionEffectiveness } from "./investigationDetectionAnalytics";
 import { detectionRules } from "./investigationDetection";
+import { buildDetectionCoverageReport } from "./investigationCoverage";
 
 const blankClaim: Claim = { assessment: "inconclusive", confidence: "low", evidence: [], rationale: "" };
 function Citations({ events, selected, onChange }: { events: EvidenceEvent[]; selected: string[]; onChange: (ids: string[]) => void }) {
@@ -31,10 +32,11 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const mitreCandidates = useMemo(() => mapMitreCandidates(events), [events]);
   const detectionResults = useMemo(() => evaluateDetectionLibrary(events), [events]);
   const detectionEffectiveness = useMemo(() => evaluateDetectionEffectiveness(), []);
+  const coverageReport = useMemo(() => buildDetectionCoverageReport(detectionRules, mitreCandidates), [mitreCandidates]);
   const tuningResults = useMemo(() => compareRuleConfigurations(detectionRules[0], [1, 2, 3, 4], [5, 10, 15]), []);
   const reconstruction = useMemo(() => buildIncidentReconstruction(events, detectionResults.flatMap(item => item.findings), mitreCandidates, lab.title), [events, detectionResults, mitreCandidates, lab.title]);
   const [draft, setDraft] = useState(newDraft);
-  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "detections" | "effectiveness" | "reconstruction" | "hypotheses" | "response" | "handover">("timeline");
+  const [tab, setTab] = useState<"timeline" | "correlations" | "provenance" | "mitre" | "detections" | "effectiveness" | "coverage" | "reconstruction" | "hypotheses" | "response" | "handover">("timeline");
   const [feedback, setFeedback] = useState(false);
   const [draftMessage, setDraftMessage] = useState("");
   const [provenance, setProvenance] = useState<ProvenanceReport | null>(null);
@@ -51,7 +53,7 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
   const patchClaim = (id: string, patch: Partial<Claim>) => setDraft(previous => ({
     ...previous, claims: { ...previous.claims, [id]: { ...blankClaim, ...previous.claims[id], ...patch } }
   }));
-  const tabs = ["timeline", "correlations", "provenance", "mitre", "detections", "effectiveness", "reconstruction", "hypotheses", "response", "handover"] as const;
+  const tabs = ["timeline", "correlations", "provenance", "mitre", "detections", "effectiveness", "coverage", "reconstruction", "hypotheses", "response", "handover"] as const;
 
   async function loadDraft(file?: File) {
     if (!file) return;
@@ -200,6 +202,33 @@ export default function AdvancedInvestigationWorkspace({ lab }: { lab: DatasetIn
       <ul>{detectionTestScenarios.map(item => <li key={item.id}><strong>{item.id} · {item.label.toUpperCase()}</strong> — {item.title}: {item.description}</li>)}</ul>
       <p>False positives and false negatives are counted per scenario, not per event. A scenario is positive for a rule only when its label explicitly includes that rule ID. A production-quality evaluation requires a larger, independently labelled and representative dataset.</p>
       <button type="button" className="secondary-button" onClick={() => setTab("detections")}>Return to detection rules</button>
+    </>}
+    {tab === "coverage" && <>
+      <h4>Detection coverage & gap analysis</h4>
+      <p>This is a deliberately limited, reviewed starter catalog. It distinguishes a broad review signal from an effective technique-specific detection.</p>
+      <ul>
+        <li>{coverageReport.summary.techniquesReviewed} techniques reviewed · {coverageReport.summary.partialTechniques} partial · {coverageReport.summary.techniqueGaps} gaps.</li>
+        <li>{coverageReport.summary.rulesReviewed} rules reviewed · {coverageReport.summary.mappedRules} mapped · {coverageReport.summary.unmappedRules} without a reviewed ATT&CK mapping.</li>
+        <li>{coverageReport.summary.candidateReferences} evidence-linked ATT&CK candidate references in this case.</li>
+      </ul>
+      <h5>Technique coverage</h5>
+      <div style={{ overflowX: "auto" }}><table>
+        <thead><tr><th scope="col">Technique</th><th scope="col">Tactic</th><th scope="col">Coverage</th><th scope="col">Related rules</th><th scope="col">Observed candidates</th></tr></thead>
+        <tbody>{coverageReport.techniqueCoverage.map(item => <tr key={item.techniqueId}>
+          <th scope="row"><a href={"https://attack.mitre.org/techniques/" + item.techniqueId + "/"} target="_blank" rel="noreferrer">{item.techniqueId} · {item.techniqueName}</a></th>
+          <td>{item.tactic}</td><td>{item.status === "partial" ? "Partial" : "Gap"}</td><td>{item.relatedRuleIds.length ? item.relatedRuleIds.join(", ") : "None"}</td><td>{item.observedCandidateCount}</td>
+        </tr>)}</tbody>
+      </table></div>
+      {coverageReport.techniqueCoverage.map(item => <section key={item.techniqueId}>
+        <h5>{item.techniqueId} · {item.techniqueName}: validation needed</h5>
+        <p>{item.explanation}</p>
+        <ul>{item.nextValidation.map(step => <li key={step}>{step}</li>)}</ul>
+      </section>)}
+      <h5>Rule-to-technique mapping</h5>
+      <ul>{coverageReport.ruleCoverage.map(item => <li key={item.ruleId}><strong>{item.ruleId} · {item.ruleName}</strong> — {item.mappingStatus === "mapped" ? item.techniqueIds.join(", ") : "No reviewed technique mapping"}. {item.explanation}</li>)}</ul>
+      <h5>Coverage limitations</h5>
+      <ul>{coverageReport.limitations.map(item => <li key={item}>{item}</li>)}</ul>
+      <button type="button" className="secondary-button" onClick={() => saveReport(lab.id + "-detection-coverage.json", coverageReport)}>Export coverage report JSON</button>
     </>}
     {tab === "reconstruction" && <>
       <h4>Incident reconstruction</h4>
