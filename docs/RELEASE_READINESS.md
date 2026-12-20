@@ -78,28 +78,27 @@ Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/46071999878
 This evidence covers repository checks only. It does not certify the deployed Supabase project, Vercel environment, Ollama host, email delivery or the main CollabCircle application.
 
 
-## Investigation Engine release gate (Phases 8.3–8.10)
+## Investigation Engine integration status (Phases 8.3–8.10)
 
-The investigation feature stack now includes portable drafts, event correlation, evidence integrity checks, conservative ATT&CK candidates, rule evaluation, incident reconstruction, synthetic detection effectiveness metrics, and a starter coverage-gap report. These features are still a release candidate until the stacked pull requests are integrated and the exact final commit passes typecheck, tests, security checks and production build.
+The investigation feature stack includes portable investigation drafts, event correlation, evidence integrity verification, conservative MITRE ATT&CK candidates, detection rule evaluation and tuning, incident reconstruction, detection effectiveness analytics, and detection coverage-gap analysis.
 
-- [ ] Integrate PRs #214–#217 in dependency order after required checks pass.
-- [x] Confirm CI run #73 includes the Phase 8.9 type fixes (unused metric parameter and Web Crypto ArrayBuffer typing) and the Phase 8.10 coverage changes; the validation job completed successfully.
-- [ ] Verify all investigation-engine tests on the final integrated commit (the current PR workflow passed its content-corpus checks and learner-interface typecheck; the final integrated commit still needs a full release run).
-- [ ] Review all three synthetic investigation fixtures and confirm UI language consistently distinguishes evidence, candidate mappings, rule matches and conclusions.
-- [ ] Validate keyboard and responsive behavior of the expanded investigation workspace.
+**Integration status: MERGED INTO `expansion-phase-8-2-advanced-investigation-engine`.**
+
+- [x] Consolidate Phases 8.3–8.10 through PR #217.
+- [x] Merge PR #217 into the Phase 8.2 integration branch. Merge commit: `73dad77db92af445fcec92c3fa8c374187e4bda1`.
+- [x] Close superseded stacked PRs #210–#216; their changes are included in the consolidated merge. No branches were deleted.
+- [x] Validate the consolidated PR head with GitHub Actions run #74: all content-corpus validations, dataset checks, synthetic investigation asset checks, and learner-interface TypeScript validation passed.
+- [x] Confirm the Vercel status check for the consolidated PR head succeeded.
+- [ ] Run the complete CI suite against the post-merge integration-branch commit.
+- [ ] Review all synthetic investigation fixtures and verify that UI language distinguishes evidence, candidate mappings, rule matches, and analyst conclusions.
+- [ ] Validate keyboard accessibility and responsive behavior of the investigation workspace.
 - [ ] Confirm JSON exports contain no unintended secrets or private production data.
-- [ ] Confirm the deployed investigation workspace is smoke-tested. (The Phase 8.10 Vercel status check succeeded.)
+- [ ] Smoke-test the deployed investigation workspace and verify its production environment configuration.
+- [ ] Complete security review and production acceptance before release.
 
-**Investigation feature status: IMPLEMENTED IN OPEN, STACKED PULL REQUESTS — CURRENT PR VALIDATION PASSED; NOT YET MERGED OR RELEASE-CERTIFIED.**
+Evidence:
+- PR #217: https://github.com/Samstatix/CyberBreach/pull/217
+- Successful PR validation run #74: https://github.com/Samstatix/CyberBreach/actions/runs/50671922145
+- Vercel status check: https://vercel.com/samstatix/cyberbreach/5R8rf3QAuySDfiQSTnTDpULbSFqY
 
-The previous release-candidate CI evidence above is historical and does not validate Phases 8.9 or 8.10. Record new workflow URLs and the exact release commit after integration.
-
-
-### Latest investigation PR validation — 20 December 2026
-
-- Phase 8.10 pull-request workflow run #73: **success** (run ID 50671233169). The validation job completed all corpus checks and the learner-interface TypeScript check successfully.
-- Vercel status for the Phase 8.10 head commit: **success**.
-- Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/50671233169
-- Vercel deployment check: https://vercel.com/samstatix/cyberbreach/J9z4mu3mCbWKtFtA9w3pzwrfmBG1
-- PRs #210–#217 remain open and stacked. Their base/head chain must be integrated in dependency order; no merge is claimed here.
-- This is PR-level validation only. It does not replace the final integrated-branch test suite, production Supabase checks, or a deployed application smoke test.
+This integration is complete on the Phase 8.2 development branch. It is **not yet merged into `main` and is not production-release certified**. The broader development branch has substantial divergence from `main`; reconcile that history and run full release validation before creating a production release.
