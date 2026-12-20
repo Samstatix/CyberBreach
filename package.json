@@ -28,7 +28,9 @@
     "datasets:validate": "node scripts/validate-dataset-source-registry.mjs",
     "datasets:test": "node --test scripts/validate-dataset-source-registry.test.mjs",
     "connectors:github": "node scripts/discover-github-resources.mjs",
-    "connectors:github:test": "node --test scripts/discover-github-resources.test.mjs"
+    "connectors:github:test": "node --test scripts/discover-github-resources.test.mjs",
+    "datasets:investigations:build": "node scripts/build-dataset-investigations.mjs",
+    "datasets:investigations:test": "node --test scripts/build-dataset-investigations.test.mjs"
   },
   "engines": {
     "node": ">=22.12.0",
