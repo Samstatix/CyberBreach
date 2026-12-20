@@ -76,3 +76,49 @@ The final code candidate has passed the repository workflow, including Deno chec
 Evidence: https://github.com/Samstatix/CyberBreach/actions/runs/46071999878
 
 This evidence covers repository checks only. It does not certify the deployed Supabase project, Vercel environment, Ollama host, email delivery or the main CollabCircle application.
+
+
+## Investigation Engine integration status (Phases 8.3–8.10)
+
+The investigation feature stack includes portable investigation drafts, event correlation, evidence integrity verification, conservative MITRE ATT&CK candidates, detection rule evaluation and tuning, incident reconstruction, detection effectiveness analytics, and detection coverage-gap analysis.
+
+**Integration status: MERGED INTO `expansion-phase-8-2-advanced-investigation-engine`.**
+
+- [x] Consolidate Phases 8.3–8.10 through PR #217.
+- [x] Merge PR #217 into the Phase 8.2 integration branch. Merge commit: `73dad77db92af445fcec92c3fa8c374187e4bda1`.
+- [x] Close superseded stacked PRs #210–#216; their changes are included in the consolidated merge. No branches were deleted.
+- [x] Validate the consolidated PR head with GitHub Actions run #74: all content-corpus validations, dataset checks, synthetic investigation asset checks, and learner-interface TypeScript validation passed.
+- [x] Confirm the Vercel status check for the consolidated PR head succeeded.
+- [ ] Run the complete CI suite against the post-merge integration-branch commit.
+- [ ] Review all synthetic investigation fixtures and verify that UI language distinguishes evidence, candidate mappings, rule matches, and analyst conclusions.
+- [ ] Validate keyboard accessibility and responsive behavior of the investigation workspace.
+- [ ] Confirm JSON exports contain no unintended secrets or private production data.
+- [ ] Smoke-test the deployed investigation workspace and verify its production environment configuration.
+- [ ] Complete security review and production acceptance before release.
+
+Evidence:
+- PR #217: https://github.com/Samstatix/CyberBreach/pull/217
+- Successful PR validation run #74: https://github.com/Samstatix/CyberBreach/actions/runs/50671922145
+- Vercel status check: https://vercel.com/samstatix/cyberbreach/5R8rf3QAuySDfiQSTnTDpULbSFqY
+
+This integration is complete on the Phase 8.2 development branch. It is **not yet merged into `main` and is not production-release certified**. The broader development branch has substantial divergence from `main`; reconcile that history and run full release validation before creating a production release.
+
+
+## Phase 11 — Main-branch reconciliation and release candidate
+
+- [x] Open full release-candidate PR #218 targeting `main`: https://github.com/Samstatix/CyberBreach/pull/218.
+- [x] Confirm the Vercel preview deployment for PR #218 is Ready: https://vercel.com/samstatix/cyberbreach/7jb4oEAeAzegE1NiE7KsJ4Rs5JJ9.
+- [x] Record the integration-branch comparison: 291 commits ahead, 6 commits behind, 147 changed files.
+- [ ] Resolve GitHub's reported merge conflict (`mergeable_state=dirty`) with the six main-only commits; do not force-update `main` or merge while conflicts remain.
+- [ ] Obtain a successful main-target GitHub Actions run for PR #218. No PR workflow run was present at the last check.
+- [ ] Re-run all repository quality gates on the resolved PR head: secret scan, Deno checks, typecheck, full tests, dependency audit and production build.
+- [ ] Review all Supabase migrations and RLS/grants against the actual production project before applying anything.
+- [ ] Complete end-to-end smoke tests for auth, learning, CTF scoring, progress, investigations and account deletion.
+- [ ] Keep RangeForge hosted execution disabled until its isolation, authorization, resource limits and cleanup controls are independently reviewed and verified.
+
+**Main release status: OPEN RELEASE-CANDIDATE PR; NOT MERGED.** Vercel preview readiness is not production acceptance. The six-commit divergence and merge conflict must be resolved before integration can proceed safely.
+
+
+## RangeForge release boundary
+
+RangeForge hosted-session control-plane code, migrations, worker adapters and learner UI are intentionally excluded from this main-branch release candidate. The main branch contains an explicit prior decision to remove an unapproved RangeForge prototype. Reconsider this capability only in a separate reviewed proposal with verified isolation, provider authorization, network egress restrictions, quotas, lifecycle cleanup and production operational ownership. No hosted execution is enabled by this release candidate.

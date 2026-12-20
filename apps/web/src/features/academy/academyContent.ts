@@ -1,3 +1,5 @@
+import { ctfFoundationsCourse } from "./ctfFoundationsCourse";
+
 /**
  * CyberBreach-authored Academy curriculum.
  *
@@ -1912,7 +1914,7 @@ const professionalAcademyCourses: AcademyCourse[] = [
  }
 ];
 
-export const academyCourses: AcademyCourse[] = [...foundationAcademyCourses, ...professionalAcademyCourses];
+export const academyCourses: AcademyCourse[] = [...foundationAcademyCourses, ...professionalAcademyCourses, ctfFoundationsCourse];
 
 export type CyroLessonContext = {
   courseTitle: string;

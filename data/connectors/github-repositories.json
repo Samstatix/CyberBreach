@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "purpose": "Metadata-only connectors for discovering upstream cybersecurity repositories. No source code, challenge files, binaries, writeups or datasets are downloaded.",
+  "policy": {
+    "default_status": "discovery_candidate",
+    "rights_status": "pending_source_license_review",
+    "counted_as_cyberbreach_ctf": false,
+    "counted_as_lab": false,
+    "allowed_host": "api.github.com",
+    "redirects": "deny",
+    "max_response_bytes": 262144
+  },
+  "connectors": [
+    {
+      "source_id": "google-ctf",
+      "provider": "github_repository",
+      "repository": "google/google-ctf",
+      "title": "Google CTF source archive",
+      "metadata_endpoint": "https://api.github.com/repos/google/google-ctf",
+      "enabled": true
+    },
+    {
+      "source_id": "pwncollege-ctf-archive",
+      "provider": "github_repository",
+      "repository": "pwncollege/ctf-archive",
+      "title": "pwn.college CTF archive",
+      "metadata_endpoint": "https://api.github.com/repos/pwncollege/ctf-archive",
+      "enabled": true
+    },
+    {
+      "source_id": "owasp-juice-shop",
+      "provider": "github_repository",
+      "repository": "juice-shop/juice-shop",
+      "title": "OWASP Juice Shop",
+      "metadata_endpoint": "https://api.github.com/repos/juice-shop/juice-shop",
+      "enabled": true
+    },
+    {
+      "source_id": "owasp-webgoat",
+      "provider": "github_repository",
+      "repository": "WebGoat/WebGoat",
+      "title": "OWASP WebGoat",
+      "metadata_endpoint": "https://api.github.com/repos/WebGoat/WebGoat",
+      "enabled": true
+    },
+    {
+      "source_id": "owasp-crapi",
+      "provider": "github_repository",
+      "repository": "OWASP/crAPI",
+      "title": "OWASP crAPI",
+      "metadata_endpoint": "https://api.github.com/repos/OWASP/crAPI",
+      "enabled": true
+    },
+    {
+      "source_id": "exploit-education",
+      "provider": "github_repository",
+      "repository": "ExploitEducation/phoenix",
+      "title": "Exploit Education Phoenix",
+      "metadata_endpoint": "https://api.github.com/repos/ExploitEducation/phoenix",
+      "enabled": true
+    },
+    {
+      "source_id": "metasploitable3",
+      "provider": "github_repository",
+      "repository": "rapid7/metasploitable3",
+      "title": "Metasploitable 3 training environment",
+      "metadata_endpoint": "https://api.github.com/repos/rapid7/metasploitable3",
+      "enabled": true
+    }
+  ]
+}

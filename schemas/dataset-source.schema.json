@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberBreach dataset source intake record",
+  "type": "object",
+  "required": [
+    "source_id",
+    "title",
+    "publisher",
+    "canonical_url",
+    "source_family",
+    "disciplines",
+    "source_status",
+    "rights",
+    "privacy",
+    "security",
+    "acquisition",
+    "counting"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,119}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 180
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 2
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "dataset_page_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "source_family": {
+      "enum": [
+        "forensic_image",
+        "network_traffic",
+        "ids_telemetry",
+        "malware_analysis",
+        "phishing_email",
+        "cloud_audit",
+        "endpoint_telemetry",
+        "iot_telemetry",
+        "vulnerability_advisory",
+        "training_corpus",
+        "other"
+      ]
+    },
+    "disciplines": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_status": {
+      "enum": [
+        "discovered",
+        "metadata_review",
+        "rights_pending",
+        "privacy_pending",
+        "security_pending",
+        "approved_reference_only",
+        "approved_transform",
+        "approved_mirror",
+        "rejected",
+        "retired"
+      ]
+    },
+    "version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "last_checked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "status",
+        "license_name",
+        "terms_url",
+        "decision",
+        "reviewer",
+        "reviewed_at"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "pending",
+            "approved",
+            "rejected",
+            "withdrawn"
+          ]
+        },
+        "license_name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "terms_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "decision": {
+          "enum": [
+            "not_reviewed",
+            "reference_only",
+            "transform_allowed",
+            "redistribution_allowed",
+            "prohibited"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "status",
+        "data_types",
+        "reviewer",
+        "reviewed_at",
+        "minimisation"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "pending",
+            "cleared",
+            "restricted",
+            "rejected"
+          ]
+        },
+        "data_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "minimisation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "security": {
+      "type": "object",
+      "required": [
+        "status",
+        "file_types",
+        "active_content",
+        "malware_scan",
+        "quarantine"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "unknown",
+            "pending",
+            "cleared",
+            "restricted",
+            "rejected"
+          ]
+        },
+        "file_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active_content": {
+          "enum": [
+            "unknown",
+            "none",
+            "present",
+            "not_applicable"
+          ]
+        },
+        "malware_scan": {
+          "enum": [
+            "not_scanned",
+            "pending",
+            "clean",
+            "detected",
+            "not_applicable"
+          ]
+        },
+        "quarantine": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "acquisition": {
+      "type": "object",
+      "required": [
+        "mode",
+        "artifact_sha256",
+        "acquired_at",
+        "storage_ref"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "metadata_only",
+            "upstream_link",
+            "controlled_download",
+            "approved_mirror",
+            "synthetic_derivative"
+          ]
+        },
+        "artifact_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "acquired_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "storage_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "counting": {
+      "type": "object",
+      "required": [
+        "count_as_dataset_asset",
+        "count_as_ctf",
+        "count_as_lab"
+      ],
+      "properties": {
+        "count_as_dataset_asset": {
+          "type": "boolean"
+        },
+        "count_as_ctf": {
+          "type": "boolean"
+        },
+        "count_as_lab": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -7,6 +7,7 @@ import { mapMitreCandidates } from "./investigationMitre";
 import { detectionRules, evaluateDetectionLibrary, evaluateDetectionRule, validateDetectionRule } from "./investigationDetection";
 import { buildIncidentReconstruction } from "./investigationReconstruction";
 import { compareRuleConfigurations, detectionTestScenarios, evaluateDetectionEffectiveness, evaluateRuleEffectiveness } from "./investigationDetectionAnalytics";
+import { buildDetectionCoverageReport } from "./investigationCoverage";
 
 const labs = datasetInvestigations;
 function readyDraft(index: number): InvestigationDraft {
@@ -261,6 +262,23 @@ describe("Advanced investigation engine", () => {
   it("rejects duplicate or malformed labelled scenarios", () => {
     const duplicate = [detectionTestScenarios[0], detectionTestScenarios[0]];
     expect(() => evaluateDetectionEffectiveness(duplicate)).toThrow("invalid or duplicate");
+  });
+  it("reports conservative ATT&CK coverage and distinguishes gaps from partial signals", () => {
+    const candidates = mapMitreCandidates(parseEvents(labs[0]));
+    const report = buildDetectionCoverageReport(detectionRules, candidates);
+    expect(report.summary.techniquesReviewed).toBe(2);
+    expect(report.techniqueCoverage.find(item => item.techniqueId === "T1078")?.status).toBe("gap");
+    expect(report.techniqueCoverage.find(item => item.techniqueId === "T1098")?.status).toBe("partial");
+    expect(report.ruleCoverage.find(item => item.ruleId === "CB-DET-001")?.mappingStatus).toBe("not_mapped");
+    expect(report.ruleCoverage.find(item => item.ruleId === "CB-DET-003")?.techniqueIds).toContain("T1098");
+    expect(report.limitations.some(item => item.includes("not a complete"))).toBe(true);
+  });
+  it("marks a technique as a gap when its related detection rule is absent", () => {
+    const report = buildDetectionCoverageReport(detectionRules.filter(rule => rule.id !== "CB-DET-003"));
+    expect(report.techniqueCoverage.find(item => item.techniqueId === "T1098")?.status).toBe("gap");
+  });
+  it("rejects duplicate rule IDs in coverage input", () => {
+    expect(() => buildDetectionCoverageReport([detectionRules[0], detectionRules[0]])).toThrow("duplicate or empty");
   });
   it("toggles selections without mutating input", () => {
     const ids = ["a"];

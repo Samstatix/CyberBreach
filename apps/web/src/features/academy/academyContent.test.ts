@@ -3,11 +3,31 @@ import { academyCourses, findCourse, findLesson, getCyroLessonContext } from "./
 
 describe("CyberBreach Academy curriculum", () => {
   it("includes the extended web, cryptography, forensics and AI learning paths", () => {
-    expect(academyCourses.length).toBeGreaterThanOrEqual(12);
+    expect(academyCourses.length).toBeGreaterThanOrEqual(17);
     expect(findCourse("security-assessment-methodology")?.lessons).toHaveLength(6);
     expect(findCourse("python-for-security-automation")?.lessons).toHaveLength(4);
     const totalLessons = academyCourses.reduce((total, course) => total + course.lessons.length, 0);
-    expect(totalLessons).toBeGreaterThanOrEqual(28);
+    expect(totalLessons).toBeGreaterThanOrEqual(55);
+  });
+
+  it("publishes all previously authored foundation courses and the 12-lesson CTF starter path", () => {
+    for (const id of [
+      "web-security-foundations", "cryptography-foundations",
+      "digital-forensics-foundations", "ai-security-foundations",
+      "reverse-engineering-foundations", "binary-exploitation-foundations",
+      "osint-foundations",
+    ]) expect(findCourse(id), id).toBeDefined();
+
+    const ctf = findCourse("ctf-foundations");
+    expect(ctf?.lessons).toHaveLength(12);
+    expect(ctf?.lessons.map((lesson) => lesson.id)).toEqual([
+      "ctf-web-request-triage", "ctf-web-authorization-matrix",
+      "ctf-crypto-bytes-and-encodings", "ctf-crypto-hash-integrity",
+      "ctf-re-file-identification", "ctf-re-control-flow-tracing",
+      "ctf-pwn-buffer-boundaries", "ctf-pwn-mitigation-basics",
+      "ctf-forensics-time-normalization", "ctf-forensics-chain-of-custody",
+      "ctf-osint-source-provenance", "ctf-osint-metadata-limits",
+    ]);
   });
 
   it("uses unique course and lesson identifiers", () => {

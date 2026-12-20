@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - main
+      - expansion-phase-3-content-platform
+      - expansion-phase-4-practice-engine
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
       - phase-86-siem-integration-framework
@@ -73,6 +75,7 @@ on:
       - phase-59-security-automation-detection-soar
       - phase-60-company-platform-enterprise-foundation
       - phase-61-guided-learning-experience
+      - competitive-platform-foundation
       - phase-55-enterprise-incident-response-soc
       - phase-56-advanced-threat-intelligence
       - phase-55-enterprise-incident-response-soc
@@ -107,6 +110,8 @@ on:
       - phase-57-identity-zero-trust
       - phase-58-cloud-security-zero-trust-infrastructure
       - main
+      - expansion-10k-ctf-1k-labs-phase-2
+      - expansion-phase-3-content-platform
       - phase-48-professional-learning-engine
       - phase-49-interactive-practical-labs
       - phase-50-professional-mission-engine
@@ -151,6 +156,9 @@ jobs:
       - name: Test private-content security scanner
         run: npm run security:test
 
+      - name: Test 10K CTF and 1K lab corpus validator
+        run: npm run content:validate:test
+
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
 
@@ -160,6 +168,7 @@ jobs:
         run: deno test --no-check supabase/functions/siem-adapter/normalizers_test.ts
       - name: Test EDR vendor normalizers
         run: deno test --no-check supabase/functions/edr-adapter/normalizers_test.ts
+
 
       - name: Type-check the React application
         run: npm run typecheck
@@ -172,3 +181,94 @@ jobs:
 
       - name: Build the production frontend
         run: npm run build
+
+  original-evidence-progress-contract:
+    name: Original evidence progress PostgreSQL and RLS contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cyberbreach_progress_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cyberbreach_progress_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Bootstrap disposable Supabase auth contract
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/original_evidence_progress_bootstrap.sql
+      - name: Apply learner progress migration
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612170001_original_evidence_lab_progress.sql
+      - name: Verify RLS and grants
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/verification/018_original_evidence_lab_progress.sql
+      - name: Test own-row persistence and cross-user isolation
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/original_evidence_progress_runtime.sql
+
+  ctf-batch-postgres-contract:
+    name: Beginner CTF PostgreSQL migration and release contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cyberbreach_ctf_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cyberbreach_ctf_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Bootstrap minimal challenge schema
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/ctf_batch_postgres_bootstrap.sql
+
+      - name: Apply beginner CTF metadata migration
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612150001_phase108_beginner_ctf_batch.sql
+
+      - name: Simulate private-answer promotion for idempotency
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "update public.challenges set status = 'published' where slug = 'web-cookie-boundary';"
+
+      - name: Re-apply migration and verify it preserves published rows
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612150001_phase108_beginner_ctf_batch.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/ctf_batch_release_verification.sql

@@ -15,6 +15,7 @@ const LearningPathFinderPage=lazy(()=>import("../features/academy/LearningPathFi
 const CTFCategoryPage=lazy(()=>import("../features/ctf/CTFCategoryPage"));
 const ChallengePage=lazy(()=>import("../features/ctf/ChallengePage"));
 const LabsPage=lazy(()=>import("../features/labs/LabsPage"));
+const ConnectedIncidentCampaignPage=lazy(()=>import("../features/labs/ConnectedIncidentCampaignPage"));
 const AcademyCoursePage=lazy(()=>import("../features/academy/AcademyCoursePage"));
 const AcademyLessonPage=lazy(()=>import("../features/academy/AcademyLessonPage"));
 const PhishingHunterPage=lazy(()=>import("../features/academy/PhishingHunterPage"));
@@ -37,6 +38,7 @@ const CloudAuditInvestigationPage=lazy(()=>import("../features/labs/CloudAuditIn
 const DevSecOpsSupplyChainPage=lazy(()=>import("../features/labs/DevSecOpsSupplyChainPage"));
 const GrcRiskManagementPage=lazy(()=>import("../features/labs/GrcRiskManagementPage"));
 const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
+const OriginalEvidenceLabsPage=lazy(()=>import("../features/labs/OriginalEvidenceLabsPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
 const ProfessionalMissionEnginePage=lazy(()=>import("../features/labs/ProfessionalMissionEnginePage"));
 const PurpleTeamOperationsPage=lazy(()=>import("../features/labs/PurpleTeamOperationsPage"));
@@ -120,6 +122,7 @@ export default function App(){
   <Route path="ctf/challenge/:slug" element={<ChallengePage/>}/>
   <Route path="ctf/:category" element={<CTFCategoryPage/>}/>
   <Route path="labs" element={<LabsPage/>}/>
+  <Route path="labs/campaigns/silent-ledger" element={<ConnectedIncidentCampaignPage/>}/>
   <Route path="labs/linux-terminal" element={<TerminalSimulatorPage/>}/>
   <Route path="labs/networking-foundations" element={<NetworkingFoundationsLabPage/>}/>
   <Route path="labs/linux-foundations" element={<LinuxFoundationsLabPage/>}/>
@@ -150,6 +153,7 @@ export default function App(){
   <Route path="labs/cloud-security" element={<CloudSecurityPage/>}/>
   <Route path="labs/security-automation" element={<SecurityAutomationPage/>}/>
   <Route path="labs/workbench" element={<LabWorkbenchPage/>}/>
+  <Route path="labs/original-evidence" element={<OriginalEvidenceLabsPage/>}/>
   <Route path="progression" element={<ProgressionPage/>}/>
   <Route path="battles" element={<BattleArenaPage/>}/>
   <Route path="factions" element={<FactionCommandPage/>}/>

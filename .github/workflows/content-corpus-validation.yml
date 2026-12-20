@@ -1,0 +1,65 @@
+name: Content corpus validation
+
+on:
+  push:
+    paths:
+      - 'content/**'
+      - 'data/datasets/**'
+      - 'data/connectors/**'
+      - 'docs/phase-7-resource-intelligence.md'
+      - 'scripts/discover-github-resources*'
+      - 'scripts/build-dataset-investigations*'
+      - 'apps/web/src/features/labs/DatasetInvestigationPanel.tsx'
+      - 'apps/web/src/features/labs/datasetInvestigationData.ts'
+      - 'apps/web/src/features/labs/OriginalEvidenceLabsPage.tsx'
+      - 'schemas/dataset-source.schema.json'
+      - 'docs/phase-6-dataset-intelligence.md'
+      - 'scripts/validate-dataset-source-registry*'
+      - 'scripts/validate-*corpus*'
+      - 'scripts/build-original-evidence-labs.mjs'
+      - 'apps/web/src/features/labs/originalEvidenceLabData.ts'
+      - '.github/workflows/content-corpus-validation.yml'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-content:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate both CTF batches together
+        run: node scripts/validate-content-corpus.mjs content/corpus/original-batch-001.jsonl content/corpus/original-batch-002.jsonl
+      - name: Validate original lab candidate corpus
+        run: node scripts/validate-lab-corpus.mjs content/labs/original-lab-batch-001.jsonl
+      - name: Check lab data source consistency
+        run: node scripts/build-original-evidence-labs.mjs --check
+      - name: Validate Phase 5 substantial lab seed batch
+        run: node scripts/validate-substantial-labs.mjs content/labs/original-lab-batch-002.jsonl
+      - name: Test Phase 5 substantial lab quality gates
+        run: node --test scripts/validate-substantial-labs.test.mjs
+      - name: Validate Phase 6 dataset source registry
+        run: node scripts/validate-dataset-source-registry.mjs data/datasets/source-registry.jsonl
+      - name: Test Phase 6 dataset intake quality gates
+        run: node --test scripts/validate-dataset-source-registry.test.mjs
+      - name: Test Phase 7 GitHub resource connector
+        run: node --test scripts/discover-github-resources.test.mjs
+      - name: Test synthetic dataset investigation factory
+        run: node --test scripts/build-dataset-investigations.test.mjs
+      - name: Verify generated dataset investigation assets
+        run: node scripts/build-dataset-investigations.mjs --check
+      - name: Typecheck learner interface
+        run: npm run typecheck
+      - name: Test CTF corpus quality gates
+        run: node --test scripts/validate-content-corpus.test.mjs
+      - name: Test lab validator quality gates
+        run: node --test scripts/validate-lab-corpus.test.mjs
