@@ -5,6 +5,7 @@ import { buildCorrelationGraph } from "./investigationCorrelation";
 import { verifyEvidenceProvenance } from "./investigationProvenance";
 import { mapMitreCandidates } from "./investigationMitre";
 import { detectionRules, evaluateDetectionLibrary, evaluateDetectionRule, validateDetectionRule } from "./investigationDetection";
+import { buildIncidentReconstruction } from "./investigationReconstruction";
 
 const labs = datasetInvestigations;
 function readyDraft(index: number): InvestigationDraft {
@@ -199,6 +200,35 @@ describe("Advanced investigation engine", () => {
     expect(results).toHaveLength(3);
     expect(events).toEqual(before);
     expect(results.every(item => item.rule.id.length > 0)).toBe(true);
+  });
+  it("reconstructs a stable chronological timeline with detection and ATT&CK references", () => {
+    const events = parseEvents(labs[0]);
+    const findings = evaluateDetectionLibrary(events).flatMap(item => item.findings);
+    const candidates = mapMitreCandidates(events);
+    const reconstruction = buildIncidentReconstruction(events, findings, candidates, labs[0].title);
+    expect(reconstruction.scope.eventCount).toBe(events.length);
+    expect(reconstruction.timeline.map(item => item.event.time)).toEqual(events.map(item => item.time));
+    expect(reconstruction.timeline.every(item => item.sequence > 0)).toBe(true);
+    expect(reconstruction.timeline.some(item => item.detectionRuleIds.length > 0)).toBe(true);
+    expect(reconstruction.timeline.some(item => item.mitreCandidateIds.includes("T1078"))).toBe(true);
+    expect(reconstruction.entitySequences.some(item => item.entityType === "actor" && item.entity === "acct-blue")).toBe(true);
+    expect(reconstruction.interpretation.some(item => item.includes("not proof"))).toBe(true);
+  });
+  it("rejects duplicate events and dangling detection or ATT&CK evidence references", () => {
+    const events = parseEvents(labs[0]);
+    expect(() => buildIncidentReconstruction([...events, events[0]], [], [])).toThrow("invalid or duplicate");
+    const invalidFinding = { ruleId: "X", ruleName: "bad", groupValue: "x", matchedEventIds: ["foreign"], firstSeen: events[0].time, lastSeen: events[0].time, threshold: 1, windowMinutes: 1, interpretation: "test" };
+    expect(() => buildIncidentReconstruction(events, [invalidFinding], [])).toThrow("unknown event");
+    const invalidCandidate = { techniqueId: "T0000", techniqueName: "bad", tactic: "test", reference: "https://attack.mitre.org/", status: "candidate_for_review" as const, evidenceIds: ["foreign"], rationale: "test", requiredCorroboration: [], caveat: "test" };
+    expect(() => buildIncidentReconstruction(events, [], [invalidCandidate])).toThrow("unknown event");
+  });
+  it("supports empty evidence and rejects invalid titles or oversized timelines", () => {
+    const empty = buildIncidentReconstruction([], [], []);
+    expect(empty.scope.eventCount).toBe(0);
+    expect(empty.scope.firstSeen).toBeNull();
+    expect(() => buildIncidentReconstruction([], [], [], " ")).toThrow("title");
+    const events = parseEvents(labs[0]);
+    expect(() => buildIncidentReconstruction(Array.from({ length: 1001 }, (_, index) => ({ ...events[0], id: "R-" + index })), [], [])).toThrow("1000 events");
   });
   it("toggles selections without mutating input", () => {
     const ids = ["a"];
