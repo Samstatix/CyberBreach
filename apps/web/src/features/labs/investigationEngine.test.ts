@@ -4,6 +4,7 @@ import { assessDraft, buildHandover, exportInvestigationDraft, importInvestigati
 import { buildCorrelationGraph } from "./investigationCorrelation";
 import { verifyEvidenceProvenance } from "./investigationProvenance";
 import { mapMitreCandidates } from "./investigationMitre";
+import { detectionRules, evaluateDetectionLibrary, evaluateDetectionRule, validateDetectionRule } from "./investigationDetection";
 
 const labs = datasetInvestigations;
 function readyDraft(index: number): InvestigationDraft {
@@ -165,6 +166,39 @@ describe("Advanced investigation engine", () => {
   });
   it("does not infer ATT&CK candidates from backup events or time proximity", () => {
     expect(mapMitreCandidates(parseEvents(labs[2]))).toEqual([]);
+  });
+  it("detects repeated denied sign-ins with exact event citations", () => {
+    const events = parseEvents(labs[0]);
+    const rule = detectionRules.find(item => item.id === "CB-DET-001")!;
+    const findings = evaluateDetectionRule(rule, events);
+    expect(findings.some(item => item.groupValue === "acct-blue" && item.matchedEventIds.includes("I-01") && item.matchedEventIds.includes("I-03"))).toBe(true);
+    expect(findings.every(item => item.interpretation.includes("not proof"))).toBe(true);
+  });
+  it("detects repeated denied reads without claiming data access", () => {
+    const events = parseEvents(labs[1]);
+    const rule = detectionRules.find(item => item.id === "CB-DET-002")!;
+    const findings = evaluateDetectionRule(rule, events);
+    expect(findings.some(item => item.matchedEventIds.includes("C-02") && item.matchedEventIds.includes("C-05"))).toBe(true);
+  });
+  it("surfaces permission grants for change review and preserves evidence IDs", () => {
+    const events = parseEvents(labs[1]);
+    const rule = detectionRules.find(item => item.id === "CB-DET-003")!;
+    const findings = evaluateDetectionRule(rule, events);
+    expect(findings.some(item => item.matchedEventIds.includes("A-01") && item.matchedEventIds.includes("A-03"))).toBe(true);
+  });
+  it("validates rule thresholds and rejects malformed rule configuration", () => {
+    const rule = structuredClone(detectionRules[0]);
+    expect(validateDetectionRule(rule)).toEqual([]);
+    expect(validateDetectionRule({ ...rule, threshold: 0 })).toContain("Threshold must be an integer from 1 to 100.");
+    expect(() => evaluateDetectionRule({ ...rule, windowMinutes: 0 }, parseEvents(labs[0]))).toThrow("Window must be an integer");
+  });
+  it("evaluates the whole detection library for each case without mutating events", () => {
+    const events = parseEvents(labs[2]);
+    const before = structuredClone(events);
+    const results = evaluateDetectionLibrary(events);
+    expect(results).toHaveLength(3);
+    expect(events).toEqual(before);
+    expect(results.every(item => item.rule.id.length > 0)).toBe(true);
   });
   it("toggles selections without mutating input", () => {
     const ids = ["a"];
