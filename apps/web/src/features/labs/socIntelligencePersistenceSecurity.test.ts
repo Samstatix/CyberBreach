@@ -31,6 +31,8 @@ describe("Phase 18 persistent SOC intelligence bridge security", () => {
     expect(migration).toContain("jsonb_typeof(p_payload->'graph') <> 'object'");
     expect(migration).toContain("jsonb_typeof(p_payload->'alertids') is distinct from 'array'");
     expect(migration).toContain("jsonb_typeof(p_payload->'evidencerequests') is distinct from 'array'");
+    expect(migration).toContain("case when jsonb_typeof(p_payload->'alertids') = 'array' then jsonb_array_length(p_payload->'alertids') else 0 end");
+    expect(migration).toContain("case when jsonb_typeof(p_payload->'evidencerequests') = 'array' then jsonb_array_length(p_payload->'evidencerequests') else 0 end");
   });
   it("makes repeated imports idempotent within a workspace", () => {
     expect(migration).toContain("where intel.workspace_id = p_workspace_id and intel.source_case_id = v_source_case_id");
