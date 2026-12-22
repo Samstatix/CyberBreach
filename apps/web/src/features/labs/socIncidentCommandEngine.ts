@@ -67,7 +67,7 @@ function requireText(value: string, label: string, max = 240): string {
 }
 
 function requireIso(value: string, label: string): string {
-  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(value) || !Number.isFinite(Date.parse(value))) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) || !Number.isFinite(Date.parse(value))) {
     throw new Error(label + " must be a UTC ISO timestamp");
   }
   return value;
@@ -80,7 +80,7 @@ function event(id: string, type: IncidentEvent["type"], at: string, summary: str
 export function createIncidentFromAlert(alert: AlertSnapshot, incidentId: string, at: string): SocIncident {
   const id = requireText(incidentId, "Incident ID", 80);
   const alertId = requireText(alert.id, "Alert ID", 80);
-  if (!/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$/.test(alert.observedAt) || !Number.isFinite(Date.parse(alert.observedAt))) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(alert.observedAt) || !Number.isFinite(Date.parse(alert.observedAt))) {
     throw new Error("Alert observedAt must be a UTC ISO timestamp");
   }
   const createdAt = requireIso(at, "Creation time");
