@@ -41,6 +41,7 @@ const LabWorkbenchPage=lazy(()=>import("../features/labs/LabWorkbenchPage"));
 const SocShiftPracticePage=lazy(()=>import("../features/labs/SocShiftPracticePage"));
 const SocIncidentCommandPage=lazy(()=>import("../features/labs/SocIncidentCommandPage"));
 const AlertCorrelationPage=lazy(()=>import("../features/labs/AlertCorrelationPage"));
+const DetectionEngineeringPage=lazy(()=>import("../features/labs/DetectionEngineeringPage"));
 const VirtualRangePracticePage=lazy(()=>import("../features/labs/VirtualRangePracticePage"));
 const OriginalEvidenceLabsPage=lazy(()=>import("../features/labs/OriginalEvidenceLabsPage"));
 const InteractiveMissionPage=lazy(()=>import("../features/labs/InteractiveMissionPage"));
@@ -160,6 +161,7 @@ export default function App(){
   <Route path="labs/soc-shift" element={<SocShiftPracticePage/>}/>
   <Route path="labs/soc-incident-command" element={<SocIncidentCommandPage/>}/>
   <Route path="labs/alert-correlation" element={<AlertCorrelationPage/>}/>
+  <Route path="labs/detection-engineering" element={<DetectionEngineeringPage/>}/>
   <Route path="labs/network-policy-practice" element={<VirtualRangePracticePage/>}/>
   <Route path="labs/original-evidence" element={<OriginalEvidenceLabsPage/>}/>
   <Route path="progression" element={<ProgressionPage/>}/>
