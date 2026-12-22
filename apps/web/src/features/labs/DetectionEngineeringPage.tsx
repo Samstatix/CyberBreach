@@ -26,6 +26,10 @@ export default function DetectionEngineeringPage() {
   const [field, setField] = useState<RuleField>("outcome");
   const [operator, setOperator] = useState<RuleCondition["operator"]>("equals");
   const [value, setValue] = useState("denied");
+  const [useSecondCondition, setUseSecondCondition] = useState(false);
+  const [field2, setField2] = useState<RuleField>("action");
+  const [operator2, setOperator2] = useState<RuleCondition["operator"]>("equals");
+  const [value2, setValue2] = useState("signin");
   const [threshold, setThreshold] = useState(2);
   const [windowMinutes, setWindowMinutes] = useState(10);
   const [groupBy, setGroupBy] = useState<"actor" | "asset">("actor");
@@ -40,13 +44,13 @@ export default function DetectionEngineeringPage() {
     id: "CB-CUSTOM-LOCAL",
     name,
     description,
-    conditions: [{ field, operator, value }],
+    conditions: [{ field, operator, value }, ...(useSecondCondition ? [{ field: field2, operator: operator2, value: value2 }] : [])],
     threshold,
     windowMinutes,
     groupBy,
     rationale,
     limitations: limitations.split("\n").map(item => item.trim()).filter(Boolean),
-  }), [name, description, field, operator, value, threshold, windowMinutes, groupBy, rationale, limitations]);
+  }), [name, description, field, operator, value, useSecondCondition, field2, operator2, value2, threshold, windowMinutes, groupBy, rationale, limitations]);
 
   const runRule = () => {
     const validation = validateDetectionRule(customRule);
@@ -94,13 +98,19 @@ export default function DetectionEngineeringPage() {
       <label>Rule name<input value={name} maxLength={120} onChange={event => setName(event.target.value)} /></label>
       <label>Description<textarea rows={2} maxLength={500} value={description} onChange={event => setDescription(event.target.value)} /></label>
       <div className="workbench-grid">
-        <label>Event field<select value={field} onChange={event => setField(event.target.value as RuleField)}>{fields.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
-        <label>Operator<select value={operator} onChange={event => setOperator(event.target.value as RuleCondition["operator"])}><option value="equals">Equals</option><option value="contains">Contains</option></select></label>
-        <label>Expected value<input value={value} maxLength={120} onChange={event => setValue(event.target.value)} /></label>
+        <label>Condition 1 field<select value={field} onChange={event => setField(event.target.value as RuleField)}>{fields.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
+        <label>Condition 1 operator<select value={operator} onChange={event => setOperator(event.target.value as RuleCondition["operator"])}><option value="equals">Equals</option><option value="contains">Contains</option></select></label>
+        <label>Condition 1 value<input value={value} maxLength={120} onChange={event => setValue(event.target.value)} /></label>
         <label>Minimum matching events<input type="number" min={1} max={100} value={threshold} onChange={event => setThreshold(Number(event.target.value))} /></label>
         <label>Time window (minutes)<input type="number" min={1} max={1440} value={windowMinutes} onChange={event => setWindowMinutes(Number(event.target.value))} /></label>
         <label>Group events by<select value={groupBy} onChange={event => setGroupBy(event.target.value as "actor" | "asset")}><option value="actor">Actor / identity</option><option value="asset">Asset / system</option></select></label>
       </div>
+      <label><input type="checkbox" checked={useSecondCondition} onChange={event => setUseSecondCondition(event.target.checked)} /> Add a second condition (both conditions must match)</label>
+      {useSecondCondition && <div className="workbench-grid">
+        <label>Condition 2 field<select value={field2} onChange={event => setField2(event.target.value as RuleField)}>{fields.map(item => <option key={item} value={item}>{item}</option>)}</select></label>
+        <label>Condition 2 operator<select value={operator2} onChange={event => setOperator2(event.target.value as RuleCondition["operator"])}><option value="equals">Equals</option><option value="contains">Contains</option></select></label>
+        <label>Condition 2 value<input value={value2} maxLength={120} onChange={event => setValue2(event.target.value)} /></label>
+      </div>}
       <label>Detection rationale<textarea rows={3} maxLength={1000} value={rationale} onChange={event => setRationale(event.target.value)} /></label>
       <label>Limitations and benign explanations<textarea rows={3} maxLength={1000} value={limitations} onChange={event => setLimitations(event.target.value)} /></label>
       <button type="button" className="secondary-button" onClick={runRule}>VALIDATE & TEST RULE</button>
