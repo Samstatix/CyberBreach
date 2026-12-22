@@ -88,13 +88,13 @@ begin
     raise exception 'A valid correlation cluster ID is required' using errcode = '22023';
   end if;
   if jsonb_typeof(p_payload->'alertIds') is distinct from 'array'
-     or coalesce(jsonb_array_length(p_payload->'alertIds'), 0) < 2
-     or coalesce(jsonb_array_length(p_payload->'alertIds'), 0) > 500 then
+     or (case when jsonb_typeof(p_payload->'alertIds') = 'array' then jsonb_array_length(p_payload->'alertIds') else 0 end) < 2
+     or (case when jsonb_typeof(p_payload->'alertIds') = 'array' then jsonb_array_length(p_payload->'alertIds') else 0 end) > 500 then
     raise exception 'The bundle must contain between 2 and 500 alert references' using errcode = '22023';
   end if;
   if jsonb_typeof(p_payload->'graph') is distinct from 'object'
      or jsonb_typeof(p_payload->'evidenceRequests') is distinct from 'array'
-     or coalesce(jsonb_array_length(p_payload->'evidenceRequests'), 0) > 50 then
+     or (case when jsonb_typeof(p_payload->'evidenceRequests') = 'array' then jsonb_array_length(p_payload->'evidenceRequests') else 0 end) > 50 then
     raise exception 'The intelligence graph or evidence request list is invalid' using errcode = '22023';
   end if;
   if length(coalesce(p_payload->>'analystAssessment','')) < 20
