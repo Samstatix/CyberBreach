@@ -9,7 +9,7 @@ Give learners a browser-first workflow to create a constrained detection hypothe
 - Improve detection evaluation input validation for duplicate IDs, missing event fields, invalid timestamps and oversized event collections.
 - Test coverage for rule validation, matching, thresholds, windows, duplicate evidence and input limits.
 - Learner-facing `/labs/detection-engineering` page.
-- Constrained rule builder supporting equals/contains conditions over actor, asset, action, outcome and source fields.
+- Constrained rule builder supporting one or two AND-combined equals/contains conditions over actor, asset, action, outcome and source fields.
 - Configurable threshold, time window and grouping by actor or asset.
 - Local evaluation against a fixed synthetic dataset.
 - Starter detection library with visible rationales and limitations.
