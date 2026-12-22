@@ -43,6 +43,16 @@ describe("detection engineering rule evaluation", () => {
     expect(evaluateDetectionRule(containsRule, events)).toHaveLength(1);
   });
 
+  it("requires every configured condition to match", () => {
+    const compound = { ...rule, conditions: [
+      { field: "action" as const, operator: "equals" as const, value: "signin" },
+      { field: "outcome" as const, operator: "equals" as const, value: "denied" },
+    ] };
+    expect(evaluateDetectionRule(compound, events)).toHaveLength(1);
+    const stricter = { ...compound, conditions: [...compound.conditions, { field: "source" as const, operator: "equals" as const, value: "endpoint" }] };
+    expect(evaluateDetectionRule(stricter, events)).toHaveLength(0);
+  });
+
   it("rejects invalid thresholds, windows and empty conditions", () => {
     expect(validateDetectionRule({ ...rule, threshold: 0 })).toContain("Threshold must be an integer from 1 to 100.");
     expect(validateDetectionRule({ ...rule, windowMinutes: 1441 })).toContain("Window must be an integer from 1 to 1440 minutes.");
