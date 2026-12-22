@@ -9,6 +9,8 @@ Add an explainable alert correlation layer that helps a learner group related sy
 - Pairwise correlation by shared asset or shared non-null actor within a configurable time window.
 - Connected-component grouping with pairwise relationship explanations retained.
 - Uncorrelated alert queue.
+- Learner-facing `/labs/alert-correlation` workspace with a configurable time window, synthetic alert queue, cluster details, pairwise evidence links and analyst validation checklist.
+- Navigation link from the original evidence lab library.
 - Transparent, bounded priority heuristic using supplied severity, confidence, source diversity and rule diversity.
 - Explicit caveats for transitive links, unvalidated metadata and heuristic scores.
 - Unit tests for shared entities, time windows, null actors, transitive components, priority bounds and malformed input.
