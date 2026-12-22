@@ -13,6 +13,9 @@ Extend the Phase 12 browser-based SOC practice with a deterministic incident cas
 - Enforce an explicit lifecycle: triage → investigating → contained/monitoring → monitoring/investigating → resolved.
 - Prevent resolution without evidence and prevent post-resolution mutation.
 - Produce a transparent six-part review rubric covering ownership, evidence breadth, source diversity, decision quality, rationale and resolution state.
+- Add a learner-facing `/labs/soc-incident-command` workspace with synthetic alert intake, assignment, evidence attachment, response decision logging, lifecycle controls, audit history and JSON report export.
+- Link the workspace from the existing original evidence lab library.
+- Keep page state session-local and label the experience as simulation-only.
 
 ## Safety and truthfulness
 
