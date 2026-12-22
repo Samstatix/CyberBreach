@@ -26,11 +26,11 @@ describe("Phase 18 persistent SOC intelligence bridge security", () => {
   });
   it("validates practice-only payloads, schema version, bounded size and required graph fields", () => {
     expect(migration).toContain("pg_column_size(payload) <= 65536");
-    expect(migration).toContain("p_payload->>'practiceonly' <> 'true'");
-    expect(migration).toContain("p_payload->>'schemaversion' <> '1'");
+    expect(migration).toContain("p_payload->>'practiceonly' is distinct from 'true'");
+    expect(migration).toContain("p_payload->>'schemaversion' is distinct from '1'");
     expect(migration).toContain("jsonb_typeof(p_payload->'graph') <> 'object'");
-    expect(migration).toContain("jsonb_typeof(p_payload->'alertids') <> 'array'");
-    expect(migration).toContain("jsonb_typeof(p_payload->'evidencerequests') <> 'array'");
+    expect(migration).toContain("jsonb_typeof(p_payload->'alertids') is distinct from 'array'");
+    expect(migration).toContain("jsonb_typeof(p_payload->'evidencerequests') is distinct from 'array'");
   });
   it("makes repeated imports idempotent within a workspace", () => {
     expect(migration).toContain("where intel.workspace_id = p_workspace_id and intel.source_case_id = v_source_case_id");
