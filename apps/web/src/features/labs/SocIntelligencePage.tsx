@@ -65,7 +65,7 @@ export default function SocIntelligencePage(){
  const buildBundle=()=>{
    try{
     if(!active)throw new Error("Select a correlated cluster first.");
-    const created=createInvestigationBundle({caseId:"CASE-"+active.id.slice(4,14),title,createdAt:new Date().toISOString(),alerts,clusterId:active.id,windowMinutes,analystAssessment:assessment,alternativeExplanations:alternatives,evidenceRequests:selectedRequests,conclusion});
+    const created=createInvestigationBundle({caseId:"CASE-"+active.id.slice(4,14)+"-"+Date.now(),title,createdAt:new Date().toISOString(),alerts,clusterId:active.id,windowMinutes,analystAssessment:assessment,alternativeExplanations:alternatives,evidenceRequests:selectedRequests,conclusion});
     setBundle(created);setErrors([]);setMessage("Investigation bundle validated. Export it to retain your case file.");
    }catch(error){setBundle(null);setErrors([error instanceof Error?error.message:"Could not create investigation bundle."]);}
  };
