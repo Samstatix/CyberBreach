@@ -63,19 +63,19 @@ begin
   if length(v_title) < 3 or length(v_title) > 120 then
     raise exception 'Incident title must be 3–120 characters' using errcode = '22023';
   end if;
-  if p_category not in ('phishing','malware','data-exposure','unauthorised-access','availability','third-party','policy-violation','other') then
+  if p_category is null or p_category not in ('phishing','malware','data-exposure','unauthorised-access','availability','third-party','policy-violation','other') then
     raise exception 'Invalid incident category' using errcode = '22023';
   end if;
-  if p_severity not in ('p1','p2','p3','p4') then
+  if p_severity is null or p_severity not in ('p1','p2','p3','p4') then
     raise exception 'Invalid incident severity' using errcode = '22023';
   end if;
   if length(v_summary) > 2000 or length(v_impact) > 2000 then
     raise exception 'Incident summary or impact is too long' using errcode = '22023';
   end if;
-  if p_payload is null or jsonb_typeof(p_payload) <> 'object' or pg_column_size(p_payload) > 65536 then
+  if p_payload is null or jsonb_typeof(p_payload) is distinct from 'object' or pg_column_size(p_payload) > 65536 then
     raise exception 'Intelligence payload must be a JSON object no larger than 64 KiB' using errcode = '22023';
   end if;
-  if p_payload->>'practiceOnly' <> 'true' or p_payload->>'schemaVersion' <> '1' then
+  if p_payload->>'practiceOnly' is distinct from 'true' or p_payload->>'schemaVersion' is distinct from '1' then
     raise exception 'Only supported practice intelligence bundles can be imported' using errcode = '22023';
   end if;
 
@@ -87,14 +87,14 @@ begin
   if v_cluster_id is null or length(v_cluster_id) not between 3 and 160 then
     raise exception 'A valid correlation cluster ID is required' using errcode = '22023';
   end if;
-  if jsonb_typeof(p_payload->'alertIds') <> 'array'
-     or jsonb_array_length(p_payload->'alertIds') < 2
-     or jsonb_array_length(p_payload->'alertIds') > 500 then
+  if jsonb_typeof(p_payload->'alertIds') is distinct from 'array'
+     or coalesce(jsonb_array_length(p_payload->'alertIds'), 0) < 2
+     or coalesce(jsonb_array_length(p_payload->'alertIds'), 0) > 500 then
     raise exception 'The bundle must contain between 2 and 500 alert references' using errcode = '22023';
   end if;
-  if jsonb_typeof(p_payload->'graph') <> 'object'
-     or jsonb_typeof(p_payload->'evidenceRequests') <> 'array'
-     or jsonb_array_length(p_payload->'evidenceRequests') > 50 then
+  if jsonb_typeof(p_payload->'graph') is distinct from 'object'
+     or jsonb_typeof(p_payload->'evidenceRequests') is distinct from 'array'
+     or coalesce(jsonb_array_length(p_payload->'evidenceRequests'), 0) > 50 then
     raise exception 'The intelligence graph or evidence request list is invalid' using errcode = '22023';
   end if;
   if length(coalesce(p_payload->>'analystAssessment','')) < 20
