@@ -1,5 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { useAuth } from "../auth/AuthProvider";
+import { supabase } from "../../lib/supabase";
 import { correlateAlerts, type CorrelationAlert } from "./alertCorrelationEngine";
 import { createInvestigationBundle, type EvidenceRequest } from "./socIntelligenceEngine";
 
@@ -21,7 +23,30 @@ const evidenceCatalog=[
 {source:"Asset inventory",question:"Who owns the affected asset and what is its business criticality?",purpose:"Confirm asset ownership and impact context."}
 ];
 
+type WorkspaceOption={id:string;name:string;role:string};
+const canImport=(role:string)=>["owner","admin","security_lead","analyst"].includes(role);
+
 export default function SocIntelligencePage(){
+ const {user,loading:authLoading}=useAuth();
+ const [workspaces,setWorkspaces]=useState<WorkspaceOption[]>([]);
+ const [workspaceId,setWorkspaceId]=useState("");
+ const [workspaceMessage,setWorkspaceMessage]=useState("");
+ const [persistBusy,setPersistBusy]=useState(false);
+ const [persistMessage,setPersistMessage]=useState("");
+ useEffect(()=>{
+  if(!user||!supabase){setWorkspaces([]);setWorkspaceId("");return;}
+  let alive=true;
+  void supabase.rpc("get_my_company_workspaces").then(({data,error})=>{
+   if(!alive)return;
+   if(error){setWorkspaceMessage(error.message);return;}
+   const rows=(data||[]) as WorkspaceOption[];
+   setWorkspaces(rows);
+   setWorkspaceId(current=>rows.some(row=>row.id===current)?current:rows.find(row=>canImport(row.role))?.id||"");
+   setWorkspaceMessage(rows.length?"Select a workspace to save this practice case.":"No company workspace membership was found for this account.");
+  });
+  return()=>{alive=false;};
+ },[user?.id]);
+ const selectedWorkspace=workspaces.find(row=>row.id===workspaceId);
  const [windowMinutes,setWindowMinutes]=useState(30);
  const result=useMemo(()=>correlateAlerts(alerts,windowMinutes),[windowMinutes]);
  const [selectedId,setSelectedId]=useState<string|null>(null);
@@ -40,9 +65,26 @@ export default function SocIntelligencePage(){
  const buildBundle=()=>{
    try{
     if(!active)throw new Error("Select a correlated cluster first.");
-    const created=createInvestigationBundle({caseId:"CASE-"+active.id.slice(4,14),title,createdAt:new Date().toISOString(),alerts,clusterId:active.id,windowMinutes,analystAssessment:assessment,alternativeExplanations:alternatives,evidenceRequests:selectedRequests,conclusion});
+    const created=createInvestigationBundle({caseId:"CASE-"+active.id.slice(4,14)+"-"+Date.now(),title,createdAt:new Date().toISOString(),alerts,clusterId:active.id,windowMinutes,analystAssessment:assessment,alternativeExplanations:alternatives,evidenceRequests:selectedRequests,conclusion});
     setBundle(created);setErrors([]);setMessage("Investigation bundle validated. Export it to retain your case file.");
    }catch(error){setBundle(null);setErrors([error instanceof Error?error.message:"Could not create investigation bundle."]);}
+ };
+ const persistCase=async()=>{
+   if(!bundle||!active||!supabase||!user||!selectedWorkspace||!canImport(selectedWorkspace.role)||persistBusy)return;
+   setPersistBusy(true);setPersistMessage("");
+   const severity=active.highestSeverity==="critical"?"p1":active.highestSeverity==="high"?"p2":active.highestSeverity==="medium"?"p3":"p4";
+   const summary=(bundle.analystAssessment+"\\n\\nSynthetic alert references: "+bundle.alertIds.join(", ")+". Correlation cluster: "+bundle.clusterId+". Conclusion: "+bundle.conclusion).slice(0,2000);
+   const impact=("Alternative explanations: "+bundle.alternativeExplanations+"\\n\\nEvidence requests: "+bundle.evidenceRequests.map(item=>item.source+" — "+item.question).join("; ")).slice(0,2000);
+   try{
+    const {data,error}=await supabase.rpc("create_company_workspace_incident_from_intelligence",{
+      p_workspace_id:selectedWorkspace.id,p_title:bundle.title,p_category:"unauthorised-access",p_severity:severity,
+      p_summary:summary,p_impact:impact,p_payload:bundle
+    });
+    if(error)throw error;
+    const result=data as {id?:string;case_key?:string;created?:boolean;message?:string}|null;
+    setPersistMessage((result?.message||"Case saved to company workspace.")+" "+(result?.case_key?"Case reference: "+result.case_key:""));
+   }catch(error){setPersistMessage(error instanceof Error?error.message:"Could not save the case to the company workspace.");}
+   finally{setPersistBusy(false);}
  };
  const exportBundle=()=>{
    if(!bundle)return;
@@ -119,14 +161,25 @@ export default function SocIntelligencePage(){
    <label>Current assessment<select value={conclusion} onChange={event=>{setConclusion(event.target.value as typeof conclusion);setBundle(null);}}><option value="inconclusive">Inconclusive</option><option value="needs_review">Needs further review</option><option value="hypothesis_supported">Hypothesis supported by current metadata</option></select></label>
    <button type="button" className="secondary-button" onClick={buildBundle}>VALIDATE CASE BUNDLE</button>
    {errors.length>0&&<div role="alert"><strong>Case validation</strong><ul>{errors.map(error=><li key={error}>{error}</li>)}</ul></div>}
-   {bundle&&<div className="workbench-learning"><strong>Case bundle validated</strong><p>{bundle.alertIds.length} linked alerts · {bundle.graph.nodes.length} graph nodes · {bundle.evidenceRequests.length} evidence requests</p><button type="button" className="secondary-button" onClick={exportBundle}>EXPORT CASE BUNDLE (JSON)</button></div>}
+   {bundle&&<div className="workbench-learning"><strong>Case bundle validated</strong><p>{bundle.alertIds.length} linked alerts · {bundle.graph.nodes.length} graph nodes · {bundle.evidenceRequests.length} evidence requests</p><button type="button" className="secondary-button" onClick={exportBundle}>EXPORT CASE BUNDLE (JSON)</button>
+    <div className="workbench-control-card"><div className="eyebrow">PHASE 18 / PERSISTENT CASE MANAGEMENT</div><h3>Save to a company workspace</h3>
+     {authLoading?<p>Checking your account…</p>:!user?<p><Link to="/account">Sign in</Link> to import this practice case into a company workspace.</p>:!supabase?<p>Supabase is not configured. Local JSON export remains available.</p>:<>
+      <label>Destination workspace<select value={workspaceId} onChange={event=>{setWorkspaceId(event.target.value);setPersistMessage("");}}><option value="">Choose a workspace</option>{workspaces.filter(row=>canImport(row.role)).map(row=><option key={row.id} value={row.id}>{row.name} · {row.role}</option>)}</select></label>
+      <p>{workspaceMessage}</p>
+      <button type="button" className="secondary-button" disabled={persistBusy||!selectedWorkspace||!canImport(selectedWorkspace.role)} onClick={persistCase}>{persistBusy?"SAVING CASE…":"CREATE PERSISTENT COMPANY CASE"}</button>
+      <p role="status">{persistMessage}</p>
+      {persistMessage.includes("Case reference:")&&<p><Link to="/company/incidents">OPEN COMPANY INCIDENT MANAGEMENT</Link></p>}
+     </>}
+     <small>Only owner, admin, security lead and analyst roles can import. The server checks workspace membership, validates the training bundle and records the import in the incident timeline and audit log. Re-importing the same source case in the same workspace will not create a duplicate.</small>
+    </div>
+   </div>}
    <p role="status">{message}</p>
   </div>}
 
   <div className="workbench-control-card">
    <div className="eyebrow">SYSTEM BOUNDARY</div><h2>What this phase connects</h2>
    <ul><li>Alert correlation and explainable pairwise links.</li><li>Actor, asset and telemetry-source relationships.</li><li>Evidence planning and analyst case documentation.</li><li>Structured export for later review or future persistence.</li></ul>
-   <p>Case bundles are downloaded locally and are not saved to a backend database. The next development step is authenticated case persistence, audit history and role-based review.</p>
+   <p>Validated training bundles can now be imported into the existing tenant-scoped Company Incident Management system when the Phase 18 database migration has been applied. The platform does not silently contact production systems or execute response actions.</p>
    <p><Link to="/labs/alert-correlation">Open alert correlation</Link> · <Link to="/labs/soc-incident-command">Open SOC incident command</Link> · <Link to="/labs/threat-hunting-workbench">Open threat-hunting workbench</Link></p>
   </div>
  </section>;
