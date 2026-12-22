@@ -97,6 +97,16 @@ export function validateDetectionRule(rule: DetectionRule): string[] {
 export function evaluateDetectionRule(rule: DetectionRule, events: EvidenceEvent[]): DetectionFinding[] {
   const errors = validateDetectionRule(rule);
   if (errors.length) throw new Error(errors.join(" "));
+  if (events.length > 2000) throw new Error("Detection evaluation is limited to 2000 events");
+  const eventIds = new Set<string>();
+  for (const event of events) {
+    const values = [event.id, event.time, event.actor, event.asset, event.action, event.outcome, event.source];
+    if (values.some(value => typeof value !== "string" || !value.trim()) ||
+      !Number.isFinite(Date.parse(event.time)) || eventIds.has(event.id)) {
+      throw new Error("Detection input contains invalid or duplicate evidence events");
+    }
+    eventIds.add(event.id);
+  }
   const groups = new Map<string, EvidenceEvent[]>();
   for (const event of [...events].sort((a, b) => a.time.localeCompare(b.time) || a.id.localeCompare(b.id))) {
     if (!matches(event, rule.conditions)) continue;
