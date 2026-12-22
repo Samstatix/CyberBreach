@@ -9,6 +9,7 @@ Add accountable analyst collaboration to the existing tenant-scoped Company Inci
 3. An authorized analyst or lead hands the case to another active owner, admin, security lead or analyst in the same workspace.
 4. The handover immediately changes the incident owner and records the prior owner, recipient, actor, reason and timestamp.
 5. All comments and handovers are reflected in the incident timeline and workspace audit log.
+6. Security leads can review active case counts and P1 workload by operational workspace member.
 
 ## Security model
 - Comments and handover records are tenant-bound through composite foreign keys to the incident.
@@ -17,6 +18,7 @@ Add accountable analyst collaboration to the existing tenant-scoped Company Inci
 - Read is available to owner/admin/security_lead/analyst/auditor; writes are limited to owner/admin/security_lead/analyst.
 - Handover recipients must be active workspace members with an operational role; auditor/member accounts cannot receive cases.
 - Thread replies must reference a parent comment in the same incident and workspace.
+- The analyst workload panel is derived from the already-authorized incident list and workspace member list; it is not a separate source of truth.
 - No external messaging, notification delivery, or automated incident response is triggered.
 
 ## Verification before merge
