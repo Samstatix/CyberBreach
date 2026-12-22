@@ -47,8 +47,8 @@ describe("alert correlation engine", () => {
 
   it("builds transitive clusters while retaining pairwise evidence links", () => {
     const result = correlateAlerts([
-      base({ id: "ALT-1", assetId: "host-1", actorId: null, observedAt: "2026-12-22T10:00:00.000Z" }),
-      base({ id: "ALT-2", assetId: "host-1", actorId: null, observedAt: "2026-12-22T10:40:00.000Z" }),
+      base({ id: "ALT-1", assetId: "host-1", actorId: "user-1", observedAt: "2026-12-22T10:00:00.000Z" }),
+      base({ id: "ALT-2", assetId: "host-2", actorId: "user-1", observedAt: "2026-12-22T10:40:00.000Z" }),
       base({ id: "ALT-3", assetId: "host-2", actorId: null, observedAt: "2026-12-22T10:45:00.000Z" }),
     ], 45);
     expect(result.clusters).toHaveLength(1);
