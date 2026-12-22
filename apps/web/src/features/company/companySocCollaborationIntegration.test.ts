@@ -12,6 +12,12 @@ describe("Phase 19 SOC collaboration integration", () => {
     expect(page).toContain('setComments(result.comments||[])');
     expect(page).toContain('setHandovers(result.handovers||[])');
   });
+  it("derives a workspace analyst workload view from assigned active cases", () => {
+    expect(page).toContain("const workload=useMemo(");
+    expect(page).toContain('i.owner_id===member.user_id&&i.status!=="closed"');
+    expect(page).toContain('assigned.filter(i=>i.severity==="p1").length');
+    expect(page).toContain("Analyst workload");
+  });
   it("posts threaded comments through the tenant-scoped RPC", () => {
     expect(page).toContain('add_company_workspace_incident_comment');
     expect(page).toContain('p_parent_comment_id:replyTo');
