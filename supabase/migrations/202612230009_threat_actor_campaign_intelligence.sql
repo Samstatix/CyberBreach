@@ -258,7 +258,7 @@ end;$$;
 create or replace function public.update_company_workspace_threat_campaign(
  p_workspace_id uuid,p_campaign_id uuid,p_status text,p_attribution_level text,
  p_attribution_rationale text,p_confidence integer
-) returns boolean language plpgsql security definer set search_path=public,pg_temp as $
+) returns boolean language plpgsql security definer set search_path=public,pg_temp as $$
 declare v_user uuid:=auth.uid();v_role text;v_rows integer;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
