@@ -106,8 +106,8 @@ begin
   select c.id from public.company_workspace_threat_connectors c
   where c.enabled and c.next_sync_at<=now()
    and (c.last_attempt_at is null or c.last_attempt_at<now()-interval '2 minutes')
-  order by c.next_sync_at,c.created_at
-  for update skip locked limit p_limit
+  order by c.next_sync_at,c.created_at limit p_limit
+  for update skip locked
  ), claimed as (
   update public.company_workspace_threat_connectors c
   set last_attempt_at=now(),next_sync_at=now()+interval '10 minutes',updated_at=now()
