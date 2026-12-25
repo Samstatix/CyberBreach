@@ -145,3 +145,15 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - Added fail-fast security verification at `supabase/verification/036_detection_coverage_validation.sql`.
 - A passed state means an authorized analyst recorded a passing validation. It is not proof of continuous detection, universal effectiveness or prevention.
 - Apply migrations 008–013 in order and run verification scripts 032–036. Run web tests, typecheck and production build before merge.
+
+## Phase 28.1 — SOAR approval lifecycle hardening
+
+- Added a 24-hour expiry window to pending and approved playbook runs; legacy records are backfilled from their request timestamps.
+- Expired runs are transitioned to `expired` with run-event, alert-event and workspace-audit records.
+- A database trigger blocks expired runs from being approved or executed, even if an older client calls an RPC directly.
+- Run requests for the same workspace/playbook/alert are serialized with a transaction-scoped advisory lock. Stale requests are expired before duplicate checks.
+- Requesters and governance roles can cancel pending or approved, not-yet-executed runs with a required reason.
+- The queue displays expiry timestamps and supports cancellation. The UI expires stale requests before loading the queue.
+- Added fail-fast verification at `supabase/verification/037_soar_run_lifecycle_hardening.sql`.
+- This phase retains the existing internal-action allow-list and four-eyes approval. It adds no shell, endpoint isolation or external vendor execution.
+- Apply migrations 007, 008 and 014 in order; run verification 027 and 037 and execute the focused web tests before merge.
