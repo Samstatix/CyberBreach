@@ -49,7 +49,7 @@ export default function CompanyThreatActorCampaignsPage(){
  const [eventType,setEventType]=useState("observation");
  const [eventTime,setEventTime]=useState(localDateTime);
  const [eventReference,setEventReference]=useState("");
- const [eventConfidence,setEventConfidence]=useState(50);
+ const [eventConfidence,setEventConfidence]=useState(50);\n const [eventIndicator,setEventIndicator]=useState("");\n const [campaignStatus,setCampaignStatus]=useState("investigating");\n const [campaignAttribution,setCampaignAttribution]=useState("unassessed");\n const [campaignRationale,setCampaignRationale]=useState("");\n const [campaignAssessmentConfidence,setCampaignAssessmentConfidence]=useState(0);
  const workspace=workspaces.find(w=>w.id===workspaceId)||workspaces[0];
  const selected=campaigns.find(c=>c.id===selectedId)||campaigns[0];
  const actorOptions=useMemo(()=>actors.filter(a=>a.status!=="archived"),[actors]);
@@ -75,7 +75,7 @@ export default function CompanyThreatActorCampaignsPage(){
   setWorkspaces(rows);setWorkspaceId(current=>rows.some(w=>w.id===current)?current:rows[0]?.id||"");
  },[user]);
  useEffect(()=>{void loadWorkspaces();},[loadWorkspaces]);
- useEffect(()=>{void refresh();},[refresh]);
+ useEffect(()=>{void refresh();},[refresh]);\n useEffect(()=>{if(selected){setCampaignStatus(selected.status);setCampaignAttribution(selected.attribution_level);setCampaignRationale(selected.attribution_rationale);setCampaignAssessmentConfidence(selected.confidence);}},[selected?.id]);
  async function createActor(e:FormEvent){
   e.preventDefault();if(!supabase||!workspace)return;setBusy(true);
   const {error}=await supabase.rpc("create_company_workspace_threat_actor",{p_workspace_id:workspace.id,p_name:actorName.trim(),p_actor_type:actorType,p_aliases:actorAliases.split(",").map(v=>v.trim()).filter(Boolean),p_motivation:"",p_sophistication:"unknown",p_summary:actorSummary.trim(),p_confidence:actorConfidence});
@@ -100,9 +100,15 @@ export default function CompanyThreatActorCampaignsPage(){
   setBusy(false);if(error){setMessage({kind:"error",text:error.message});return;}
   setTechniqueId("");setTechniqueName("");setTactic("");setTechniqueNote("");setMessage({kind:"success",text:"ATT&CK technique linked to campaign."});await refresh();
  }
+ async function updateCampaign(e:FormEvent){
+  e.preventDefault();if(!supabase||!workspace||!selected)return;setBusy(true);
+  const {error}=await supabase.rpc("update_company_workspace_threat_campaign",{p_workspace_id:workspace.id,p_campaign_id:selected.id,p_status:campaignStatus,p_attribution_level:campaignAttribution,p_attribution_rationale:campaignRationale.trim(),p_confidence:campaignAssessmentConfidence});
+  setBusy(false);if(error){setMessage({kind:"error",text:error.message});return;}
+  setMessage({kind:"success",text:"Campaign assessment updated and audited."});await refresh();
+ }
  async function addEvent(e:FormEvent){
   e.preventDefault();if(!supabase||!workspace||!selected)return;setBusy(true);
-  const {error}=await supabase.rpc("add_company_workspace_threat_campaign_event",{p_workspace_id:workspace.id,p_campaign_id:selected.id,p_occurred_at:new Date(eventTime).toISOString(),p_event_type:eventType,p_title:eventTitle.trim(),p_detail:eventDetail.trim(),p_source_reference:eventReference.trim(),p_confidence:eventConfidence,p_indicator_id:null});
+  const {error}=await supabase.rpc("add_company_workspace_threat_campaign_event",{p_workspace_id:workspace.id,p_campaign_id:selected.id,p_occurred_at:new Date(eventTime).toISOString(),p_event_type:eventType,p_title:eventTitle.trim(),p_detail:eventDetail.trim(),p_source_reference:eventReference.trim(),p_confidence:eventConfidence,p_indicator_id:eventIndicator||null});
   setBusy(false);if(error){setMessage({kind:"error",text:error.message});return;}
   setEventTitle("");setEventDetail("");setEventReference("");setMessage({kind:"success",text:"Campaign timeline event recorded."});await refresh();
  }
@@ -145,6 +151,14 @@ export default function CompanyThreatActorCampaignsPage(){
  {selected&&<div className="tc-panel">
   <div className="tc-heading"><div><span className="eyebrow">CAMPAIGN WORKBENCH</span><h2>{selected.name}</h2><p className="tc-help">{selected.summary}</p></div><div className="tc-meta"><span className="tc-pill">{selected.status}</span><span className="tc-pill">{selected.confidence}% confidence</span><span className="tc-pill">{selected.actor_name||"Attribution unassigned"}</span></div></div>
   <p className="tc-help"><strong>Assessment:</strong> {selected.assessment||"No assessment recorded."}</p><p className="tc-help"><strong>Attribution:</strong> {selected.attribution_level}. {selected.attribution_rationale||"No attribution rationale recorded."} Attribution is an analytical hypothesis, not proof of identity.</p>
+  {canManage(workspace?.role||"")&&<form className="tc-panel tc-form" onSubmit={updateCampaign}>
+   <h3 className="tc-span">Update campaign assessment</h3>
+   <label>Status<select value={campaignStatus} onChange={e=>setCampaignStatus(e.target.value)}>{["investigating","monitoring","closed"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
+   <label>Attribution level<select value={campaignAttribution} onChange={e=>setCampaignAttribution(e.target.value)}>{["unassessed","possible","moderate","strong"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
+   <label>Confidence (0–100)<input type="number" min={0} max={100} value={campaignAssessmentConfidence} onChange={e=>setCampaignAssessmentConfidence(Number(e.target.value))}/></label>
+   <label className="tc-span">Attribution rationale<textarea maxLength={3000} value={campaignRationale} onChange={e=>setCampaignRationale(e.target.value)}/></label>
+   <button className="primary-button tc-span" disabled={busy}>SAVE CAMPAIGN ASSESSMENT</button>
+  </form>}
   <div className="tc-grid">
    <div><h3><Link2 size={15}/> Associated indicators ({selected.indicators.length})</h3>{selected.indicators.map(i=><article className="tc-event" key={i.id}><strong>{i.indicator_type.toUpperCase()} · {i.value}</strong><div className="tc-meta"><span className="tc-pill">{i.relationship}</span><span className="tc-pill">{i.confidence}% confidence</span></div>{i.evidence_note&&<p>{i.evidence_note}</p>}</article>)}</div>
    <div><h3><Network size={15}/> ATT&CK techniques ({selected.techniques.length})</h3>{selected.techniques.map(t=><article className="tc-event" key={t.technique_id}><strong>{t.technique_id} · {t.technique_name||"Technique name not supplied"}</strong><small>{t.tactic} · {t.confidence}% confidence</small>{t.evidence_note&&<p>{t.evidence_note}</p>}</article>)}</div>
@@ -153,7 +167,8 @@ export default function CompanyThreatActorCampaignsPage(){
   {canManage(workspace?.role||"")&&<div className="tc-grid">
    <form className="tc-panel tc-form" onSubmit={linkIndicator}><h3 className="tc-span">Link existing IOC</h3><label className="tc-span">Indicator<select required value={indicatorId} onChange={e=>setIndicatorId(e.target.value)}><option value="">Select workspace IOC</option>{indicators.filter(i=>i.enabled).map(i=><option key={i.id} value={i.id}>{i.indicator_type.toUpperCase()} · {i.value}</option>)}</select></label><label>Relationship<select value={relationship} onChange={e=>setRelationship(e.target.value)}>{["associated","infrastructure","delivery","payload","callback","observed","benign_context"].map(v=><option key={v} value={v}>{v.replaceAll("_"," ")}</option>)}</select></label><label>Evidence note<input value={indicatorNote} onChange={e=>setIndicatorNote(e.target.value)} maxLength={2000}/></label><button className="primary-button tc-span" disabled={busy||!indicatorId}>LINK INDICATOR</button></form>
    <form className="tc-panel tc-form" onSubmit={linkTechnique}><h3 className="tc-span">Map ATT&CK technique</h3><label>Technique ID<input required value={techniqueId} onChange={e=>setTechniqueId(e.target.value)} placeholder="T1566.001"/></label><label>Technique name<input value={techniqueName} onChange={e=>setTechniqueName(e.target.value)} maxLength={200}/></label><label>Tactic<input value={tactic} onChange={e=>setTactic(e.target.value)} maxLength={100}/></label><label>Evidence note<input value={techniqueNote} onChange={e=>setTechniqueNote(e.target.value)} maxLength={2000}/></label><button className="primary-button tc-span" disabled={busy||!/^T[0-9]{4}(\\.[0-9]{3})?$/.test(techniqueId.trim().toUpperCase())}>LINK TECHNIQUE</button></form>
-   <form className="tc-panel tc-form tc-span" onSubmit={addEvent}><h3 className="tc-span">Add timeline observation</h3><label>Event title<input required minLength={3} maxLength={180} value={eventTitle} onChange={e=>setEventTitle(e.target.value)}/></label><label>Observed at<input type="datetime-local" required value={eventTime} onChange={e=>setEventTime(e.target.value)}/></label><label>Event type<select value={eventType} onChange={e=>setEventType(e.target.value)}>{["observation","report","infrastructure","malware","technique","assessment","other"].map(v=><option key={v} value={v}>{v}</option>)}</select></label><label>Confidence (0–100)<input type="number" min={0} max={100} value={eventConfidence} onChange={e=>setEventConfidence(Number(e.target.value))}/></label><label className="tc-span">Details<textarea value={eventDetail} onChange={e=>setEventDetail(e.target.value)} maxLength={3000}/></label><label className="tc-span">Source reference<input value={eventReference} onChange={e=>setEventReference(e.target.value)} maxLength={500}/></label><button className="primary-button tc-span" disabled={busy||eventTitle.trim().length<3}>ADD TIMELINE EVENT</button></form>
+   <form className="tc-panel tc-form tc-span" onSubmit={addEvent}><h3 className="tc-span">Add timeline observation</h3><label>Event title<input required minLength={3} maxLength={180} value={eventTitle} onChange={e=>setEventTitle(e.target.value)}/></label><label>Observed at<input type="datetime-local" required value={eventTime} onChange={e=>setEventTime(e.target.value)}/></label><label>Event type<select value={eventType} onChange={e=>setEventType(e.target.value)}>{["observation","report","infrastructure","malware","technique","assessment","other"].map(v=><option key={v} value={v}>{v}</option>)}</select></label><label>Confidence (0–100)<input type="number" min={0} max={100} value={eventConfidence} onChange={e=>setEventConfidence(Number(e.target.value))}/></label>
+   <label className="tc-span">Related indicator (optional)<select value={eventIndicator} onChange={e=>setEventIndicator(e.target.value)}><option value="">No linked indicator</option>{indicators.map(i=><option key={i.id} value={i.id}>{i.indicator_type.toUpperCase()} · {i.value}</option>)}</select></label><label className="tc-span">Details<textarea value={eventDetail} onChange={e=>setEventDetail(e.target.value)} maxLength={3000}/></label><label className="tc-span">Source reference<input value={eventReference} onChange={e=>setEventReference(e.target.value)} maxLength={500}/></label><button className="primary-button tc-span" disabled={busy||eventTitle.trim().length<3}>ADD TIMELINE EVENT</button></form>
   </div>}
  </div>}
  </>}
