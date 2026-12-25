@@ -138,6 +138,6 @@ export default function CompanyThreatFusionPage(){
   </section>
   <p className="fusion-muted" style={{marginTop:12}}>An IOC match is an investigative lead, not proof of compromise. Actor and campaign labels are analyst-supplied hypotheses until verified with independent evidence. No automatic attribution or containment is performed.</p>
  </>}
- <div className="soc-footer"><ShieldCheck size={15}/><span>Workspace-scoped intelligence · Analyst attribution review · ATT&CK ID syntax validation · Audit-backed assessments</span><Link to="/company/threat-intelligence">IOC LIBRARY</Link><Link to="/company/alerts">SOC ALERTS</Link></div>
+ <div className="soc-footer"><ShieldCheck size={15}/><span>Workspace-scoped intelligence · Analyst attribution review · ATT&CK ID syntax validation · Audit-backed assessments</span><Link to="/company/threat-intelligence">IOC LIBRARY</Link><Link to="/company/attack-catalogue">ATT&CK CATALOGUE</Link><Link to="/company/alerts">SOC ALERTS</Link></div>
  </section>;
 }
