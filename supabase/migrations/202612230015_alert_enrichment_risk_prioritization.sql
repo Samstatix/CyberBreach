@@ -11,7 +11,7 @@ create table if not exists public.company_workspace_alert_enrichments (
  confidence integer not null check(confidence between 0 and 100),
  base_severity text not null check(base_severity in ('p1','p2','p3','p4')),
  factor_breakdown jsonb not null check(jsonb_typeof(factor_breakdown)='object' and pg_column_size(factor_breakdown)<=8192),
- evidence_snapshot jsonb not null check(jsonb_typeof(evidence_snapshot)='object' and pg_column_size(evidence_snapshot)<=16000),
+ evidence_snapshot jsonb not null check(jsonb_typeof(evidence_snapshot)='object' and pg_column_size(evidence_snapshot)<=65536),
  recommendations jsonb not null check(jsonb_typeof(recommendations)='array' and pg_column_size(recommendations)<=4096),
  generated_by uuid not null references auth.users(id) on delete restrict,
  generated_at timestamptz not null default now(),
