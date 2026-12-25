@@ -288,3 +288,14 @@ Future phases should add service delivery case management, client asset authoriz
 - Battle challenges are claimed once per battle by the first side to submit a verified flag. Global CTF XP is awarded only for a student's first-ever solve; battle score is separate.
 - Team rosters are snapshotted on acceptance. Battle submissions are rate-limited and server-authoritative; public battle rankings respect existing individual/team visibility settings.
 - Supabase Realtime publishes battle state and solve updates. RPC snapshots remain the source of truth.
+
+## SOAR lifecycle hardening (Phase 28.1)
+
+- Playbook run approval windows expire after 24 hours. Existing run records are backfilled from request time.
+- Pending and approved runs are expired by a workspace-authorized lifecycle RPC; expiration is recorded in run events, alert events and the workspace audit log.
+- A database trigger prevents an expired run from transitioning into approved or running states, even if an old client calls the approval/execution RPC directly.
+- Duplicate requests for the same workspace/playbook/alert are serialized with a transaction-scoped advisory lock before checking for active/completed runs.
+- The requester or workspace governance roles can cancel pending or approved, not-yet-executed runs with a required reason. Cancellation is audited.
+- Run queue results now include the expiry timestamp; the UI expires stale runs before loading and exposes expiry and cancellation actions.
+- Verification: `supabase/verification/037_soar_run_lifecycle_hardening.sql`.
+- No endpoint isolation, shell execution, external vendor action or automatic execution is introduced.
