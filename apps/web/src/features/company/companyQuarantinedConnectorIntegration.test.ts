@@ -23,6 +23,7 @@ describe("Phase 28.4 quarantined live connector integration",()=>{
   expect(migration).toContain("invalid expiry timestamp");
   expect(migration).toContain("indicator is already expired");
   expect(migration).toContain("interval '90 days'");
+  expect(migration).not.toContain("expires_at=case when public.company_workspace_threat_indicators.expires_at");
   expect(migration).toContain("'expires_at',o.expires_at");
   expect(feedPage).toContain("Provider expiry:");
  });
@@ -40,6 +41,7 @@ describe("Phase 28.4 quarantined live connector integration",()=>{
   expect(edge).toContain("origin!==allowedOrigin");
   expect(edge).toContain("auth.match(/^Bearer");
   expect(edge).toContain("Request body exceeds 4 KB");
+  expect(edge).toContain("bodyReader=req.body?.getReader()");
   expect(edge).toContain("Content-Type must be application/json");
   expect(edge).not.toContain('Access-Control-Allow-Origin": Deno.env.get("CONNECTOR_ALLOWED_ORIGIN") ?? "*"');
  });
