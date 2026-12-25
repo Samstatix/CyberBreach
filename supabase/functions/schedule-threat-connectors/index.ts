@@ -9,7 +9,7 @@ Deno.serve(async(req)=>{
  if(!url||!serviceKey)return json({error:"Scheduler service is not configured."},500);
  if(!token||token!==serviceKey)return json({error:"Service role authentication required."},401);
  const admin=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
- const {data:claimed,error:claimError}=await admin.rpc("claim_due_company_workspace_threat_connectors",{p_limit:5});
+ const {data:claimed,error:claimError}=await admin.rpc("claim_due_company_workspace_threat_connectors",{p_limit:2});
  if(claimError)return json({error:"Could not claim due connectors.",detail:claimError.message},500);
  const connectors=(claimed||[]) as Array<{id:string;workspace_id:string;provider:string;created_by:string}>;
  const results:Array<{connector_id:string;provider:string;status:string;detail?:string}>=[];
