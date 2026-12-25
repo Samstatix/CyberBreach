@@ -51,7 +51,7 @@ This is an internal prioritization heuristic, not a probability of compromise, c
 7. Run Phase 25 verification SQL.
 
 ## Operational limits
-- Five connectors maximum per scheduler invocation.
+- Two connectors maximum per scheduler invocation.
 - Provider collection remains capped at 500 supported indicators per connector sync.
 - Provider requests have a 20-second timeout; scheduler-to-sync calls have a 45-second timeout.
 - Retry delay is capped at 24 hours.
