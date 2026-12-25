@@ -184,6 +184,6 @@ export default function CompanyThreatActorCampaignsPage(){
   </div>}
  </div>}
  </>}
- <div className="soc-footer"><ShieldCheck size={15}/><span>Workspace-scoped actor profiles · Evidence-linked campaigns · ATT&CK mapping · Attribution uncertainty · Audited timeline</span><Link to="/company/threat-cases">INVESTIGATION CASES</Link><Link to="/company/threat-intelligence">IOC LIBRARY</Link><Link to="/company/threat-connectors">AUTOMATED FEEDS</Link><Link to="/company/attack-catalogue">ATT&CK CATALOGUE</Link></div>
+ <div className="soc-footer"><ShieldCheck size={15}/><span>Workspace-scoped actor profiles · Evidence-linked campaigns · ATT&CK mapping · Attribution uncertainty · Audited timeline</span><Link to="/company/threat-cases">INVESTIGATION CASES</Link><Link to="/company/threat-correlations">CORRELATION ENGINE</Link><Link to="/company/threat-intelligence">IOC LIBRARY</Link><Link to="/company/threat-connectors">AUTOMATED FEEDS</Link><Link to="/company/attack-catalogue">ATT&CK CATALOGUE</Link></div>
  </section>;
 }
