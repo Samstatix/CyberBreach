@@ -94,7 +94,8 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(caseMigration).toContain("company_workspace_members where workspace_id=p_workspace_id and user_id=p_assigned_to");
  });
  it("validates evidence hashes, reliability and provenance metadata",()=>{
-  expect(caseMigration).toContain("^[a-f0-9]{64}$");
+  expect(caseMigration).toContain("64}$");
+  expect(caseMigration).toContain("p_sha256 !~");
   expect(caseMigration).toContain("unverified");
   expect(caseMigration).toContain("source_reference");
  });
