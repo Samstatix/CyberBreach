@@ -45,19 +45,23 @@ begin
  where workspace_id=p_workspace_id and id=p_alert_id;
  if not found then raise exception 'Alert not found in this workspace' using errcode='P0002';end if;
 
- select count(distinct i.id)::integer,coalesce(max(i.risk_score),0),
+ select count(*)::integer,coalesce(max(i.risk_score),0),
   coalesce(round(avg(i.confidence))::integer,0),
-  coalesce(jsonb_agg(distinct jsonb_build_object(
+  coalesce(jsonb_agg(jsonb_build_object(
    'indicator_id',i.id,'type',i.indicator_type,'value',i.value,
    'confidence',i.confidence,'risk_score',i.risk_score,'source',i.source_name,
    'expires_at',i.expires_at
   ) order by i.risk_score desc,i.confidence desc),'[]'::jsonb)
  into v_ioc_count,v_ioc_risk,v_ioc_confidence,v_iocs
- from public.company_workspace_threat_matches m
- join public.company_workspace_threat_indicators i
-  on i.workspace_id=m.workspace_id and i.id=m.indicator_id
- where m.workspace_id=p_workspace_id and m.alert_id=p_alert_id
-  and i.enabled and (i.expires_at is null or i.expires_at>now());
+ from (
+  select i.id,i.indicator_type,i.value,i.confidence,i.risk_score,i.source_name,i.expires_at
+  from public.company_workspace_threat_matches m
+  join public.company_workspace_threat_indicators i
+   on i.workspace_id=m.workspace_id and i.id=m.indicator_id
+  where m.workspace_id=p_workspace_id and m.alert_id=p_alert_id
+   and i.enabled and (i.expires_at is null or i.expires_at>now())
+  group by i.id,i.indicator_type,i.value,i.confidence,i.risk_score,i.source_name,i.expires_at
+ ) i;
 
  select count(distinct c.id)::integer,
   coalesce(jsonb_agg(distinct jsonb_build_object(
