@@ -81,7 +81,7 @@ export default function CompanyThreatActorCampaignsPage(){
  },[user]);
  useEffect(()=>{void loadWorkspaces();},[loadWorkspaces]);
  useEffect(()=>{void refresh();},[refresh]);
- useEffect(()=>{if(selected){setCampaignStatus(selected.status);setCampaignAttribution(selected.attribution_level);setCampaignRationale(selected.attribution_rationale);setCampaignAssessmentConfidence(selected.confidence);}},[selected?.id]);
+ useEffect(()=>{if(selected){setCampaignStatus(selected.status);setCampaignAttribution(selected.attribution_level);setCampaignRationale(selected.attribution_rationale);setCampaignAssessmentConfidence(selected.confidence);}},[selected]);
  async function createActor(e:FormEvent){
   e.preventDefault();if(!supabase||!workspace)return;setBusy(true);
   const {error}=await supabase.rpc("create_company_workspace_threat_actor",{p_workspace_id:workspace.id,p_name:actorName.trim(),p_actor_type:actorType,p_aliases:actorAliases.split(",").map(v=>v.trim()).filter(Boolean),p_motivation:"",p_sophistication:"unknown",p_summary:actorSummary.trim(),p_confidence:actorConfidence});
