@@ -157,3 +157,16 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - Added fail-fast verification at `supabase/verification/037_soar_run_lifecycle_hardening.sql`.
 - This phase retains the existing internal-action allow-list and four-eyes approval. It adds no shell, endpoint isolation or external vendor execution.
 - Apply migrations 007, 008 and 014 in order; run verification 027 and 037 and execute the focused web tests before merge.
+
+## Phase 28.2 — Automated Incident Enrichment & Risk Prioritization
+
+- Adds an analyst-triggered enrichment workflow to each SOC alert profile.
+- Correlates the selected alert with enabled, unexpired IOC matches, related threat campaigns, campaign ATT&CK techniques, enabled detection-rule matches and current shared-indicator correlation findings.
+- Calculates a transparent, bounded risk score using the alert's existing severity baseline and capped contributions from recorded intelligence evidence.
+- Produces an evidence confidence value, factor breakdown, evidence snapshot and practical analyst recommendations.
+- Preserves historical enrichment snapshots and records each run in alert activity and the workspace audit log.
+- Does not automatically alter alert severity, declare compromise or actor attribution, create incidents, ingest telemetry or execute SOAR playbooks.
+- Workspace isolation, RLS, revoked direct table access and membership-checked RPCs are retained. Auditors may view the latest snapshot but cannot trigger enrichment.
+- Verification: `supabase/verification/038_alert_enrichment_risk_prioritization.sql`.
+- Focused regression tests: `apps/web/src/features/company/companyAlertEnrichment.test.ts`.
+- Apply migration `202612230015_alert_enrichment_risk_prioritization.sql` after migrations 006, 009, 011 and the preceding Phase 28.1 migration 014.
