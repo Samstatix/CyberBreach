@@ -192,7 +192,7 @@ create or replace function public.review_company_workspace_threat_feed_observati
 ) returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
 declare
  v_user uuid:=auth.uid();v_role text;v_obs public.company_workspace_threat_feed_observations%rowtype;
- v_source_name text;v_indicator_id uuid;v_note text:=trim(coalesce(p_note,''));
+ v_source_name text;v_indicator_id uuid;v_indicator_enabled boolean;v_note text:=trim(coalesce(p_note,''));
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members
@@ -222,6 +222,7 @@ begin
    expires_at=case when public.company_workspace_threat_indicators.expires_at is null then null else greatest(public.company_workspace_threat_indicators.expires_at,excluded.expires_at) end,
    updated_at=now()
   returning id into v_indicator_id;
+  select enabled into v_indicator_enabled from public.company_workspace_threat_indicators where workspace_id=p_workspace_id and id=v_indicator_id;
   update public.company_workspace_threat_feed_observations set status='approved',
    reviewed_by=v_user,reviewed_at=now(),review_note=v_note,promoted_indicator_id=v_indicator_id,updated_at=now()
   where workspace_id=p_workspace_id and id=p_observation_id;
@@ -234,7 +235,7 @@ begin
  values(p_workspace_id,v_user,case when p_approve then 'threat_feed.indicator_approved' else 'threat_feed.indicator_rejected' end,
   'threat_feed_observation',p_observation_id::text,
   jsonb_build_object('indicator_id',v_indicator_id,'note',v_note,'source_id',v_obs.source_id));
- return jsonb_build_object('status',case when p_approve then 'approved' else 'rejected' end,'indicator_id',v_indicator_id);
+ return jsonb_build_object('status',case when p_approve then 'approved' else 'rejected' end,'indicator_id',v_indicator_id,'indicator_enabled',v_indicator_enabled);
 end;$$;
 
 revoke all on function public.stage_company_workspace_threat_feed_batch(uuid,uuid,jsonb) from public,anon;
