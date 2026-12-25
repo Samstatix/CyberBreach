@@ -12,10 +12,14 @@ begin
   raise exception 'Feed observation RLS is disabled';end if;
  v_fn:=to_regprocedure('public.ingest_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)');
  if v_fn is null then raise exception 'Legacy connector RPC unexpectedly missing; review migration state';end if;
- if has_function_privilege('service_role',v_fn,'execute')
+ if not has_function_privilege('service_role',v_fn,'execute')
   or has_function_privilege('authenticated',v_fn,'execute')
   or has_function_privilege('anon',v_fn,'execute') then
-  raise exception 'Legacy direct-ingestion connector RPC remains executable';end if;
+  raise exception 'Legacy compatibility RPC grants are incorrect';end if;
+ if not exists(select 1 from pg_proc where oid=v_fn
+  and prosrc ilike '%stage_company_workspace_connector_batch%'
+  and prosrc not ilike '%ingest_company_workspace_threat_feed_batch%') then
+  raise exception 'Legacy connector RPC does not safely delegate to quarantine';end if;
  v_fn:=to_regprocedure('public.stage_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)');
  if v_fn is null then raise exception 'Quarantined connector staging RPC is missing';end if;
  if not (select prosecdef from pg_proc where oid=v_fn) then
