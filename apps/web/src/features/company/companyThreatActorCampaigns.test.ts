@@ -8,6 +8,7 @@ const iocPage=readFileSync(fileURLToPath(new URL("./CompanyThreatIntelligencePag
 const casePage=readFileSync(fileURLToPath(new URL("./CompanyThreatCasesPage.tsx",import.meta.url)),"utf8");
 const correlationPage=readFileSync(fileURLToPath(new URL("./CompanyThreatCorrelationPage.tsx",import.meta.url)),"utf8");
 const correlationMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230011_threat_intelligence_correlation_engine.sql",import.meta.url)),"utf8").toLowerCase();
+const correlationVerification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/034_threat_intelligence_correlations.sql",import.meta.url)),"utf8");
 const verification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/032_threat_actor_campaign_tracking.sql",import.meta.url)),"utf8");
 const caseMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230010_threat_investigation_cases_and_evidence.sql",import.meta.url)),"utf8").toLowerCase();
 const caseVerification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/033_threat_investigation_cases.sql",import.meta.url)),"utf8");
@@ -170,6 +171,17 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(correlationPage).toContain("get_company_workspace_threat_correlations");
   expect(correlationPage).toContain("refresh_company_workspace_threat_correlations");
   expect(correlationPage).toContain("review_company_workspace_threat_correlation");
+ });
+
+ it("keeps the campaign update RPC body correctly dollar-quoted",()=>{
+  expect(migration).toContain("end;$;");
+  expect(migration).not.toMatch(/as \$(\r?\n)declare/);
+ });
+ it("provides fail-fast verification for correlation table and RPC security",()=>{
+  expect(correlationVerification).toContain("relrowsecurity");
+  expect(correlationVerification).toContain("has_table_privilege");
+  expect(correlationVerification).toContain("has_function_privilege");
+  expect(correlationVerification).toContain("SECURITY DEFINER RPC or fixed search_path");
  });
 
 });
