@@ -172,6 +172,7 @@ begin
  if length(trim(coalesce(p_name,''))) not between 3 and 180 or length(coalesce(p_summary,''))>5000
   or length(coalesce(p_assessment,''))>5000 or p_attribution_level not in ('unassessed','possible','moderate','strong')
   or length(coalesce(p_attribution_rationale,''))>3000 or p_confidence not between 0 and 100
+  or (p_attribution_level<>'unassessed' and (length(trim(coalesce(p_attribution_rationale,'')))<20 or p_confidence=0))
   or (p_first_seen_at is not null and p_last_seen_at is not null and p_last_seen_at<p_first_seen_at) then
   raise exception 'Invalid threat campaign fields' using errcode='22023';end if;
  if p_actor_id is not null and not exists(select 1 from public.company_workspace_threat_actors where workspace_id=p_workspace_id and id=p_actor_id) then
@@ -194,7 +195,7 @@ begin
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead','analyst') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
  if p_relationship not in ('infrastructure','delivery','payload','callback','observed','associated','benign_context')
-  or p_confidence not between 0 and 100 or length(coalesce(p_evidence_note,''))>2000 then raise exception 'Invalid campaign-indicator relationship' using errcode='22023';end if;
+  or p_confidence not between 0 and 100 or length(trim(coalesce(p_evidence_note,'')))<8 or length(coalesce(p_evidence_note,''))>2000 then raise exception 'Campaign indicator links require an evidence note of at least 8 characters' using errcode='22023';end if;
  insert into public.company_workspace_threat_campaign_indicators(workspace_id,campaign_id,indicator_id,relationship,confidence,evidence_note,linked_by)
  values(p_workspace_id,p_campaign_id,p_indicator_id,p_relationship,p_confidence,coalesce(p_evidence_note,''),v_user)
  on conflict(workspace_id,campaign_id,indicator_id) do update set relationship=excluded.relationship,confidence=excluded.confidence,evidence_note=excluded.evidence_note,linked_by=v_user,linked_at=now();
@@ -212,7 +213,7 @@ begin
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead','analyst') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
  if p_technique_id !~ '^T[0-9]{4}(\.[0-9]{3})?$' or length(coalesce(p_tactic,''))>100
-  or length(coalesce(p_technique_name,''))>200 or p_confidence not between 0 and 100 or length(coalesce(p_evidence_note,''))>2000 then
+  or length(coalesce(p_technique_name,''))>200 or p_confidence not between 0 and 100 or length(trim(coalesce(p_evidence_note,'')))<8 or length(coalesce(p_evidence_note,''))>2000 then
   raise exception 'Invalid ATT&CK technique relationship' using errcode='22023';end if;
  insert into public.company_workspace_threat_campaign_techniques(workspace_id,campaign_id,technique_id,tactic,technique_name,confidence,evidence_note,linked_by)
  values(p_workspace_id,p_campaign_id,p_technique_id,coalesce(p_tactic,''),coalesce(p_technique_name,''),p_confidence,coalesce(p_evidence_note,''),v_user)
@@ -258,7 +259,8 @@ begin
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead','analyst') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
  if p_status not in ('investigating','monitoring','closed') or p_attribution_level not in ('unassessed','possible','moderate','strong')
-  or length(coalesce(p_attribution_rationale,''))>3000 or p_confidence not between 0 and 100 then
+  or length(coalesce(p_attribution_rationale,''))>3000 or p_confidence not between 0 and 100
+  or (p_attribution_level<>'unassessed' and (length(trim(coalesce(p_attribution_rationale,'')))<20 or p_confidence=0)) then
   raise exception 'Invalid campaign status or attribution assessment' using errcode='22023';end if;
  update public.company_workspace_threat_campaigns
  set status=p_status,attribution_level=p_attribution_level,attribution_rationale=coalesce(p_attribution_rationale,''),
