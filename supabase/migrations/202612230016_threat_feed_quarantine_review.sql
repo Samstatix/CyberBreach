@@ -46,7 +46,7 @@ begin
  where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead') then
   raise exception 'Only workspace governance roles can stage external feed data' using errcode='42501';end if;
- if jsonb_typeof(p_records)<>'array' or jsonb_array_length(p_records) not between 1 and 500
+ if p_records is null or jsonb_typeof(p_records)<>'array' or jsonb_array_length(p_records) not between 1 and 500
  then raise exception 'Batch must contain 1–500 JSON records' using errcode='22023';end if;
  select s.source_name,s.trust_score,s.enabled into v_source
  from public.company_workspace_threat_sources s
@@ -84,11 +84,14 @@ begin
   v_conf:=least(v_conf,v_source.trust_score);
   v_tags:=array[]::text[];
   if jsonb_typeof(v_item->'tags')='array' then
-   select coalesce(array_agg(left(trim(x#>>'{}'),40)),'{}'::text[]) into v_tags
-   from jsonb_array_elements(v_item->'tags') x
-   where jsonb_typeof(x)='string' and length(trim(x#>>'{}')) between 1 and 40
-   limit 20;
+   select coalesce(array_agg(left(trim(tag.value#>>'{}'),40)),'{}'::text[]) into v_tags
+   from (
+    select value from jsonb_array_elements(v_item->'tags') with ordinality as t(value,ord)
+    where jsonb_typeof(value)='string' and length(trim(value#>>'{}')) between 1 and 40
+    order by ord limit 20
+   ) tag;
   end if;
+  v_id:=null;
   insert into public.company_workspace_threat_feed_observations(
    workspace_id,source_id,indicator_type,value,value_norm,source_reference,
    confidence,risk_score,tags,raw_record
