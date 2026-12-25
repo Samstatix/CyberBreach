@@ -67,7 +67,7 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
  it("uses valid dollar-quoted PL/pgSQL function terminators",()=>{
   expect(migration).not.toContain("end;$;");
   expect(migration).toContain("update_company_workspace_threat_campaign");
-  expect(migration).toContain("end;$;");
+  expect(migration).toContain("end;$$;");
  });
  it("provides fail-fast database verification for RLS, RPC grants and workspace foreign keys",()=>{
   expect(verification).toContain("do $");
