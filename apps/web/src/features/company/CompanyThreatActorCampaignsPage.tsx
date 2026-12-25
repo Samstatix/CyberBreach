@@ -49,7 +49,12 @@ export default function CompanyThreatActorCampaignsPage(){
  const [eventType,setEventType]=useState("observation");
  const [eventTime,setEventTime]=useState(localDateTime);
  const [eventReference,setEventReference]=useState("");
- const [eventConfidence,setEventConfidence]=useState(50);\n const [eventIndicator,setEventIndicator]=useState("");\n const [campaignStatus,setCampaignStatus]=useState("investigating");\n const [campaignAttribution,setCampaignAttribution]=useState("unassessed");\n const [campaignRationale,setCampaignRationale]=useState("");\n const [campaignAssessmentConfidence,setCampaignAssessmentConfidence]=useState(0);
+ const [eventConfidence,setEventConfidence]=useState(50);
+ const [eventIndicator,setEventIndicator]=useState("");
+ const [campaignStatus,setCampaignStatus]=useState("investigating");
+ const [campaignAttribution,setCampaignAttribution]=useState("unassessed");
+ const [campaignRationale,setCampaignRationale]=useState("");
+ const [campaignAssessmentConfidence,setCampaignAssessmentConfidence]=useState(0);
  const workspace=workspaces.find(w=>w.id===workspaceId)||workspaces[0];
  const selected=campaigns.find(c=>c.id===selectedId)||campaigns[0];
  const actorOptions=useMemo(()=>actors.filter(a=>a.status!=="archived"),[actors]);
@@ -75,7 +80,8 @@ export default function CompanyThreatActorCampaignsPage(){
   setWorkspaces(rows);setWorkspaceId(current=>rows.some(w=>w.id===current)?current:rows[0]?.id||"");
  },[user]);
  useEffect(()=>{void loadWorkspaces();},[loadWorkspaces]);
- useEffect(()=>{void refresh();},[refresh]);\n useEffect(()=>{if(selected){setCampaignStatus(selected.status);setCampaignAttribution(selected.attribution_level);setCampaignRationale(selected.attribution_rationale);setCampaignAssessmentConfidence(selected.confidence);}},[selected?.id]);
+ useEffect(()=>{void refresh();},[refresh]);
+ useEffect(()=>{if(selected){setCampaignStatus(selected.status);setCampaignAttribution(selected.attribution_level);setCampaignRationale(selected.attribution_rationale);setCampaignAssessmentConfidence(selected.confidence);}},[selected?.id]);
  async function createActor(e:FormEvent){
   e.preventDefault();if(!supabase||!workspace)return;setBusy(true);
   const {error}=await supabase.rpc("create_company_workspace_threat_actor",{p_workspace_id:workspace.id,p_name:actorName.trim(),p_actor_type:actorType,p_aliases:actorAliases.split(",").map(v=>v.trim()).filter(Boolean),p_motivation:"",p_sophistication:"unknown",p_summary:actorSummary.trim(),p_confidence:actorConfidence});
