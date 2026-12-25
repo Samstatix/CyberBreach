@@ -7,7 +7,7 @@ import {supabase} from "../../lib/supabase";
 
 type Workspace={id:string;name:string;role:string};
 type Connector={id:string;provider:string;enabled:boolean;sync_interval_minutes:number;last_synced_at:string|null;last_sync_status:string;source_id:string;source_name:string;trust_score:number;tlp_label:string;last_run?:{status:string;records_received:number;records_created_or_updated:number;records_rejected:number;error_summary:string;started_at:string}|null};
-const providers=[{id:"otx",name:"AlienVault OTX",secret:"OTX_API_KEY",description:"Subscribed pulses and their indicators."},{id:"urlhaus",name:"abuse.ch URLhaus",secret:"URLHAUS_AUTH_KEY (optional)",description:"Recent malware distribution URLs."},{id:"threatfox",name:"abuse.ch ThreatFox",secret:"THREATFOX_AUTH_KEY",description:"Recent malware-related indicators."}];
+const providers=[{id:"otx",name:"AlienVault OTX",secret:"OTX_API_KEY",description:"Subscribed pulses and their indicators."},{id:"urlhaus",name:"abuse.ch URLhaus",secret:"URLHAUS_AUTH_KEY",description:"Recent malware distribution URLs."},{id:"threatfox",name:"abuse.ch ThreatFox",secret:"THREATFOX_AUTH_KEY",description:"Recent malware-related indicators."}];
 const canManage=(role:string)=>["owner","admin","security_lead"].includes(role);
 export default function CompanyThreatConnectorsPage(){
  const {user,loading}=useAuth();
