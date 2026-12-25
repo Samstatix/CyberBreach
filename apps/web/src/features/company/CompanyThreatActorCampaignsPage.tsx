@@ -156,8 +156,8 @@ export default function CompanyThreatActorCampaignsPage(){
    <label>Confidence (0–100)<input type="number" min={0} max={100} value={campaignConfidence} onChange={e=>setCampaignConfidence(Number(e.target.value))}/></label>
    <label className="tc-span">Summary<textarea maxLength={5000} value={campaignSummary} onChange={e=>setCampaignSummary(e.target.value)} placeholder="What connects the observed activity?"/></label>
    <label className="tc-span">Assessment<textarea maxLength={5000} value={campaignAssessment} onChange={e=>setCampaignAssessment(e.target.value)} placeholder="Separate confirmed observations from working hypotheses."/></label>
-   <label className="tc-span">Attribution rationale<textarea maxLength={3000} value={attributionRationale} onChange={e=>setAttributionRationale(e.target.value)} placeholder="Explain why attribution is possible, moderate or strong; cite evidence and uncertainty."/></label>
-   <button className="primary-button tc-span" disabled={busy||campaignName.trim().length<3}><Plus size={14}/> CREATE CAMPAIGN</button>
+   <label className="tc-span">Attribution rationale<textarea required={attribution!=="unassessed"} minLength={attribution==="unassessed"?0:20} maxLength={3000} value={attributionRationale} onChange={e=>setAttributionRationale(e.target.value)} placeholder="If attribution is assessed, explain the evidence, uncertainty and alternative explanations."/></label>
+   <button className="primary-button tc-span" disabled={busy||campaignName.trim().length<3||(attribution!=="unassessed"&&(attributionRationale.trim().length<20||campaignConfidence===0))}><Plus size={14}/> CREATE CAMPAIGN</button>
   </form></div>
  </div>}
  {selected&&<div className="tc-panel">
