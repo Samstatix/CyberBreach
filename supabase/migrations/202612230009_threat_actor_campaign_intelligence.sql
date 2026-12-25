@@ -247,15 +247,42 @@ begin
  return v_id;
 end;$$;
 
+
+create or replace function public.update_company_workspace_threat_campaign(
+ p_workspace_id uuid,p_campaign_id uuid,p_status text,p_attribution_level text,
+ p_attribution_rationale text,p_confidence integer
+) returns boolean language plpgsql security definer set search_path=public,pg_temp as $
+declare v_user uuid:=auth.uid();v_role text;v_rows integer;
+begin
+ if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
+ select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
+ if v_role is null or v_role not in ('owner','admin','security_lead','analyst') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
+ if p_status not in ('investigating','monitoring','closed') or p_attribution_level not in ('unassessed','possible','moderate','strong')
+  or length(coalesce(p_attribution_rationale,''))>3000 or p_confidence not between 0 and 100 then
+  raise exception 'Invalid campaign status or attribution assessment' using errcode='22023';end if;
+ update public.company_workspace_threat_campaigns
+ set status=p_status,attribution_level=p_attribution_level,attribution_rationale=coalesce(p_attribution_rationale,''),
+  confidence=p_confidence,updated_at=now()
+ where workspace_id=p_workspace_id and id=p_campaign_id;
+ get diagnostics v_rows=row_count;
+ if v_rows=0 then raise exception 'Campaign not found in this workspace' using errcode='P0002';end if;
+ insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
+ values(p_workspace_id,v_user,'threat_campaign.updated','threat_campaign',p_campaign_id::text,
+  jsonb_build_object('status',p_status,'attribution_level',p_attribution_level,'confidence',p_confidence));
+ return true;
+end;$;
+
 revoke all on function public.get_company_workspace_threat_actor_campaigns(uuid) from public,anon;
 revoke all on function public.create_company_workspace_threat_actor(uuid,text,text,text[],text,text,text,integer) from public,anon;
 revoke all on function public.create_company_workspace_threat_campaign(uuid,text,text,text,uuid,text,text,integer,timestamptz,timestamptz) from public,anon;
 revoke all on function public.link_company_workspace_threat_campaign_indicator(uuid,uuid,uuid,text,integer,text) from public,anon;
 revoke all on function public.link_company_workspace_threat_campaign_technique(uuid,uuid,text,text,text,integer,text) from public,anon;
 revoke all on function public.add_company_workspace_threat_campaign_event(uuid,uuid,timestamptz,text,text,text,text,integer,uuid) from public,anon;
+revoke all on function public.update_company_workspace_threat_campaign(uuid,uuid,text,text,text,integer) from public,anon;
 grant execute on function public.get_company_workspace_threat_actor_campaigns(uuid) to authenticated;
 grant execute on function public.create_company_workspace_threat_actor(uuid,text,text,text[],text,text,text,integer) to authenticated;
 grant execute on function public.create_company_workspace_threat_campaign(uuid,text,text,text,uuid,text,text,integer,timestamptz,timestamptz) to authenticated;
 grant execute on function public.link_company_workspace_threat_campaign_indicator(uuid,uuid,uuid,text,integer,text) to authenticated;
 grant execute on function public.link_company_workspace_threat_campaign_technique(uuid,uuid,text,text,text,integer,text) to authenticated;
 grant execute on function public.add_company_workspace_threat_campaign_event(uuid,uuid,timestamptz,text,text,text,text,integer,uuid) to authenticated;
+grant execute on function public.update_company_workspace_threat_campaign(uuid,uuid,text,text,text,integer) to authenticated;
