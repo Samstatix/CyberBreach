@@ -1,4 +1,5 @@
-import {useCallback,useEffect,useState} from "react";\nimport type {FormEvent} from "react";
+import {useCallback,useEffect,useState} from "react";
+import type {FormEvent} from "react";
 import {ArrowLeft,RefreshCw,RadioTower,ShieldCheck,PlugZap,Clock3,AlertTriangle} from "lucide-react";
 import {Link} from "react-router-dom";
 import {useAuth} from "../auth/AuthProvider";
