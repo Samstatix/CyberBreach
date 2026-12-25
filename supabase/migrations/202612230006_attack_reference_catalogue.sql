@@ -65,7 +65,7 @@ returns jsonb language plpgsql stable security definer set search_path=public,pg
 declare v_result jsonb;
 begin
  if auth.uid() is null then raise exception 'Authentication required' using errcode='28000';end if;
- if p_limit not between 1 and 200 then raise exception 'Limit must be between 1 and 200' using errcode='22023';end if;
+ if p_limit is null or p_limit not between 1 and 200 then raise exception 'Limit must be between 1 and 200' using errcode='22023';end if;
  select coalesce(jsonb_agg(jsonb_build_object(
   'technique_id',x.technique_id,'name',x.name,'description',x.description,'tactics',x.tactics,
   'platforms',x.platforms,'data_sources',x.data_sources,'detection_guidance',x.detection_guidance,
@@ -102,6 +102,7 @@ create or replace function public.enforce_company_attack_technique_catalogue()
 returns trigger language plpgsql set search_path=public,pg_temp as $$
 declare v_unknown text[];
 begin
+ if tg_op='UPDATE' and new.technique_ids is not distinct from old.technique_ids then return new; end if;
  if coalesce(cardinality(new.technique_ids),0)>0 then
   select array_agg(x) into v_unknown from unnest(new.technique_ids) x
   where not exists(select 1 from public.company_attack_technique_catalog c where c.technique_id=x and not c.revoked and not c.deprecated);
