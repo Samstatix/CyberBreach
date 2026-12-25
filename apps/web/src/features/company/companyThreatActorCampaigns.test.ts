@@ -5,6 +5,7 @@ const migration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migr
 const page=readFileSync(fileURLToPath(new URL("./CompanyThreatActorCampaignsPage.tsx",import.meta.url)),"utf8");
 const app=readFileSync(fileURLToPath(new URL("../../app/App.tsx",import.meta.url)),"utf8");
 const iocPage=readFileSync(fileURLToPath(new URL("./CompanyThreatIntelligencePage.tsx",import.meta.url)),"utf8");
+const verification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/032_threat_actor_campaign_tracking.sql",import.meta.url)),"utf8");
 describe("Phase 26 threat actor and campaign intelligence",()=>{
  it("creates workspace-scoped actor and campaign entities",()=>{
   expect(migration).toContain("company_workspace_threat_actors");
@@ -67,5 +68,13 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(migration).not.toContain("end;$;");
   expect(migration).toContain("update_company_workspace_threat_campaign");
   expect(migration).toContain("end;$;");
+ });
+ it("provides fail-fast database verification for RLS, RPC grants and workspace foreign keys",()=>{
+  expect(verification).toContain("do $");
+  expect(verification).toContain("relrowsecurity");
+  expect(verification).toContain("has_table_privilege");
+  expect(verification).toContain("has_function_privilege");
+  expect(verification).toContain("SECURITY DEFINER RPC or fixed search_path");
+  expect(verification).toContain("Expected at least 6 workspace-scoped foreign keys");
  });
 });
