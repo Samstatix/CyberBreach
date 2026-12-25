@@ -50,6 +50,7 @@ describe("Phase 24 live threat connectors",()=>{
  it("uses supported providers and routes normalized indicators through secure ingestion",()=>{
   expect(edge).toContain("otx.alienvault.com/api/v1/pulses/subscribed");
   expect(edge).toContain("urlhaus-api.abuse.ch/v1/urls/recent/");
+  expect(edge).toContain('method:"GET"');
   expect(edge).toContain("threatfox-api.abuse.ch/api/v1/");
   expect(edge).toContain("ingest_company_workspace_connector_batch");
  });
