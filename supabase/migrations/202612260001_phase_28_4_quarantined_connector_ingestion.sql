@@ -253,11 +253,8 @@ begin
   'records_received',v_ingest->'records_received','records_created_or_updated',v_ingest->'records_created_or_updated',
   'records_rejected',v_ingest->'records_rejected','error_summary',v_ingest->'error_summary');
 end;$$;
-revoke all on function public.stage_company_workspace_connector_batch(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
-grant execute on function public.stage_company_workspace_connector_batch(uuid,uuid,uuid,jsonb) to service_role;
-
 revoke all on function public.stage_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)
- from public,anon,authenticated;
+ from public,anon,authenticated,service_role;
 grant execute on function public.stage_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)
  to service_role;
 
