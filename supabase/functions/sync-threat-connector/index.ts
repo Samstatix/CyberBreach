@@ -20,10 +20,29 @@ const normalType=(v:string):string|null=>{
  return null;
 };
 const safeDate=(v:string|undefined)=>{if(!v)return undefined;const d=new Date(v);return Number.isNaN(d.getTime())?undefined:d.toISOString();};
+const boundedScore=(value:unknown,fallback:number)=>{
+ const score=Number(value);
+ return Number.isFinite(score)?Math.max(0,Math.min(100,Math.round(score))):fallback;
+};
 async function fetchJson(url:string,init:RequestInit={}){
- const response=await fetch(url,{...init,signal:AbortSignal.timeout(20000),headers:{"Accept":"application/json",...(init.headers||{})}});
+ const response=await fetch(url,{...init,redirect:"error",signal:AbortSignal.timeout(20000),headers:{"Accept":"application/json",...(init.headers||{})}});
  if(!response.ok)throw new Error("Provider returned HTTP "+response.status);
- return await response.json();
+ const maxBytes=5*1024*1024;
+ const declared=Number(response.headers.get("content-length")||"0");
+ if(Number.isFinite(declared)&&declared>maxBytes)throw new Error("Provider response exceeded the 5 MB safety limit.");
+ const reader=response.body?.getReader();
+ if(!reader)throw new Error("Provider returned an empty response body.");
+ const chunks:Uint8Array[]=[];let total=0;
+ while(true){
+  const {done,value}=await reader.read();if(done)break;
+  total+=value.byteLength;
+  if(total>maxBytes){await reader.cancel();throw new Error("Provider response exceeded the 5 MB safety limit.");}
+  chunks.push(value);
+ }
+ const bytes=new Uint8Array(total);let offset=0;
+ for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength;}
+ try{return JSON.parse(new TextDecoder().decode(bytes));}
+ catch{throw new Error("Provider returned malformed JSON.");}
 }
 async function collect(provider:string,trust:number):Promise<Indicator[]>{
  const out:Indicator[]=[];
@@ -71,8 +90,9 @@ Deno.serve(async(req)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return json({error:"Method not allowed"},405);
  const auth=req.headers.get("Authorization")||"";
- const token=auth.replace(/^Bearer\s+/i,"");
- if(!token)return json({error:"Authentication required"},401);
+ const bearer=auth.match(/^Bearer\s+(\S+)$/i);
+ if(!bearer)return json({error:"Authentication required"},401);
+ const token=bearer[1];
  const url=Deno.env.get("SUPABASE_URL");const serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
  if(!url||!serviceKey)return json({error:"Connector service is not configured."},500);
  const userClient=createClient(url,Deno.env.get("SUPABASE_ANON_KEY")||serviceKey,{global:{headers:{Authorization:"Bearer "+token}}});
@@ -80,6 +100,8 @@ Deno.serve(async(req)=>{
  const scheduledCall=token===serviceKey;
  const {data:userData,error:userError}=scheduledCall?{data:{user:null},error:null}:await userClient.auth.getUser(token);
  if(!scheduledCall&&(userError||!userData.user))return json({error:"Invalid session."},401);
+ const contentType=(req.headers.get("Content-Type")||"").split(";")[0].trim().toLowerCase();
+ if(contentType!=="application/json")return json({error:"Content-Type must be application/json."},415);
  const contentLength=Number(req.headers.get("Content-Length")||"0");
  if(Number.isFinite(contentLength)&&contentLength>4096)return json({error:"Request body exceeds 4 KB."},413);
  let rawBody="";
