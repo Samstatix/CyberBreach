@@ -36,10 +36,14 @@ export default function CompanyThreatConnectorsPage(){
  const load=useCallback(async()=>{
   if(!supabase||!workspace)return;
   setBusy(true);
-  const {data,error}=await supabase.rpc("get_company_workspace_threat_connectors",{p_workspace_id:workspace.id});
+  const [{data,error},{data:scoreData,error:scoreError}]=await Promise.all([
+   supabase.rpc("get_company_workspace_threat_connectors",{p_workspace_id:workspace.id}),
+   supabase.rpc("get_company_workspace_threat_intelligence_scores",{p_workspace_id:workspace.id,p_limit:10})
+  ]);
   setBusy(false);
   if(error){setMessage({kind:"error",text:error.message});return;}
   setConnectors((data||[]) as Connector[]);
+  if(scoreError){setScores([]);}else setScores((scoreData||[]) as IntelligenceScore[]);
  },[workspace]);
  useEffect(()=>{void loadWorkspaces();},[loadWorkspaces]);
  useEffect(()=>{void load();},[load]);
@@ -112,6 +116,15 @@ export default function CompanyThreatConnectorsPage(){
   </article>)}
   <Link to="/company/threat-intelligence">OPEN IOC LIBRARY</Link>
  </section>
+ {selectedIndicator&&<section className="connector-panel"><span className="eyebrow">INDICATOR OBSERVATION HISTORY</span><h2>{selectedIndicator.value}</h2>
+  <p className="connector-muted">Historical observations and source changes for this indicator.</p>
+  {!history.length?<p className="connector-muted">No history records are available yet.</p>:history.map(h=><article className="connector-row" key={h.id}>
+   <div><strong>{h.event_type.replaceAll("_"," ").toUpperCase()}</strong>
+    <p className="connector-muted">{new Date(h.observed_at).toLocaleString()} · {h.source_name} · Confidence {h.confidence} · Risk {h.risk_score}</p>
+    {h.source_reference&&<p className="connector-muted">{h.source_reference}</p>}
+   </div>
+  </article>)}
+ </section>}
  <section className="connector-panel"><span className="eyebrow">WORKSPACE CONNECTORS</span><h2>Configured providers</h2>
   {!connectors.length?<p className="connector-muted">No live providers configured for this workspace.</p>:connectors.map(c=><article className="connector-row" key={c.id}>
    <div><strong>{providers.find(p=>p.id===c.provider)?.name||c.provider}</strong><div><span className="connector-pill">{c.enabled?"Enabled":"Disabled"}</span><span className="connector-pill">Trust {c.trust_score}</span><span className="connector-pill">TLP {c.tlp_label.toUpperCase()}</span><span className="connector-pill">{c.sync_interval_minutes} min interval</span></div>
