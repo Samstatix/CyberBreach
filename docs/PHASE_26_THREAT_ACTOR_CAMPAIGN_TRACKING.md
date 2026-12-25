@@ -58,3 +58,27 @@ Every relationship is tenant-scoped through composite workspace foreign keys. Ac
 - External vendor API lookups, DNS/WHOIS/reputation queries or scraping.
 - Automatic containment, blocking, quarantine or response actions.
 - STIX/TAXII import/export (candidate for a later phase).
+
+## Phase 26.2 — Investigation cases and evidence ledger
+
+### Data model
+- `company_workspace_threat_cases`: workspace-scoped cases with lifecycle status, severity, priority, optional assignee and closure timestamp.
+- `company_workspace_threat_case_campaigns`: explicit case-to-campaign relationships with relationship type, confidence and analyst rationale.
+- `company_workspace_threat_case_evidence`: evidence metadata with type, source reference, optional SHA-256 digest, reliability, confidence and collection time.
+
+### Workflow and safeguards
+- Case creation, status/severity/priority changes, campaign linking and evidence additions are performed through membership-checked RPCs.
+- Assignees must be members of the same workspace.
+- Case-to-campaign and case-to-evidence relationships use composite workspace foreign keys.
+- Evidence SHA-256 values are format-validated; evidence reliability is explicitly labelled and defaults to unverified.
+- Case creation, updates, campaign links and evidence additions write workspace audit events.
+- No binary file upload or evidence storage bucket is created in this migration; evidence entries store metadata and references only.
+
+### Deployment
+1. Apply Phase 25 migration 008.
+2. Apply Phase 26 migration 009.
+3. Apply Phase 26.2 migration 010.
+4. Run `supabase/verification/032_threat_actor_campaign_tracking.sql` and `supabase/verification/033_threat_investigation_cases.sql`.
+5. Run focused tests, typecheck and production build before merge.
+
+The Phase 26.2 database and RPC foundation is implemented; a dedicated case-management interface and real attachment storage are follow-on work.
