@@ -51,6 +51,8 @@ describe("Phase 25 automated threat intelligence",()=>{
  it("exposes score data and next scheduled sync in the connector UI",()=>{
   expect(page).toContain("get_company_workspace_threat_intelligence_scores");
   expect(page).toContain("next_sync_at");
-  expect(page).toContain("Highest-scoring indicators");\n  expect(page).toContain("get_company_workspace_threat_indicator_history");\n  expect(page).toContain("VIEW HISTORY");
+  expect(page).toContain("Highest-scoring indicators");
+  expect(page).toContain("get_company_workspace_threat_indicator_history");
+  expect(page).toContain("VIEW HISTORY");
  });
 });
