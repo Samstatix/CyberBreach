@@ -6,7 +6,7 @@ import {useAuth} from "../auth/AuthProvider";
 import {supabase} from "../../lib/supabase";
 
 type Workspace={id:string;name:string;role:string};
-type IntelligenceScore={id:string;indicator_type:string;value:string;confidence:number;risk_score:number;source_count:number;average_source_trust:number;freshness_score:number;intelligence_score:number;last_seen_at:string;observation_count:number};
+type IntelligenceScore={id:string;indicator_type:string;value:string;confidence:number;risk_score:number;source_count:number;average_source_trust:number;freshness_score:number;intelligence_score:number;last_seen_at:string;observation_count:number};\ntype HistoryEvent={id:string;event_type:string;source_name:string;source_reference:string;confidence:number;risk_score:number;observed_at:string;tags:string[]};
 type Connector={id:string;provider:string;enabled:boolean;sync_interval_minutes:number;last_synced_at:string|null;next_sync_at:string;last_attempt_at:string|null;consecutive_failures:number;last_sync_status:string;source_id:string;source_name:string;trust_score:number;tlp_label:string;last_run?:{status:string;records_received:number;records_created_or_updated:number;records_rejected:number;error_summary:string;started_at:string}|null};
 const providers=[{id:"otx",name:"AlienVault OTX",secret:"OTX_API_KEY",description:"Subscribed pulses and their indicators."},{id:"urlhaus",name:"abuse.ch URLhaus",secret:"URLHAUS_AUTH_KEY",description:"Recent malware distribution URLs."},{id:"threatfox",name:"abuse.ch ThreatFox",secret:"THREATFOX_AUTH_KEY",description:"Recent malware-related indicators."}];
 const canManage=(role:string)=>["owner","admin","security_lead"].includes(role);
@@ -15,7 +15,7 @@ export default function CompanyThreatConnectorsPage(){
  const [workspaces,setWorkspaces]=useState<Workspace[]>([]);
  const [workspaceId,setWorkspaceId]=useState("");
  const [connectors,setConnectors]=useState<Connector[]>([]);
- const [scores,setScores]=useState<IntelligenceScore[]>([]);
+ const [scores,setScores]=useState<IntelligenceScore[]>([]);\n const [selectedIndicator,setSelectedIndicator]=useState<IntelligenceScore|null>(null);\n const [history,setHistory]=useState<HistoryEvent[]>([]);
  const [provider,setProvider]=useState("otx");
  const [sourceName,setSourceName]=useState("AlienVault OTX");
  const [trust,setTrust]=useState(70);
@@ -62,6 +62,13 @@ export default function CompanyThreatConnectorsPage(){
   setMessage({kind:"success",text:`${c.provider.toUpperCase()} sync ${data.status}: ${data.records_created_or_updated} accepted/updated, ${data.records_rejected} rejected, ${data.records_received} received.`});
   await load();
  }
+ async function showHistory(i:IntelligenceScore){
+  if(!supabase||!workspace)return;
+  setSelectedIndicator(i);setHistory([]);
+  const {data,error}=await supabase.rpc("get_company_workspace_threat_indicator_history",{p_workspace_id:workspace.id,p_indicator_id:i.id,p_limit:30});
+  if(error){setMessage({kind:"error",text:error.message});return;}
+  setHistory((data||[]) as HistoryEvent[]);
+ }
  async function toggle(c:Connector){
   if(!supabase||!workspace)return;
   setBusy(true);const {error}=await supabase.rpc("set_company_workspace_threat_connector_enabled",{p_workspace_id:workspace.id,p_connector_id:c.id,p_enabled:!c.enabled});setBusy(false);
@@ -98,7 +105,7 @@ export default function CompanyThreatConnectorsPage(){
   <p className="connector-muted">Directional score combines confidence (35%), enabled-source trust (25%), freshness (20%) and independent-source corroboration (20%). It is a triage aid, not a probability of compromise.</p>
   {!scores.length?<p className="connector-muted">No active indicators available for scoring yet.</p>:scores.map(i=><article className="connector-row" key={i.id}>
    <div><strong>{i.value}</strong><div><span className="connector-pill">{i.indicator_type.toUpperCase()}</span><span className="connector-pill">Score {i.intelligence_score}/100</span><span className="connector-pill">Risk {i.risk_score}</span><span className="connector-pill">{i.source_count} sources</span></div>
-   <p className="connector-muted">Confidence {i.confidence} · Source trust {Math.round(i.average_source_trust)} · Freshness {i.freshness_score} · Observed {i.observation_count} times</p></div>
+   <p className="connector-muted">Confidence {i.confidence} · Source trust {Math.round(i.average_source_trust)} · Freshness {i.freshness_score} · Observed {i.observation_count} times</p><button type="button" className="secondary-button" onClick={()=>void showHistory(i)}>VIEW HISTORY</button></div>
   </article>)}
   <Link to="/company/threat-intelligence">OPEN IOC LIBRARY</Link>
  </section>
