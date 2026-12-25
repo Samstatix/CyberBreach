@@ -98,3 +98,26 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - UI contract tests have been added for route registration, workspace-scoped RPC use, case workflow, evidence metadata and campaign linking.
 - Run the full Vitest suite, TypeScript typecheck and production build before merge.
 - Apply migrations 008–010 and run verification scripts 032 and 033 in staging before deployment.
+
+## Phase 27.1 — Explainable threat intelligence correlation
+
+### Correlation signals
+- Shared enabled, unexpired IOC linked to two or more campaigns, excluding links explicitly marked `benign_context`.
+- Repeated SHA-256 digest recorded in two or more distinct investigation cases.
+- Each finding stores the contributing campaign/case references and the relevant link/evidence metadata.
+- The shared-indicator heuristic score is the rounded mean of the IOC confidence and the campaign-link confidence values.
+- The repeated-hash heuristic score is the rounded mean of the contributing evidence confidence values.
+- Scores are triage hints, not probabilities, proof of common control, or automatic threat-actor attribution.
+
+### Analyst review workflow
+- New findings can be marked reviewed, dismissed or reopened.
+- Each review transition is workspace-audited.
+- Each scan marks previous findings as not current, then refreshes the matching findings. Reviewed/dismissed states are preserved when a finding reappears.
+- The UI separates current findings from historical findings no longer produced by the latest scan.
+
+### Security and deployment
+- Added RLS-protected correlation records with direct browser table access revoked.
+- Added three workspace-membership-checked SECURITY DEFINER RPCs with fixed search paths.
+- Added fail-fast verification at `supabase/verification/034_threat_intelligence_correlations.sql`.
+- Apply migrations 008–011 in order, then run verification scripts 032–034.
+- Run the web Vitest suite, typecheck and production build before merging. Database execution and CI are not claimed complete until confirmed in staging.
