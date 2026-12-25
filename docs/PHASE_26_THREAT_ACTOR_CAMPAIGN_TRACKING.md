@@ -181,7 +181,7 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - Only workspace governance roles can approve or reject observations. Approval promotes an indicator into the canonical IOC library with a default 30-day expiry; rejection never activates it.
 - Existing manually disabled indicators remain disabled when a duplicate feed observation is approved. Existing source provenance is preserved.
 - Auditors and analysts can read the review queue; only owner/admin/security lead roles can approve or reject.
-- This phase still uses operator-supplied normalized JSON. It does not fetch arbitrary URLs or run a scheduled external feed connector. A trusted backend fetcher with SSRF protections and source-specific parsers is a separate next milestone.
+- Phase 28.3 introduced operator-supplied normalized JSON quarantine. The fixed-host OTX, URLhaus and ThreatFox collectors and scheduler were already delivered in Phases 24–25; Phase 28.4 now routes their observations through this same quarantine. Generic user-configurable TAXII URL fetching remains deferred until a controlled egress proxy can enforce destination policy.
 - Verification: `supabase/verification/039_threat_feed_quarantine_review.sql`.
 - Regression tests: `apps/web/src/features/company/companyThreatFeedGovernance.test.ts`.
 - Apply migration `202612230016_threat_feed_quarantine_review.sql` after the existing threat source registry and IOC indicator migrations.
