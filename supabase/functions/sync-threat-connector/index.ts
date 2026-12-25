@@ -23,6 +23,7 @@ const normalType=(v:string):string|null=>{
 };
 const safeDate=(v:string|undefined)=>{if(!v)return undefined;const d=new Date(v);return Number.isNaN(d.getTime())?undefined:d.toISOString();};
 const boundedScore=(value:unknown,fallback:number)=>{
+ if(value===null||value===undefined||value==="")return fallback;
  const score=Number(value);
  return Number.isFinite(score)?Math.max(0,Math.min(100,Math.round(score))):fallback;
 };
