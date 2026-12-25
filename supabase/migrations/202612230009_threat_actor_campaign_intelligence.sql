@@ -278,7 +278,7 @@ begin
  values(p_workspace_id,v_user,'threat_campaign.updated','threat_campaign',p_campaign_id::text,
   jsonb_build_object('status',p_status,'attribution_level',p_attribution_level,'confidence',p_confidence));
  return true;
-end;$;
+end;$$;
 
 revoke all on function public.get_company_workspace_threat_actor_campaigns(uuid) from public,anon;
 revoke all on function public.create_company_workspace_threat_actor(uuid,text,text,text[],text,text,text,integer) from public,anon;
