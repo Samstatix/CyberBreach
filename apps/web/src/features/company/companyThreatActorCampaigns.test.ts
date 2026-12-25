@@ -244,4 +244,13 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(detectionCoverageVerification).toContain("relrowsecurity");
  });
 
+ it("rejects null technique identifiers and validation statuses at the database boundary",()=>{
+  expect(detectionCoverageMigration).toContain("p_technique_id is null");
+  expect(detectionCoverageMigration).toContain("p_status is null");
+ });
+ it("provides a defensive detection coverage route from the rule library",()=>{
+  expect(detectionCoveragePage).toContain('to="/company/detection-coverage"');
+  expect(readFileSync(fileURLToPath(new URL("./CompanyDetectionRulesPage.tsx",import.meta.url)),"utf8")).toContain('to="/company/detection-coverage"');
+ });
+
 });
