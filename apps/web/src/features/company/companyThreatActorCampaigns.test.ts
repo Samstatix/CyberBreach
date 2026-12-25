@@ -63,4 +63,9 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(page).toContain("p_confidence:indicatorConfidence");
   expect(page).toContain("p_confidence:techniqueConfidence");
  });
+ it("uses valid dollar-quoted PL/pgSQL function terminators",()=>{
+  expect(migration).not.toContain("end;$;");
+  expect(migration).toContain("update_company_workspace_threat_campaign");
+  expect(migration).toContain("end;$;");
+ });
 });
