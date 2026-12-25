@@ -18,6 +18,7 @@ it("expires pending and approved runs after a bounded 24-hour approval window",(
 });
 it("serializes duplicate run requests for the same workspace, playbook and alert",()=>{
  expect(lifecycle).toContain("pg_advisory_xact_lock(hashtextextended");
+ expect(lifecycle).toContain("perform public.expire_company_workspace_playbook_runs(p_workspace_id)");
  expect(lifecycle).toContain("status in ('pending_approval','approved','running','completed')");
 });
 it("supports reasoned cancellation of pending or approved runs with audit history",()=>{
