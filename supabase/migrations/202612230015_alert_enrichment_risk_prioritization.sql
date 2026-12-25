@@ -107,7 +107,7 @@ begin
   on r.workspace_id=dm.workspace_id and r.id=dm.rule_id
  where dm.workspace_id=p_workspace_id and dm.alert_id=p_alert_id and r.enabled;
 
- select count(*)::integer,
+ select count(*)::integer,coalesce(round(avg(c.confidence))::integer,0),
   coalesce(jsonb_agg(jsonb_build_object(
    'correlation_id',c.id,'type',c.correlation_type,'title',c.title,
    'confidence',c.confidence,'status',c.status
