@@ -19,7 +19,7 @@ alter table public.company_workspace_playbook_runs
 
 create index if not exists company_workspace_playbook_runs_expiry_idx
  on public.company_workspace_playbook_runs(workspace_id,expires_at)
- where status='pending_approval';
+ where status in ('pending_approval','approved');
 
 -- Serialize requests for a specific workspace/playbook/alert tuple. This closes
 -- the race in the previous EXISTS check when two analysts submit simultaneously.
