@@ -107,9 +107,18 @@ Deno.serve(async(req)=>{
  if(contentType!=="application/json")return json({error:"Content-Type must be application/json."},415);
  const contentLength=Number(req.headers.get("Content-Length")||"0");
  if(Number.isFinite(contentLength)&&contentLength>4096)return json({error:"Request body exceeds 4 KB."},413);
- let rawBody="";
- try{rawBody=await req.text();}catch{return json({error:"Unable to read request body."},400);}
- if(rawBody.length>4096)return json({error:"Request body exceeds 4 KB."},413);
+ const bodyReader=req.body?.getReader();
+ if(!bodyReader)return json({error:"A JSON request body is required."},400);
+ const bodyChunks:Uint8Array[]=[];let bodyBytes=0;
+ while(true){
+  const {done,value}=await bodyReader.read();if(done)break;
+  bodyBytes+=value.byteLength;
+  if(bodyBytes>4096){await bodyReader.cancel();return json({error:"Request body exceeds 4 KB."},413);}
+  bodyChunks.push(value);
+ }
+ const bodyBuffer=new Uint8Array(bodyBytes);let bodyOffset=0;
+ for(const chunk of bodyChunks){bodyBuffer.set(chunk,bodyOffset);bodyOffset+=chunk.byteLength;}
+ const rawBody=new TextDecoder().decode(bodyBuffer);
  let body:{connector_id?:string};
  try{body=JSON.parse(rawBody);}catch{return json({error:"Invalid JSON body."},400);}
  if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).some(k=>k!=="connector_id")||typeof body.connector_id!=="string"||! /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.connector_id))
