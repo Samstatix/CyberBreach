@@ -130,8 +130,9 @@ begin
   case when v_rejected>0 then 'partial' else 'completed' end,v_user)
  returning id into v_batch_id;
 
- insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata),'threat_feed_source',p_source_id::text,
-  jsonb_build_object('received',v_received,'staged_or_refreshed',v_staged,'rejected',v_rejected));
+ insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
+ values(p_workspace_id,v_user,'threat_feed.batch_staged','threat_feed_source',p_source_id::text,
+  jsonb_build_object('batch_id',v_batch_id,'received',v_received,'staged_or_refreshed',v_staged,'rejected',v_rejected));
  return jsonb_build_object('id',v_batch_id,'status','staged','records_received',v_received,
   'records_created_or_updated',v_staged,'records_rejected',v_rejected);
 end;$$;
