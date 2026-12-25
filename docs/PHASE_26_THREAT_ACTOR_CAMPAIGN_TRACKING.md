@@ -170,3 +170,18 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - Verification: `supabase/verification/038_alert_enrichment_risk_prioritization.sql`.
 - Focused regression tests: `apps/web/src/features/company/companyAlertEnrichment.test.ts`.
 - Apply migration `202612230015_alert_enrichment_risk_prioritization.sql` after migrations 006, 009, 011 and the preceding Phase 28.1 migration 014.
+
+
+## Phase 28.3 — Threat Feed Quarantine & Analyst Approval
+
+- Extends the existing normalized threat feed import workflow rather than introducing a duplicate feed registry.
+- Feed observations are staged in a tenant-scoped quarantine table and deduplicated by workspace, source, indicator type and normalized value.
+- Confidence is capped by the registered source trust score. Invalid records are rejected individually; valid records continue through the batch.
+- Each batch is recorded in a feed ingestion history table. Repeated pending observations refresh last-seen time without reopening reviewed records.
+- Only workspace governance roles can approve or reject observations. Approval promotes an indicator into the canonical IOC library with a default 30-day expiry; rejection never activates it.
+- Existing manually disabled indicators remain disabled when a duplicate feed observation is approved. Existing source provenance is preserved.
+- Auditors and analysts can read the review queue; only owner/admin/security lead roles can approve or reject.
+- This phase still uses operator-supplied normalized JSON. It does not fetch arbitrary URLs or run a scheduled external feed connector. A trusted backend fetcher with SSRF protections and source-specific parsers is a separate next milestone.
+- Verification: `supabase/verification/039_threat_feed_quarantine_review.sql`.
+- Regression tests: `apps/web/src/features/company/companyThreatFeedGovernance.test.ts`.
+- Apply migration `202612230016_threat_feed_quarantine_review.sql` after the existing threat source registry and IOC indicator migrations.
