@@ -1,4 +1,4 @@
-import {useCallback,useEffect,useState} from "react";
+import {useCallback,useEffect,useState} from "react";\nimport type {FormEvent} from "react";
 import {ArrowLeft,RefreshCw,RadioTower,ShieldCheck,PlugZap,Clock3,AlertTriangle} from "lucide-react";
 import {Link} from "react-router-dom";
 import {useAuth} from "../auth/AuthProvider";
@@ -37,7 +37,7 @@ export default function CompanyThreatConnectorsPage(){
  },[workspace]);
  useEffect(()=>{void loadWorkspaces();},[loadWorkspaces]);
  useEffect(()=>{void load();},[load]);
- async function register(e:React.FormEvent){
+ async function register(e:FormEvent){
   e.preventDefault();if(!supabase||!workspace)return;
   setBusy(true);setMessage(null);
   const {error}=await supabase.rpc("create_company_workspace_threat_connector",{
