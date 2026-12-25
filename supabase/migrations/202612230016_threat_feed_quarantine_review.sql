@@ -63,8 +63,10 @@ begin
  where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead') then
   raise exception 'Only workspace governance roles can stage external feed data' using errcode='42501';end if;
- if p_records is null or jsonb_typeof(p_records)<>'array' or jsonb_array_length(p_records) not between 1 and 500
- then raise exception 'Batch must contain 1–500 JSON records' using errcode='22023';end if;
+ if p_records is null or jsonb_typeof(p_records)<>'array' then
+  raise exception 'Batch must be a JSON array' using errcode='22023';end if;
+ if jsonb_array_length(p_records) not between 1 and 500 then
+  raise exception 'Batch must contain 1–500 JSON records' using errcode='22023';end if;
  select s.source_name,s.trust_score,s.enabled into v_source
  from public.company_workspace_threat_sources s
  where s.workspace_id=p_workspace_id and s.id=p_source_id;
