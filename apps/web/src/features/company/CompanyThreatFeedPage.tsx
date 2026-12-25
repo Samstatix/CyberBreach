@@ -7,7 +7,8 @@ import {supabase} from "../../lib/supabase";
 
 type Workspace={id:string;name:string;role:string};
 type Source={id:string;source_name:string;source_type:string;source_reference:string;trust_score:number;tlp_label:string;enabled:boolean;run_count:number;last_ingested_at:string|null};
-type Run={id:string;source_id:string;source_name:string;status:string;records_received:number;records_created_or_updated:number;records_rejected:number;error_summary:string;started_at:string;finished_at:string|null};\ntype Observation={id:string;source_id:string;source_name:string;indicator_type:string;value:string;source_reference:string;confidence:number;risk_score:number;tags:string[];status:"pending"|"approved"|"rejected"|"expired";first_seen_at:string;last_seen_at:string;review_note:string;promoted_indicator_id:string|null};
+type Run={id:string;source_id:string;source_name:string;status:string;records_received:number;records_created_or_updated:number;records_rejected:number;error_summary:string;started_at:string;finished_at:string|null};
+type Observation={id:string;source_id:string;source_name:string;indicator_type:string;value:string;source_reference:string;confidence:number;risk_score:number;tags:string[];status:"pending"|"approved"|"rejected"|"expired";first_seen_at:string;last_seen_at:string;review_note:string;promoted_indicator_id:string|null};
 type Message={kind:"success"|"error";text:string};
 const canManage=(role:string)=>["owner","admin","security_lead"].includes(role);
 const sample=`[
@@ -32,7 +33,8 @@ export default function CompanyThreatFeedPage(){
  const [workspaces,setWorkspaces]=useState<Workspace[]>([]);
  const [workspaceId,setWorkspaceId]=useState("");
  const [sources,setSources]=useState<Source[]>([]);
- const [runs,setRuns]=useState<Run[]>([]);\n const [observations,setObservations]=useState<Observation[]>([]);
+ const [runs,setRuns]=useState<Run[]>([]);
+ const [observations,setObservations]=useState<Observation[]>([]);
  const [sourceName,setSourceName]=useState("");
  const [sourceType,setSourceType]=useState("manual-json");
  const [sourceReference,setSourceReference]=useState("");
