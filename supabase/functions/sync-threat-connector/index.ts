@@ -11,7 +11,7 @@ const normalType=(v:string):string|null=>{
  const x=v.toLowerCase().replaceAll("_","-");
  if(["domain","hostname"].includes(x))return "domain";
  if(["url","uri"].includes(x))return "url";
- if(["ipv4","ip","ip-address"].includes(x))return "ipv4";
+ if(["ipv4","ip","ip-address"].includes(x))return "ip";
  if(["sha256","filehash-sha256","sha-256"].includes(x))return "sha256";
  if(["sha1","filehash-sha1","sha-1"].includes(x))return "sha1";
  if(["md5","filehash-md5"].includes(x))return "md5";
@@ -73,22 +73,29 @@ Deno.serve(async(req)=>{
  if(!url||!serviceKey)return json({error:"Connector service is not configured."},500);
  const userClient=createClient(url,Deno.env.get("SUPABASE_ANON_KEY")||serviceKey,{global:{headers:{Authorization:"Bearer "+token}}});
  const admin=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
- const {data:userData,error:userError}=await userClient.auth.getUser(token);
- if(userError||!userData.user)return json({error:"Invalid session."},401);
+ const scheduledCall=token===serviceKey;
+ const {data:userData,error:userError}=scheduledCall?{data:{user:null},error:null}:await userClient.auth.getUser(token);
+ if(!scheduledCall&&(userError||!userData.user))return json({error:"Invalid session."},401);
  let body:{connector_id?:string};
  try{body=await req.json();}catch{return json({error:"Invalid JSON body."},400);}
  if(!body.connector_id)return json({error:"connector_id is required."},400);
- const {data:connector,error:connectorError}=await admin.from("company_workspace_threat_connectors").select("id,workspace_id,provider,enabled,source_id").eq("id",body.connector_id).maybeSingle();
+ const {data:connector,error:connectorError}=await admin.from("company_workspace_threat_connectors").select("id,workspace_id,provider,enabled,source_id,created_by,consecutive_failures").eq("id",body.connector_id).maybeSingle();
  if(connectorError||!connector||!connector.enabled)return json({error:"Enabled connector not found."},404);
- const {data:membership,error:membershipError}=await admin.from("company_workspace_members").select("role").eq("workspace_id",connector.workspace_id).eq("user_id",userData.user.id).maybeSingle();
- if(membershipError||!membership||!["owner","admin","security_lead"].includes(membership.role))return json({error:"Insufficient workspace permissions."},403);
+ const actorId=scheduledCall?connector.created_by:userData.user!.id;
+ const {data:membership,error:membershipError}=await admin.from("company_workspace_members").select("role").eq("workspace_id",connector.workspace_id).eq("user_id",actorId).maybeSingle();
+ if(membershipError||!membership||!["owner","admin","security_lead"].includes(membership.role)){
+  await admin.from("company_workspace_threat_connectors").update({
+   consecutive_failures:Math.min(20,(connector.consecutive_failures||0)+1),last_sync_status:"failed",last_attempt_at:new Date().toISOString(),
+   next_sync_at:new Date(Date.now()+15*60*1000).toISOString(),updated_at:new Date().toISOString()
+  }).eq("id",connector.id);
+  return json({error:"Connector creator no longer has workspace governance permission."},403);
+ }
  const {data:source,error:sourceError}=await admin.from("company_workspace_threat_sources").select("trust_score,enabled").eq("workspace_id",connector.workspace_id).eq("id",connector.source_id).maybeSingle();
  if(sourceError||!source||!source.enabled)return json({error:"Connector source is disabled or unavailable."},409);
  try{
   const records=await collect(connector.provider,source.trust_score);
-  if(records.length===0)return json({provider:connector.provider,status:"completed",records_received:0,records_created_or_updated:0,records_rejected:0,message:"Provider returned no supported indicators."});
   const {data:result,error}=await admin.rpc("ingest_company_workspace_connector_batch",{
-   p_workspace_id:connector.workspace_id,p_connector_id:connector.id,p_actor_id:userData.user.id,p_records:records
+   p_workspace_id:connector.workspace_id,p_connector_id:connector.id,p_actor_id:actorId,p_records:records
   });
   if(error)throw new Error("Secure ingestion failed: "+error.message);
   return json(result);
@@ -97,9 +104,14 @@ Deno.serve(async(req)=>{
   await admin.from("company_workspace_threat_connector_runs").insert({
    workspace_id:connector.workspace_id,connector_id:connector.id,provider:connector.provider,
    status:"failed",records_received:0,records_created_or_updated:0,records_rejected:0,
-   error_summary:message.slice(0,2900),initiated_by:userData.user.id,finished_at:new Date().toISOString()
+   error_summary:message.slice(0,2900),initiated_by:actorId,finished_at:new Date().toISOString()
   });
-  await admin.from("company_workspace_threat_connectors").update({last_sync_status:"failed",updated_at:new Date().toISOString()}).eq("id",connector.id);
+  await admin.from("company_workspace_threat_connectors").update({
+   last_sync_status:"failed",last_attempt_at:new Date().toISOString(),
+   consecutive_failures:Math.min(20,(connector.consecutive_failures||0)+1),
+   next_sync_at:new Date(Date.now()+Math.min(24*60,5*Math.pow(2,Math.min(connector.consecutive_failures||0,8)))*60*1000).toISOString(),
+   updated_at:new Date().toISOString()
+  }).eq("id",connector.id);
   return json({error:message},502);
  }
 });
