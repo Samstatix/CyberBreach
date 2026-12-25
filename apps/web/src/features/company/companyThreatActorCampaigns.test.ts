@@ -7,6 +7,8 @@ const app=readFileSync(fileURLToPath(new URL("../../app/App.tsx",import.meta.url
 const iocPage=readFileSync(fileURLToPath(new URL("./CompanyThreatIntelligencePage.tsx",import.meta.url)),"utf8");
 const casePage=readFileSync(fileURLToPath(new URL("./CompanyThreatCasesPage.tsx",import.meta.url)),"utf8");
 const correlationPage=readFileSync(fileURLToPath(new URL("./CompanyThreatCorrelationPage.tsx",import.meta.url)),"utf8");
+const attackPage=readFileSync(fileURLToPath(new URL("./CompanyAttackCoveragePage.tsx",import.meta.url)),"utf8");
+const attackMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230012_mitre_attack_coverage.sql",import.meta.url)),"utf8").toLowerCase();
 const correlationMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230011_threat_intelligence_correlation_engine.sql",import.meta.url)),"utf8").toLowerCase();
 const correlationVerification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/034_threat_intelligence_correlations.sql",import.meta.url)),"utf8");
 const verification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/032_threat_actor_campaign_tracking.sql",import.meta.url)),"utf8");
@@ -182,6 +184,32 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(correlationVerification).toContain("has_table_privilege");
   expect(correlationVerification).toContain("has_function_privilege");
   expect(correlationVerification).toContain("SECURITY DEFINER RPC or fixed search_path");
+ });
+
+ it("registers the MITRE ATT&CK coverage route and campaign navigation",()=>{
+  expect(app).toContain('path="company/attack-coverage"');
+  expect(app).toContain('import("../features/company/CompanyAttackCoveragePage")');
+  expect(page).toContain('to="/company/attack-coverage"');
+  expect(correlationPage).toContain('to="/company/attack-coverage"');
+ });
+ it("reports the canonical fourteen ATT&CK tactics and campaign technique mappings",()=>{
+  expect(attackMigration).toContain("get_company_workspace_attack_coverage");
+  expect(attackMigration).toContain("'command and control'");
+  expect(attackMigration).toContain("'privilege escalation'");
+  expect(attackMigration).toContain("'mapped_tactic_count'");
+  expect(attackPage).toContain("tacticOrder");
+ });
+ it("exports mapped techniques as an ATT&CK Navigator layer with confidence semantics",()=>{
+  expect(attackPage).toContain('domain:"enterprise-attack"');
+  expect(attackPage).toContain("techniqueID:t.technique_id");
+  expect(attackPage).toContain("Scores represent analyst-recorded mapping confidence");
+  expect(attackPage).toContain("cyberbreach-attack-navigator-layer.json");
+ });
+ it("restricts ATT&CK coverage data to authorized workspace members",()=>{
+  expect(attackMigration).toContain("company_workspace_members");
+  expect(attackMigration).toContain("'auditor'");
+  expect(attackMigration).toContain("revoke all on function public.get_company_workspace_attack_coverage");
+  expect(attackMigration).toContain("grant execute on function public.get_company_workspace_attack_coverage(uuid) to authenticated");
  });
 
 });
