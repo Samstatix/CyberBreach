@@ -121,3 +121,14 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - Added fail-fast verification at `supabase/verification/034_threat_intelligence_correlations.sql`.
 - Apply migrations 008–011 in order, then run verification scripts 032–034.
 - Run the web Vitest suite, typecheck and production build before merging. Database execution and CI are not claimed complete until confirmed in staging.
+
+## Phase 27.2 — MITRE ATT&CK campaign mapping and coverage
+
+- Added workspace-authorized RPC `get_company_workspace_attack_coverage` to aggregate campaign-to-technique mappings across the canonical 14 Enterprise ATT&CK tactics.
+- Reports mapped tactics, unique techniques, campaigns with mappings, technique frequency and average analyst-recorded mapping confidence.
+- Separates unknown/unrecognized tactic labels rather than silently assigning them to a canonical tactic.
+- Added `/company/attack-coverage` with tactic matrix, technique-to-campaign detail and workspace selector.
+- Added ATT&CK Navigator layer JSON export. Navigator technique scores represent recorded mapping confidence only, not detection effectiveness, likelihood or probability.
+- Added fail-fast RPC permission verification at `supabase/verification/035_mitre_attack_coverage.sql`.
+- This phase reports observed campaign mappings. It does not claim that an organization detects or can prevent a technique; detection coverage requires separate control-to-technique evidence.
+- Apply migrations 008–012 in order and run verification scripts 032–035. Execute the web tests, typecheck and production build before merge.
