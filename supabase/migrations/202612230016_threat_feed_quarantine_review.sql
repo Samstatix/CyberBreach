@@ -78,8 +78,8 @@ begin
    v_type:=lower(trim(coalesce(v_item->>'indicator_type','')));
    v_value:=trim(coalesce(v_item->>'value',''));v_norm:=lower(v_value);
    v_ref:=trim(coalesce(v_item->>'source_reference',''));
-   begin v_conf:=(v_item->>'confidence')::integer;exception when others then v_conf:=50;end;
-   begin v_risk:=(v_item->>'risk_score')::integer;exception when others then v_risk:=50;end;
+   begin v_conf:=coalesce((v_item->>'confidence')::integer,50);exception when others then v_conf:=50;end;
+   begin v_risk:=coalesce((v_item->>'risk_score')::integer,50);exception when others then v_risk:=50;end;
    if v_type not in ('ip','domain','url','email','md5','sha1','sha256') then v_error:='Unsupported indicator type';
    elsif length(v_value) not between 3 and 500 then v_error:='Indicator value length is invalid';
    elsif length(v_ref)>500 then v_error:='Source reference exceeds 500 characters';
@@ -218,7 +218,8 @@ begin
    confidence=greatest(public.company_workspace_threat_indicators.confidence,excluded.confidence),
    risk_score=greatest(public.company_workspace_threat_indicators.risk_score,excluded.risk_score),
    tags=(select coalesce(array_agg(distinct tag),'{}'::text[]) from unnest(public.company_workspace_threat_indicators.tags||excluded.tags) tag),
-   enabled=true,expires_at=greatest(coalesce(public.company_workspace_threat_indicators.expires_at,excluded.expires_at),excluded.expires_at),
+   source_reference=case when public.company_workspace_threat_indicators.source_reference='' then excluded.source_reference else public.company_workspace_threat_indicators.source_reference end,
+   expires_at=case when public.company_workspace_threat_indicators.expires_at is null then null else greatest(public.company_workspace_threat_indicators.expires_at,excluded.expires_at) end,
    updated_at=now()
   returning id into v_indicator_id;
   update public.company_workspace_threat_feed_observations set status='approved',
