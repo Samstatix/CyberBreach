@@ -200,4 +200,4 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - Migration: `202612260001_phase_28_4_quarantined_connector_ingestion.sql`.
 - Verification: `supabase/verification/040_quarantined_connector_integration.sql`.
 - Regression tests: `apps/web/src/features/company/companyQuarantinedConnectorIntegration.test.ts`.
-- Apply Phase 28.3 migration 016 before Phase 28.4 migration 001. Deploy the updated `sync-threat-connector` Edge Function and set `CONNECTOR_ALLOWED_ORIGIN` to the exact production origin. Existing Phase 25 Cron/Vault scheduler configuration remains the scheduling mechanism.
+- Apply Phase 28.3 migration 016 before Phase 28.4 migration 001. The migration keeps the old Edge Function RPC name as a safe quarantine-delegating alias, so apply the migration first and then deploy the updated `sync-threat-connector` Edge Function and set `CONNECTOR_ALLOWED_ORIGIN` to the exact production origin. Existing Phase 25 Cron/Vault scheduler configuration remains the scheduling mechanism.
