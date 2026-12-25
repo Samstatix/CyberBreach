@@ -53,4 +53,14 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(page).toContain("indicatorNote.trim().length<8");
   expect(page).toContain("techniqueNote.trim().length<8");
  });
+ it("audits IOC and technique relationship changes",()=>{
+  expect(migration).toContain("threat_campaign.indicator_linked");
+  expect(migration).toContain("threat_campaign.technique_linked");
+ });
+ it("captures actor motivation and sophistication and separate link confidence",()=>{
+  expect(page).toContain("p_motivation:actorMotivation.trim()");
+  expect(page).toContain("p_sophistication:actorSophistication");
+  expect(page).toContain("p_confidence:indicatorConfidence");
+  expect(page).toContain("p_confidence:techniqueConfidence");
+ });
 });
