@@ -191,9 +191,7 @@ begin
  return jsonb_build_object('status',case when p_approve then 'approved' else 'rejected' end,'indicator_id',v_indicator_id,'indicator_enabled',v_indicator_enabled);
 end;$$;
 
--- Disable the legacy connector RPC that promoted feed data directly into active IOCs.
-revoke all on function public.ingest_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)
- from public,anon,authenticated,service_role;
+-- The legacy RPC is replaced below with a safe compatibility alias for older deployed Edge Functions.
 
 create or replace function public.stage_company_workspace_connector_batch(
  p_workspace_id uuid,p_connector_id uuid,p_actor_id uuid,p_records jsonb
@@ -255,5 +253,22 @@ end;$$;
 revoke all on function public.stage_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)
  from public,anon,authenticated,service_role;
 grant execute on function public.stage_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)
+ to service_role;
+
+
+-- Backward-compatible name for already-deployed Edge Functions. It delegates to quarantine;
+-- it no longer calls the legacy active IOC ingestion function.
+create or replace function public.ingest_company_workspace_connector_batch(
+ p_workspace_id uuid,p_connector_id uuid,p_actor_id uuid,p_records jsonb
+) returns jsonb language plpgsql security definer set search_path=public,pg_temp as $$
+begin
+ if auth.role() is distinct from 'service_role' then
+  raise exception 'Service role required' using errcode='42501';
+ end if;
+ return public.stage_company_workspace_connector_batch(p_workspace_id,p_connector_id,p_actor_id,p_records);
+end;$$;
+revoke all on function public.ingest_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)
+ from public,anon,authenticated,service_role;
+grant execute on function public.ingest_company_workspace_connector_batch(uuid,uuid,uuid,jsonb)
  to service_role;
 
