@@ -115,7 +115,7 @@ begin
  into v_correlation_count,v_correlation_confidence,v_correlations
  from public.company_workspace_threat_correlations c
  where c.workspace_id=p_workspace_id and c.is_current
-  and c.correlation_type='shared_indicator_across_campaigns'
+  and c.correlation_type='shared_indicator_across_campaigns' and c.status<>'dismissed'
   and exists(
    select 1 from public.company_workspace_threat_matches m
    where m.workspace_id=p_workspace_id and m.alert_id=p_alert_id
@@ -134,7 +134,7 @@ begin
   +least(5,v_correlation_count*3)
  ));
  v_campaign_confidence:=case when v_campaign_count>0 then
-  coalesce((select round(avg((x->>'link_confidence')::numeric))::integer from jsonb_array_elements(v_campaigns) x),0) else 0 end;
+  coalesce((select round(avg((campaign.value->>'link_confidence')::numeric))::integer from jsonb_array_elements(v_campaigns) as campaign(value)),0) else 0 end;
  v_conf_sources:=case when v_ioc_count>0 then 1 else 0 end
   +case when v_campaign_count>0 then 1 else 0 end
   +case when v_detection_count>0 then 1 else 0 end
@@ -151,7 +151,7 @@ begin
   'base_severity_score',v_base,'ioc_max_risk_score',v_ioc_risk,
   'ioc_average_confidence',v_ioc_confidence,'matched_indicator_count',v_ioc_count,
   'associated_campaign_count',v_campaign_count,'mapped_technique_count',v_technique_count,
-  'detection_match_count',v_detection_count,'related_correlation_count',v_correlation_count,
+  'detection_match_count',v_detection_count,'related_correlation_count',v_correlation_count,'detection_confidence_proxy',70,
   'formula','severity baseline + 15% max IOC risk + 10% average IOC confidence + capped IOC/campaign/detection/correlation count bonuses; capped at 100',
   'limitations','Heuristic triage score, not a probability, confirmed compromise, or attribution assessment.'
  );
