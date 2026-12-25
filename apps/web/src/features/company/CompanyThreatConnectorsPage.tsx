@@ -5,7 +5,8 @@ import {Link} from "react-router-dom";
 import {useAuth} from "../auth/AuthProvider";
 import {supabase} from "../../lib/supabase";
 
-type Workspace={id:string;name:string;role:string};\ntype IntelligenceScore={id:string;indicator_type:string;value:string;confidence:number;risk_score:number;source_count:number;average_source_trust:number;freshness_score:number;intelligence_score:number;last_seen_at:string;observation_count:number};
+type Workspace={id:string;name:string;role:string};
+type IntelligenceScore={id:string;indicator_type:string;value:string;confidence:number;risk_score:number;source_count:number;average_source_trust:number;freshness_score:number;intelligence_score:number;last_seen_at:string;observation_count:number};
 type Connector={id:string;provider:string;enabled:boolean;sync_interval_minutes:number;last_synced_at:string|null;next_sync_at:string;last_attempt_at:string|null;consecutive_failures:number;last_sync_status:string;source_id:string;source_name:string;trust_score:number;tlp_label:string;last_run?:{status:string;records_received:number;records_created_or_updated:number;records_rejected:number;error_summary:string;started_at:string}|null};
 const providers=[{id:"otx",name:"AlienVault OTX",secret:"OTX_API_KEY",description:"Subscribed pulses and their indicators."},{id:"urlhaus",name:"abuse.ch URLhaus",secret:"URLHAUS_AUTH_KEY",description:"Recent malware distribution URLs."},{id:"threatfox",name:"abuse.ch ThreatFox",secret:"THREATFOX_AUTH_KEY",description:"Recent malware-related indicators."}];
 const canManage=(role:string)=>["owner","admin","security_lead"].includes(role);
@@ -13,7 +14,8 @@ export default function CompanyThreatConnectorsPage(){
  const {user,loading}=useAuth();
  const [workspaces,setWorkspaces]=useState<Workspace[]>([]);
  const [workspaceId,setWorkspaceId]=useState("");
- const [connectors,setConnectors]=useState<Connector[]>([]);\n const [scores,setScores]=useState<IntelligenceScore[]>([]);
+ const [connectors,setConnectors]=useState<Connector[]>([]);
+ const [scores,setScores]=useState<IntelligenceScore[]>([]);
  const [provider,setProvider]=useState("otx");
  const [sourceName,setSourceName]=useState("AlienVault OTX");
  const [trust,setTrust]=useState(70);
