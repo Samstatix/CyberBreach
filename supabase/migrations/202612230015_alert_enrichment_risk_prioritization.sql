@@ -45,9 +45,9 @@ begin
  where workspace_id=p_workspace_id and id=p_alert_id;
  if not found then raise exception 'Alert not found in this workspace' using errcode='P0002';end if;
 
- select count(*)::integer,coalesce(max(i.risk_score),0),
+ select count(distinct i.id)::integer,coalesce(max(i.risk_score),0),
   coalesce(round(avg(i.confidence))::integer,0),
-  coalesce(jsonb_agg(jsonb_build_object(
+  coalesce(jsonb_agg(distinct jsonb_build_object(
    'indicator_id',i.id,'type',i.indicator_type,'value',i.value,
    'confidence',i.confidence,'risk_score',i.risk_score,'source',i.source_name,
    'expires_at',i.expires_at,'matched_at',m.matched_at
