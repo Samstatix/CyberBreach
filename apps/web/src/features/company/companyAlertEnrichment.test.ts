@@ -33,7 +33,7 @@ describe("Phase 28.2 alert enrichment and risk prioritization",()=>{
   expect(migration).toContain("not proof");
  });
  it("generates actionable recommendations without automatically changing alert severity or executing response actions",()=>{
-  expect(migration).toContain("evidence-based");
+  expect(migration).toContain("v_recommendations:=jsonb_build_array");
   expect(migration).toContain("company_workspace_alert_events");
   expect(migration).toContain("company_workspace_audit_log");
   expect(migration).not.toContain("update public.company_workspace_alerts set severity");
