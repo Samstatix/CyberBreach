@@ -185,3 +185,19 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - Verification: `supabase/verification/039_threat_feed_quarantine_review.sql`.
 - Regression tests: `apps/web/src/features/company/companyThreatFeedGovernance.test.ts`.
 - Apply migration `202612230016_threat_feed_quarantine_review.sql` after the existing threat source registry and IOC indicator migrations.
+
+
+## Phase 28.4 — Quarantined Live Connector Ingestion & Edge Hardening
+
+- Corrects the Phase 24/25 connector ingestion path: automated OTX, URLhaus and ThreatFox observations now enter the Phase 28.3 quarantine queue instead of being promoted directly into the active IOC library.
+- Revokes the legacy service-role connector RPC that directly invoked active IOC ingestion. A replacement service-role-only wrapper records connector runs and calls the authenticated, membership-checked Phase 28.3 staging RPC using the verified connector actor identity.
+- Preserves provider-supplied expiry timestamps in quarantined observations. Expired records are rejected during staging; observations that expire while awaiting review are marked expired rather than promoted.
+- Approved indicators receive a bounded expiry (provider expiry when present, otherwise 30 days, capped at 90 days) and create multi-source provenance records only after approval.
+- Keeps existing manually disabled indicators disabled when an approved feed observation duplicates them.
+- Hardens the sync Edge Function: exact configured browser origin, strict Bearer authentication, JSON-only bounded request bodies, UUID validation, bounded provider response streaming (5 MB), 20-second provider timeout and redirect rejection.
+- Provider endpoints remain fixed in server code; arbitrary user-supplied fetch URLs are not accepted. Generic TAXII endpoint configuration is intentionally deferred until a controlled egress proxy can enforce DNS/IP destination policy.
+- The connector UI now reports staged-for-review counts rather than implying that collection activates IOCs.
+- Migration: `202612260001_phase_28_4_quarantined_connector_ingestion.sql`.
+- Verification: `supabase/verification/040_quarantined_connector_integration.sql`.
+- Regression tests: `apps/web/src/features/company/companyQuarantinedConnectorIntegration.test.ts`.
+- Apply Phase 28.3 migration 016 before Phase 28.4 migration 001. Deploy the updated `sync-threat-connector` Edge Function and set `CONNECTOR_ALLOWED_ORIGIN` to the exact production origin. Existing Phase 25 Cron/Vault scheduler configuration remains the scheduling mechanism.
