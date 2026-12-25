@@ -9,9 +9,9 @@ const feedPage=readFileSync(fileURLToPath(new URL("./CompanyThreatFeedPage.tsx",
 
 describe("Phase 28.4 quarantined live connector integration",()=>{
  it("revokes the legacy service-role connector path that promoted feed IOCs directly",()=>{
-  expect(migration).toContain("revoke all on function public.ingest_company_workspace_connector_batch");
+  expect(migration).toContain("create or replace function public.ingest_company_workspace_connector_batch");
+  expect(migration).toContain("return public.stage_company_workspace_connector_batch");
   expect(migration).toContain("from public,anon,authenticated,service_role");
-  expect(migration).toContain("stage_company_workspace_connector_batch");
  });
  it("stages provider observations through the Phase 28.3 quarantine RPC",()=>{
   expect(migration).toContain("public.stage_company_workspace_threat_feed_batch(p_workspace_id,v_connector.source_id,p_records)");
