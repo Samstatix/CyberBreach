@@ -1,0 +1,102 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const cors = {
+ "Access-Control-Allow-Origin": Deno.env.get("CONNECTOR_ALLOWED_ORIGIN") ?? "https://cyberbreach.app",
+ "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+ "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
+type Indicator={indicator_type:string;value:string;confidence:number;risk_score:number;tags:string[];source_reference:string;expires_at?:string};
+const normalType=(v:string):string|null=>{
+ const x=v.toLowerCase().replaceAll("_","-");
+ if(["domain","hostname"].includes(x))return "domain";
+ if(["url","uri"].includes(x))return "url";
+ if(["ipv4","ip","ip:port","ip-address"].includes(x))return "ipv4";
+ if(["sha256","filehash-sha256","sha-256"].includes(x))return "sha256";
+ if(["sha1","filehash-sha1","sha-1"].includes(x))return "sha1";
+ if(["md5","filehash-md5"].includes(x))return "md5";
+ return null;
+};
+const safeDate=(v:string|undefined)=>{if(!v)return undefined;const d=new Date(v);return Number.isNaN(d.getTime())?undefined:d.toISOString();};
+async function fetchJson(url:string,init:RequestInit={}){
+ const response=await fetch(url,{...init,signal:AbortSignal.timeout(20000),headers:{"Accept":"application/json",...(init.headers||{})}});
+ if(!response.ok)throw new Error("Provider returned HTTP "+response.status);
+ return await response.json();
+}
+async function collect(provider:string,trust:number):Promise<Indicator[]>{
+ const out:Indicator[]=[];
+ if(provider==="otx"){
+  const key=Deno.env.get("OTX_API_KEY");if(!key)throw new Error("OTX_API_KEY is not configured in Edge Function secrets.");
+  const data=await fetchJson("https://otx.alienvault.com/api/v1/pulses/subscribed?limit=20",{headers:{"X-OTX-API-KEY":key}});
+  for(const pulse of (data.results||[])){
+   const pulseId=String(pulse.id||"");
+   for(const i of (pulse.indicators||[])){
+    const type=normalType(String(i.type||""));const value=String(i.indicator||"").trim();
+    if(!type||!value)continue;
+    out.push({indicator_type:type,value,confidence:Math.min(trust,70),risk_score:65,tags:Array.isArray(pulse.tags)?pulse.tags.slice(0,12).map(String):["otx"],source_reference:"https://otx.alienvault.com/pulse/"+pulseId,expires_at:safeDate(pulse.expiration)});
+    if(out.length>=500)return out;
+   }
+  }
+ }else if(provider==="urlhaus"){
+  const key=Deno.env.get("URLHAUS_AUTH_KEY");
+  const headers:Record<string,string>={"Content-Type":"application/x-www-form-urlencoded"};
+  if(key)headers["Auth-Key"]=key;
+  const data=await fetchJson("https://urlhaus-api.abuse.ch/v1/urls/recent/",{method:"POST",headers,body:""});
+  for(const i of (data.urls||[])){
+   const value=String(i.url||"").trim();if(!value)continue;
+   out.push({indicator_type:"url",value,confidence:Math.min(trust,75),risk_score:75,tags:["urlhaus",String(i.threat||"malware").toLowerCase(),...(Array.isArray(i.tags)?i.tags.slice(0,8):[])].slice(0,12),source_reference:"https://urlhaus.abuse.ch/url/"+String(i.id||""),expires_at:safeDate(i.date_online)});
+   if(out.length>=500)return out;
+  }
+ }else if(provider==="threatfox"){
+  const key=Deno.env.get("THREATFOX_AUTH_KEY");if(!key)throw new Error("THREATFOX_AUTH_KEY is not configured in Edge Function secrets.");
+  const data=await fetchJson("https://threatfox-api.abuse.ch/api/v1/",{method:"POST",headers:{"Content-Type":"application/json","Auth-Key":key},body:JSON.stringify({query:"get_iocs",days:3})});
+  for(const i of (data.data||[])){
+   const type=normalType(String(i.ioc_type||""));const value=String(i.ioc||"").trim();
+   if(!type||!value)continue;
+   out.push({indicator_type:type,value,confidence:Math.min(trust,Number(i.confidence_level)||60),risk_score:70,tags:["threatfox",String(i.malware||"malware").toLowerCase(),String(i.threat_type||"")].filter(Boolean).slice(0,12),source_reference:"https://threatfox.abuse.ch/ioc/"+String(i.id||""),expires_at:safeDate(i.expiration)});
+   if(out.length>=500)return out;
+  }
+ }else throw new Error("Unsupported provider.");
+ return out;
+}
+
+Deno.serve(async(req)=>{
+ if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
+ if(req.method!=="POST")return json({error:"Method not allowed"},405);
+ const auth=req.headers.get("Authorization")||"";
+ const token=auth.replace(/^Bearer\s+/i,"");
+ if(!token)return json({error:"Authentication required"},401);
+ const url=Deno.env.get("SUPABASE_URL");const serviceKey=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+ if(!url||!serviceKey)return json({error:"Connector service is not configured."},500);
+ const userClient=createClient(url,Deno.env.get("SUPABASE_ANON_KEY")||serviceKey,{global:{headers:{Authorization:"Bearer "+token}}});
+ const admin=createClient(url,serviceKey,{auth:{persistSession:false,autoRefreshToken:false}});
+ const {data:userData,error:userError}=await userClient.auth.getUser(token);
+ if(userError||!userData.user)return json({error:"Invalid session."},401);
+ let body:{connector_id?:string};
+ try{body=await req.json();}catch{return json({error:"Invalid JSON body."},400);}
+ if(!body.connector_id)return json({error:"connector_id is required."},400);
+ const {data:connector,error:connectorError}=await admin.from("company_workspace_threat_connectors").select("id,workspace_id,provider,enabled,source_id").eq("id",body.connector_id).maybeSingle();
+ if(connectorError||!connector||!connector.enabled)return json({error:"Enabled connector not found."},404);
+ const {data:membership,error:membershipError}=await admin.from("company_workspace_members").select("role").eq("workspace_id",connector.workspace_id).eq("user_id",userData.user.id).maybeSingle();
+ if(membershipError||!membership||!["owner","admin","security_lead"].includes(membership.role))return json({error:"Insufficient workspace permissions."},403);
+ const {data:source,error:sourceError}=await admin.from("company_workspace_threat_sources").select("trust_score,enabled").eq("workspace_id",connector.workspace_id).eq("id",connector.source_id).maybeSingle();
+ if(sourceError||!source||!source.enabled)return json({error:"Connector source is disabled or unavailable."},409);
+ try{
+  const records=await collect(connector.provider,source.trust_score);
+  if(records.length===0)return json({provider:connector.provider,status:"completed",records_received:0,records_created_or_updated:0,records_rejected:0,message:"Provider returned no supported indicators."});
+  const {data:result,error}=await admin.rpc("ingest_company_workspace_connector_batch",{
+   p_workspace_id:connector.workspace_id,p_connector_id:connector.id,p_actor_id:userData.user.id,p_records:records
+  });
+  if(error)throw new Error("Secure ingestion failed: "+error.message);
+  return json(result);
+ }catch(e){
+  const message=e instanceof Error?e.message:"Connector sync failed.";
+  await admin.from("company_workspace_threat_connector_runs").insert({
+   workspace_id:connector.workspace_id,connector_id:connector.id,provider:connector.provider,
+   status:"failed",records_received:0,records_created_or_updated:0,records_rejected:0,
+   error_summary:message.slice(0,2900),initiated_by:userData.user.id,finished_at:new Date().toISOString()
+  });
+  await admin.from("company_workspace_threat_connectors").update({last_sync_status:"failed",updated_at:new Date().toISOString()}).eq("id",connector.id);
+  return json({error:message},502);
+ }
+});
