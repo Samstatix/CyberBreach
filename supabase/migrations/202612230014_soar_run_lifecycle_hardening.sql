@@ -92,12 +92,12 @@ begin
  for v_run in
   update public.company_workspace_playbook_runs
    set status='expired'
-   where workspace_id=p_workspace_id and status='pending_approval' and expires_at<=now()
+   where workspace_id=p_workspace_id and status in ('pending_approval','approved') and expires_at<=now()
    returning id,alert_id,playbook_id,requested_by
  loop
   v_count:=v_count+1;
   insert into public.company_workspace_playbook_run_events(workspace_id,run_id,actor_id,event_type,note,metadata)
-  values(p_workspace_id,v_run.id,v_user,'run.expired','Approval window elapsed before review',
+  values(p_workspace_id,v_run.id,v_user,'run.expired','Approval window elapsed before execution',
    jsonb_build_object('playbook_id',v_run.playbook_id,'requested_by',v_run.requested_by));
   insert into public.company_workspace_alert_events(workspace_id,alert_id,actor_id,event_type,note,metadata)
   values(p_workspace_id,v_run.alert_id,v_user,'playbook.expired','Response playbook approval window expired',
@@ -139,7 +139,35 @@ begin
  return true;
 end;$$;
 
+revoke all on function public.guard_company_workspace_playbook_run_expiry() from public,anon,authenticated;
 revoke all on function public.expire_company_workspace_playbook_runs(uuid) from public,anon;
 revoke all on function public.cancel_company_workspace_playbook_run(uuid,uuid,text) from public,anon;
 grant execute on function public.expire_company_workspace_playbook_runs(uuid) to authenticated;
 grant execute on function public.cancel_company_workspace_playbook_run(uuid,uuid,text) to authenticated;
+
+create or replace function public.get_company_workspace_playbook_runs(p_workspace_id uuid)
+returns jsonb language plpgsql stable security definer set search_path=public,pg_temp as $$
+declare v_user uuid:=auth.uid();v_role text;v_result jsonb;
+begin
+ if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
+ select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
+ if v_role is null or v_role not in ('owner','admin','security_lead','analyst','auditor') then
+  raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
+ select coalesce(jsonb_agg(jsonb_build_object(
+  'id',r.id,'playbook_id',r.playbook_id,'playbook_name',r.playbook_snapshot->>'name',
+  'alert_id',r.alert_id,'alert_key',a.alert_key,'alert_title',a.title,'status',r.status,
+  'requested_by',r.requested_by,'requested_at',r.requested_at,'expires_at',r.expires_at,
+  'reviewed_by',r.reviewed_by,'reviewed_at',r.reviewed_at,'review_note',r.review_note,
+  'completed_at',r.completed_at,'result',r.result,
+  'events',(select coalesce(jsonb_agg(jsonb_build_object(
+   'event_type',e.event_type,'note',e.note,'created_at',e.created_at,'metadata',e.metadata
+  ) order by e.created_at desc),'[]'::jsonb)
+   from public.company_workspace_playbook_run_events e
+   where e.workspace_id=r.workspace_id and e.run_id=r.id)
+ ) order by r.requested_at desc),'[]'::jsonb)
+ into v_result
+ from public.company_workspace_playbook_runs r
+ join public.company_workspace_alerts a on a.workspace_id=r.workspace_id and a.id=r.alert_id
+ where r.workspace_id=p_workspace_id;
+ return v_result;
+end;$$;
