@@ -91,7 +91,15 @@ Deno.serve(async(req)=>{
   return json({error:"Connector creator no longer has workspace governance permission."},403);
  }
  const {data:source,error:sourceError}=await admin.from("company_workspace_threat_sources").select("trust_score,enabled").eq("workspace_id",connector.workspace_id).eq("id",connector.source_id).maybeSingle();
- if(sourceError||!source||!source.enabled)return json({error:"Connector source is disabled or unavailable."},409);
+ if(sourceError||!source||!source.enabled){
+  const failures=Math.min(20,(connector.consecutive_failures||0)+1);
+  const delayMinutes=Math.min(1440,5*Math.pow(2,Math.min(failures-1,8)));
+  await admin.from("company_workspace_threat_connectors").update({
+   last_sync_status:"failed",last_attempt_at:new Date().toISOString(),consecutive_failures:failures,
+   next_sync_at:new Date(Date.now()+delayMinutes*60*1000).toISOString(),updated_at:new Date().toISOString()
+  }).eq("id",connector.id);
+  return json({error:"Connector source is disabled or unavailable."},409);
+ }
  try{
   const records=await collect(connector.provider,source.trust_score);
   const {data:result,error}=await admin.rpc("ingest_company_workspace_connector_batch",{
