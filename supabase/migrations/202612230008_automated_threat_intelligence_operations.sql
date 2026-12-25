@@ -268,3 +268,28 @@ begin
 end;$$;
 revoke all on function public.ingest_company_workspace_connector_batch(uuid,uuid,uuid,jsonb) from public,anon,authenticated;
 grant execute on function public.ingest_company_workspace_connector_batch(uuid,uuid,uuid,jsonb) to service_role;
+
+
+create or replace function public.get_company_workspace_threat_connectors(p_workspace_id uuid)
+returns jsonb language plpgsql stable security definer set search_path=public,pg_temp as $$
+declare v_user uuid:=auth.uid();v_role text;v_result jsonb;
+begin
+ if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
+ select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
+ if v_role is null or v_role not in ('owner','admin','security_lead','analyst','auditor') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
+ select coalesce(jsonb_agg(jsonb_build_object(
+  'id',c.id,'provider',c.provider,'enabled',c.enabled,'sync_interval_minutes',c.sync_interval_minutes,
+  'last_synced_at',c.last_synced_at,'last_attempt_at',c.last_attempt_at,'next_sync_at',c.next_sync_at,
+  'consecutive_failures',c.consecutive_failures,'last_sync_status',c.last_sync_status,'source_id',c.source_id,
+  'source_name',s.source_name,'trust_score',s.trust_score,'tlp_label',s.tlp_label,
+  'last_run',(select jsonb_build_object('status',r.status,'records_received',r.records_received,
+   'records_created_or_updated',r.records_created_or_updated,'records_rejected',r.records_rejected,
+   'error_summary',r.error_summary,'started_at',r.started_at)
+   from public.company_workspace_threat_connector_runs r where r.workspace_id=c.workspace_id and r.connector_id=c.id
+   order by r.started_at desc limit 1)
+ ) order by c.created_at desc),'[]'::jsonb)
+ into v_result from public.company_workspace_threat_connectors c
+ join public.company_workspace_threat_sources s on s.workspace_id=c.workspace_id and s.id=c.source_id
+ where c.workspace_id=p_workspace_id;
+ return v_result;
+end;$$;
