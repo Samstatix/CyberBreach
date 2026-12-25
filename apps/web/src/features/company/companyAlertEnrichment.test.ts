@@ -24,11 +24,13 @@ describe("Phase 28.2 alert enrichment and risk prioritization",()=>{
   expect(migration).toContain("company_workspace_detection_matches");
   expect(migration).toContain("and r.enabled");
   expect(migration).toContain("company_workspace_threat_correlations");
+  expect(migration).toContain("c.status<>'dismissed'");
   expect(migration).toContain("c.is_current");
  });
  it("uses a bounded explainable heuristic and explicitly disclaims probability or attribution",()=>{
   expect(migration).toContain("v_base:=case v_alert.severity");
   expect(migration).toContain("least(100,greatest(0");
+  expect(migration).toContain("confidence_method");
   expect(migration).toContain("not a probability");
   expect(migration).toContain("not proof");
  });
