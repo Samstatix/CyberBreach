@@ -158,7 +158,7 @@ begin
  get diagnostics v_rows=row_count;
  if v_rows=0 then raise exception 'Correlation not found in this workspace' using errcode='P0002';end if;
  insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
- values(p_workspace_id,v_user,'threat_correlation.reviewed','threat_correlation',p_correlation_id::text,
+ values(p_workspace_id,v_user,'threat_correlation.status_changed','threat_correlation',p_correlation_id::text,
   jsonb_build_object('status',p_status));
  return true;
 end;$$;
