@@ -28,7 +28,8 @@ async function collect(provider:string,trust:number):Promise<Indicator[]>{
  if(provider==="otx"){
   const key=Deno.env.get("OTX_API_KEY");if(!key)throw new Error("OTX_API_KEY is not configured in Edge Function secrets.");
   const data=await fetchJson("https://otx.alienvault.com/api/v1/pulses/subscribed?limit=20",{headers:{"X-OTX-API-KEY":key}});
-  for(const pulse of (data.results||[])){
+  if(!Array.isArray(data.results))throw new Error("OTX returned an unexpected response.");
+  for(const pulse of data.results){
    const pulseId=String(pulse.id||"");
    for(const i of (pulse.indicators||[])){
     const type=normalType(String(i.type||""));const value=String(i.indicator||"").trim();
@@ -40,6 +41,8 @@ async function collect(provider:string,trust:number):Promise<Indicator[]>{
  }else if(provider==="urlhaus"){
   const key=Deno.env.get("URLHAUS_AUTH_KEY");if(!key)throw new Error("URLHAUS_AUTH_KEY is not configured in Edge Function secrets.");
   const data=await fetchJson("https://urlhaus-api.abuse.ch/v1/urls/recent/",{method:"GET",headers:{"Auth-Key":key}});
+  if(data.query_status && !["ok","no_results"].includes(data.query_status))throw new Error("URLhaus provider status: "+String(data.query_status));
+  if(data.query_status!=="no_results"&&!Array.isArray(data.urls))throw new Error("URLhaus returned an unexpected response.");
   for(const i of (data.urls||[])){
    const value=String(i.url||"").trim();if(!value)continue;
    out.push({indicator_type:"url",value,confidence:Math.min(trust,75),risk_score:75,tags:["urlhaus",String(i.threat||"malware").toLowerCase(),...(Array.isArray(i.tags)?i.tags.slice(0,8):[])].slice(0,12),source_reference:"https://urlhaus.abuse.ch/url/"+String(i.id||"")});
@@ -48,6 +51,8 @@ async function collect(provider:string,trust:number):Promise<Indicator[]>{
  }else if(provider==="threatfox"){
   const key=Deno.env.get("THREATFOX_AUTH_KEY");if(!key)throw new Error("THREATFOX_AUTH_KEY is not configured in Edge Function secrets.");
   const data=await fetchJson("https://threatfox-api.abuse.ch/api/v1/",{method:"POST",headers:{"Content-Type":"application/json","Auth-Key":key},body:JSON.stringify({query:"get_iocs",days:3})});
+  if(data.query_status && !["ok","no_result"].includes(data.query_status))throw new Error("ThreatFox provider status: "+String(data.query_status));
+  if(data.query_status!=="no_result"&&!Array.isArray(data.data))throw new Error("ThreatFox returned an unexpected response.");
   for(const i of (data.data||[])){
    const type=normalType(String(i.ioc_type||""));const value=String(i.ioc||"").trim();
    if(!type||!value)continue;
