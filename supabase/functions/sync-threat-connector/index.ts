@@ -1,7 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+const allowedOrigin = Deno.env.get("CONNECTOR_ALLOWED_ORIGIN") ?? "";
 const cors = {
- "Access-Control-Allow-Origin": Deno.env.get("CONNECTOR_ALLOWED_ORIGIN") ?? "*",
+ ...(allowedOrigin ? {"Access-Control-Allow-Origin": allowedOrigin} : {}),
+ "Vary": "Origin",
  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
  "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
@@ -11,7 +13,7 @@ const normalType=(v:string):string|null=>{
  const x=v.toLowerCase().replaceAll("_","-");
  if(["domain","hostname"].includes(x))return "domain";
  if(["url","uri"].includes(x))return "url";
- if(["ipv4","ip","ip-address"].includes(x))return "ip";
+ if(["ipv4","ipv6","ip","ip-address"].includes(x))return "ip";
  if(["sha256","filehash-sha256","sha-256"].includes(x))return "sha256";
  if(["sha1","filehash-sha1","sha-1"].includes(x))return "sha1";
  if(["md5","filehash-md5"].includes(x))return "md5";
@@ -34,7 +36,7 @@ async function collect(provider:string,trust:number):Promise<Indicator[]>{
    for(const i of (pulse.indicators||[])){
     const type=normalType(String(i.type||""));const value=String(i.indicator||"").trim();
     if(!type||!value)continue;
-    out.push({indicator_type:type,value,confidence:Math.min(trust,70),risk_score:65,tags:Array.isArray(pulse.tags)?pulse.tags.slice(0,12).map(String):["otx"],source_reference:"https://otx.alienvault.com/pulse/"+pulseId,expires_at:safeDate(pulse.expiration)});
+    out.push({indicator_type:type,value,confidence:Math.min(trust,70),risk_score:65,tags:Array.isArray(pulse.tags)?pulse.tags.slice(0,12).map(String):["otx"],source_reference:"https://otx.alienvault.com/pulse/"+encodeURIComponent(pulseId),expires_at:safeDate(pulse.expiration)});
     if(out.length>=500)return out;
    }
   }
@@ -56,7 +58,7 @@ async function collect(provider:string,trust:number):Promise<Indicator[]>{
   for(const i of (data.data||[])){
    const type=normalType(String(i.ioc_type||""));const value=String(i.ioc||"").trim();
    if(!type||!value)continue;
-   out.push({indicator_type:type,value,confidence:Math.min(trust,Number(i.confidence_level)||60),risk_score:70,tags:["threatfox",String(i.malware||"malware").toLowerCase(),String(i.threat_type||"")].filter(Boolean).slice(0,12),source_reference:"https://threatfox.abuse.ch/ioc/"+String(i.id||""),expires_at:safeDate(i.expiration)});
+   out.push({indicator_type:type,value,confidence:Math.min(trust,boundedScore(i.confidence_level,60)),risk_score:70,tags:["threatfox",String(i.malware||"malware").toLowerCase(),String(i.threat_type||"")].filter(Boolean).slice(0,12),source_reference:"https://threatfox.abuse.ch/ioc/"+encodeURIComponent(String(i.id||"")),expires_at:safeDate(i.expiration)});
    if(out.length>=500)return out;
   }
  }else throw new Error("Unsupported provider.");
@@ -64,6 +66,8 @@ async function collect(provider:string,trust:number):Promise<Indicator[]>{
 }
 
 Deno.serve(async(req)=>{
+ const origin=req.headers.get("Origin");
+ if(origin&&(!allowedOrigin||origin!==allowedOrigin))return new Response("Origin not allowed",{status:403});
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return json({error:"Method not allowed"},405);
  const auth=req.headers.get("Authorization")||"";
@@ -76,9 +80,15 @@ Deno.serve(async(req)=>{
  const scheduledCall=token===serviceKey;
  const {data:userData,error:userError}=scheduledCall?{data:{user:null},error:null}:await userClient.auth.getUser(token);
  if(!scheduledCall&&(userError||!userData.user))return json({error:"Invalid session."},401);
+ const contentLength=Number(req.headers.get("Content-Length")||"0");
+ if(Number.isFinite(contentLength)&&contentLength>4096)return json({error:"Request body exceeds 4 KB."},413);
+ let rawBody="";
+ try{rawBody=await req.text();}catch{return json({error:"Unable to read request body."},400);}
+ if(rawBody.length>4096)return json({error:"Request body exceeds 4 KB."},413);
  let body:{connector_id?:string};
- try{body=await req.json();}catch{return json({error:"Invalid JSON body."},400);}
- if(!body.connector_id)return json({error:"connector_id is required."},400);
+ try{body=JSON.parse(rawBody);}catch{return json({error:"Invalid JSON body."},400);}
+ if(!body||typeof body!=="object"||Array.isArray(body)||typeof body.connector_id!=="string"||! /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.connector_id))
+  return json({error:"A valid connector_id is required."},400);
  const {data:connector,error:connectorError}=await admin.from("company_workspace_threat_connectors").select("id,workspace_id,provider,enabled,source_id,created_by,consecutive_failures").eq("id",body.connector_id).maybeSingle();
  if(connectorError||!connector||!connector.enabled)return json({error:"Enabled connector not found."},404);
  const actorId=scheduledCall?connector.created_by:userData.user!.id;
@@ -102,7 +112,7 @@ Deno.serve(async(req)=>{
  }
  try{
   const records=await collect(connector.provider,source.trust_score);
-  const {data:result,error}=await admin.rpc("ingest_company_workspace_connector_batch",{
+  const {data:result,error}=await admin.rpc("stage_company_workspace_connector_batch",{
    p_workspace_id:connector.workspace_id,p_connector_id:connector.id,p_actor_id:actorId,p_records:records
   });
   if(error)throw new Error("Secure ingestion failed: "+error.message);
