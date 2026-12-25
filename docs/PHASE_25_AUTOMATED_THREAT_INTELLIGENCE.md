@@ -5,7 +5,7 @@ Phase 25 builds on the Phase 24 live connector registry. It adds scheduled conne
 
 ## Scheduled collection
 - Supabase Cron invokes `schedule-threat-connectors` every five minutes.
-- The scheduler claims at most five due connectors per invocation.
+- The scheduler claims at most two due connectors per invocation.
 - Claims use a row lock with `SKIP LOCKED` and move the next due time forward temporarily, preventing overlapping scheduler invocations from claiming the same connector.
 - Each claimed connector is synced through the existing `sync-threat-connector` Edge Function.
 - A successful sync schedules the next run using the connector's configured interval.
