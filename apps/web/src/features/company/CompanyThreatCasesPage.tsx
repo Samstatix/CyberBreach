@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
-import type {FormEvent} from "react";
+import type {FormEvent,CSSProperties} from "react";
 import {ArrowLeft,ClipboardList,Plus,RefreshCw,ShieldCheck,FileText,Link2,UserRound,Clock3} from "lucide-react";
 import {Link} from "react-router-dom";
 import {useAuth} from "../auth/AuthProvider";
@@ -13,11 +13,11 @@ type CaseCampaign={campaign_id:string;campaign_name:string;relationship:string;c
 type CaseItem={id:string;title:string;description:string;status:string;severity:string;priority:number;assigned_to:string|null;created_at:string;updated_at:string;closed_at:string|null;campaigns:CaseCampaign[];evidence:Evidence[]};
 type Message={kind:"success"|"error";text:string};
 const canWrite=(role:string)=>["owner","admin","security_lead","analyst"].includes(role);
-const field:React.CSSProperties={width:"100%",padding:"11px 12px",borderRadius:9,border:"1px solid var(--border-subtle,#344054)",background:"var(--surface-2,#101828)",color:"inherit"};
-const label:React.CSSProperties={display:"grid",gap:6,fontSize:13,fontWeight:600};
-const panel:React.CSSProperties={border:"1px solid var(--border-subtle,#344054)",borderRadius:14,padding:18,background:"var(--surface-1,rgba(16,24,40,.72))"};
-const button:React.CSSProperties={display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8,padding:"10px 14px",borderRadius:9,border:"1px solid var(--border-subtle,#475467)",background:"var(--surface-2,#1d2939)",color:"inherit",cursor:"pointer",fontWeight:700};
-const pill:React.CSSProperties={display:"inline-flex",padding:"4px 8px",borderRadius:99,border:"1px solid var(--border-subtle,#475467)",fontSize:11,textTransform:"uppercase",letterSpacing:".04em"};
+const field:CSSProperties={width:"100%",padding:"11px 12px",borderRadius:9,border:"1px solid var(--border-subtle,#344054)",background:"var(--surface-2,#101828)",color:"inherit"};
+const label:CSSProperties={display:"grid",gap:6,fontSize:13,fontWeight:600};
+const panel:CSSProperties={border:"1px solid var(--border-subtle,#344054)",borderRadius:14,padding:18,background:"var(--surface-1,rgba(16,24,40,.72))"};
+const button:CSSProperties={display:"inline-flex",alignItems:"center",justifyContent:"center",gap:8,padding:"10px 14px",borderRadius:9,border:"1px solid var(--border-subtle,#475467)",background:"var(--surface-2,#1d2939)",color:"inherit",cursor:"pointer",fontWeight:700};
+const pill:CSSProperties={display:"inline-flex",padding:"4px 8px",borderRadius:99,border:"1px solid var(--border-subtle,#475467)",fontSize:11,textTransform:"uppercase",letterSpacing:".04em"};
 export default function CompanyThreatCasesPage(){
  const {user,loading}=useAuth();
  const [workspaces,setWorkspaces]=useState<Workspace[]>([]);const [workspaceId,setWorkspaceId]=useState("");
