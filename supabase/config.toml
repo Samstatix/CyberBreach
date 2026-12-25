@@ -1,0 +1,5 @@
+[functions.sync-threat-connector]
+verify_jwt = false
+
+[functions.schedule-threat-connectors]
+verify_jwt = false
