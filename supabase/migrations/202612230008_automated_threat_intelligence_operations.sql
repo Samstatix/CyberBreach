@@ -59,8 +59,19 @@ begin
   new.observation_count:=greatest(coalesce(new.observation_count,1),1);
  else
   new.first_seen_at:=old.first_seen_at;
-  new.last_seen_at:=now();
-  new.observation_count:=old.observation_count+1;
+  if old.enabled is distinct from new.enabled
+   and old.source_name is not distinct from new.source_name
+   and old.source_reference is not distinct from new.source_reference
+   and old.confidence is not distinct from new.confidence
+   and old.risk_score is not distinct from new.risk_score
+   and old.tags is not distinct from new.tags
+   and old.expires_at is not distinct from new.expires_at then
+   new.last_seen_at:=old.last_seen_at;
+   new.observation_count:=old.observation_count;
+  else
+   new.last_seen_at:=now();
+   new.observation_count:=old.observation_count+1;
+  end if;
  end if;
  return new;
 end;$$;
@@ -76,11 +87,11 @@ begin
  if tg_op='INSERT' then
   v_event:='first_seen';
  else
-  v_event:=case when
-   old.source_name is distinct from new.source_name or old.source_reference is distinct from new.source_reference
-   or old.confidence is distinct from new.confidence or old.risk_score is distinct from new.risk_score
-   or old.tags is distinct from new.tags or old.expires_at is distinct from new.expires_at
-   or old.enabled is distinct from new.enabled
+  v_event:=case
+   when old.enabled is distinct from new.enabled then case when new.enabled then 'enabled' else 'disabled' end
+   when old.source_name is distinct from new.source_name or old.source_reference is distinct from new.source_reference
+    or old.confidence is distinct from new.confidence or old.risk_score is distinct from new.risk_score
+    or old.tags is distinct from new.tags or old.expires_at is distinct from new.expires_at
    then 'updated' else 'observed' end;
  end if;
  insert into public.company_workspace_threat_indicator_history(
@@ -90,7 +101,7 @@ begin
   new.source_reference,new.confidence,new.risk_score,new.tags,new.expires_at,new.last_seen_at);
  return new;
 end;$$;
-drop trigger if exists company_threat_indicator_history_after on public.company_workspace_threat_indicators;
+revoke all on function public.track_company_threat_indicator_observation() from public,anon,authenticated;\nrevoke all on function public.append_company_threat_indicator_history() from public,anon,authenticated;\ndrop trigger if exists company_threat_indicator_history_after on public.company_workspace_threat_indicators;
 create trigger company_threat_indicator_history_after
  after insert or update on public.company_workspace_threat_indicators
  for each row execute function public.append_company_threat_indicator_history();
