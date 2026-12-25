@@ -35,6 +35,7 @@ begin
  if v_role is null or v_role not in ('owner','admin','security_lead','analyst') then
   raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
  perform pg_advisory_xact_lock(hashtextextended(p_workspace_id::text||':'||p_playbook_id::text||':'||p_alert_id::text,0));
+ perform public.expire_company_workspace_playbook_runs(p_workspace_id);
  select * into v_playbook from public.company_workspace_response_playbooks
  where workspace_id=p_workspace_id and id=p_playbook_id and enabled;
  if not found then raise exception 'Enabled playbook not found in this workspace' using errcode='P0002';end if;
