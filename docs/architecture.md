@@ -304,6 +304,10 @@ Future phases should add service delivery case management, client asset authoriz
 
 - Analysts can run an on-demand enrichment against a workspace alert using the existing threat matches, enabled/unexpired indicators, campaign relationships, campaign ATT&CK mappings, enabled detection matches and current shared-indicator correlations.
 - Each run stores a workspace-scoped evidence snapshot, factor breakdown, confidence value, risk tier and recommended next steps. Historical snapshots are retained.
+- Score baseline: P1 75, P2 55, P3 35, P4 15. Evidence contributions: 15% of maximum matched IOC risk, 10% of average matched IOC confidence, plus capped count bonuses (IOC 10, campaigns 10, enabled detections 5, current non-dismissed correlations 5); final score is clamped to 0–100.
+- Risk tiers: critical 85–100, high 65–84, moderate 40–64, low 0–39. Evidence confidence is the mean of available evidence-source confidence values; enabled detection matches use a disclosed 70-point proxy.
+- These thresholds and weights are version 1 heuristic defaults and should be calibrated against labelled historical incidents before operational use.
+
 - The score is a deterministic heuristic: severity baseline + capped evidence contributions. It is not a probability, confirmed compromise or actor attribution.
 - Enrichment is analyst-triggered; it does not ingest telemetry, change alert severity, create incidents or execute response playbooks.
 - RPCs are workspace-membership checked; direct browser table access is revoked. Auditor access is read-only.
