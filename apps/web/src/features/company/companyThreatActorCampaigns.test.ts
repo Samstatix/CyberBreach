@@ -43,4 +43,14 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(page).toContain("get_company_workspace_threat_actor_campaigns");
   expect(iocPage).toContain("/company/threat-actors");
  });
+ it("requires a rationale and nonzero confidence for assessed attribution",()=>{
+  expect(migration).toContain("p_attribution_level<>'unassessed' and (length(trim(coalesce(p_attribution_rationale,'')))<20 or p_confidence=0)");
+  expect(page).toContain('required={attribution!=="unassessed"}');
+  expect(page).toContain('required={campaignAttribution!=="unassessed"}');
+ });
+ it("requires evidence notes for IOC and ATT&CK relationships",()=>{
+  expect(migration).toContain("length(trim(coalesce(p_evidence_note,'')))<8");
+  expect(page).toContain("indicatorNote.trim().length<8");
+  expect(page).toContain("techniqueNote.trim().length<8");
+ });
 });
