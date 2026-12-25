@@ -146,3 +146,8 @@ Run `037_soar_run_lifecycle_hardening.sql` after applying migrations 007, 008 an
 ## Phase 28.2 — SOC alert enrichment and risk prioritization
 
 Run `038_alert_enrichment_risk_prioritization.sql` after migrations 006, 009, 011 and 015. Confirm RLS, tenant-scoped alert foreign keys, direct browser privilege denial, secured RPC grants and evidence-source joins.
+
+
+## Phase 28.3 — Threat feed quarantine and analyst review
+
+Run `039_threat_feed_quarantine_review.sql` after the threat source registry, threat indicator library and migration `202612230016_threat_feed_quarantine_review.sql`. Confirm observation and batch tables have RLS enabled, direct browser table access is denied, per-source IOC deduplication is enforced, and staging, review and batch-history RPCs have fixed search paths and authenticated-only grants.
