@@ -33,7 +33,9 @@ Every relationship is tenant-scoped through composite workspace foreign keys. Ac
 ## Analyst safeguards
 - Actor profiles represent tracked entities or clusters, not confirmed identities.
 - Campaigns are hypotheses until evidence supports stronger conclusions.
-- Attribution levels are unassessed, possible, moderate or strong; each assessment has a rationale.
+- Attribution levels are unassessed, possible, moderate or strong; assessed levels require a rationale of at least 20 characters and nonzero confidence.
+- Campaign creation and updates enforce the same attribution rule in the database, not only in the browser.
+- IOC and ATT&CK relationship links require an evidence note of at least 8 characters; confidence is recorded separately.
 - Indicator and technique relationships carry their own confidence and evidence notes.
 - Benign context is an explicit indicator relationship to reduce confirmation bias.
 - ATT&CK technique IDs are syntactically validated; the analyst supplies the technique description and mapping evidence.
