@@ -13,12 +13,14 @@ begin
  if v_table is null then raise exception 'Feed observation table missing or RLS disabled';end if;
  if has_table_privilege('anon',v_table,'select') or has_table_privilege('authenticated',v_table,'select') then
   raise exception 'Direct browser SELECT unexpectedly granted on feed observations';end if;
+ if to_regclass('public.company_workspace_threat_feed_batches') is null then raise exception 'Feed batch history table missing';end if;
  if not exists(select 1 from pg_constraint where conrelid=v_table and contype='u'
   and pg_get_constraintdef(oid) like '%(workspace_id, source_id, indicator_type, value_norm)%') then
   raise exception 'Feed observation deduplication constraint missing';end if;
  foreach v_name in array array[
   'stage_company_workspace_threat_feed_batch(uuid,uuid,jsonb)',
   'get_company_workspace_threat_feed_review_queue(uuid,integer)',
+  'get_company_workspace_threat_feed_batch_history(uuid,integer)',
   'review_company_workspace_threat_feed_observation(uuid,uuid,boolean,text)'
  ] loop
   v_fn:=to_regprocedure('public.'||v_name);
