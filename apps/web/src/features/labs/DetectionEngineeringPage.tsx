@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  detectionRules, evaluateDetectionLibrary, evaluateDetectionRule, validateDetectionRule,
+  evaluateDetectionLibrary, evaluateDetectionRule, validateDetectionRule,
   type DetectionRule, type RuleField, type RuleCondition,
 } from "./investigationDetection";
 import type { EvidenceEvent } from "./investigationEngine";

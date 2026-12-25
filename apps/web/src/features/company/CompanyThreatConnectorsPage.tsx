@@ -1,12 +1,14 @@
 import {useCallback,useEffect,useState} from "react";
 import type {FormEvent} from "react";
-import {ArrowLeft,RefreshCw,RadioTower,ShieldCheck,PlugZap,Clock3,AlertTriangle} from "lucide-react";
+import {ArrowLeft,ShieldCheck,PlugZap,AlertTriangle} from "lucide-react";
 import {Link} from "react-router-dom";
 import {useAuth} from "../auth/AuthProvider";
 import {supabase} from "../../lib/supabase";
 
 type Workspace={id:string;name:string;role:string};
-type Connector={id:string;provider:string;enabled:boolean;sync_interval_minutes:number;last_synced_at:string|null;last_sync_status:string;source_id:string;source_name:string;trust_score:number;tlp_label:string;last_run?:{status:string;records_received:number;records_created_or_updated:number;records_rejected:number;error_summary:string;started_at:string}|null};
+type IntelligenceScore={id:string;indicator_type:string;value:string;confidence:number;risk_score:number;source_count:number;average_source_trust:number;freshness_score:number;intelligence_score:number;last_seen_at:string;observation_count:number};
+type HistoryEvent={id:string;event_type:string;source_name:string;source_reference:string;confidence:number;risk_score:number;observed_at:string;tags:string[]};
+type Connector={id:string;provider:string;enabled:boolean;sync_interval_minutes:number;last_synced_at:string|null;next_sync_at:string;last_attempt_at:string|null;consecutive_failures:number;last_sync_status:string;source_id:string;source_name:string;trust_score:number;tlp_label:string;last_run?:{status:string;records_received:number;records_created_or_updated:number;records_rejected:number;error_summary:string;started_at:string}|null};
 const providers=[{id:"otx",name:"AlienVault OTX",secret:"OTX_API_KEY",description:"Subscribed pulses and their indicators."},{id:"urlhaus",name:"abuse.ch URLhaus",secret:"URLHAUS_AUTH_KEY",description:"Recent malware distribution URLs."},{id:"threatfox",name:"abuse.ch ThreatFox",secret:"THREATFOX_AUTH_KEY",description:"Recent malware-related indicators."}];
 const canManage=(role:string)=>["owner","admin","security_lead"].includes(role);
 export default function CompanyThreatConnectorsPage(){
@@ -14,6 +16,9 @@ export default function CompanyThreatConnectorsPage(){
  const [workspaces,setWorkspaces]=useState<Workspace[]>([]);
  const [workspaceId,setWorkspaceId]=useState("");
  const [connectors,setConnectors]=useState<Connector[]>([]);
+ const [scores,setScores]=useState<IntelligenceScore[]>([]);
+ const [selectedIndicator,setSelectedIndicator]=useState<IntelligenceScore|null>(null);
+ const [history,setHistory]=useState<HistoryEvent[]>([]);
  const [provider,setProvider]=useState("otx");
  const [sourceName,setSourceName]=useState("AlienVault OTX");
  const [trust,setTrust]=useState(70);
@@ -31,10 +36,14 @@ export default function CompanyThreatConnectorsPage(){
  const load=useCallback(async()=>{
   if(!supabase||!workspace)return;
   setBusy(true);
-  const {data,error}=await supabase.rpc("get_company_workspace_threat_connectors",{p_workspace_id:workspace.id});
+  const [{data,error},{data:scoreData,error:scoreError}]=await Promise.all([
+   supabase.rpc("get_company_workspace_threat_connectors",{p_workspace_id:workspace.id}),
+   supabase.rpc("get_company_workspace_threat_intelligence_scores",{p_workspace_id:workspace.id,p_limit:10})
+  ]);
   setBusy(false);
   if(error){setMessage({kind:"error",text:error.message});return;}
   setConnectors((data||[]) as Connector[]);
+  if(scoreError){setScores([]);}else setScores((scoreData||[]) as IntelligenceScore[]);
  },[workspace]);
  useEffect(()=>{void loadWorkspaces();},[loadWorkspaces]);
  useEffect(()=>{void load();},[load]);
@@ -59,6 +68,13 @@ export default function CompanyThreatConnectorsPage(){
   if(data?.error){setMessage({kind:"error",text:data.error});await load();return;}
   setMessage({kind:"success",text:`${c.provider.toUpperCase()} sync ${data.status}: ${data.records_created_or_updated} accepted/updated, ${data.records_rejected} rejected, ${data.records_received} received.`});
   await load();
+ }
+ async function showHistory(i:IntelligenceScore){
+  if(!supabase||!workspace)return;
+  setSelectedIndicator(i);setHistory([]);
+  const {data,error}=await supabase.rpc("get_company_workspace_threat_indicator_history",{p_workspace_id:workspace.id,p_indicator_id:i.id,p_limit:30});
+  if(error){setMessage({kind:"error",text:error.message});return;}
+  setHistory((data||[]) as HistoryEvent[]);
  }
  async function toggle(c:Connector){
   if(!supabase||!workspace)return;
@@ -88,20 +104,37 @@ export default function CompanyThreatConnectorsPage(){
    <label>Workspace source name<input required minLength={2} maxLength={120} value={sourceName} onChange={e=>setSourceName(e.target.value)}/></label>
    <div className="connector-fields"><label>Trust score (0–100)<input type="number" min="0" max="100" value={trust} onChange={e=>setTrust(Number(e.target.value))}/></label><label>TLP label<select value={tlp} onChange={e=>setTlp(e.target.value)}>{["clear","green","amber","red"].map(v=><option key={v} value={v}>{v.toUpperCase()}</option>)}</select></label></div>
    <label>Intended sync interval<select value={interval} onChange={e=>setInterval(Number(e.target.value))}><option value={60}>Every hour</option><option value={360}>Every 6 hours</option><option value={720}>Every 12 hours</option><option value={1440}>Daily</option><option value={10080}>Weekly</option></select></label>
-   <p className="connector-muted">The interval is saved as configuration metadata. This release supports manual sync; scheduled execution requires a separately configured scheduler. Provider API keys must be stored as Supabase Edge Function secrets, never in this form or browser storage.</p>
+   <p className="connector-muted">The interval controls automatic collection once the platform scheduler is installed. Scheduled execution remains inactive until an administrator deploys the scheduler and configures Supabase Cron and Vault. Provider API keys must be stored as Supabase Edge Function secrets, never in this form or browser storage.</p>
    <button className="primary-button" disabled={busy||!sourceName.trim()}>REGISTER CONNECTOR</button>
   </form>
+ </section>}
+ <section className="connector-panel"><span className="eyebrow">INTELLIGENCE PRIORITY / TOP 10</span><h2>Highest-scoring indicators</h2>
+  <p className="connector-muted">Directional score combines confidence (35%), enabled-source trust (25%), freshness (20%) and independent-source corroboration (20%). It is a triage aid, not a probability of compromise.</p>
+  {!scores.length?<p className="connector-muted">No active indicators available for scoring yet.</p>:scores.map(i=><article className="connector-row" key={i.id}>
+   <div><strong>{i.value}</strong><div><span className="connector-pill">{i.indicator_type.toUpperCase()}</span><span className="connector-pill">Score {i.intelligence_score}/100</span><span className="connector-pill">Risk {i.risk_score}</span><span className="connector-pill">{i.source_count} sources</span></div>
+   <p className="connector-muted">Confidence {i.confidence} · Source trust {Math.round(i.average_source_trust)} · Freshness {i.freshness_score} · Observed {i.observation_count} times</p><button type="button" className="secondary-button" onClick={()=>void showHistory(i)}>VIEW HISTORY</button></div>
+  </article>)}
+  <Link to="/company/threat-intelligence">OPEN IOC LIBRARY</Link>
+ </section>
+ {selectedIndicator&&<section className="connector-panel"><span className="eyebrow">INDICATOR OBSERVATION HISTORY</span><h2>{selectedIndicator.value}</h2>
+  <p className="connector-muted">Historical observations and source changes for this indicator.</p>
+  {!history.length?<p className="connector-muted">No history records are available yet.</p>:history.map(h=><article className="connector-row" key={h.id}>
+   <div><strong>{h.event_type.replaceAll("_"," ").toUpperCase()}</strong>
+    <p className="connector-muted">{new Date(h.observed_at).toLocaleString()} · {h.source_name} · Confidence {h.confidence} · Risk {h.risk_score}</p>
+    {h.source_reference&&<p className="connector-muted">{h.source_reference}</p>}
+   </div>
+  </article>)}
  </section>}
  <section className="connector-panel"><span className="eyebrow">WORKSPACE CONNECTORS</span><h2>Configured providers</h2>
   {!connectors.length?<p className="connector-muted">No live providers configured for this workspace.</p>:connectors.map(c=><article className="connector-row" key={c.id}>
    <div><strong>{providers.find(p=>p.id===c.provider)?.name||c.provider}</strong><div><span className="connector-pill">{c.enabled?"Enabled":"Disabled"}</span><span className="connector-pill">Trust {c.trust_score}</span><span className="connector-pill">TLP {c.tlp_label.toUpperCase()}</span><span className="connector-pill">{c.sync_interval_minutes} min interval</span></div>
-    <p className="connector-muted">Last sync: {c.last_synced_at?new Date(c.last_synced_at).toLocaleString():"Never"} · Status: {c.last_sync_status}</p>
+    <p className="connector-muted">Last sync: {c.last_synced_at?new Date(c.last_synced_at).toLocaleString():"Never"} · Next attempt: {new Date(c.next_sync_at).toLocaleString()} · Status: {c.last_sync_status} · Consecutive failures: {c.consecutive_failures}</p>
     {c.last_run&&<p className="connector-muted">Latest run: {c.last_run.records_created_or_updated} accepted · {c.last_run.records_rejected} rejected · {c.last_run.records_received} received {c.last_run.error_summary?"· "+c.last_run.error_summary:""}</p>}
    </div>
    <div className="connector-actions">{canManage(workspace?.role||"")&&<><button type="button" className="primary-button" disabled={busy||!c.enabled} onClick={()=>void sync(c)}>{busy?"SYNCING…":"SYNC NOW"}</button><button type="button" className="secondary-button" disabled={busy} onClick={()=>void toggle(c)}>{c.enabled?"DISABLE":"ENABLE"}</button></>}</div>
   </article>)}
  </section>
  <p className="connector-muted" style={{marginTop:12}}><AlertTriangle size={13}/> Provider feeds are untrusted external data. Collection is bounded, indicators pass through the existing validator, and no indicator match automatically blocks traffic or disables accounts.</p>
- <div className="soc-footer"><ShieldCheck size={15}/><span>Server-side provider credentials · Workspace role checks · Tenant-scoped ingestion · Audited sync runs</span><Link to="/company/threat-feeds">MANUAL FEED IMPORT</Link><Link to="/company/threat-intelligence">IOC LIBRARY</Link></div>
+ <div className="soc-footer"><ShieldCheck size={15}/><span>Server-side provider credentials · Automated scheduling · Exponential retry · Indicator history · Multi-source provenance · Audited sync runs</span><Link to="/company/threat-feeds">MANUAL FEED IMPORT</Link><Link to="/company/threat-intelligence">IOC LIBRARY</Link></div>
  </section>;
 }
