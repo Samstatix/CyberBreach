@@ -86,13 +86,14 @@ export default function CompanyThreatFeedPage(){
  async function reviewObservation(item:Observation,approve:boolean){
   if(!supabase||!workspace)return;
   setBusy(true);setMessage(null);
-  const {error}=await supabase.rpc("review_company_workspace_threat_feed_observation",{
+  const {data,error}=await supabase.rpc("review_company_workspace_threat_feed_observation",{
    p_workspace_id:workspace.id,p_observation_id:item.id,p_approve:approve,
    p_note:approve?"Approved after governance review.":"Rejected after governance review."
   });
   setBusy(false);
   if(error){setMessage({kind:"error",text:error.message});return;}
-  setMessage({kind:"success",text:approve?"Indicator approved and promoted to the active IOC library.":"Feed observation rejected; it was not activated."});
+  const result=data as {indicator_enabled?:boolean};
+  setMessage({kind:"success",text:!approve?"Feed observation rejected; it was not activated.":result.indicator_enabled===false?"Observation approved; the existing indicator remains disabled.":"Indicator approved and activated in the IOC library."});
   await load();
  }
 
