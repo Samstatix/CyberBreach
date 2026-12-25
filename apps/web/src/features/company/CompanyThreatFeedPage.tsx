@@ -150,6 +150,6 @@ export default function CompanyThreatFeedPage(){
   </section>
   <p className="feed-muted" style={{marginTop:12}}><AlertTriangle size={13}/> Source references are stored as provenance metadata only. No URL is fetched. TLP labels are handling guidance, not permission to redistribute intelligence.</p>
  </>}
- <div className="soc-footer"><ShieldCheck size={15}/><span>Tenant-scoped source registry · Confidence capped by source trust · Per-record validation · Audited batch imports</span><Link to="/company/threat-intelligence">IOC LIBRARY</Link><Link to="/company/threat-fusion">THREAT FUSION</Link></div>
+ <div className="soc-footer"><ShieldCheck size={15}/><span>Tenant-scoped source registry · Confidence capped by source trust · Per-record validation · Audited batch imports</span><Link to="/company/threat-intelligence">IOC LIBRARY</Link><Link to="/company/threat-fusion">THREAT FUSION</Link><Link to="/company/threat-connectors">LIVE CONNECTORS</Link></div>
  </section>;
 }
