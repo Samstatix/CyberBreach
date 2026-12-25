@@ -35,7 +35,7 @@ begin
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead') then
   raise exception 'Only workspace governance roles can map detection rules' using errcode='42501';end if;
- if p_technique_id !~ '^T[0-9]{4}(\.[0-9]{3})?$'
+ if p_technique_id is null or p_technique_id !~ '^T[0-9]{4}(\.[0-9]{3})?$'
   or p_mapping_confidence not between 0 and 100
   or length(trim(coalesce(p_rationale,''))) not between 8 and 2000 then
   raise exception 'Invalid technique mapping, confidence or rationale' using errcode='22023';end if;
@@ -63,7 +63,7 @@ begin
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead') then
   raise exception 'Only workspace governance roles can validate detection mappings' using errcode='42501';end if;
- if p_status not in ('passed','failed','needs_tuning') or length(coalesce(p_note,''))>2000 then
+ if p_technique_id is null or p_status is null or p_status not in ('passed','failed','needs_tuning') or length(coalesce(p_note,''))>2000 then
   raise exception 'Invalid validation status or note' using errcode='22023';end if;
  update public.company_workspace_detection_rule_techniques
  set validation_status=p_status,validation_note=coalesce(p_note,''),last_tested_at=now(),
