@@ -46,6 +46,8 @@ describe("Phase 24 live threat connectors",()=>{
   expect(edge).toContain("company_workspace_threat_connectors");
   expect(edge).toContain("AbortSignal.timeout(20000)");
   expect(edge).toContain("out.length>=500");
+  expect(edge).toContain("unexpected response");
+  expect(edge).toContain("query_status");
  });
  it("uses supported providers and routes normalized indicators through secure ingestion",()=>{
   expect(edge).toContain("otx.alienvault.com/api/v1/pulses/subscribed");
