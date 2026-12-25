@@ -101,7 +101,9 @@ begin
   new.source_reference,new.confidence,new.risk_score,new.tags,new.expires_at,new.last_seen_at);
  return new;
 end;$$;
-revoke all on function public.track_company_threat_indicator_observation() from public,anon,authenticated;\nrevoke all on function public.append_company_threat_indicator_history() from public,anon,authenticated;\ndrop trigger if exists company_threat_indicator_history_after on public.company_workspace_threat_indicators;
+revoke all on function public.track_company_threat_indicator_observation() from public,anon,authenticated;
+revoke all on function public.append_company_threat_indicator_history() from public,anon,authenticated;
+drop trigger if exists company_threat_indicator_history_after on public.company_workspace_threat_indicators;
 create trigger company_threat_indicator_history_after
  after insert or update on public.company_workspace_threat_indicators
  for each row execute function public.append_company_threat_indicator_history();
