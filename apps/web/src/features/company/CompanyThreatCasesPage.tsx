@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useMemo,useState} from "react";
 import type {FormEvent,CSSProperties} from "react";
-import {ArrowLeft,ClipboardList,Plus,RefreshCw,ShieldCheck,FileText,Link2,UserRound,Clock3} from "lucide-react";
+import {ArrowLeft,ClipboardList,Plus,RefreshCw,ShieldCheck,FileText,Link2,Clock3} from "lucide-react";
 import {Link} from "react-router-dom";
 import {useAuth} from "../auth/AuthProvider";
 import {supabase} from "../../lib/supabase";
