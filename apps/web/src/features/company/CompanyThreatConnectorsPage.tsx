@@ -66,7 +66,7 @@ export default function CompanyThreatConnectorsPage(){
   setBusy(false);
   if(error){setMessage({kind:"error",text:error.message});await load();return;}
   if(data?.error){setMessage({kind:"error",text:data.error});await load();return;}
-  setMessage({kind:"success",text:`${c.provider.toUpperCase()} sync ${data.status}: ${data.records_created_or_updated} accepted/updated, ${data.records_rejected} rejected, ${data.records_received} received.`});
+  setMessage({kind:"success",text:`${c.provider.toUpperCase()} sync ${data.status}: ${data.records_created_or_updated} staged for analyst review, ${data.records_rejected} rejected, ${data.records_received} received.`});
   await load();
  }
  async function showHistory(i:IntelligenceScore){
@@ -90,7 +90,7 @@ export default function CompanyThreatConnectorsPage(){
  <Link className="back-link" to="/company"><ArrowLeft size={14}/> BACK TO COMPANY WORKSPACE</Link>
  <div className="eyebrow">CYBERBREACH / THREAT INTELLIGENCE / PHASE 104</div>
  <h1>Live threat intelligence connectors</h1>
- <p className="section-description">Connect approved external intelligence providers, collect indicators on demand and route them through the existing tenant-scoped IOC validation and ingestion pipeline.</p>
+ <p className="section-description">Connect approved external intelligence providers, collect indicators on demand and route them through tenant-scoped IOC validation and analyst quarantine before activation.</p>
  {message&&<div className={"company-message "+message.kind} role="status">{message.text}</div>}
  <div className="connector-panel">
   <label>WORKSPACE<select value={workspace?.id||""} onChange={e=>setWorkspaceId(e.target.value)}>{workspaces.map(w=><option key={w.id} value={w.id}>{w.name} · {w.role}</option>)}</select></label>
@@ -129,7 +129,7 @@ export default function CompanyThreatConnectorsPage(){
   {!connectors.length?<p className="connector-muted">No live providers configured for this workspace.</p>:connectors.map(c=><article className="connector-row" key={c.id}>
    <div><strong>{providers.find(p=>p.id===c.provider)?.name||c.provider}</strong><div><span className="connector-pill">{c.enabled?"Enabled":"Disabled"}</span><span className="connector-pill">Trust {c.trust_score}</span><span className="connector-pill">TLP {c.tlp_label.toUpperCase()}</span><span className="connector-pill">{c.sync_interval_minutes} min interval</span></div>
     <p className="connector-muted">Last sync: {c.last_synced_at?new Date(c.last_synced_at).toLocaleString():"Never"} · Next attempt: {new Date(c.next_sync_at).toLocaleString()} · Status: {c.last_sync_status} · Consecutive failures: {c.consecutive_failures}</p>
-    {c.last_run&&<p className="connector-muted">Latest run: {c.last_run.records_created_or_updated} accepted · {c.last_run.records_rejected} rejected · {c.last_run.records_received} received {c.last_run.error_summary?"· "+c.last_run.error_summary:""}</p>}
+    {c.last_run&&<p className="connector-muted">Latest run: {c.last_run.records_created_or_updated} staged for review · {c.last_run.records_rejected} rejected · {c.last_run.records_received} received {c.last_run.error_summary?"· "+c.last_run.error_summary:""}</p>}
    </div>
    <div className="connector-actions">{canManage(workspace?.role||"")&&<><button type="button" className="primary-button" disabled={busy||!c.enabled} onClick={()=>void sync(c)}>{busy?"SYNCING…":"SYNC NOW"}</button><button type="button" className="secondary-button" disabled={busy} onClick={()=>void toggle(c)}>{c.enabled?"DISABLE":"ENABLE"}</button></>}</div>
   </article>)}
