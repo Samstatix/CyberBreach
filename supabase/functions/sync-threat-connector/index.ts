@@ -1,7 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const cors = {
- "Access-Control-Allow-Origin": Deno.env.get("CONNECTOR_ALLOWED_ORIGIN") ?? "https://cyberbreach.app",
+ "Access-Control-Allow-Origin": Deno.env.get("CONNECTOR_ALLOWED_ORIGIN") ?? "*",
  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
  "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
@@ -11,7 +11,7 @@ const normalType=(v:string):string|null=>{
  const x=v.toLowerCase().replaceAll("_","-");
  if(["domain","hostname"].includes(x))return "domain";
  if(["url","uri"].includes(x))return "url";
- if(["ipv4","ip","ip:port","ip-address"].includes(x))return "ipv4";
+ if(["ipv4","ip","ip-address"].includes(x))return "ipv4";
  if(["sha256","filehash-sha256","sha-256"].includes(x))return "sha256";
  if(["sha1","filehash-sha1","sha-1"].includes(x))return "sha1";
  if(["md5","filehash-md5"].includes(x))return "md5";
@@ -44,7 +44,7 @@ async function collect(provider:string,trust:number):Promise<Indicator[]>{
   const data=await fetchJson("https://urlhaus-api.abuse.ch/v1/urls/recent/",{method:"POST",headers,body:""});
   for(const i of (data.urls||[])){
    const value=String(i.url||"").trim();if(!value)continue;
-   out.push({indicator_type:"url",value,confidence:Math.min(trust,75),risk_score:75,tags:["urlhaus",String(i.threat||"malware").toLowerCase(),...(Array.isArray(i.tags)?i.tags.slice(0,8):[])].slice(0,12),source_reference:"https://urlhaus.abuse.ch/url/"+String(i.id||""),expires_at:safeDate(i.date_online)});
+   out.push({indicator_type:"url",value,confidence:Math.min(trust,75),risk_score:75,tags:["urlhaus",String(i.threat||"malware").toLowerCase(),...(Array.isArray(i.tags)?i.tags.slice(0,8):[])].slice(0,12),source_reference:"https://urlhaus.abuse.ch/url/"+String(i.id||"")});
    if(out.length>=500)return out;
   }
  }else if(provider==="threatfox"){
