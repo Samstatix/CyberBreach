@@ -5,6 +5,7 @@ const migration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migr
 const page=readFileSync(fileURLToPath(new URL("./CompanyThreatActorCampaignsPage.tsx",import.meta.url)),"utf8");
 const app=readFileSync(fileURLToPath(new URL("../../app/App.tsx",import.meta.url)),"utf8");
 const iocPage=readFileSync(fileURLToPath(new URL("./CompanyThreatIntelligencePage.tsx",import.meta.url)),"utf8");
+const casePage=readFileSync(fileURLToPath(new URL("./CompanyThreatCasesPage.tsx",import.meta.url)),"utf8");
 const verification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/032_threat_actor_campaign_tracking.sql",import.meta.url)),"utf8");
 const caseMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230010_threat_investigation_cases_and_evidence.sql",import.meta.url)),"utf8").toLowerCase();
 const caseVerification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/033_threat_investigation_cases.sql",import.meta.url)),"utf8");
@@ -110,6 +111,32 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(caseVerification).toContain("has_table_privilege");
   expect(caseVerification).toContain("has_function_privilege");
   expect(caseVerification).toContain("SECURITY DEFINER RPC or fixed search_path");
+ });
+
+ it("registers a dedicated investigation case management route",()=>{
+  expect(app).toContain('path="company/threat-cases"');
+  expect(app).toContain('import("../features/company/CompanyThreatCasesPage")');
+  expect(page).toContain('to="/company/threat-cases"');
+ });
+ it("loads cases and campaigns through workspace-scoped RPCs",()=>{
+  expect(casePage).toContain('get_company_workspace_threat_cases');
+  expect(casePage).toContain('get_company_workspace_threat_actor_campaigns');
+  expect(casePage).toContain('get_company_workspace_members');
+ });
+ it("supports case lifecycle, severity, priority and workspace member assignment",()=>{
+  expect(casePage).toContain('update_company_workspace_threat_case');
+  expect(casePage).toContain('p_assigned_to:assignee||null');
+  expect(casePage).toContain('["open","triage","investigating","contained","resolved","closed"]');
+ });
+ it("records evidence provenance and validates optional SHA-256 input",()=>{
+  expect(casePage).toContain('add_company_workspace_threat_case_evidence');
+  expect(casePage).toContain('/^[a-f0-9]{64}$/i');
+  expect(casePage).toContain('source_reference');
+ });
+ it("links campaigns to cases with rationale and confidence",()=>{
+  expect(casePage).toContain('link_company_workspace_threat_case_campaign');
+  expect(casePage).toContain('campaignRationale.trim().length<8');
+  expect(casePage).toContain('possibly_related');
  });
 
 });
