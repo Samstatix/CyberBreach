@@ -32,7 +32,7 @@ declare
  v_detections jsonb:='[]'::jsonb;v_correlations jsonb:='[]'::jsonb;
  v_ioc_count integer:=0;v_campaign_count integer:=0;v_technique_count integer:=0;
  v_detection_count integer:=0;v_correlation_count integer:=0;
- v_ioc_risk integer:=0;v_ioc_confidence integer:=0;v_base integer:=0;
+ v_ioc_risk integer:=0;v_ioc_confidence integer:=0;v_campaign_confidence integer:=0;v_correlation_confidence integer:=0;v_conf_sources integer:=0;v_base integer:=0;
  v_score integer:=0;v_confidence integer:=0;v_tier text;v_factors jsonb;v_recommendations jsonb;
  v_id uuid;
 begin
@@ -105,14 +105,14 @@ begin
  from public.company_workspace_detection_matches dm
  join public.company_workspace_detection_rules r
   on r.workspace_id=dm.workspace_id and r.id=dm.rule_id
- where dm.workspace_id=p_workspace_id and dm.alert_id=p_alert_id;
+ where dm.workspace_id=p_workspace_id and dm.alert_id=p_alert_id and r.enabled;
 
  select count(*)::integer,
   coalesce(jsonb_agg(jsonb_build_object(
    'correlation_id',c.id,'type',c.correlation_type,'title',c.title,
    'confidence',c.confidence,'status',c.status
   )),'[]'::jsonb)
- into v_correlation_count,v_correlations
+ into v_correlation_count,v_correlation_confidence,v_correlations
  from public.company_workspace_threat_correlations c
  where c.workspace_id=p_workspace_id and c.is_current
   and c.correlation_type='shared_indicator_across_campaigns'
@@ -133,12 +133,18 @@ begin
   +least(5,v_detection_count*2)
   +least(5,v_correlation_count*3)
  ));
- v_confidence:=case when v_ioc_count+v_detection_count+v_correlation_count=0 then 0
-  else least(100,round((
-   v_ioc_confidence
-   +case when v_campaign_count>0 then coalesce((select round(avg((x->>'link_confidence')::numeric))::integer from jsonb_array_elements(v_campaigns) x),0) else 0 end
-   +case when v_detection_count>0 then 70 else 0 end
-  ) / (case when v_campaign_count>0 then 3.0 else 2.0 end))::integer) end;
+ v_campaign_confidence:=case when v_campaign_count>0 then
+  coalesce((select round(avg((x->>'link_confidence')::numeric))::integer from jsonb_array_elements(v_campaigns) x),0) else 0 end;
+ v_conf_sources:=case when v_ioc_count>0 then 1 else 0 end
+  +case when v_campaign_count>0 then 1 else 0 end
+  +case when v_detection_count>0 then 1 else 0 end
+  +case when v_correlation_count>0 then 1 else 0 end;
+ v_confidence:=case when v_conf_sources=0 then 0 else least(100,round((
+  case when v_ioc_count>0 then v_ioc_confidence else 0 end
+  +case when v_campaign_count>0 then v_campaign_confidence else 0 end
+  +case when v_detection_count>0 then 70 else 0 end
+  +case when v_correlation_count>0 then v_correlation_confidence else 0 end
+ )/v_conf_sources::numeric)::integer) end;
  v_tier:=case when v_score>=85 then 'critical' when v_score>=65 then 'high'
   when v_score>=40 then 'moderate' else 'low' end;
  v_factors:=jsonb_build_object(
