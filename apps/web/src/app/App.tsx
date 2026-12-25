@@ -80,7 +80,8 @@ const CompanyCorrelationRulesPage=lazy(()=>import("../features/company/CompanyCo
 const CompanyThreatIntelligencePage=lazy(()=>import("../features/company/CompanyThreatIntelligencePage"));
 const CompanyThreatFusionPage=lazy(()=>import("../features/company/CompanyThreatFusionPage"));
 const CompanyThreatFeedPage=lazy(()=>import("../features/company/CompanyThreatFeedPage"));
-const CompanyAttackCataloguePage=lazy(()=>import("../features/company/CompanyAttackCataloguePage"));\nconst CompanyThreatConnectorsPage=lazy(()=>import("../features/company/CompanyThreatConnectorsPage"));
+const CompanyAttackCataloguePage=lazy(()=>import("../features/company/CompanyAttackCataloguePage"));
+const CompanyThreatConnectorsPage=lazy(()=>import("../features/company/CompanyThreatConnectorsPage"));
 const CompanyResponsePlaybooksPage=lazy(()=>import("../features/company/CompanyResponsePlaybooksPage"));
 const AccountPage=lazy(()=>import("../features/auth/AccountPage"));
 const OperationsPage=lazy(()=>import("../features/operations/OperationsPage"));
@@ -123,7 +124,8 @@ export default function App(){
   <Route path="company/threat-intelligence" element={<CompanyThreatIntelligencePage/>}/>
   <Route path="company/threat-fusion" element={<CompanyThreatFusionPage/>}/>
   <Route path="company/threat-feeds" element={<CompanyThreatFeedPage/>}/>
-  <Route path="company/attack-catalogue" element={<CompanyAttackCataloguePage/>}/>\n  <Route path="company/threat-connectors" element={<CompanyThreatConnectorsPage/>}/>
+  <Route path="company/attack-catalogue" element={<CompanyAttackCataloguePage/>}/>
+  <Route path="company/threat-connectors" element={<CompanyThreatConnectorsPage/>}/>
   <Route path="company/response-playbooks" element={<CompanyResponsePlaybooksPage/>}/>
   <Route path="academy" element={<AcademyPage/>}/>
   <Route path="academy/starting-point" element={<LearningPathFinderPage/>}/>
