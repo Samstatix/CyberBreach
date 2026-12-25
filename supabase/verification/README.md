@@ -151,3 +151,8 @@ Run `038_alert_enrichment_risk_prioritization.sql` after migrations 006, 009, 01
 ## Phase 28.3 — Threat feed quarantine and analyst review
 
 Run `039_threat_feed_quarantine_review.sql` after the threat source registry, threat indicator library and migration `202612230016_threat_feed_quarantine_review.sql`. Confirm observation and batch tables have RLS enabled, direct browser table access is denied, per-source IOC deduplication is enforced, and staging, review and batch-history RPCs have fixed search paths and authenticated-only grants.
+
+
+## Phase 28.4 — Quarantined live connector integration
+
+Run `040_quarantined_connector_integration.sql` after migrations `202612230016_threat_feed_quarantine_review.sql` and `202612260001_phase_28_4_quarantined_connector_ingestion.sql`. Confirm the legacy direct-ingestion connector RPC is no longer executable, the replacement staging wrapper is service-role-only, connector staging calls the Phase 28.3 quarantine RPC, expiry is retained, and source provenance is created only after analyst approval.
