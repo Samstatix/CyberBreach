@@ -8,6 +8,9 @@ const iocPage=readFileSync(fileURLToPath(new URL("./CompanyThreatIntelligencePag
 const casePage=readFileSync(fileURLToPath(new URL("./CompanyThreatCasesPage.tsx",import.meta.url)),"utf8");
 const correlationPage=readFileSync(fileURLToPath(new URL("./CompanyThreatCorrelationPage.tsx",import.meta.url)),"utf8");
 const attackPage=readFileSync(fileURLToPath(new URL("./CompanyAttackCoveragePage.tsx",import.meta.url)),"utf8");
+const detectionCoveragePage=readFileSync(fileURLToPath(new URL("./CompanyDetectionCoveragePage.tsx",import.meta.url)),"utf8");
+const detectionCoverageMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230013_detection_coverage_validation.sql",import.meta.url)),"utf8").toLowerCase();
+const detectionCoverageVerification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/036_detection_coverage_validation.sql",import.meta.url)),"utf8");
 const attackMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230012_mitre_attack_coverage.sql",import.meta.url)),"utf8").toLowerCase();
 const correlationMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230011_threat_intelligence_correlation_engine.sql",import.meta.url)),"utf8").toLowerCase();
 const correlationVerification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/034_threat_intelligence_correlations.sql",import.meta.url)),"utf8");
@@ -210,6 +213,35 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(attackMigration).toContain("'auditor'");
   expect(attackMigration).toContain("revoke all on function public.get_company_workspace_attack_coverage");
   expect(attackMigration).toContain("grant execute on function public.get_company_workspace_attack_coverage(uuid) to authenticated");
+ });
+
+ it("registers the defensive detection coverage route and navigation",()=>{
+  expect(app).toContain('path="company/detection-coverage"');
+  expect(app).toContain('import("../features/company/CompanyDetectionCoveragePage")');
+  expect(attackPage).toContain('to="/company/detection-coverage"');
+  expect(detectionCoveragePage).toContain('get_company_workspace_detection_coverage');
+ });
+ it("maps detection rules to ATT&CK techniques with rationale and bounded confidence",()=>{
+  expect(detectionCoverageMigration).toContain("company_workspace_detection_rule_techniques");
+  expect(detectionCoverageMigration).toContain("map_company_detection_rule_to_technique");
+  expect(detectionCoverageMigration).toContain("length(trim(coalesce(p_rationale,''))) not between 8 and 2000");
+  expect(detectionCoverageMigration).toContain("mapping_confidence integer not null default 50 check(mapping_confidence between 0 and 100)");
+ });
+ it("requires explicit validation outcomes before reporting validated detection coverage",()=>{
+  expect(detectionCoverageMigration).toContain("record_company_detection_technique_validation");
+  expect(detectionCoverageMigration).toContain("validation_status='passed'");
+  expect(detectionCoverageMigration).toContain("validated_rule_count");
+  expect(detectionCoveragePage).toContain("A rule mapping alone is not considered validated coverage");
+ });
+ it("keeps detection coverage workspace-scoped and governance controlled",()=>{
+  expect(detectionCoverageMigration).toContain("enable row level security");
+  expect(detectionCoverageMigration).toContain("from public,anon,authenticated");
+  expect(detectionCoverageMigration).toContain("'owner','admin','security_lead'");
+  expect(detectionCoverageMigration).toContain("set search_path=public,pg_temp");
+ });
+ it("provides fail-fast verification for detection coverage RPC security",()=>{
+  expect(detectionCoverageVerification).toContain("has_function_privilege");
+  expect(detectionCoverageVerification).toContain("relrowsecurity");
  });
 
 });
