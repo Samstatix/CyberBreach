@@ -17,8 +17,8 @@ describe("Phase 25 automated threat intelligence",()=>{
   expect(migration).toContain("next_sync_at");
   expect(migration).toContain("consecutive_failures");
   expect(sync).toContain("Math.pow(2");
-  expect(scheduler).toContain("p_limit:5");
-  expect(scheduler).toContain("token!==servicekey");
+  expect(scheduler).toContain("p_limit:2");
+  expect(scheduler).toContain("token!==serviceKey");
  });
  it("records append-only indicator history and observation metadata",()=>{
   expect(migration).toContain("company_workspace_threat_indicator_history");
