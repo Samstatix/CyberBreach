@@ -40,12 +40,18 @@ Every relationship is tenant-scoped through composite workspace foreign keys. Ac
 - Benign context is an explicit indicator relationship to reduce confirmation bias.
 - ATT&CK technique IDs are syntactically validated; the analyst supplies the technique description and mapping evidence.
 
+## Migration integrity
+- The campaign update RPC uses a correctly dollar-quoted PL/pgSQL function body terminator (`end;$;`).
+- A regression test checks the function terminator to prevent recurrence.
+- The verification script performs fail-fast checks before emitting diagnostic summaries.
+
 ## Deployment sequence
 1. Merge and deploy Phase 25 before Phase 26; Phase 25 creates the IOC history/provenance foundation.
 2. Apply `202612230009_threat_actor_campaign_intelligence.sql`.
 3. Deploy the web application containing the new route.
 4. Verify role boundaries, workspace isolation, composite relationship constraints, campaign updates and timeline insertion.
-5. Confirm CI, production build and Vercel preview before merge.
+5. Run `supabase/verification/032_threat_actor_campaign_tracking.sql`; it fails fast if table RLS, direct table grants, RPC execution grants, fixed function search paths or workspace foreign keys do not meet the expected security contract.
+6. Confirm CI, production build and Vercel preview before merge.
 
 ## Out of scope
 - Automatic actor attribution or claims that a campaign is operated by a named group.
