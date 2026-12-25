@@ -132,3 +132,16 @@ The Phase 26.2 database and RPC foundation is implemented; a dedicated case-mana
 - Added fail-fast RPC permission verification at `supabase/verification/035_mitre_attack_coverage.sql`.
 - This phase reports observed campaign mappings. It does not claim that an organization detects or can prevent a technique; detection coverage requires separate control-to-technique evidence.
 - Apply migrations 008–012 in order and run verification scripts 032–035. Execute the web tests, typecheck and production build before merge.
+
+## Phase 27.3 — Defensive detection coverage and validation
+
+- Added workspace-scoped detection-rule-to-ATT&CK technique mappings with rationale and bounded mapping confidence.
+- Added analyst-recorded validation states: not tested, passed, failed and needs tuning.
+- Validation outcomes include test notes, timestamp and validating user, and are written to the workspace audit log.
+- Added a coverage RPC that joins observed campaign techniques with enabled/disabled detection rules and validation outcomes.
+- Technique status distinguishes validated, mapped-but-untested, failed, needs tuning, disabled-only and unmapped.
+- Added `/company/detection-coverage` with governance-only mapping and validation actions. Read-only roles can inspect coverage.
+- Mapping and validation RPCs are restricted to owner, admin and security lead roles; table access is revoked from browser roles and RLS is enabled.
+- Added fail-fast security verification at `supabase/verification/036_detection_coverage_validation.sql`.
+- A passed state means an authorized analyst recorded a passing validation. It is not proof of continuous detection, universal effectiveness or prevention.
+- Apply migrations 008–013 in order and run verification scripts 032–036. Run web tests, typecheck and production build before merge.
