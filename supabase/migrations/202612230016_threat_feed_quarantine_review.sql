@@ -70,7 +70,8 @@ begin
  select s.source_name,s.trust_score,s.enabled into v_source
  from public.company_workspace_threat_sources s
  where s.workspace_id=p_workspace_id and s.id=p_source_id;
- if not found or not v_source.enabled then raise exception 'Enabled feed source not found in this workspace' using errcode='P0002';end if;
+ if not found then raise exception 'Feed source not found in this workspace' using errcode='P0002';end if;
+ if not v_source.enabled then raise exception 'Feed source is disabled' using errcode='P0002';end if;
 
  for v_item in select value from jsonb_array_elements(p_records) loop
   v_received:=v_received+1;v_error:=null;
