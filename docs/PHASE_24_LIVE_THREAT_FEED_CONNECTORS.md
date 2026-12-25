@@ -5,7 +5,7 @@ Adds server-side, workspace-governed connectors for AlienVault OTX, abuse.ch URL
 
 ## Supported providers
 - **AlienVault OTX** — subscribed pulse indicators. Requires Edge Function secret `OTX_API_KEY`.
-- **URLhaus** — recent malware distribution URLs. `URLHAUS_AUTH_KEY` may be configured when required by the provider/account.
+- **URLhaus** — recent malware distribution URLs. Requires Edge Function secret `URLHAUS_AUTH_KEY`.
 - **ThreatFox** — recent IOCs. Requires Edge Function secret `THREATFOX_AUTH_KEY`.
 
 Unsupported indicator types are skipped. The worker caps each collection at 500 records. Provider payloads are treated as untrusted input.
@@ -17,7 +17,7 @@ Unsupported indicator types are skipped. The worker caps each collection at 500 
 3. Set provider credentials as server-side Edge Function secrets. Never put keys in Vite variables, browser code, database metadata or chat:
    - `supabase secrets set OTX_API_KEY=...`
    - `supabase secrets set THREATFOX_AUTH_KEY=...`
-   - Optional: `supabase secrets set URLHAUS_AUTH_KEY=...`
+   - `supabase secrets set URLHAUS_AUTH_KEY=...`
 4. Configure each provider in the company workspace and use **Sync now**.
 5. Run Phase 24 verification SQL and test workspace membership and role denial.
 
