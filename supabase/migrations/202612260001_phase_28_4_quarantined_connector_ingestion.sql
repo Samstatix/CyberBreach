@@ -168,7 +168,6 @@ begin
    risk_score=greatest(public.company_workspace_threat_indicators.risk_score,excluded.risk_score),
    tags=(select coalesce(array_agg(distinct tag),'{}'::text[]) from unnest(public.company_workspace_threat_indicators.tags||excluded.tags) tag),
    source_reference=case when public.company_workspace_threat_indicators.source_reference='' then excluded.source_reference else public.company_workspace_threat_indicators.source_reference end,
-   expires_at=case when public.company_workspace_threat_indicators.expires_at is null then null else greatest(public.company_workspace_threat_indicators.expires_at,excluded.expires_at) end,
    updated_at=now()
   returning id into v_indicator_id;
   select enabled into v_indicator_enabled from public.company_workspace_threat_indicators where workspace_id=p_workspace_id and id=v_indicator_id;
