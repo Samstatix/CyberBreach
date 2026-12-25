@@ -47,7 +47,7 @@ declare v_user uuid:=auth.uid();v_role text;v_source_id uuid;v_connector_id uuid
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
- if v_role not in ('owner','admin','security_lead') then raise exception 'Only workspace governance roles can configure connectors' using errcode='42501';end if;
+ if v_role is null or v_role not in ('owner','admin','security_lead') then raise exception 'Only workspace governance roles can configure connectors' using errcode='42501';end if;
  if p_provider not in ('otx','urlhaus','threatfox') then raise exception 'Unsupported threat intelligence provider' using errcode='22023';end if;
  if length(trim(coalesce(p_source_name,''))) not between 2 and 120 or p_trust_score not between 0 and 100
   or p_tlp_label not in ('clear','green','amber','red') or p_sync_interval_minutes not between 60 and 10080 then
@@ -74,7 +74,7 @@ declare v_user uuid:=auth.uid();v_role text;v_result jsonb;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
- if v_role not in ('owner','admin','security_lead','analyst','auditor') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
+ if v_role is null or v_role not in ('owner','admin','security_lead','analyst','auditor') then raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
  select coalesce(jsonb_agg(jsonb_build_object(
   'id',c.id,'provider',c.provider,'enabled',c.enabled,'sync_interval_minutes',c.sync_interval_minutes,
   'last_synced_at',c.last_synced_at,'last_sync_status',c.last_sync_status,'source_id',c.source_id,
@@ -99,7 +99,7 @@ declare v_user uuid:=auth.uid();v_role text;v_rows integer;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members where workspace_id=p_workspace_id and user_id=v_user;
- if v_role not in ('owner','admin','security_lead') then raise exception 'Only workspace governance roles can manage connectors' using errcode='42501';end if;
+ if v_role is null or v_role not in ('owner','admin','security_lead') then raise exception 'Only workspace governance roles can manage connectors' using errcode='42501';end if;
  update public.company_workspace_threat_connectors set enabled=p_enabled,updated_at=now()
  where workspace_id=p_workspace_id and id=p_connector_id and enabled is distinct from p_enabled;
  get diagnostics v_rows=row_count;
@@ -126,13 +126,22 @@ begin
  if not found then raise exception 'Enabled connector not found' using errcode='P0002';end if;
  select role into v_role from public.company_workspace_members
  where workspace_id=p_workspace_id and user_id=p_actor_id;
- if v_role not in ('owner','admin','security_lead') then raise exception 'Connector owner no longer has permission' using errcode='42501';end if;
+ if v_role is null or v_role not in ('owner','admin','security_lead') then raise exception 'Connector owner no longer has permission' using errcode='42501';end if;
  if jsonb_typeof(p_records)<>'array' or jsonb_array_length(p_records)>500 then
   raise exception 'Connector batch must be a JSON array of at most 500 records' using errcode='22023';
  end if;
  insert into public.company_workspace_threat_connector_runs(workspace_id,connector_id,provider,status,records_received,initiated_by)
  values(p_workspace_id,p_connector_id,v_connector.provider,'processing',jsonb_array_length(p_records),p_actor_id)
  returning id into v_run;
+ if jsonb_array_length(p_records)=0 then
+  update public.company_workspace_threat_connector_runs set status='completed',finished_at=now() where id=v_run;
+  update public.company_workspace_threat_connectors set last_synced_at=now(),last_sync_status='completed',updated_at=now() where id=p_connector_id;
+  insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
+  values(p_workspace_id,p_actor_id,'threat_connector.sync_completed','threat_connector',p_connector_id::text,
+   jsonb_build_object('provider',v_connector.provider,'run_id',v_run,'records_received',0,'records_accepted',0,'records_rejected',0,'status','completed'));
+  return jsonb_build_object('run_id',v_run,'provider',v_connector.provider,'status','completed',
+   'records_received',0,'records_created_or_updated',0,'records_rejected',0,'error_summary','');
+ end if;
  v_old_sub:=current_setting('request.jwt.claim.sub',true);
  v_old_role:=current_setting('request.jwt.claim.role',true);
  perform set_config('request.jwt.claim.sub',p_actor_id::text,true);
