@@ -50,7 +50,7 @@ begin
   coalesce(jsonb_agg(distinct jsonb_build_object(
    'indicator_id',i.id,'type',i.indicator_type,'value',i.value,
    'confidence',i.confidence,'risk_score',i.risk_score,'source',i.source_name,
-   'expires_at',i.expires_at,'matched_at',m.matched_at
+   'expires_at',i.expires_at
   ) order by i.risk_score desc,i.confidence desc),'[]'::jsonb)
  into v_ioc_count,v_ioc_risk,v_ioc_confidence,v_iocs
  from public.company_workspace_threat_matches m
@@ -153,6 +153,7 @@ begin
   'associated_campaign_count',v_campaign_count,'mapped_technique_count',v_technique_count,
   'detection_match_count',v_detection_count,'related_correlation_count',v_correlation_count,'detection_confidence_proxy',70,
   'formula','severity baseline + 15% max IOC risk + 10% average IOC confidence + capped IOC/campaign/detection/correlation count bonuses; capped at 100',
+  'confidence_method','Mean of available evidence-source confidence values; enabled detection-rule matches use a documented 70-point proxy.',
   'limitations','Heuristic triage score, not a probability, confirmed compromise, or attribution assessment.'
  );
  v_recommendations:=jsonb_build_array(
