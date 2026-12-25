@@ -38,7 +38,7 @@ create table if not exists public.company_workspace_threat_campaigns (
  created_at timestamptz not null default now(),
  updated_at timestamptz not null default now(),
  unique(workspace_id,id),
- foreign key(workspace_id,actor_id) references public.company_workspace_threat_actors(workspace_id,id) on delete set null
+ foreign key(workspace_id,actor_id) references public.company_workspace_threat_actors(workspace_id,id)
 );
 create index if not exists company_threat_campaigns_workspace_status_idx
  on public.company_workspace_threat_campaigns(workspace_id,status,updated_at desc);
@@ -89,7 +89,7 @@ create table if not exists public.company_workspace_threat_campaign_events (
  created_by uuid not null references auth.users(id) on delete restrict,
  created_at timestamptz not null default now(),
  foreign key(workspace_id,campaign_id) references public.company_workspace_threat_campaigns(workspace_id,id) on delete cascade,
- foreign key(workspace_id,indicator_id) references public.company_workspace_threat_indicators(workspace_id,id) on delete set null
+ foreign key(workspace_id,indicator_id) references public.company_workspace_threat_indicators(workspace_id,id)
 );
 create index if not exists company_threat_campaign_events_timeline_idx
  on public.company_workspace_threat_campaign_events(workspace_id,campaign_id,occurred_at desc);
