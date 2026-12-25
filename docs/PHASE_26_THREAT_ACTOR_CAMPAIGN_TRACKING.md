@@ -26,7 +26,7 @@ Every relationship is tenant-scoped through composite workspace foreign keys. Ac
 - RLS is enabled on all five new tables; direct browser table access is revoked.
 - Read RPC requires authenticated workspace membership in owner/admin/security_lead/analyst/auditor roles.
 - Write RPCs require owner/admin/security_lead/analyst membership.
-- Every mutation verifies the workspace membership from the current auth identity and writes to the workspace audit log where applicable.
+- Every mutation verifies the workspace membership from the current auth identity and writes to the workspace audit log, including IOC and ATT&CK relationship changes.
 - Composite foreign keys prevent linking an actor, campaign or indicator across workspaces.
 - No external threat actor attribution, live enrichment, automated blocking or response is performed.
 
