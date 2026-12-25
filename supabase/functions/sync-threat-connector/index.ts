@@ -6,6 +6,8 @@ const cors = {
  "Vary": "Origin",
  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
  "Access-Control-Allow-Methods": "POST, OPTIONS",
+ "Cache-Control": "no-store",
+ "X-Content-Type-Options": "nosniff",
 };
 const json=(body:unknown,status=200)=>new Response(JSON.stringify(body),{status,headers:{...cors,"Content-Type":"application/json"}});
 type Indicator={indicator_type:string;value:string;confidence:number;risk_score:number;tags:string[];source_reference:string;expires_at?:string};
@@ -109,7 +111,7 @@ Deno.serve(async(req)=>{
  if(rawBody.length>4096)return json({error:"Request body exceeds 4 KB."},413);
  let body:{connector_id?:string};
  try{body=JSON.parse(rawBody);}catch{return json({error:"Invalid JSON body."},400);}
- if(!body||typeof body!=="object"||Array.isArray(body)||typeof body.connector_id!=="string"||! /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.connector_id))
+ if(!body||typeof body!=="object"||Array.isArray(body)||Object.keys(body).some(k=>k!=="connector_id")||typeof body.connector_id!=="string"||! /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.connector_id))
   return json({error:"A valid connector_id is required."},400);
  const {data:connector,error:connectorError}=await admin.from("company_workspace_threat_connectors").select("id,workspace_id,provider,enabled,source_id,created_by,consecutive_failures").eq("id",body.connector_id).maybeSingle();
  if(connectorError||!connector||!connector.enabled)return json({error:"Enabled connector not found."},404);
