@@ -199,6 +199,9 @@ begin
  insert into public.company_workspace_threat_campaign_indicators(workspace_id,campaign_id,indicator_id,relationship,confidence,evidence_note,linked_by)
  values(p_workspace_id,p_campaign_id,p_indicator_id,p_relationship,p_confidence,coalesce(p_evidence_note,''),v_user)
  on conflict(workspace_id,campaign_id,indicator_id) do update set relationship=excluded.relationship,confidence=excluded.confidence,evidence_note=excluded.evidence_note,linked_by=v_user,linked_at=now();
+ insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
+ values(p_workspace_id,v_user,'threat_campaign.indicator_linked','threat_campaign_indicator',p_campaign_id::text||':'||p_indicator_id::text,
+  jsonb_build_object('campaign_id',p_campaign_id,'indicator_id',p_indicator_id,'relationship',p_relationship,'confidence',p_confidence));
  update public.company_workspace_threat_campaigns set updated_at=now() where workspace_id=p_workspace_id and id=p_campaign_id;
  return true;
 end;$$;
@@ -218,6 +221,9 @@ begin
  insert into public.company_workspace_threat_campaign_techniques(workspace_id,campaign_id,technique_id,tactic,technique_name,confidence,evidence_note,linked_by)
  values(p_workspace_id,p_campaign_id,p_technique_id,coalesce(p_tactic,''),coalesce(p_technique_name,''),p_confidence,coalesce(p_evidence_note,''),v_user)
  on conflict(workspace_id,campaign_id,technique_id) do update set tactic=excluded.tactic,technique_name=excluded.technique_name,confidence=excluded.confidence,evidence_note=excluded.evidence_note,linked_by=v_user,linked_at=now();
+ insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
+ values(p_workspace_id,v_user,'threat_campaign.technique_linked','threat_campaign_technique',p_campaign_id::text||':'||p_technique_id,
+  jsonb_build_object('campaign_id',p_campaign_id,'technique_id',p_technique_id,'tactic',p_tactic,'confidence',p_confidence));
  update public.company_workspace_threat_campaigns set updated_at=now() where workspace_id=p_workspace_id and id=p_campaign_id;
  return true;
 end;$$;
