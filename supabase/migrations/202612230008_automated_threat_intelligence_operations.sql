@@ -214,7 +214,7 @@ begin
  if jsonb_array_length(p_records)=0 then
   update public.company_workspace_threat_connector_runs set status='completed',finished_at=now() where id=v_run;
   update public.company_workspace_threat_connectors set last_synced_at=now(),last_sync_status='completed',
-   consecutive_failures=0,last_attempt_at=now(),next_sync_at=now()+make_interval(mins=>sync_interval_minutes),updated_at=now()
+   consecutive_failures=0,last_attempt_at=now(),next_sync_at=now()+make_interval(mins=>v_connector.sync_interval_minutes),updated_at=now()
    where id=p_connector_id;
   return jsonb_build_object('run_id',v_run,'provider',v_connector.provider,'status','completed',
    'records_received',0,'records_created_or_updated',0,'records_rejected',0,'error_summary','');
@@ -256,7 +256,7 @@ begin
   records_rejected=coalesce((v_ingest->>'records_rejected')::integer,0),
   error_summary=coalesce(v_ingest->>'error_summary',''),finished_at=now() where id=v_run;
  update public.company_workspace_threat_connectors set last_synced_at=now(),last_sync_status=v_status,
-  consecutive_failures=0,last_attempt_at=now(),next_sync_at=now()+make_interval(mins=>sync_interval_minutes),updated_at=now()
+  consecutive_failures=0,last_attempt_at=now(),next_sync_at=now()+make_interval(mins=>v_connector.sync_interval_minutes),updated_at=now()
  where id=p_connector_id;
  insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
  values(p_workspace_id,p_actor_id,'threat_connector.sync_completed','threat_connector',p_connector_id::text,
