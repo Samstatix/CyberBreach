@@ -11,6 +11,7 @@ create table if not exists public.company_workspace_threat_correlations (
  confidence integer not null check(confidence between 0 and 100),
  evidence jsonb not null default '[]'::jsonb check(jsonb_typeof(evidence)='array'),
  status text not null default 'new' check(status in ('new','reviewed','dismissed')),
+ is_current boolean not null default true,
  first_detected_at timestamptz not null default now(),
  last_detected_at timestamptz not null default now(),
  reviewed_by uuid references auth.users(id) on delete set null,
@@ -59,6 +60,9 @@ begin
  where workspace_id=p_workspace_id and user_id=v_user;
  if v_role is null or v_role not in ('owner','admin','security_lead','analyst') then
   raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
+
+ update public.company_workspace_threat_correlations set is_current=false,updated_at=now()
+ where workspace_id=p_workspace_id;
 
  with shared_campaign_indicators as (
   select i.id as indicator_id,i.indicator_type,i.value,i.confidence as indicator_confidence,
@@ -123,7 +127,7 @@ begin
  on conflict(workspace_id,correlation_key) do update set
   correlation_type=excluded.correlation_type,title=excluded.title,summary=excluded.summary,
   confidence=excluded.confidence,evidence=excluded.evidence,
-  last_detected_at=now(),updated_at=now();
+  last_detected_at=now(),is_current=true,updated_at=now();
  get diagnostics v_rows=row_count;
 
  insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
