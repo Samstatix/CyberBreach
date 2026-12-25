@@ -2,6 +2,23 @@
 -- Feed ingestion stages observations; only a workspace governance user can promote them
 -- into the active indicator library. External HTTP fetching remains a trusted backend task.
 
+create table if not exists public.company_workspace_threat_feed_batches (
+ id uuid primary key default gen_random_uuid(),
+ workspace_id uuid not null references public.company_workspaces(id) on delete cascade,
+ source_id uuid not null,
+ records_received integer not null default 0 check(records_received between 0 and 500),
+ records_staged integer not null default 0 check(records_staged between 0 and 500),
+ records_rejected integer not null default 0 check(records_rejected between 0 and 500),
+ status text not null check(status in ('completed','partial')),
+ created_by uuid not null references auth.users(id) on delete restrict,
+ started_at timestamptz not null default now(),
+ finished_at timestamptz not null default now()
+);
+create index if not exists company_workspace_threat_feed_batches_idx
+ on public.company_workspace_threat_feed_batches(workspace_id,started_at desc);
+alter table public.company_workspace_threat_feed_batches enable row level security;
+revoke all on public.company_workspace_threat_feed_batches from public,anon,authenticated;
+
 create table if not exists public.company_workspace_threat_feed_observations (
  id uuid primary key default gen_random_uuid(),
  workspace_id uuid not null references public.company_workspaces(id) on delete cascade,
@@ -39,7 +56,7 @@ create or replace function public.stage_company_workspace_threat_feed_batch(
 declare
  v_user uuid:=auth.uid();v_role text;v_source record;v_item jsonb;v_type text;v_value text;
  v_norm text;v_conf integer;v_risk integer;v_ref text;v_tags text[];
- v_received integer:=0;v_staged integer:=0;v_rejected integer:=0;v_id uuid;v_error text;
+ v_received integer:=0;v_staged integer:=0;v_rejected integer:=0;v_id uuid;v_batch_id uuid;v_error text;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  select role into v_role from public.company_workspace_members
@@ -107,12 +124,41 @@ begin
   if v_id is not null then v_staged:=v_staged+1;else v_rejected:=v_rejected+1;end if;
  end loop;
 
- insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
- values(p_workspace_id,v_user,'threat_feed.batch_staged','threat_feed_source',p_source_id::text,
+ insert into public.company_workspace_threat_feed_batches(
+  workspace_id,source_id,records_received,records_staged,records_rejected,status,created_by
+ ) values(p_workspace_id,p_source_id,v_received,v_staged,v_rejected,
+  case when v_rejected>0 then 'partial' else 'completed' end,v_user)
+ returning id into v_batch_id;
+
+ insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata),'threat_feed_source',p_source_id::text,
   jsonb_build_object('received',v_received,'staged_or_refreshed',v_staged,'rejected',v_rejected));
- return jsonb_build_object('status','staged','records_received',v_received,
+ return jsonb_build_object('id',v_batch_id,'status','staged','records_received',v_received,
   'records_created_or_updated',v_staged,'records_rejected',v_rejected);
 end;$$;
+
+create or replace function public.get_company_workspace_threat_feed_batch_history(
+ p_workspace_id uuid,p_limit integer default 40
+) returns jsonb language plpgsql stable security definer set search_path=public,pg_temp as $
+declare v_user uuid:=auth.uid();v_role text;v_result jsonb;
+begin
+ if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
+ select role into v_role from public.company_workspace_members
+ where workspace_id=p_workspace_id and user_id=v_user;
+ if v_role is null or v_role not in ('owner','admin','security_lead','analyst','auditor') then
+  raise exception 'Insufficient workspace permissions' using errcode='42501';end if;
+ select coalesce(jsonb_agg(jsonb_build_object(
+  'id',b.id,'source_id',b.source_id,'source_name',s.source_name,'status',b.status,
+  'records_received',b.records_received,'records_created_or_updated',b.records_staged,
+  'records_rejected',b.records_rejected,'error_summary','',
+  'started_at',b.started_at,'finished_at',b.finished_at
+ ) order by b.started_at desc),'[]'::jsonb)
+ into v_result from (
+  select * from public.company_workspace_threat_feed_batches
+  where workspace_id=p_workspace_id order by started_at desc limit greatest(1,least(coalesce(p_limit,40),100))
+ ) b left join public.company_workspace_threat_sources s
+  on s.workspace_id=b.workspace_id and s.id=b.source_id;
+ return v_result;
+end;$;
 
 create or replace function public.get_company_workspace_threat_feed_review_queue(
  p_workspace_id uuid,p_limit integer default 100
@@ -191,7 +237,9 @@ end;$$;
 
 revoke all on function public.stage_company_workspace_threat_feed_batch(uuid,uuid,jsonb) from public,anon;
 revoke all on function public.get_company_workspace_threat_feed_review_queue(uuid,integer) from public,anon;
+revoke all on function public.get_company_workspace_threat_feed_batch_history(uuid,integer) from public,anon;
 revoke all on function public.review_company_workspace_threat_feed_observation(uuid,uuid,boolean,text) from public,anon;
 grant execute on function public.stage_company_workspace_threat_feed_batch(uuid,uuid,jsonb) to authenticated;
 grant execute on function public.get_company_workspace_threat_feed_review_queue(uuid,integer) to authenticated;
+grant execute on function public.get_company_workspace_threat_feed_batch_history(uuid,integer) to authenticated;
 grant execute on function public.review_company_workspace_threat_feed_observation(uuid,uuid,boolean,text) to authenticated;
