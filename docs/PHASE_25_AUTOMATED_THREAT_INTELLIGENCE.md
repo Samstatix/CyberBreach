@@ -19,7 +19,8 @@ Phase 25 builds on the Phase 24 live connector registry. It adds scheduled conne
 - The initiating actor's current workspace governance role is checked again before any provider collection or ingestion.
 - The internal ingestion RPC independently checks the service role and revalidates the actor's workspace role.
 - The service-role credential is stored in Supabase Vault for the Cron request. Never put it in source code, frontend environment variables, or browser storage.
-- Keep the Edge Functions' JWT verification enabled. This design uses the project's service-role JWT as the service-to-service bearer credential; validate that the deployed project still uses the compatible JWT-style key before enabling the schedule.
+- The two connector Edge Functions disable gateway JWT verification because the scheduler credential may be a modern Supabase secret key. This does not make them public: each handler performs its own authentication. Manual sync validates the caller JWT with Supabase Auth; scheduled sync accepts only an exact server-side service credential match. The scheduler endpoint also requires that credential before claiming work.
+- Supabase Cron calls `pg_net`; its request queue can temporarily retain decrypted request headers until delivery. Restrict database access, keep Vault secrets narrowly scoped and monitor Cron/pg_net request history.
 
 ## Indicator history and provenance
 - Adds first-seen, last-seen and observation-count metadata to indicators.
