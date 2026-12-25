@@ -36,6 +36,6 @@ export default function CompanyAttackCoveragePage(){
    {!data?.techniques.length&&<p style={{opacity:.7}}>No campaign technique mappings found. Add techniques to campaigns in the threat actor and campaign workspace first.</p>}
   </section>
   {(data?.unmapped_tactic_records||0)>0&&<div style={{...panel,borderColor:"#d97706"}}>{data?.unmapped_tactic_records} technique records use tactic names outside the recognized Enterprise ATT&CK tactic list. Review their tactic labels in the campaign records.</div>}
-  <footer className="soc-footer"><ShieldCheck size={15}/><span>Workspace-scoped reporting · Campaign-backed mappings · Navigator-compatible export</span><Link to="/company/threat-correlations">CORRELATION ENGINE</Link><Link to="/company/threat-cases">INVESTIGATION CASES</Link></footer>
+  <footer className="soc-footer"><ShieldCheck size={15}/><span>Workspace-scoped reporting · Campaign-backed mappings · Navigator-compatible export</span><Link to="/company/detection-coverage">DETECTION COVERAGE</Link><Link to="/company/threat-correlations">CORRELATION ENGINE</Link><Link to="/company/threat-cases">INVESTIGATION CASES</Link></footer>
  </section>;
 }
