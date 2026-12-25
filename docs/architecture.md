@@ -299,3 +299,12 @@ Future phases should add service delivery case management, client asset authoriz
 - Run queue results now include the expiry timestamp; the UI expires stale runs before loading and exposes expiry and cancellation actions.
 - Verification: `supabase/verification/037_soar_run_lifecycle_hardening.sql`.
 - No endpoint isolation, shell execution, external vendor action or automatic execution is introduced.
+
+## SOC alert enrichment and risk prioritization (Phase 28.2)
+
+- Analysts can run an on-demand enrichment against a workspace alert using the existing threat matches, enabled/unexpired indicators, campaign relationships, campaign ATT&CK mappings, enabled detection matches and current shared-indicator correlations.
+- Each run stores a workspace-scoped evidence snapshot, factor breakdown, confidence value, risk tier and recommended next steps. Historical snapshots are retained.
+- The score is a deterministic heuristic: severity baseline + capped evidence contributions. It is not a probability, confirmed compromise or actor attribution.
+- Enrichment is analyst-triggered; it does not ingest telemetry, change alert severity, create incidents or execute response playbooks.
+- RPCs are workspace-membership checked; direct browser table access is revoked. Auditor access is read-only.
+- Fail-fast verification: `supabase/verification/038_alert_enrichment_risk_prioritization.sql`.
