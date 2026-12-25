@@ -6,6 +6,8 @@ const page=readFileSync(fileURLToPath(new URL("./CompanyThreatActorCampaignsPage
 const app=readFileSync(fileURLToPath(new URL("../../app/App.tsx",import.meta.url)),"utf8");
 const iocPage=readFileSync(fileURLToPath(new URL("./CompanyThreatIntelligencePage.tsx",import.meta.url)),"utf8");
 const verification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/032_threat_actor_campaign_tracking.sql",import.meta.url)),"utf8");
+const caseMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230010_threat_investigation_cases_and_evidence.sql",import.meta.url)),"utf8").toLowerCase();
+const caseVerification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/033_threat_investigation_cases.sql",import.meta.url)),"utf8");
 describe("Phase 26 threat actor and campaign intelligence",()=>{
  it("creates workspace-scoped actor and campaign entities",()=>{
   expect(migration).toContain("company_workspace_threat_actors");
@@ -77,4 +79,36 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(verification).toContain("SECURITY DEFINER RPC or fixed search_path");
   expect(verification).toContain("Expected at least 6 workspace-scoped foreign keys");
  });
+ it("creates tenant-scoped investigation cases and evidence records",()=>{
+  expect(caseMigration).toContain("company_workspace_threat_cases");
+  expect(caseMigration).toContain("company_workspace_threat_case_evidence");
+  expect(caseMigration).toContain("foreign key(workspace_id,case_id)");
+ });
+ it("supports campaign-to-case relationships with explicit rationale",()=>{
+  expect(caseMigration).toContain("company_workspace_threat_case_campaigns");
+  expect(caseMigration).toContain("possibly_related");
+  expect(caseMigration).toContain("length(trim(coalesce(p_rationale,''))) not between 8 and 2000");
+ });
+ it("validates workspace membership before assigning a case",()=>{
+  expect(caseMigration).toContain("assignee must be a member of this workspace");
+  expect(caseMigration).toContain("company_workspace_members where workspace_id=p_workspace_id and user_id=p_assigned_to");
+ });
+ it("validates evidence hashes, reliability and provenance metadata",()=>{
+  expect(caseMigration).toContain("^[a-f0-9]{64}$");
+  expect(caseMigration).toContain("unverified");
+  expect(caseMigration).toContain("source_reference");
+ });
+ it("audits case creation, updates, campaign links and evidence additions",()=>{
+  expect(caseMigration).toContain("threat_case.created");
+  expect(caseMigration).toContain("threat_case.updated");
+  expect(caseMigration).toContain("threat_case.campaign_linked");
+  expect(caseMigration).toContain("threat_case.evidence_added");
+ });
+ it("provides fail-fast security verification for case tables and RPCs",()=>{
+  expect(caseVerification).toContain("relrowsecurity");
+  expect(caseVerification).toContain("has_table_privilege");
+  expect(caseVerification).toContain("has_function_privilege");
+  expect(caseVerification).toContain("SECURITY DEFINER RPC or fixed search_path");
+ });
+
 });
