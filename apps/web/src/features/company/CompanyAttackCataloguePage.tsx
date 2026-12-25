@@ -1,5 +1,5 @@
 import {useCallback,useEffect,useState} from "react";
-import {ArrowLeft,BookOpen,ExternalLink,RefreshCw,Search,ShieldCheck} from "lucide-react";
+import {ArrowLeft,ExternalLink,RefreshCw,ShieldCheck} from "lucide-react";
 import {Link} from "react-router-dom";
 import {useAuth} from "../auth/AuthProvider";
 import {supabase} from "../../lib/supabase";
