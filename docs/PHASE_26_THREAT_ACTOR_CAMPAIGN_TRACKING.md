@@ -82,3 +82,19 @@ Every relationship is tenant-scoped through composite workspace foreign keys. Ac
 5. Run focused tests, typecheck and production build before merge.
 
 The Phase 26.2 database and RPC foundation is implemented; a dedicated case-management interface and real attachment storage are follow-on work.
+
+## Phase 26.3 — Investigation case management interface
+
+- Added the company route `/company/threat-cases` and a dedicated investigation case queue/detail workspace.
+- Dashboard metrics summarize open cases, critical open cases, evidence records and related campaigns.
+- Analysts with write-capable workspace roles can create cases, assign workspace members, update status/severity/priority, add evidence metadata and link campaigns.
+- Read-only workspace roles can inspect case and evidence records.
+- Campaign relationships display relationship type, rationale and confidence.
+- Evidence records display provenance references, reliability, confidence and optional SHA-256 digest.
+- The threat actor/campaign workbench links directly to the case queue.
+- Evidence upload is not yet implemented: this interface manages evidence metadata and references. A private object-storage bucket, signed upload/download URLs, malware scanning and retention controls must be designed before enabling binary uploads.
+
+### Phase 26.3 validation status
+- UI contract tests have been added for route registration, workspace-scoped RPC use, case workflow, evidence metadata and campaign linking.
+- Run the full Vitest suite, TypeScript typecheck and production build before merge.
+- Apply migrations 008–010 and run verification scripts 032 and 033 in staging before deployment.
