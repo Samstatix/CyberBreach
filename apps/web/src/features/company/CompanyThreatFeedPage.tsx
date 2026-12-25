@@ -56,9 +56,10 @@ export default function CompanyThreatFeedPage(){
  const load=useCallback(async()=>{
   if(!supabase||!workspace)return;
   setBusy(true);
-  const [s,r]=await Promise.all([
+  const [s,r,q]=await Promise.all([
    supabase.rpc("get_company_workspace_threat_sources",{p_workspace_id:workspace.id}),
-   supabase.rpc("get_company_workspace_threat_feed_batch_history",{p_workspace_id:workspace.id,p_limit:40})
+   supabase.rpc("get_company_workspace_threat_feed_batch_history",{p_workspace_id:workspace.id,p_limit:40}),
+   supabase.rpc("get_company_workspace_threat_feed_review_queue",{p_workspace_id:workspace.id,p_limit:150})
   ]);
   setBusy(false);
   if(s.error||r.error||q.error){setMessage({kind:"error",text:s.error?.message||r.error?.message||q.error?.message||"Unable to load feed records."});return;}
