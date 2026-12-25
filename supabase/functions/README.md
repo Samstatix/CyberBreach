@@ -214,3 +214,19 @@ Both `cyro-assistant` and `delete-account` use the same exact-origin setting: `C
 ## CYRO authenticated rate limits
 
 Migration `202611280013_cyro_rate_limits.sql` enforces a database-backed per-user limit of 20 requests per rolling fixed minute window and 200 requests per fixed hour window. The Edge Function calls the RPC after JWT verification and fails closed if the rate-limit service is unavailable. Browser roles cannot read or modify the counter table directly. Apply migration 013 before deploying the updated Edge Function. These limits are per account; gateway-level abuse monitoring and operational alerting remain required.
+
+
+## Live threat connector Edge Function
+
+Deploy both functions after applying the Phase 24/25 connector migrations and the Phase 28.3/28.4 quarantine migrations:
+
+```bash
+supabase functions deploy sync-threat-connector
+supabase functions deploy schedule-threat-connectors
+```
+
+Set provider credentials only as Supabase Edge Function secrets, as applicable: `OTX_API_KEY`, `URLHAUS_AUTH_KEY`, and `THREATFOX_AUTH_KEY`. Set `CONNECTOR_ALLOWED_ORIGIN` to one exact browser origin (scheme and host, no path). Do not use `*`; use separate Supabase environments for preview origins. The scheduled server-to-server call has no Origin header and is authenticated with the service-role credential stored in Vault for Supabase Cron.
+
+Automated provider syncs stage indicators in the Phase 28.3 review queue. They do not activate IOCs. A workspace owner, admin or security lead must approve each observation before it enters the active IOC library. Apply `202612260001_phase_28_4_quarantined_connector_ingestion.sql` after `202612230016_threat_feed_quarantine_review.sql`, then run verification `040_quarantined_connector_integration.sql`.
+
+Provider endpoints are fixed and redirects are rejected. Do not add a generic user-configurable TAXII URL fetcher to this function without a controlled egress proxy that enforces DNS resolution and blocks private, loopback, link-local and metadata destinations.
