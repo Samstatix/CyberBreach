@@ -2,7 +2,7 @@
 -- Curated starter subset; this is not represented as the complete ATT&CK dataset.
 
 create table if not exists public.company_attack_technique_catalog (
- technique_id text primary key check(technique_id ~ '^T[0-9]{4}(\\.[0-9]{3})?$'),
+ technique_id text primary key check(technique_id ~ '^T[0-9]{4}(\.[0-9]{3})?$'),
  name text not null check(length(trim(name)) between 2 and 180),
  description text not null default '' check(length(description)<=5000),
  tactics text[] not null default '{}',
@@ -90,7 +90,7 @@ begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000';end if;
  if coalesce(cardinality(p_ids),0)>20 then raise exception 'A maximum of 20 technique IDs is allowed' using errcode='22023';end if;
  select coalesce(array_agg(distinct upper(trim(x))),'{}'::text[]) into v_ids from unnest(coalesce(p_ids,'{}'::text[])) x where trim(x)<>'';
- if exists(select 1 from unnest(v_ids) x where x !~ '^T[0-9]{4}(\\.[0-9]{3})?$') then raise exception 'Invalid ATT&CK technique ID format' using errcode='22023';end if;
+ if exists(select 1 from unnest(v_ids) x where x !~ '^T[0-9]{4}(\.[0-9]{3})?$') then raise exception 'Invalid ATT&CK technique ID format' using errcode='22023';end if;
  select coalesce(jsonb_agg(jsonb_build_object('technique_id',c.technique_id,'name',c.name,'tactics',c.tactics,'url',c.url)),'[]'::jsonb)
  into v_known from public.company_attack_technique_catalog c where c.technique_id=any(v_ids) and not c.revoked and not c.deprecated;
  select coalesce(array_agg(x),'{}'::text[]) into v_unknown from unnest(v_ids) x
