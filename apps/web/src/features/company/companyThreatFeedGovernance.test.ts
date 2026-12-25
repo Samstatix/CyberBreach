@@ -9,6 +9,8 @@ const page=readFileSync(fileURLToPath(new URL("./CompanyThreatFeedPage.tsx",impo
 describe("Phase 28.3 threat feed quarantine and review",()=>{
  it("stores tenant-scoped observations with per-source deduplication and review states",()=>{
   expect(migration).toContain("company_workspace_threat_feed_observations");
+  expect(migration).toContain("company_workspace_threat_feed_batches");
+  expect(migration).toContain("get_company_workspace_threat_feed_batch_history");
   expect(migration).toContain("unique(workspace_id,source_id,indicator_type,value_norm)");
   expect(migration).toContain("status in ('pending','approved','rejected','expired')");
   expect(migration).toContain("enable row level security");
