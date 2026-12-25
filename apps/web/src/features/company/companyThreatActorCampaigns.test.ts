@@ -6,6 +6,8 @@ const page=readFileSync(fileURLToPath(new URL("./CompanyThreatActorCampaignsPage
 const app=readFileSync(fileURLToPath(new URL("../../app/App.tsx",import.meta.url)),"utf8");
 const iocPage=readFileSync(fileURLToPath(new URL("./CompanyThreatIntelligencePage.tsx",import.meta.url)),"utf8");
 const casePage=readFileSync(fileURLToPath(new URL("./CompanyThreatCasesPage.tsx",import.meta.url)),"utf8");
+const correlationPage=readFileSync(fileURLToPath(new URL("./CompanyThreatCorrelationPage.tsx",import.meta.url)),"utf8");
+const correlationMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230011_threat_intelligence_correlation_engine.sql",import.meta.url)),"utf8").toLowerCase();
 const verification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/032_threat_actor_campaign_tracking.sql",import.meta.url)),"utf8");
 const caseMigration=readFileSync(fileURLToPath(new URL("../../../../../supabase/migrations/202612230010_threat_investigation_cases_and_evidence.sql",import.meta.url)),"utf8").toLowerCase();
 const caseVerification=readFileSync(fileURLToPath(new URL("../../../../../supabase/verification/033_threat_investigation_cases.sql",import.meta.url)),"utf8");
@@ -137,6 +139,37 @@ describe("Phase 26 threat actor and campaign intelligence",()=>{
   expect(casePage).toContain('link_company_workspace_threat_case_campaign');
   expect(casePage).toContain('campaignRationale.trim().length<8');
   expect(casePage).toContain('possibly_related');
+ });
+
+ it("registers and links the threat correlation review interface",()=>{
+  expect(app).toContain('path="company/threat-correlations"');
+  expect(app).toContain('import("../features/company/CompanyThreatCorrelationPage")');
+  expect(casePage).toContain('to="/company/threat-correlations"');
+  expect(page).toContain('to="/company/threat-correlations"');
+ });
+ it("correlates shared indicators across campaigns without benign-context links",()=>{
+  expect(correlationMigration).toContain("shared_indicator_across_campaigns");
+  expect(correlationMigration).toContain("x.relationship<>'benign_context'");
+  expect(correlationMigration).toContain("having count(distinct x.campaign_id)>=2");
+  expect(correlationMigration).toContain("not proof that the campaigns share an operator");
+ });
+ it("correlates repeated SHA-256 evidence across separate cases",()=>{
+  expect(correlationMigration).toContain("shared_hash_across_cases");
+  expect(correlationMigration).toContain("having count(distinct e.case_id)>=2");
+  expect(correlationMigration).toContain("group by lower(e.sha256)");
+ });
+ it("preserves reviewed findings and tracks current versus historical findings",()=>{
+  expect(correlationMigration).toContain("is_current boolean not null default true");
+  expect(correlationMigration).toContain("set is_current=false");
+  expect(correlationMigration).toContain("is_current=true");
+ });
+ it("restricts correlation reads and writes through workspace-authorized RPCs",()=>{
+  expect(correlationMigration).toContain("get_company_workspace_threat_correlations");
+  expect(correlationMigration).toContain("refresh_company_workspace_threat_correlations");
+  expect(correlationMigration).toContain("review_company_workspace_threat_correlation");
+  expect(correlationPage).toContain("get_company_workspace_threat_correlations");
+  expect(correlationPage).toContain("refresh_company_workspace_threat_correlations");
+  expect(correlationPage).toContain("review_company_workspace_threat_correlation");
  });
 
 });
