@@ -49,7 +49,7 @@ begin
   select p.oid into v_oid
   from pg_proc p join pg_namespace n on n.oid=p.pronamespace
   where n.nspname='public' and p.proname=v_function and p.prosecdef
-   and exists(select 1 from unnest(coalesce(p.proconfig,array[]::text[])) cfg where cfg like 'search_path=%');
+   and exists(select 1 from unnest(coalesce(p.proconfig,array[]::text[])) as settings(setting) where setting like 'search_path=%');
   if v_oid is null then raise exception 'Missing SECURITY DEFINER RPC or fixed search_path: %',v_function; end if;
   if has_function_privilege('anon',v_oid,'execute') then raise exception 'Anonymous execution unexpectedly granted: %',v_function; end if;
   if not has_function_privilege('authenticated',v_oid,'execute') then raise exception 'Authenticated execution not granted: %',v_function; end if;
