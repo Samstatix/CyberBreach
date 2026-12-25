@@ -38,10 +38,8 @@ async function collect(provider:string,trust:number):Promise<Indicator[]>{
    }
   }
  }else if(provider==="urlhaus"){
-  const key=Deno.env.get("URLHAUS_AUTH_KEY");
-  const headers:Record<string,string>={"Content-Type":"application/x-www-form-urlencoded"};
-  if(key)headers["Auth-Key"]=key;
-  const data=await fetchJson("https://urlhaus-api.abuse.ch/v1/urls/recent/",{method:"POST",headers,body:""});
+  const key=Deno.env.get("URLHAUS_AUTH_KEY");if(!key)throw new Error("URLHAUS_AUTH_KEY is not configured in Edge Function secrets.");
+  const data=await fetchJson("https://urlhaus-api.abuse.ch/v1/urls/recent/",{method:"GET",headers:{"Auth-Key":key}});
   for(const i of (data.urls||[])){
    const value=String(i.url||"").trim();if(!value)continue;
    out.push({indicator_type:"url",value,confidence:Math.min(trust,75),risk_score:75,tags:["urlhaus",String(i.threat||"malware").toLowerCase(),...(Array.isArray(i.tags)?i.tags.slice(0,8):[])].slice(0,12),source_reference:"https://urlhaus.abuse.ch/url/"+String(i.id||"")});
