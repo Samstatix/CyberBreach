@@ -137,3 +137,22 @@ Run `037_student_battle_arena.sql` after `202612040017_student_battle_arena.sql`
 Apply \`202612130001_rangeforge_control_plane.sql\` only in a disposable or staging Supabase project after reviewing the migration. Run \`039_rangeforge_control_plane.sql\` as the database owner to check RLS, direct privileges, RPC grants, default-deny settings, worker lease controls, lock ordering and verified cleanup. The verification script is structural and does not replace provider-specific isolation tests. Session creation and worker claims also require a service-role worker heartbeat no older than 90 seconds; the learner status RPC exposes only the readiness boolean.
 
 The CI database contract job bootstraps a minimal Supabase-compatible auth schema in disposable PostgreSQL, applies the migration, runs the structural verification and executes \`supabase/tests/rangeforge_control_plane_runtime.sql\`. This does not deploy or provision a real lab. A production worker still requires an approved provider adapter, stable provider idempotency, resource discovery, network isolation, hard resource ceilings, verified teardown and independent security review.
+
+
+## Phase 28.1 — SOAR run lifecycle hardening
+
+Run `037_soar_run_lifecycle_hardening.sql` after applying migrations 007, 008 and 014. Confirm the run expiry column, expiry guard trigger, restricted direct table access and authenticated-only lifecycle RPC grants.
+
+## Phase 28.2 — SOC alert enrichment and risk prioritization
+
+Run `038_alert_enrichment_risk_prioritization.sql` after migrations 006, 009, 011 and 015. Confirm RLS, tenant-scoped alert foreign keys, direct browser privilege denial, secured RPC grants and evidence-source joins.
+
+
+## Phase 28.3 — Threat feed quarantine and analyst review
+
+Run `039_threat_feed_quarantine_review.sql` after the threat source registry, threat indicator library and migration `202612230016_threat_feed_quarantine_review.sql`. Confirm observation and batch tables have RLS enabled, direct browser table access is denied, per-source IOC deduplication is enforced, and staging, review and batch-history RPCs have fixed search paths and authenticated-only grants.
+
+
+## Phase 28.4 — Quarantined live connector integration
+
+Run `040_quarantined_connector_integration.sql` after migrations `202612230016_threat_feed_quarantine_review.sql` and `202612260001_phase_28_4_quarantined_connector_ingestion.sql`. Confirm the legacy direct-ingestion connector RPC is no longer executable, the replacement staging wrapper is service-role-only, connector staging calls the Phase 28.3 quarantine RPC, expiry is retained, and source provenance is created only after analyst approval.

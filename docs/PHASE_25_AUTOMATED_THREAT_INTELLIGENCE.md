@@ -70,3 +70,8 @@ This is an internal prioritization heuristic, not a probability of compromise, c
 8. Test indicators from multiple sources raise corroboration, while workspace boundaries remain intact.
 9. Validate IPv4 ingestion against the Phase 90 `ip` indicator type.
 10. Run typecheck, focused tests, full suite, production build and a staging scheduler dry run.
+
+
+## Phase 28.4 governance update
+
+The Phase 25 scheduler, Vault/Cron installation and bounded retry model remain in use. The connector ingestion RPC is replaced by a service-role-only staging wrapper that sends observations to the Phase 28.3 quarantine queue. Successful scheduled sync means collection and staging completed; it does not mean the IOC has been approved or activated.

@@ -288,3 +288,27 @@ Future phases should add service delivery case management, client asset authoriz
 - Battle challenges are claimed once per battle by the first side to submit a verified flag. Global CTF XP is awarded only for a student's first-ever solve; battle score is separate.
 - Team rosters are snapshotted on acceptance. Battle submissions are rate-limited and server-authoritative; public battle rankings respect existing individual/team visibility settings.
 - Supabase Realtime publishes battle state and solve updates. RPC snapshots remain the source of truth.
+
+## SOAR lifecycle hardening (Phase 28.1)
+
+- Playbook run approval windows expire after 24 hours. Existing run records are backfilled from request time.
+- Pending and approved runs are expired by a workspace-authorized lifecycle RPC; expiration is recorded in run events, alert events and the workspace audit log.
+- A database trigger prevents an expired run from transitioning into approved or running states, even if an old client calls the approval/execution RPC directly.
+- Duplicate requests for the same workspace/playbook/alert are serialized with a transaction-scoped advisory lock before checking for active/completed runs.
+- The requester or workspace governance roles can cancel pending or approved, not-yet-executed runs with a required reason. Cancellation is audited.
+- Run queue results now include the expiry timestamp; the UI expires stale runs before loading and exposes expiry and cancellation actions.
+- Verification: `supabase/verification/037_soar_run_lifecycle_hardening.sql`.
+- No endpoint isolation, shell execution, external vendor action or automatic execution is introduced.
+
+## SOC alert enrichment and risk prioritization (Phase 28.2)
+
+- Analysts can run an on-demand enrichment against a workspace alert using the existing threat matches, enabled/unexpired indicators, campaign relationships, campaign ATT&CK mappings, enabled detection matches and current shared-indicator correlations.
+- Each run stores a workspace-scoped evidence snapshot, factor breakdown, confidence value, risk tier and recommended next steps. Historical snapshots are retained.
+- Score baseline: P1 75, P2 55, P3 35, P4 15. Evidence contributions: 15% of maximum matched IOC risk, 10% of average matched IOC confidence, plus capped count bonuses (IOC 10, campaigns 10, enabled detections 5, current non-dismissed correlations 5); final score is clamped to 0–100.
+- Risk tiers: critical 85–100, high 65–84, moderate 40–64, low 0–39. Evidence confidence is the mean of available evidence-source confidence values; enabled detection matches use a disclosed 70-point proxy.
+- These thresholds and weights are version 1 heuristic defaults and should be calibrated against labelled historical incidents before operational use.
+
+- The score is a deterministic heuristic: severity baseline + capped evidence contributions. It is not a probability, confirmed compromise or actor attribution.
+- Enrichment is analyst-triggered; it does not ingest telemetry, change alert severity, create incidents or execute response playbooks.
+- RPCs are workspace-membership checked; direct browser table access is revoked. Auditor access is read-only.
+- Fail-fast verification: `supabase/verification/038_alert_enrichment_risk_prioritization.sql`.

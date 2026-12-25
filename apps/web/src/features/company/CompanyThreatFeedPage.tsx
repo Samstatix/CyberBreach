@@ -8,6 +8,7 @@ import {supabase} from "../../lib/supabase";
 type Workspace={id:string;name:string;role:string};
 type Source={id:string;source_name:string;source_type:string;source_reference:string;trust_score:number;tlp_label:string;enabled:boolean;run_count:number;last_ingested_at:string|null};
 type Run={id:string;source_id:string;source_name:string;status:string;records_received:number;records_created_or_updated:number;records_rejected:number;error_summary:string;started_at:string;finished_at:string|null};
+type Observation={id:string;source_id:string;source_name:string;indicator_type:string;value:string;source_reference:string;confidence:number;risk_score:number;tags:string[];status:"pending"|"approved"|"rejected"|"expired";first_seen_at:string;last_seen_at:string;review_note:string;promoted_indicator_id:string|null;expires_at:string|null};
 type Message={kind:"success"|"error";text:string};
 const canManage=(role:string)=>["owner","admin","security_lead"].includes(role);
 const sample=`[
@@ -33,6 +34,7 @@ export default function CompanyThreatFeedPage(){
  const [workspaceId,setWorkspaceId]=useState("");
  const [sources,setSources]=useState<Source[]>([]);
  const [runs,setRuns]=useState<Run[]>([]);
+ const [observations,setObservations]=useState<Observation[]>([]);
  const [sourceName,setSourceName]=useState("");
  const [sourceType,setSourceType]=useState("manual-json");
  const [sourceReference,setSourceReference]=useState("");
@@ -56,14 +58,15 @@ export default function CompanyThreatFeedPage(){
  const load=useCallback(async()=>{
   if(!supabase||!workspace)return;
   setBusy(true);
-  const [s,r]=await Promise.all([
+  const [s,r,q]=await Promise.all([
    supabase.rpc("get_company_workspace_threat_sources",{p_workspace_id:workspace.id}),
-   supabase.rpc("get_company_workspace_threat_feed_runs",{p_workspace_id:workspace.id,p_limit:40})
+   supabase.rpc("get_company_workspace_threat_feed_batch_history",{p_workspace_id:workspace.id,p_limit:40}),
+   supabase.rpc("get_company_workspace_threat_feed_review_queue",{p_workspace_id:workspace.id,p_limit:150})
   ]);
   setBusy(false);
-  if(s.error||r.error){setMessage({kind:"error",text:s.error?.message||r.error?.message||"Unable to load feed records."});return;}
+  if(s.error||r.error||q.error){setMessage({kind:"error",text:s.error?.message||r.error?.message||q.error?.message||"Unable to load feed records."});return;}
   const sourceRows=(s.data||[]) as Source[];
-  setSources(sourceRows);setRuns((r.data||[]) as Run[]);
+  setSources(sourceRows);setRuns((r.data||[]) as Run[]);setObservations((q.data||[]) as Observation[]);
   setSelectedSource(v=>sourceRows.some(x=>x.id===v&&x.enabled)?v:sourceRows.find(x=>x.enabled)?.id||"");
  },[workspace]);
 
@@ -83,6 +86,20 @@ export default function CompanyThreatFeedPage(){
   setSourceName("");await load();if(data?.id)setSelectedSource(data.id);
  }
 
+ async function reviewObservation(item:Observation,approve:boolean){
+  if(!supabase||!workspace)return;
+  setBusy(true);setMessage(null);
+  const {data,error}=await supabase.rpc("review_company_workspace_threat_feed_observation",{
+   p_workspace_id:workspace.id,p_observation_id:item.id,p_approve:approve,
+   p_note:approve?"Approved after governance review.":"Rejected after governance review."
+  });
+  setBusy(false);
+  if(error){setMessage({kind:"error",text:error.message});return;}
+  const result=data as {indicator_enabled?:boolean};
+  setMessage({kind:"success",text:!approve?"Feed observation rejected; it was not activated.":result.indicator_enabled===false?"Observation approved; the existing indicator remains disabled.":"Indicator approved and activated in the IOC library."});
+  await load();
+ }
+
  async function ingest(e:FormEvent){
   e.preventDefault();if(!supabase||!workspace||!selectedSource)return;
   let records:unknown;
@@ -90,13 +107,13 @@ export default function CompanyThreatFeedPage(){
   if(!Array.isArray(records)){setMessage({kind:"error",text:"The batch must be a JSON array of normalized indicator objects."});return;}
   if(records.length<1||records.length>500){setMessage({kind:"error",text:"A batch must contain between 1 and 500 records."});return;}
   setBusy(true);setMessage(null);
-  const {data,error}=await supabase.rpc("ingest_company_workspace_threat_feed_batch",{
+  const {data,error}=await supabase.rpc("stage_company_workspace_threat_feed_batch",{
    p_workspace_id:workspace.id,p_source_id:selectedSource,p_records:records
   });
   setBusy(false);
   if(error){setMessage({kind:"error",text:error.message});return;}
   const result=data as {status:string;records_received:number;records_created_or_updated:number;records_rejected:number};
-  setMessage({kind:result.records_rejected?"error":"success",text:`Batch ${result.status}: ${result.records_created_or_updated} accepted/updated, ${result.records_rejected} rejected, ${result.records_received} received.`});
+  setMessage({kind:result.records_rejected?"error":"success",text:`Batch ${result.status}: ${result.records_created_or_updated} staged for review, ${result.records_rejected} rejected, ${result.records_received} received. Nothing was activated automatically.`});
   await load();
  }
 
@@ -139,6 +156,21 @@ export default function CompanyThreatFeedPage(){
     <strong>{s.source_name}</strong><span className="feed-pill">{s.source_type}</span><span className="feed-pill">TLP {s.tlp_label.toUpperCase()}</span><span className="feed-pill">Trust {s.trust_score}/100</span><small>{s.source_reference||"No source reference supplied"} · {s.run_count} ingestion runs · {s.last_ingested_at?new Date(s.last_ingested_at).toLocaleString():"Never ingested"}</small>
     <small>Status: {s.enabled?"Enabled":"Disabled"}</small>
     {canManage(workspace.role)&&<button type="button" className="secondary-button" disabled={busy} onClick={async()=>{if(!supabase)return;setBusy(true);const {error}=await supabase.rpc("set_company_workspace_threat_source_enabled",{p_workspace_id:workspace.id,p_source_id:s.id,p_enabled:!s.enabled});setBusy(false);if(error){setMessage({kind:"error",text:error.message});return;}setMessage({kind:"success",text:`Source ${s.enabled?"disabled":"enabled"}.`});await load();}}>{s.enabled?"DISABLE SOURCE":"ENABLE SOURCE"}</button>}
+   </article>)}
+  </section>
+  <section className="feed-panel" style={{marginTop:12}}><span className="eyebrow">IOC QUARANTINE / ANALYST GOVERNANCE</span><h2>Indicator review queue</h2>
+   <p className="feed-muted">Imported observations remain quarantined and cannot match telemetry or generate SOC alerts until a governance user approves them. Approval promotes the indicator into the active threat intelligence library.</p>
+   {!observations.length?<p className="feed-muted">No feed observations have been staged.</p>:observations.map(item=><article className="feed-row" key={item.id}>
+    <strong>{item.indicator_type.toUpperCase()} · {item.value}</strong><span className="feed-pill">{item.status.toUpperCase()}</span>
+    <small>{item.source_name} · Confidence {item.confidence} · Risk {item.risk_score} · First seen {new Date(item.first_seen_at).toLocaleString()} · Last seen {new Date(item.last_seen_at).toLocaleString()}</small>
+    {item.source_reference&&<small>Evidence: {item.source_reference}</small>}{item.expires_at&&<small>Provider expiry: {new Date(item.expires_at).toLocaleString()}</small>}
+    {item.tags.length>0&&<small>Tags: {item.tags.join(", ")}</small>}
+    {item.review_note&&<small>Review: {item.review_note}</small>}
+    {item.promoted_indicator_id&&<small>Active indicator ID: {item.promoted_indicator_id}</small>}
+    {item.status==="pending"&&canManage(workspace.role)&&<div style={{display:"flex",gap:8,flexWrap:"wrap",marginTop:8}}>
+     <button type="button" className="primary-button" disabled={busy} onClick={()=>void reviewObservation(item,true)}>APPROVE & ACTIVATE</button>
+     <button type="button" className="secondary-button" disabled={busy} onClick={()=>void reviewObservation(item,false)}>REJECT</button>
+    </div>}
    </article>)}
   </section>
   <section className="feed-panel" style={{marginTop:12}}><span className="eyebrow">INGESTION HISTORY</span><h2>Recent batch runs</h2>

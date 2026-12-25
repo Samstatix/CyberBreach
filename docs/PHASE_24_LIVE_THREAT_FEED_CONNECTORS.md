@@ -47,3 +47,8 @@ Unsupported indicator types are skipped. The worker caps each collection at 500 
 5. Test valid, unsupported and malformed provider indicators; empty successful feeds; duplicate indicators; 500-record cap.
 6. Confirm ingestion counters, source trust cap, audit events and run history.
 7. Run typecheck, focused tests, full test suite, production build and browser checks.
+
+
+## Phase 28.4 governance update
+
+The Phase 24 provider registry and fixed-provider collection adapters remain in use. After Phase 28.4, the connector ingestion wrapper routes all observations into Phase 28.3 quarantine; the older description of direct ingestion into the active IOC library is superseded. See `202612260001_phase_28_4_quarantined_connector_ingestion.sql`.

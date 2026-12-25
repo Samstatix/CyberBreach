@@ -78,6 +78,11 @@ const CompanyEdrIntegrationsPage=lazy(()=>import("../features/company/CompanyEdr
 const CompanyDetectionRulesPage=lazy(()=>import("../features/company/CompanyDetectionRulesPage"));
 const CompanyCorrelationRulesPage=lazy(()=>import("../features/company/CompanyCorrelationRulesPage"));
 const CompanyThreatIntelligencePage=lazy(()=>import("../features/company/CompanyThreatIntelligencePage"));
+const CompanyThreatActorCampaignsPage=lazy(()=>import("../features/company/CompanyThreatActorCampaignsPage"));
+const CompanyThreatCasesPage=lazy(()=>import("../features/company/CompanyThreatCasesPage"));
+const CompanyThreatCorrelationPage=lazy(()=>import("../features/company/CompanyThreatCorrelationPage"));
+const CompanyAttackCoveragePage=lazy(()=>import("../features/company/CompanyAttackCoveragePage"));
+const CompanyDetectionCoveragePage=lazy(()=>import("../features/company/CompanyDetectionCoveragePage"));
 const CompanyThreatFusionPage=lazy(()=>import("../features/company/CompanyThreatFusionPage"));
 const CompanyThreatFeedPage=lazy(()=>import("../features/company/CompanyThreatFeedPage"));
 const CompanyAttackCataloguePage=lazy(()=>import("../features/company/CompanyAttackCataloguePage"));
@@ -122,6 +127,11 @@ export default function App(){
   <Route path="company/detection-rules" element={<CompanyDetectionRulesPage/>}/>
   <Route path="company/correlation-rules" element={<CompanyCorrelationRulesPage/>}/>
   <Route path="company/threat-intelligence" element={<CompanyThreatIntelligencePage/>}/>
+  <Route path="company/threat-actors" element={<CompanyThreatActorCampaignsPage/>}/>
+  <Route path="company/threat-cases" element={<CompanyThreatCasesPage/>}/>
+  <Route path="company/threat-correlations" element={<CompanyThreatCorrelationPage/>}/>
+  <Route path="company/attack-coverage" element={<CompanyAttackCoveragePage/>}/>
+  <Route path="company/detection-coverage" element={<CompanyDetectionCoveragePage/>}/>
   <Route path="company/threat-fusion" element={<CompanyThreatFusionPage/>}/>
   <Route path="company/threat-feeds" element={<CompanyThreatFeedPage/>}/>
   <Route path="company/attack-catalogue" element={<CompanyAttackCataloguePage/>}/>
