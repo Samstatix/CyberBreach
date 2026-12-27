@@ -37,8 +37,20 @@ summary{cursor:pointer}details{margin:12px 0}output{display:block;color:#ffd289;
 <button type="reset">Reset</button>
 <output aria-live="polite"></output>
 </form>
+<section id="handoff" hidden>
+<h2>Shift handover</h2>
+<p>Your lead needs a follow-up plan. The guest link has already been revoked. What should the next analyst do?</p>
+<select id="action" aria-label="Next action">
+<option value="">Choose next action</option>
+<option value="close">Close the case after revocation</option>
+<option value="scope">Preserve logs and assess exposure</option>
+<option value="blame">Report deliberate misconduct</option>
+</select>
+<output id="feedback" aria-live="polite"></output>
+<a id="download" hidden download="last-share-handover.txt">Download shift report</a>
+</section>
 </section>
 </main>
-<p><a href="./">Return to CyberBreach</a></p>
+<p><a href="./labs">Return to Cyber Labs</a></p>
 <script src="./last-share.js"></script>
 </html>
