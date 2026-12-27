@@ -14,9 +14,20 @@ article{overflow-wrap:anywhere}select,button{border:1px solid #44617b;background
 label select{display:block;width:100%;margin-top:8px}button{background:#67e2c1;color:#071a21;font-weight:bold}
 summary{cursor:pointer}details{margin:12px 0}output{display:block;color:#ffd289;margin-top:12px}
 @media(max-width:780px){main{grid-template-columns:1fr}}
+#queue{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+#queue span{padding:8px 12px;border:1px solid #42566c;border-radius:8px}
+#queue .done{color:#67e2c1}
+#queue .active{background:#ffd289;color:#101d2c}
+#inbox{margin-top:20px}
+#inbox button{margin:6px 8px 6px 0;text-align:left}
+#inbox button:disabled{opacity:.65;cursor:default}
+#storage{font-size:.9rem;color:#b0c4d9}
 </style>
 <header>CYBERBREACH / DIGITAL FORENSICS</header>
 <h1>Last Share</h1>
+<strong id="progress" aria-live="polite">SOC shift · Junior analyst</strong>
+<div id="queue"></div>
+<div id="storage">Progress stays in this browser. Reset clears this shift.</div>
 <p>A client says a private file reached an outsider. Reconstruct the first successful external download of file F17. Identify the session behind it and decide what you can prove.</p>
 <p>Practice only · Fictional records · 14 June · Dhaka time is UTC+6. All session IDs are unique across these logs.</p>
 <main>
@@ -34,7 +45,7 @@ summary{cursor:pointer}details{margin:12px 0}output{display:block;color:#ffd289;
 <details><summary>Hint 1 · Time</summary>Subtract six hours from Dhaka records before comparing them with UTC.</details>
 <details><summary>Hint 2 · Evidence</summary>Follow the file ID through the gateway. A denied request transfers no bytes. Trace the successful session back to Identity.</details>
 <button>Check findings</button>
-<button type="reset">Reset</button>
+<button type="reset">Reset shift</button>
 <output aria-live="polite"></output>
 </form>
 <section id="handoff" hidden>
@@ -51,6 +62,11 @@ summary{cursor:pointer}details{margin:12px 0}output{display:block;color:#ffd289;
 </section>
 </section>
 </main>
+<section id="inbox" hidden>
+<small>SHIFT INBOX / ASSIGNED TO YOU</small>
+<div id="tickets"></div>
+<p id="summary" role="status"></p>
+</section>
 <p><a href="./labs">Return to Cyber Labs</a></p>
 <script src="./last-share.js"></script>
 </html>
