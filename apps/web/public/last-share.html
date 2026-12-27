@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Share · CyberBreach</title>
+<style>
+body{margin:auto;padding:5vw;max-width:1100px;background:#0a111b;color:#e0ebf6;font:16px/1.55 system-ui}
+header,small,a,summary{color:#67e2c1}header,small{font: bold 13px monospace;letter-spacing:.1em}
+h1{font-size:clamp(36px,6vw,68px);margin:24px 0 0;letter-spacing:-.05em}
+p{max-width:72ch}main{display:grid;gap:20px;grid-template-columns:1.2fr 1fr}
+section{background:#101d2c;border:1px solid #263b51;border-radius:16px;padding:20px;min-width:0}
+h2{margin:0 0 16px}article,label{display:block;padding:12px 0;border-top:1px solid #314257}
+article{overflow-wrap:anywhere}select,button{border:1px solid #44617b;background:#0a1421;color:inherit;padding:11px;border-radius:8px;font:inherit;max-width:100%;cursor:pointer}
+label select{display:block;width:100%;margin-top:8px}button{background:#67e2c1;color:#071a21;font-weight:bold}
+summary{cursor:pointer}details{margin:12px 0}output{display:block;color:#ffd289;margin-top:12px}
+@media(max-width:780px){main{grid-template-columns:1fr}}
+</style>
+<header>CYBERBREACH / DIGITAL FORENSICS</header>
+<h1>Last Share</h1>
+<p>A client says a private file reached an outsider. Reconstruct the first successful external download of file F17. Identify the session behind it and decide what you can prove.</p>
+<p>Practice only · Fictional records · 14 June · Dhaka time is UTC+6. All session IDs are unique across these logs.</p>
+<main>
+<section>
+<h2>Evidence desk</h2>
+<select id="source" aria-label="Filter evidence source">
+<option>All sources</option><option>Identity</option><option>Storage</option><option>Gateway</option>
+</select>
+<div id="events"></div>
+</section>
+<section>
+<h2>Investigation report</h2>
+<form id="report">
+<div id="questions"></div>
+<details><summary>Hint 1 · Time</summary>Subtract six hours from Dhaka records before comparing them with UTC.</details>
+<details><summary>Hint 2 · Evidence</summary>Follow the file ID through the gateway. A denied request transfers no bytes. Trace the successful session back to Identity.</details>
+<button>Check findings</button>
+<button type="reset">Reset</button>
+<output aria-live="polite"></output>
+</form>
+</section>
+</main>
+<p><a href="./">Return to CyberBreach</a></p>
+<script src="./last-share.js"></script>
+</html>
