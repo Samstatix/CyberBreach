@@ -60,7 +60,7 @@ action.onchange = () => {
   download.hidden = true;
   download.removeAttribute("href");
   if (action.value === "scope") {
-    feedback.textContent = "Ready to hand over. Two follow-up tickets are waiting below.";
+    feedback.textContent = "Ready to hand over. Continue in the shift inbox below.";
     const summary = [
       "CyberBreach / Last Share / Simulated shift report",
       ...tasks.map(([prompt], i) => prompt + " " + fields[i].value),
@@ -94,6 +94,7 @@ report.onreset = () => {
 };
 report.onsubmit = event => {
   event.preventDefault();
+  if (completed > 0) return;
   const misses = fields.flatMap((field,i) => field.value === tasks[i][2] ? [] : [i+1]);
   clearHandoff();
   saveShift();
@@ -119,8 +120,30 @@ const followups = [
     correct: 2,
     hint: "Approval tells you who was allowed to receive the file. What identifies the actual guest?",
     finding: "The guest identity is unresolved. Request recipient verification from the owner before attributing the transfer."
+  }, {
+    title: "201 · Match the receipt",
+    message: "15 June · Vendor desk supplied two receipts from 14 June. R41 lists F17 at 08:06 UTC, session S2. R42 lists F17 at 08:11 UTC, session S9, account V18. Which receipt matches E07?",
+    answers: ["R42", "R41", "Both receipts"],
+    correct: 0,
+    hint: "Compare session and time as well as file ID. E07 uses Dhaka time.",
+    finding: "R42 matches E07 by file, session and UTC time. The vendor identifies the account as V18."
+  }, {
+    title: "202 · Check authorization",
+    message: "15 June · Access review supplied the F17 approval register. V18 was approved from 08:15 UTC on 14 June. V19 was approved from 07:00 UTC. Both accounts belong to the same vendor. Approval applies only to the named account. How should we classify the transfer?",
+    answers: ["Covered by V19’s approval", "Covered by the later V18 approval", "Outside V18’s approval window"],
+    correct: 2,
+    hint: "Compare the R42 timestamp with the start time for that specific account.",
+    finding: "The 08:11 transfer preceded V18’s approval by four minutes. V19’s approval does not cover V18."
+  }, {
+    title: "203 · Escalation memo",
+    message: "15 June · The vendor says three operators share V18. Your lead needs an escalation memo explaining the timing discrepancy. Which statement is supported?",
+    answers: ["A named operator deliberately took the file.", "Escalate the early transfer with E07, R42 and the register. Operator and intent remain unknown.", "Close the case because V18 is approved today."],
+    correct: 1,
+    hint: "Separate account attribution from personal identity. Include the evidence for the timing exception.",
+    finding: "Escalate the approval gap with E07, R42 and the register. Request operator records. Individual identity and intent remain unresolved."
   }
 ];
+const total = followups.length + 1;
 const inbox = document.querySelector("#inbox");
 const tickets = document.querySelector("#tickets");
 const key = "cyberbreach.last-share.shift.v1";
@@ -128,7 +151,7 @@ let completed = 0;
 function refreshShift() {
   const queue = document.querySelector("#queue");
   queue.replaceChildren();
-  document.querySelector("#progress").textContent = "SOC shift · " + completed + "/3 tickets complete";
+  document.querySelector("#progress").textContent = (completed < 3 ? "14 June · Investigation" : "15 June · Access review") + " · " + completed + "/" + total + " tickets complete";
   ["101 · Investigation", ...followups.map(t => t.title)].forEach((title,i) => {
     const item = document.createElement("span");
     item.className = i < completed ? "done" : i === completed ? "active" : "";
@@ -136,11 +159,12 @@ function refreshShift() {
     queue.append(item);
   });
   inbox.hidden = completed === 0;
-  document.querySelector("#summary").textContent = completed === 3
-    ? "Shift complete. You reconstructed the timeline, checked the scope and documented what remains unknown." : "";
+  document.querySelector("#summary").textContent = completed === total
+    ? "Both shifts complete. Download the updated report above for your evidence trail and escalation memo."
+    : completed === 3 ? "First shift complete. Continue with the vendor receipts in ticket 201." : "";
   if (completed) {
     const notes = followups.slice(0,completed-1).map(t => t.title + " — " + t.finding);
-    download.href = baseReport + encodeURIComponent("\n\nShift inbox · " + completed + "/3 complete\n" + notes.join("\n"));
+    download.href = baseReport + encodeURIComponent("\n\nShift inbox · " + completed + "/" + total + " complete\n" + notes.join("\n"));
   }
 }
 function resetTickets() {
@@ -181,7 +205,9 @@ function advanceShift() {
   tickets.append(row);
 }
 let baseReport = "";
+let restoring = false;
 function saveShift() {
+  if (restoring) return;
   try {
     localStorage.setItem(key,JSON.stringify({answers:fields.map(f=>f.selectedIndex),completed}));
   } catch {
@@ -197,13 +223,16 @@ function restoreShift() {
       const n = saved.answers[i];
       if (Number.isInteger(n) && n >= 0 && n <= tasks[i][1].length) field.selectedIndex = n;
     });
-    if (![1,2,3].includes(saved.completed) || !fields.every((f,i)=>f.value===tasks[i][2])) return;
+    if (!Number.isInteger(saved.completed) || saved.completed < 1 || saved.completed > total || !fields.every((f,i)=>f.value===tasks[i][2])) return;
+    restoring = true;
     report.requestSubmit();
     action.value = "scope";
     action.onchange();
     for (let i=1; i<saved.completed; i++) tickets.lastElementChild.querySelectorAll("button")[followups[i-1].correct].click();
   } catch {
     document.querySelector("#storage").textContent = "Could not restore this shift. You can still practise here.";
+  } finally {
+    restoring = false;
   }
 }
 restoreShift();
