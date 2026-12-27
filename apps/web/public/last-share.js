@@ -43,8 +43,44 @@ const fields = tasks.map(([prompt, choices],index) => {
   document.querySelector("#questions").append(label);
   return field;
 });
-report.onchange = () => { result.textContent = ""; };
+const handoff = document.querySelector("#handoff");
+const action = document.querySelector("#action");
+const feedback = document.querySelector("#feedback");
+const download = document.querySelector("#download");
+function clearHandoff() {
+  handoff.hidden = true;
+  action.selectedIndex = 0;
+  feedback.textContent = "";
+  download.hidden = true;
+  download.removeAttribute("href");
+}
+action.onchange = () => {
+  download.hidden = true;
+  download.removeAttribute("href");
+  if (action.value === "scope") {
+    feedback.textContent = "Ready to hand over. Preserve the original records and check for other transfers.";
+    const summary = [
+      "CyberBreach / Last Share / Simulated shift report",
+      ...tasks.map(([prompt], i) => prompt + " " + fields[i].value),
+      "Timeline (14 June, UTC)",
+      "08:04 E02 Guest link created for F17.",
+      "08:07 E05 Guest session S9 accepted the link.",
+      "08:11 E07 External download completed (2 MB).",
+      "08:13 E08 Link revoked.",
+      "Unknown: guest identity, intent and whether copies remain.",
+      "Next shift: preserve logs, review other transfers and confirm sharing authorization with the file owner."
+    ].join("\n");
+    download.href = "data:text/plain;charset=utf-8," + encodeURIComponent(summary);
+    download.hidden = false;
+  } else {
+    feedback.textContent = action.value === "close"
+      ? "Revocation cannot recall a downloaded copy. Consider what remains unknown."
+      : action.value === "blame" ? "Creating a guest link does not establish intent." : "";
+  }
+};
+report.onchange = () => { result.textContent = ""; clearHandoff(); };
 report.onreset = () => {
+  clearHandoff();
   source.selectedIndex = 0;
   render();
   result.textContent = "";
@@ -52,6 +88,8 @@ report.onreset = () => {
 report.onsubmit = event => {
   event.preventDefault();
   const misses = fields.flatMap((field,i) => field.value === tasks[i][2] ? [] : [i+1]);
+  clearHandoff();
+  handoff.hidden = misses.length > 0;
   result.textContent = misses.length
     ? (tasks.length-misses.length)+"/"+tasks.length+" correct. Revisit questions "+misses.join(", ")+"."
     : "Case solved · "+tasks.map(task => task[3]).join(" ");
