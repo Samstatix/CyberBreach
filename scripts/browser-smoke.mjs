@@ -1,3 +1,4 @@
+import {checkWorkplace} from "./workplace-smoke.mjs"
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright-core'
@@ -95,8 +96,9 @@ try {
     assert.match(decodeURIComponent(await page.getAttribute('#download','href')),/four minutes/)
     await page.click('[type=reset]')
     assert.match(await page.innerText('#progress'),/0\/6/)
+    await checkWorkplace(page,root)
     assert.deepEqual(errors,[])
-    console.log(width+'px: SQL missions, DNS traces and findings, SOC shifts, reload, report and reset passed')
+    console.log(width+'px: SQL missions, DNS traces and findings, SOC shifts, workplace and instructor review, reload, report and reset passed')
   }
 } finally {
   await browser?.close()

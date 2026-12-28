@@ -23,6 +23,19 @@ for (const file of inputs) {
     if (!Array.isArray(record?.learning_objectives) || record.learning_objectives.length<2 || !record.learning_objectives.every(nonempty)) issue("invalid_learning_objectives");
     const a=record?.artifact;
     if (!Array.isArray(a?.files) || a.files.length<1 || !a.files.every(f=>nonempty(f?.name)&&nonempty(f?.content))) issue("missing_evidence_files");
+    else for (const {name,content} of a.files) {
+      const rows=content.trim().split(/\r?\n/);
+      if (/\.jsonl$/i.test(name)) {
+        try { for(const row of rows) JSON.parse(row); }
+        catch { issue("invalid_jsonl_evidence"); }
+      }
+      // The original teaching fixtures use a plain, unquoted CSV subset.
+      if(record?.provenance?.source_type==="original" && /\.csv$/i.test(name) && !content.includes('"')){
+        const width=rows[0].split(",").length;
+        if(width<2 || rows.length<2 || rows.some(row=>row.split(",").length!==width)) issue("invalid_csv_evidence");
+      }
+      if(/\.log$/i.test(name)&&rows.length===1&&content.includes("\\n")) issue("escaped_log_separator");
+    }
     if (!Array.isArray(a?.tasks) || a.tasks.length<3 || !a.tasks.every(t=>nonempty(t?.id)&&nonempty(t?.instruction)&&nonempty(t?.expected_evidence))) issue("insufficient_case_specific_tasks");
     if (!Array.isArray(a?.hints) || a.hints.length<3 || !a.hints.every(nonempty)) issue("insufficient_hint_ladder");
     if (!Array.isArray(a?.rubric?.criteria) || a.rubric.criteria.length<3 || !a.rubric.criteria.every(nonempty) || !nonempty(a?.rubric?.scoring)) issue("missing_assessment_rubric");

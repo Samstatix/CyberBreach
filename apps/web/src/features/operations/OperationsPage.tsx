@@ -125,6 +125,7 @@ export default function OperationsPage() {
     <section className="section-page operations-page">
       <div className="eyebrow">PRACTICE / CYBER LABS / OPERATIONS</div>
       <h1>Think like an incident responder.</h1>
+      <Link className="lab-launch-link" to="/operations/workplace">NORTH QUAY · FOUR-WEEK TEAM CAMPAIGN <ArrowRight size={14}/></Link>
       <p className="section-description">Work through fictional security incidents. Read the evidence, choose a proportionate response and learn why the decision matters. These are practice scenarios, not live alerts.</p>
 
       <div className="operations-principles">

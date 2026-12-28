@@ -1,0 +1,16 @@
+.quay{max-width:1100px;line-height:1.55;overflow-wrap:anywhere}
+.quay a,.quay summary,.quay small{color:var(--accent-bright)}
+.quay a{text-decoration:underline}
+.quay p,.quay label,.quay details{display:block;margin:12px 0}
+.quay summary,.quay button{cursor:pointer}
+.quay-grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.2fr);gap:18px;margin-top:20px;align-items:start}
+.quay article,.quay aside,.quay fieldset{padding:18px;background:var(--bg-1);border:1px solid var(--border);border-radius:12px;min-width:0;margin:12px 0}
+.quay input:not([type=checkbox],[type=radio]),.quay textarea,.quay select,.quay button{display:block;background:var(--bg-0);color:var(--text-0);border:1px solid var(--border);padding:11px;border-radius:7px;width:100%;font:inherit;margin-top:5px}
+.quay textarea{min-height:110px}
+.quay input:is([type=radio],[type=checkbox]){margin-right:10px}
+.quay button{width:auto;display:inline-block;margin-right:6px}
+.quay button:not([aria-pressed=false]){background:var(--accent-bright);color:var(--bg-0);font-weight:700}
+.quay button:disabled{opacity:.6}
+.quay blockquote{border-left:3px solid var(--accent);padding-left:15px;white-space:pre-wrap}
+.quay [role=status]{color:var(--warning)}
+@media(max-width:940px){.quay-grid{grid-template-columns:minmax(0,1fr)}}
