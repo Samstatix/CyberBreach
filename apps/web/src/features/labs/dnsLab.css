@@ -1,0 +1,12 @@
+.dns-lab .sql-grid{margin-top:18px}
+.dns-lab input:not([type=checkbox],[type=radio]){display:block;width:100%;margin:6px 0;padding:12px;background:var(--bg-0);color:var(--text-0);font-size:16px;border:1px solid var(--border);border-radius:6px}
+.dns-lab .sql-result{max-height:410px}
+.dns-lab table{white-space:nowrap;font:14px/1.5 var(--font-mono)}
+.dns-lab td:first-child{position:sticky;left:0;background:var(--bg-2)}
+.dns-lab th:first-child{left:0;z-index:2}
+.dns-lab th{z-index:1}
+.dns-lab fieldset{min-width:0;border:1px solid var(--border);margin:14px 0;padding:12px}
+.dns-lab fieldset label,.dns-lab td label{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}
+.dns-lab input:is([type=checkbox],[type=radio]){flex:none;width:18px;height:18px;accent-color:var(--accent)}
+.dns-lab tr:has(input:checked) td{background:#163e51}
+.dns-lab a{text-decoration:underline}

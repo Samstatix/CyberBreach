@@ -21,6 +21,12 @@ const links = [
 
 export default function AppShell() {
   const [open, setOpen] = useState(false);
+  useEffect(()=>{
+    if(!open) return;
+    const close=(event:KeyboardEvent)=>{if(event.key==="Escape"){setOpen(false);document.querySelector<HTMLButtonElement>(".mobile-menu")?.focus()}};
+    window.addEventListener("keydown",close);
+    return ()=>window.removeEventListener("keydown",close);
+  },[open]);
   const location = useLocation();
   const { user, loading } = useAuth();
   const { progress } = usePlayerProgress(user?.id);
@@ -37,7 +43,8 @@ export default function AppShell() {
       /* ROGUE: an open, independent workspace with a floating navigation rail and softer modular surfaces. */
       .faction-shell-rogue{background:radial-gradient(ellipse at 75% 0%,rgba(157,130,255,.12),transparent 36%),#0b0a13}.faction-shell-rogue .sidebar{inset:14px auto 14px 14px;width:224px;height:calc(100vh - 28px);border:1px solid #393052;border-radius:18px;background:linear-gradient(165deg,#19152a,#100e1b 75%);padding:24px 14px 16px;box-shadow:0 18px 55px rgba(0,0,0,.3)}.faction-shell-rogue .main-column{margin-left:252px}.faction-shell-rogue .brand-mark{border-radius:14px;background:rgba(183,165,255,.12);border-color:#6655a5}.faction-shell-rogue .brand strong{letter-spacing:2px}.faction-shell-rogue .nav-caption{color:#a99bd9}.faction-shell-rogue .nav-link{border-radius:11px;min-height:44px}.faction-shell-rogue .nav-link.active{background:rgba(183,165,255,.13);border-color:rgba(183,165,255,.22);box-shadow:inset 0 0 0 1px rgba(183,165,255,.05)}.faction-shell-rogue .topbar{background:rgba(11,10,19,.7);border-bottom-color:rgba(91,76,133,.35)}.faction-shell-rogue .hero{background:radial-gradient(ellipse at 85% 40%,rgba(183,165,255,.18),transparent 45%),linear-gradient(135deg,#211c35,#141221 75%);border-color:#393052;border-radius:22px}.faction-shell-rogue .area-card{background:linear-gradient(145deg,rgba(34,29,54,.96),rgba(19,17,32,.96));border-color:#393052;border-radius:16px}.faction-shell-rogue .area-card:hover{border-color:#8070c2}.faction-shell-rogue .area-icon{border-radius:13px;background:rgba(183,165,255,.1);border-color:#514477}.faction-shell-rogue .learning-note{background:rgba(183,165,255,.06);border-color:#393052;border-radius:15px}.faction-shell-rogue .primary-button{background:linear-gradient(120deg,#7761c2,#574493);border-color:#8e7bd2;border-radius:11px}
       @media(max-width:760px){.faction-shell-rogue .sidebar{inset:0 auto 0 0;width:252px;height:100vh;border-radius:0}.faction-shell-rogue .main-column{margin-left:0}}`}</style>
-      <aside className={"sidebar " + (open ? "sidebar-open" : "")}>
+      <aside id="cb-sidebar" className={"sidebar " + (open ? "sidebar-open" : "")}>
+        <button className="mobile-menu" onClick={()=>setOpen(false)} aria-label="Close navigation">Close ×</button>
         <div className="brand">
           <div className="brand-mark"><FactionIcon size={21} /></div>
           <div><strong>CYBERBREACH</strong><span>{factionTheme.label}</span></div>
@@ -54,7 +61,7 @@ export default function AppShell() {
       </aside>
       <div className="main-column">
         <header className="topbar">
-          <button className="mobile-menu" onClick={() => setOpen(!open)} aria-label="Toggle navigation"><Menu size={20} /></button>
+          <button className="mobile-menu" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="cb-sidebar" aria-label="Toggle navigation"><Menu size={20} /></button>
           <div className="breadcrumb"><span>CYBERBREACH</span><b>/</b> {faction ? faction.toUpperCase()+" PROTOCOL" : "SECURITY TECHNOLOGY"}</div>
           <div className="topbar-actions">
             <Link className="player-progress-link" to="/progression" aria-label={"Level " + progress.level + ", " + progress.rank + ", " + progress.totalXp + " XP"}>

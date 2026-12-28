@@ -181,6 +181,21 @@ jobs:
 
       - name: Build the production frontend
         run: npm run build
+      - name: Exercise the production build in desktop and mobile Chromium
+        run: CHROMIUM_PATH="$(command -v google-chrome)" npm run test:browser
+
+  offline-packet-evidence:
+    name: Validate teaching captures with TShark
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the offline packet reader
+        run: |
+          sudo apt-get update
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tshark
+      - name: Compare decoded frames with the learner evidence table
+        run: python3 scripts/check-tshark.py
 
   original-evidence-progress-contract:
     name: Original evidence progress PostgreSQL and RLS contract

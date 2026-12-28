@@ -1,0 +1,18 @@
+.sql-lab {max-width:1150px;line-height:1.55;overflow-wrap:anywhere}
+.sql-lab a,.sql-lab summary {color:var(--accent-bright);cursor:pointer}
+.sql-grid {display:grid;grid-template-columns:210px minmax(0,1fr);gap:18px;align-items:start}
+.sql-lab nav {display:grid;gap:5px}
+.sql-lab button,.sql-work,.sql-lab textarea {background:var(--bg-1);color:var(--text-0);border:1px solid var(--border);border-radius:9px;padding:12px}
+.sql-lab button {text-align:left;cursor:pointer;min-height:44px}
+.sql-lab button:hover,.sql-lab [aria-current] {border-color:var(--accent);color:var(--accent-bright)}
+.sql-lab button.sql-run {background:var(--accent-bright);color:var(--bg-0);margin-right:8px;font-weight:bold}
+.sql-lab button:disabled {opacity:.65;cursor:wait}
+.sql-work {padding:clamp(12px,2vw,26px);min-width:0}
+.sql-work p,.sql-work details {margin:12px 0}
+.sql-work code {display:block;color:var(--accent-bright)}
+.sql-lab textarea {display:block;box-sizing:border-box;width:100%;min-height:145px;background:var(--bg-0);margin:8px 0;resize:vertical;font:16px/1.5 var(--font-mono)}
+.sql-result {overflow:auto;margin:14px 0;max-height:360px}
+.sql-result table {width:100%;text-align:left;border-collapse:collapse}
+.sql-result td,.sql-result th {padding:8px;border-bottom:1px solid var(--border);min-width:65px}
+.sql-result th {background:var(--bg-2);position:sticky;top:0}
+@media(max-width:780px){.sql-grid{grid-template-columns:minmax(0,1fr)}.sql-lab nav{grid-template-columns:1fr 1fr}.sql-lab nav button{padding:8px}}

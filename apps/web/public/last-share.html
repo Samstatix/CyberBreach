@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Share · CyberBreach</title>
+<style>
+body{margin:auto;padding:5vw;max-width:1100px;background:#0a111b;color:#e0ebf6;font:16px/1.55 system-ui}
+header,small,a,summary{color:#67e2c1}header,small{font: bold 13px monospace;letter-spacing:.1em}
+h1{font-size:clamp(36px,6vw,68px);margin:24px 0 0;letter-spacing:-.05em}
+p{max-width:72ch}main{display:grid;gap:20px;grid-template-columns:1.2fr 1fr}
+section{background:#101d2c;border:1px solid #263b51;border-radius:16px;padding:20px;min-width:0}
+h2{margin:0 0 16px}article,label{display:block;padding:12px 0;border-top:1px solid #314257}
+article{overflow-wrap:anywhere}select,button{border:1px solid #44617b;background:#0a1421;color:inherit;padding:11px;border-radius:8px;font:inherit;max-width:100%;cursor:pointer}
+label select{display:block;width:100%;margin-top:8px}button{background:#67e2c1;color:#071a21;font-weight:bold}
+summary{cursor:pointer}details{margin:12px 0}output{display:block;color:#ffd289;margin-top:12px}
+@media(max-width:780px){main{grid-template-columns:1fr}}
+#queue{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+#queue span{padding:8px 12px;border:1px solid #42566c;border-radius:8px}
+#queue .done{color:#67e2c1}
+#queue .active{background:#ffd289;color:#101d2c}
+#inbox{margin-top:20px}
+#inbox button{margin:6px 8px 6px 0;text-align:left}
+#inbox button:disabled{opacity:.65;cursor:default}
+#storage{font-size:.9rem;color:#b0c4d9}
+</style>
+<header>CYBERBREACH / DIGITAL FORENSICS</header>
+<h1>Last Share</h1>
+<strong id="progress" aria-live="polite">SOC shift · Junior analyst</strong>
+<div id="queue"></div>
+<div id="storage">Progress stays in this browser. Reset clears both shifts. Editing earlier findings restarts the follow-up tickets.</div>
+<p>A client says a private file reached an outsider. Reconstruct the first successful external download of file F17. Identify the session behind it and decide what you can prove.</p>
+<p>Practice only · Fictional records · Initial logs from 14 June · Dhaka time is UTC+6. All session IDs are unique across these logs.</p>
+<main>
+<section>
+<h2>Evidence desk</h2>
+<select id="source" aria-label="Filter evidence source">
+<option>All sources</option><option>Identity</option><option>Storage</option><option>Gateway</option>
+</select>
+<div id="events"></div>
+</section>
+<section>
+<h2>Investigation report</h2>
+<form id="report">
+<div id="questions"></div>
+<details><summary>Hint 1 · Time</summary>Subtract six hours from Dhaka records before comparing them with UTC.</details>
+<details><summary>Hint 2 · Evidence</summary>Follow the file ID through the gateway. A denied request transfers no bytes. Trace the successful session back to Identity.</details>
+<button>Check findings</button>
+<button type="reset">Reset both shifts</button>
+<output aria-live="polite"></output>
+</form>
+<section id="handoff" hidden>
+<h2>Shift handover</h2>
+<p>Your lead needs a follow-up plan. The guest link has already been revoked. What should the next analyst do?</p>
+<select id="action" aria-label="Next action">
+<option value="">Choose next action</option>
+<option value="close">Close the case after revocation</option>
+<option value="scope">Preserve logs and assess exposure</option>
+<option value="blame">Report deliberate misconduct</option>
+</select>
+<output id="feedback" aria-live="polite"></output>
+<a id="download" hidden download="last-share-handover.txt">Download shift report</a>
+</section>
+</section>
+</main>
+<section id="inbox" hidden>
+<small>SHIFT INBOX / ASSIGNED TO YOU</small>
+<div id="tickets"></div>
+<p id="summary" role="status"></p>
+</section>
+<p><a href="./labs">Return to Cyber Labs</a></p>
+<script src="./last-share.js"></script>
+</html>
