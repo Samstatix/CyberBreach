@@ -197,6 +197,9 @@
   outline-offset: 3px;
 }
 @media (max-width: 760px) {
+  .app-shell .sidebar { animation: none; }
+  .app-shell .sidebar:not(.sidebar-open) { visibility: hidden; pointer-events: none; }
+  .app-shell .sidebar-open { overflow-y: auto; }
   .cb-route-scene { transform-origin: 50% 0; }
   .app-shell .area-card:hover,
   .app-shell .mission-card:hover,
