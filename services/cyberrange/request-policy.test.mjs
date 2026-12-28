@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {planSession,assertOwner} from './request-policy.mjs';
+const fixture=()=>({principal:'learner-a',templateId:'soc',templates:{soc:{approved:true,version:'1',digest:'sha256:'+'a'.repeat(64),ttlMs:60000}},activeCount:0,now:1000,sessionId:'session-a'});
+test('approved template creates bounded request',()=>{const s=planSession(fixture());assert.equal(s.state,'requested');assert.equal(s.expiresAt,61000);assert.equal(s.owner,'learner-a');assert.ok(Object.isFrozen(s))});
+test('reject unauthenticated requests',()=>assert.throws(()=>planSession({...fixture(),principal:''})));
+test('reject exhausted quota',()=>assert.throws(()=>planSession({...fixture(),activeCount:1})));
+test('reject unknown and inherited templates',()=>{for(const templateId of ['missing','toString','__proto__'])assert.throws(()=>planSession({...fixture(),templateId}))});
+test('reject unapproved or mutable image references',()=>{for(const patch of [{approved:false},{digest:'latest'},{ttlMs:3600001}]){const f=fixture();Object.assign(f.templates.soc,patch);assert.throws(()=>planSession(f))}});
+test('deny cross-owner access',()=>{const s=planSession(fixture());assert.doesNotThrow(()=>assertOwner(s,'learner-a'));assert.throws(()=>assertOwner(s,'learner-b'))});
