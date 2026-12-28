@@ -40,6 +40,6 @@ export default function CompanySecurityExceptionsPage(){
  {manage(workspace?.role||"")&&(r.status==="approved"||r.status==="pending_approval"&&r.requested_by!==user.id)&&<><label>Decision / revocation note<textarea value={reviewNotes[r.id]||""} onChange={e=>setReviewNotes(old=>({...old,[r.id]:e.target.value}))} placeholder="Document the decision and rationale (minimum 3 characters)"/></label><div className="exception-actions">{r.status==="pending_approval"&&<><button className="primary-button" type="button" disabled={busy||!reviewNotes[r.id]?.trim()} onClick={()=>void review(r.id,true)}><CheckCircle2 size={13}/> APPROVE</button><button className="secondary-button" type="button" disabled={busy||!reviewNotes[r.id]?.trim()} onClick={()=>void review(r.id,false)}><XCircle size={13}/> REJECT</button></>}{r.status==="approved"&&<button className="secondary-button" type="button" disabled={busy||!reviewNotes[r.id]?.trim()} onClick={()=>void revoke(r.id)}><Ban size={13}/> REVOKE</button>}</div></>}
  </article>)}</div>
  </>}
- <div className="soc-footer"><ShieldCheck size={15}/><span>Four-eyes approval · Maximum 180-day exception · Decision notes · Audit history</span><Link to="/company/compliance-controls">COMPLIANCE CONTROLS</Link><Link to="/company">COMPANY WORKSPACE</Link></div>
+ <div className="soc-footer"><ShieldCheck size={15}/><span>Four-eyes approval · Maximum 180-day exception · Decision notes · Audit history</span><Link to="/company/compliance">COMPLIANCE CONTROLS</Link><Link to="/company">COMPANY WORKSPACE</Link></div>
  </section>;
 }
