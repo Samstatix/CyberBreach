@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 import { missions } from '../apps/web/src/features/labs/investigation.ts'
@@ -28,6 +29,16 @@ try {
     await page.locator('a[href="/labs/sql"]').click()
     await page.waitForSelector('#query')
     assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
+    await page.getByText('Work offline with SQLite').click()
+    const downloading=page.waitForEvent('download')
+    await page.getByText('Download SQLite database').click()
+    const file=await downloading
+    assert.equal(file.suggestedFilename(),'export-trail.sqlite')
+    const db=new DatabaseSync(await file.path(),{readOnly:true})
+    try {
+      assert.equal(db.prepare('SELECT count(*) AS n FROM events').get().n,12)
+      assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok')
+    } finally {db.close()}
     const output=page.locator('.sql-lab [aria-live]')
     await page.fill('#query','SELECT 1; SELECT 2')
     await page.click('.sql-run')

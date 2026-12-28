@@ -2,10 +2,18 @@ import init from 'sql.js'
 import url from 'sql.js/dist/sql-wasm.wasm?url'
 import { fixture, missions, readQuery, sameRows } from './investigation'
 
-self.onmessage=async ({data:{input,index}})=>{
+self.onmessage=async ({data:{input,index,exportDatabase}})=>{
   try {
-    const query=readQuery(input)
+    const query=exportDatabase ? "" : readQuery(input)
     const SQL=await init({locateFile:()=>url})
+    if(exportDatabase){
+      const db=new SQL.Database()
+      try {
+        db.run(fixture())
+        self.postMessage({database:db.export(),message:'Database prepared. Open export-trail.sqlite with a SQLite client.'})
+      } finally { db.close() }
+      return
+    }
     function check(offset:number) {
       const db=new SQL.Database()
       try {
