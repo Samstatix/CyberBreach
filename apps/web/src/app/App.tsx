@@ -16,6 +16,7 @@ const CTFCategoryPage=lazy(()=>import("../features/ctf/CTFCategoryPage"));
 const ChallengePage=lazy(()=>import("../features/ctf/ChallengePage"));
 const LabsPage=lazy(()=>import("../features/labs/LabsPage"));
 const SqlLab=lazy(()=>import("../features/labs/SqlLab"));
+const DnsLab=lazy(()=>import("../features/labs/DnsLab"));
 const ConnectedIncidentCampaignPage=lazy(()=>import("../features/labs/ConnectedIncidentCampaignPage"));
 const AcademyCoursePage=lazy(()=>import("../features/academy/AcademyCoursePage"));
 const AcademyLessonPage=lazy(()=>import("../features/academy/AcademyLessonPage"));
@@ -124,6 +125,7 @@ export default function App(){
   <Route path="ctf/:category" element={<CTFCategoryPage/>}/>
   <Route path="labs" element={<LabsPage/>}/>
   <Route path="labs/sql" element={<SqlLab/>}/>
+  <Route path="labs/dns" element={<DnsLab/>}/>
   <Route path="labs/campaigns/silent-ledger" element={<ConnectedIncidentCampaignPage/>}/>
   <Route path="labs/linux-terminal" element={<TerminalSimulatorPage/>}/>
   <Route path="labs/networking-foundations" element={<NetworkingFoundationsLabPage/>}/>

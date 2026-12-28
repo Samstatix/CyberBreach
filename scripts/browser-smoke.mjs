@@ -2,6 +2,9 @@ import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
+import { cases } from '../apps/web/src/features/labs/dnsCases.ts'
+import evidence from '../apps/web/src/features/labs/dnsEvidence.json' with {type:'json'}
+import {readFile} from 'node:fs/promises'
 import { missions } from '../apps/web/src/features/labs/investigation.ts'
 
 // Only serve the local production build. Never submit practice answers to live accounts.
@@ -51,6 +54,31 @@ try {
     }
     await page.reload()
     await page.getByText('8/8 verified',{exact:false}).waitFor()
+    await page.goto(root+'labs')
+    await page.locator('a[href="/labs/dns"]').click()
+    await page.waitForSelector('.dns-lab')
+    await page.locator('.cb-route-scene').evaluate(el=>Promise.all(el.getAnimations().map(a=>a.finished)))
+    assert.ok(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
+    for(const [i,c] of cases.entries()){
+      if(i) await page.getByText('Next case →').click()
+      const pc=page.waitForEvent('download')
+      await page.getByText('Download PCAP').click()
+      const download=await pc
+      assert.equal(download.suggestedFilename(),c.id+'.pcap')
+      assert.equal((await readFile(await download.path())).toString('base64'),evidence[c.id].pcap)
+      for(const frame of c.frames) await page.getByLabel('Frame '+frame,{exact:true}).check()
+      await page.getByLabel('Filter visible records').fill('no-such-record')
+      await page.getByLabel('Evidence value').fill(c.answer)
+      await page.getByText(c.choices[c.correct],{exact:true}).click()
+      await page.getByText('Check evidence').click()
+      await page.getByText('Verified. '+c.reason,{exact:true}).waitFor()
+    }
+    await page.reload()
+    await page.getByText('6/6 cases verified',{exact:false}).waitFor()
+    const findings=page.waitForEvent('download')
+    await page.getByText('Download verified findings').click()
+    const report=await readFile(await (await findings).path(),'utf8')
+    assert.ok(cases.every(c=>report.includes(c.reason)))
     await page.goto(root+'last-share.html')
     for(const [i,index] of [4,2,3,4,2].entries())
       await page.locator('#questions select').nth(i).selectOption({index})
@@ -64,7 +92,7 @@ try {
     await page.click('[type=reset]')
     assert.match(await page.innerText('#progress'),/0\/6/)
     assert.deepEqual(errors,[])
-    console.log(width+'px: SQL missions, SOC shifts, reload, report and reset passed')
+    console.log(width+'px: SQL missions, DNS traces and findings, SOC shifts, reload, report and reset passed')
   }
 } finally {
   await browser?.close()
