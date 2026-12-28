@@ -15,3 +15,7 @@ Only fictional records belong here. Query limits, read-only mode and an eight-se
 Use Node 24, run npm ci, npm run build, then set CHROMIUM_PATH to your Chromium or Chrome executable and run npm run test:browser. The smoke test launches a local preview with external requests blocked. It covers navigation, all eight queries, rejection of multiple statements, SQLite download integrity, both SOC shifts, browser persistence and reset at two viewport widths.
 
 For staging, check the direct /labs/sql route after refresh, the JavaScript worker, the WASM response type, the static /last-share.html route, its script and the license file. Verify the hosting policy permits local workers and WebAssembly. Keep the deployment gates in RELEASE_READINESS.md separate from local browser results.
+
+## Offline acceptance checks
+
+Open the exported file in an independent SQLite client. Check that PRAGMA integrity_check returns ok and that the accounts, events and permits tables contain 4, 12 and 3 rows respectively. The alternate grading fixture must stay out of this export. Repeat after a failed query to confirm that a fresh database is generated.
