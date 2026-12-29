@@ -1,3 +1,4 @@
+import WeeklyCup from "./WeeklyCup";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, BookOpen, BrainCircuit, Compass, Crosshair, Flag, FlaskConical, Radio, ScanEye, Shield, ShieldCheck, Swords, Trophy, Users } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -107,6 +108,7 @@ export default function FactionHQPage() {
 
   {error && <div className="hq-error" role="status">{error} <button type="button" onClick={() => void load()}>RETRY</button></div>}
 
+  {isWarFaction && <WeeklyCup key={user.id}/>}
   {isWarFaction ? <section className="hq-war-panel">
    <div className="hq-section-heading"><div><span className="hq-kicker">WORLDWIDE SEASONAL CONTEST</span><h2>Blue vs Red / live standings</h2></div><span className="hq-season-label">{status?.season?.title ?? "SEASON NOT AVAILABLE"}</span></div>
    <div className="hq-war-cards">
