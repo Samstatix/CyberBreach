@@ -21,3 +21,9 @@ A synthetic SOC evidence workstation, with read-only fictional evidence and an a
 Run node --test services/cyberrange/*.test.mjs, existing repository checks, transactional quota race tests, cross-owner API tests, provider isolation tests, expiration and crash recovery tests, and staging load tests. Policy unit tests alone cannot certify isolation.
 
 Tracking: #235, #236, #237, #238, #239, #240, #241.
+
+## Validation and release candidate
+See [RELEASE_READINESS.md](RELEASE_READINESS.md) for blocking deployment gates.
+The experimental SQL modules are not production Supabase migrations. A new validation workflow
+runs the unit suite and disposable PostgreSQL integration checks. The worker supervisor is a
+library requiring an explicitly supplied store, provider and telemetry sink; no service is started.
