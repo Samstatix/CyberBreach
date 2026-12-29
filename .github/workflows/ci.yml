@@ -81,6 +81,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - feat/cyberrange-lifecycle-foundation
       - phase-107-challenge-and-room-expansion
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
