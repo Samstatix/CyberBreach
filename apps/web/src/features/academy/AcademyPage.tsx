@@ -1,3 +1,4 @@
+import Workbench from "./Workbench";
 import FieldLab from "./FieldLab";
 import { useEffect, useState } from "react";
 import { ArrowRight, BookOpen, BrainCircuit, GraduationCap, Globe, KeyRound, Network, ScanSearch, Shield, ShieldAlert, ShieldCheck, Code2, Building2, Cloud, HardDrive, Monitor, Terminal, FileSearch, FileCode2, Bug, Activity, Swords, Award, Route } from "lucide-react";
@@ -21,6 +22,7 @@ export default function AcademyPage(){
  return <section className="section-page">
   <div className="eyebrow">LEARN / CYBER ACADEMY</div><h1>Build understanding, not just vocabulary.</h1>
   <p className="section-description">Start from zero. Every lesson explains the idea in plain language, introduces the correct technical terms, walks through an example and checks whether you understood it.</p>
+  <Workbench/>
   <FieldLab/>
   <div className="academy-promise"><BookOpen size={21}/><div><strong>How every lesson is taught</strong><p>Why it matters → simple explanation → technical detail → worked example → glossary → knowledge check.</p></div></div>
   <Link className="learning-path-finder-promo" to="/academy/starting-point"><span><Route size={21}/></span><div><small>NEW LEARNER? START HERE</small><strong>Find your personal learning path</strong><p>Tell us what you know, what interests you and how much time you have. Get a free sequence of Academy courses, a guided practice room and recommended CTF challenges.</p></div><ArrowRight size={19}/></Link>
