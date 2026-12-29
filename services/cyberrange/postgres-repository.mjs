@@ -4,7 +4,7 @@ export function createPostgresRepository(db) {
  return {
   async reserveApproved(owner,templateId) {
    const result=await db.query(
-    'select cyberrange_private.reserve_session($1::uuid,t.id,t.version) as id from cyberrange_private.templates t where t.id=$2 and t.approved order by t.version limit 1',
+    'select cyberrange_private.reserve_current_session($1::uuid,$2) as id',
     [owner,templateId]);
    if(result.rows.length!==1) throw new Error('template unavailable');
    return {id:result.rows[0].id};
