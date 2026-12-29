@@ -25,7 +25,20 @@ begin
   raise exception 'mutation accepted' using errcode='XX000';
  exception when raise_exception then null;
  end;
+ begin
+  perform cyberrange_private.reserve_current_session(a,'soc');
+  raise exception 'disabled range admitted learner' using errcode='XX000';
+ exception when raise_exception then null;
+ end;
+ update cyberrange_private.capacity set max_sessions=2;
  sid := cyberrange_private.reserve_current_session(a,'soc');
+ update cyberrange_private.capacity set max_sessions=1;
+ begin
+  perform cyberrange_private.reserve_current_session(b,'soc');
+  raise exception 'global quota exceeded' using errcode='XX000';
+ exception when raise_exception then null;
+ end;
+ update cyberrange_private.capacity set max_sessions=2;
  select template_version into v from cyberrange_private.sessions where id=sid;
  if v<>'2' then raise exception 'wrong template release'; end if;
  begin

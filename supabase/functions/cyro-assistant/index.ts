@@ -170,7 +170,18 @@ Deno.serve(async (request: Request) => {
   const contentLength = Number(request.headers.get("Content-Length") ?? "0");
   if (contentLength > 32_768) return json({ error: "Request is too large." }, 413);
   let body: { messages?: ChatMessage[]; page?: string; mode?: TeachingMode; hintLevel?: number; lessonContext?: unknown; practicalLabContext?: unknown; challengeContext?: unknown };
-  try { body = await request.json(); } catch { return json({ error: "Invalid request body." }, 400); }
+  try { const reader=request.body?.getReader();
+    if(!reader) return json({error:"Missing body."},400);
+    const bytes=new Uint8Array(32768);
+    let size=0;
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      if(size+value.byteLength>bytes.length){await reader.cancel().catch(()=>{});return json({error:"Request is too large."},413);}
+      bytes.set(value,size);size+=value.byteLength;
+    }
+    body=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes.subarray(0,size)));
+    if(!body||typeof body!=="object"||Array.isArray(body))return json({error:"Invalid request body."},400); } catch { return json({ error: "Invalid request body." }, 400); }
   if (JSON.stringify(body).length > 32_768) return json({ error: "Request is too large." }, 413);
   if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 12) {
     return json({ error: "Send between 1 and 12 chat messages." }, 400);
@@ -209,7 +220,7 @@ Deno.serve(async (request: Request) => {
         ],
         options: { temperature: 0.4, num_predict: maxTokens },
       }),
-      signal: controller.signal,
+      redirect: "error", signal: controller.signal,
     });
     if (!response.ok) return json({ error: "CYRO's AI service is temporarily unavailable." }, 502);
     let result: unknown;
