@@ -76,3 +76,5 @@ jobs:
         env:
           PG_SERVICE: ${{ job.services.postgres.id }}
         run: bash supabase/tests/support_desk_race.sh
+      - name: Verify cohort assignment isolation and revocation
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/practice_review_roster_ci.sql

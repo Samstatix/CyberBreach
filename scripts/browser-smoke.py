@@ -110,10 +110,17 @@ try:
             el.value='Private request about an inaccessible lesson';
             el.form.requestSubmit();""")
         wait_for("document.body.textContent.includes('Private request about')")
+        run("""document.querySelectorAll('details').forEach(d=>d.open=true);
+            [...document.querySelectorAll('button')].find(b=>b.textContent.includes('Load roster')).click()""")
+        wait_for("document.querySelector('select[name=instructor]')")
+        run("""const choice=document.querySelector('select[name=instructor]');
+            choice.value='staff';choice.form.requestSubmit()""")
+        wait_for("document.body.textContent.includes('Updated Learner B.')")
         run("window.switchIdentity('bob')")
         wait_for("document.querySelector('output').textContent==='bob'")
         assert run("""return document.querySelector('.account-profile-form textarea').value==='' &&
             !document.body.textContent.includes('Private request about') &&
+            !document.body.textContent.includes('Learner B') &&
             !document.querySelector('textarea[name=message]')""")
         print("Passed private support submission and profile isolation")
     for width in (() if identity else (1440,390)):

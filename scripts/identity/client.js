@@ -17,6 +17,11 @@ export const supabase = {
     data:id==="alice"?{username:"alice",display_name:"Alice",bio:"private-profile"}:null
   })})})}),
   rpc:(name,args)=>new Promise(resolve=>{
+    if(name==="manage_reviews"){
+      resolve({data:{instructors:[{key:"staff",label:"Instructor A"}],
+        learners:[{key:"student",label:"Learner B",pending:0,assigned:args.instructor_key}]}});
+      return;
+    }
     if(name==="support_desk"){
       const mine=args.action_name==="open"?[{
         id:"fixture-id",opened_at:"2026-12-12",description:args.message_body,category:args.kind

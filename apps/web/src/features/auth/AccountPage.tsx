@@ -1,3 +1,4 @@
+import ReviewRoster from "./ReviewRoster";
 import { runtimeConfig } from "../../lib/runtimeConfig";
 import SupportDesk from "./SupportDesk";
 import { useEffect, useState } from "react";
@@ -192,6 +193,7 @@ function AccountSession() {
           <Link className="secondary-button account-progress-link" to="/progression">VIEW MY LEARNING PROGRESS <CheckCircle2 size={15}/></Link>
 
           <SupportDesk key={user.id}/>
+          <ReviewRoster/>
           <form className="account-form account-profile-form" onSubmit={saveProfile}>
             <span className="eyebrow">PUBLIC PROFILE</span>
             <label>Username<input value={username} onChange={(event) => setUsername(normalizeUsername(event.target.value))} minLength={3} maxLength={24} pattern="[a-z0-9_]{3,24}" required autoComplete="username"/></label>
