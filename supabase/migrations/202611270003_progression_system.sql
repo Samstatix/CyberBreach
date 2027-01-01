@@ -360,7 +360,7 @@ grant execute on function public.get_player_progress() to authenticated;
 -- personal progression but does not inflate competitive challenge points.
 create or replace function public.get_public_leaderboard(p_limit integer default 25)
 returns table (
-  position integer,
+  "position" integer,
   username text,
   display_name text,
   points bigint,
