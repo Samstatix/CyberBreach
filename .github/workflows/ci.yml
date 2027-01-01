@@ -185,11 +185,18 @@ jobs:
       - name: Verify a direct Vite production build fails without approval
         run: |
           cd apps/web
-          if VERCEL_ENV=production VITE_SUPABASE_URL='' ../../node_modules/.bin/vite build > "$RUNNER_TEMP/release-check.log" 2>&1; then
-            echo 'Unconfigured production build unexpectedly passed'
+          export VERCEL_ENV=production VERCEL_GIT_COMMIT_SHA="$GITHUB_SHA"
+          export VITE_SUPABASE_URL=https://training.example.org
+          export VITE_SUPABASE_ANON_KEY="sb_publishable_$(printf 'a%.0s' {1..25})"
+          export VITE_SUPPORT_URL=https://example.org/help
+          export VITE_PRIVACY_URL=https://example.org/privacy
+          export VITE_TERMS_URL=https://example.org/terms
+          unset CYBERBREACH_RELEASE_RECORD
+          if ../../node_modules/.bin/vite build > "$RUNNER_TEMP/release-check.log" 2>&1; then
+            echo 'Unapproved production build unexpectedly passed'
             exit 1
           fi
-          grep -q 'Supabase must be an HTTPS origin' "$RUNNER_TEMP/release-check.log"
+          grep -q 'Missing or invalid protected release record' "$RUNNER_TEMP/release-check.log"
       - name: Build the production frontend
         run: npm run build
       - name: Exercise built Academy in mobile and desktop Chrome
