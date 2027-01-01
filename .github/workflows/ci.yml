@@ -186,6 +186,10 @@ jobs:
         run: npm run build
       - name: Exercise built Academy in mobile and desktop Chrome
         run: python3 scripts/browser-smoke.py
+      - name: Check shared-device session isolation with synthetic identities
+        run: |
+          node scripts/identity/build.mjs
+          python3 scripts/browser-smoke.py --identity
 
   original-evidence-progress-contract:
     name: Original evidence progress PostgreSQL and RLS contract
