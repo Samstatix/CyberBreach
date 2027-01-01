@@ -18,10 +18,17 @@ grant select on public.test_target to authenticated;
 SQL
 } | sql
 
-# Each pgbench client performs exactly one request in a separate session.
+# Start independent sessions and require every client to finish successfully.
 race() {
-  pg sh -c 'cat > /tmp/support-test.sql'
-  pg pgbench -U postgres -n -c 12 -j 3 -t 1 --exit-on-abort -f /tmp/support-test.sql support_race
+  local query i rc=0
+  local -a clients=()
+  query=$(cat)
+  for i in {1..12}; do
+    pg psql -XqAt -U postgres -v ON_ERROR_STOP=1 -v client_id="$i" support_race <<<"$query" &
+    clients+=("$!")
+  done
+  for i in "${clients[@]}"; do wait "$i" || rc=1; done
+  return "$rc"
 }
 race <<'SQL'
 set role authenticated;
