@@ -55,7 +55,7 @@ grant execute on function public.get_challenge_solution(uuid) to authenticated;
 -- aggregates for profiles that explicitly enabled public ranking.
 create or replace function public.get_public_leaderboard(p_limit integer default 25)
 returns table (
-  position integer,
+  "position" integer,
   username text,
   display_name text,
   points bigint,
