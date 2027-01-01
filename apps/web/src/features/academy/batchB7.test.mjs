@@ -1,4 +1,4 @@
-import test from "node:test";
+import {test} from "vitest";
 import assert from "node:assert/strict";
 import {emptyDraft,restore,unlocked,handover} from "./batchB7.ts";
 test("Sequential checkpoints survive draft export and revalidate earlier edits",()=>{
