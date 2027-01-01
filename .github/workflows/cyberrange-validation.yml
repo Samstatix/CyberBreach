@@ -5,6 +5,7 @@ on:
       - 'services/cyberrange/**'
       - 'supabase/migrations/*weekly_faction_cup.sql'
       - 'supabase/tests/weekly_cup_ci.sql'
+      - 'supabase/**/*support_desk*.sql'
       - 'supabase/**/*practice_review*.sql'
       - 'supabase/tests/practice_review_restore.sh'
       - '.github/workflows/cyberrange-validation.yml'
@@ -14,6 +15,7 @@ on:
       - 'services/cyberrange/**'
       - 'supabase/migrations/*weekly_faction_cup.sql'
       - 'supabase/tests/weekly_cup_ci.sql'
+      - 'supabase/**/*support_desk*.sql'
       - 'supabase/**/*practice_review*.sql'
       - 'supabase/tests/practice_review_restore.sh'
       - '.github/workflows/cyberrange-validation.yml'
@@ -66,3 +68,5 @@ jobs:
         env:
           PG_SERVICE: ${{ job.services.postgres.id }}
         run: bash supabase/tests/practice_review_restore.sh
+      - name: Verify private support permissions, limits and lifecycle
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/support_desk_ci.sql

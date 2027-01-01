@@ -1,3 +1,4 @@
+import SupportDesk from "./SupportDesk";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowLeft, CheckCircle2, KeyRound, LogIn, LogOut, ShieldCheck, Trash2, UserRound, Users } from "lucide-react";
@@ -178,6 +179,7 @@ export default function AccountPage() {
           <div className="account-security-note"><ShieldCheck size={16}/><span>Your identity is managed by Supabase Auth. Challenge scores are recorded by trusted database functions, not by this browser.</span></div>
           <Link className="secondary-button account-progress-link" to="/progression">VIEW MY LEARNING PROGRESS <CheckCircle2 size={15}/></Link>
 
+          <SupportDesk key={user.id}/>
           <form className="account-form account-profile-form" onSubmit={saveProfile}>
             <span className="eyebrow">PUBLIC PROFILE</span>
             <label>Username<input value={username} onChange={(event) => setUsername(normalizeUsername(event.target.value))} minLength={3} maxLength={24} pattern="[a-z0-9_]{3,24}" required autoComplete="username"/></label>
