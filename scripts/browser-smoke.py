@@ -40,6 +40,9 @@ def press(key):
     command(session+"/actions",{"actions":[{"type":"key","id":"keyboard","actions":[
         {"type":"keyDown","value":key},{"type":"keyUp","value":key}]}]})
 
+def run_public_check(session):
+    return command(session+"/execute/sync",{"script":"return !document.querySelector('.cyro-launcher')","args":[]})
+
 def check_navigation(width):
     tab, enter, escape = "\ue004", "\ue007", "\ue00c"
     press(tab)
@@ -157,11 +160,35 @@ try:
             !document.body.textContent.includes('Learner B') &&
             !document.querySelector('textarea[name=message]')""")
         print("Passed private support submission and profile isolation")
+        command(session+"/url",{"url":f"http://127.0.0.1:{server.server_port}/?tutor"})
+        wait_for("window.authReady")
+        run("window.switchIdentity('alice')")
+        wait_for("document.querySelector('.cyro-launcher')")
+        run("document.querySelector('.cyro-launcher').click()")
+        wait_for("document.querySelector('#cyro-prompt')")
+        run("""const field=document.querySelector('#cyro-prompt');
+            Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(field,'private question');
+            field.dispatchEvent(new Event('input',{bubbles:true}));""")
+        run("document.querySelector('#cyro-prompt').form.requestSubmit()")
+        wait_for("window.fail")
+        run("window.fail()")
+        wait_for("document.querySelector('#cyro-prompt').value==='private question' && document.querySelector('.cyro-error')")
+        assert run("return !document.body.textContent.includes('private upstream diagnostic')")
+        run("window.reply=null;document.querySelector('#cyro-prompt').form.requestSubmit()")
+        wait_for("window.reply")
+        run("window.switchIdentity('bob')")
+        wait_for("window.tutorSignal.aborted && document.querySelector('output').textContent==='bob'")
+        run("window.reply();document.querySelector('.cyro-launcher').click()")
+        wait_for("document.querySelector('#cyro-prompt')")
+        assert run("""return !document.body.textContent.includes('late private response') &&
+            !document.body.textContent.includes('private question') && document.querySelector('#cyro-prompt').value===''""")
+        print("Passed tutor retry, error privacy and account switch cancellation")
     for width in (() if identity else (1440,390)):
         command(session+"/goog/cdp/execute",{"cmd":"Emulation.setDeviceMetricsOverride",
             "params":{"width":width,"height":850,"deviceScaleFactor":1,"mobile":width<500}})
         command(session+"/url",{"url":f"http://127.0.0.1:{server.server_port}/academy"})
         wait_for("document.body.innerText.includes('Batch B7')")
+        assert run_public_check(session)
         check_navigation(width)
         wait_for("""(()=>{
           const panel = [...document.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent.includes('Batch B7'));

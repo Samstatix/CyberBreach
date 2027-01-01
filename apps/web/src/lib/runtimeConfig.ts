@@ -14,6 +14,7 @@ function publicPage(value?:string){
 }
 
 export const runtimeConfig = {
+  cyroEnabled:(viteEnv?.VITE_CYRO_ENABLED ?? nextEnv.NEXT_PUBLIC_CYRO_ENABLED)==="true",
   supportUrl:publicPage(viteEnv?.VITE_SUPPORT_URL || nextEnv.NEXT_PUBLIC_SUPPORT_URL),
   privacyUrl:publicPage(viteEnv?.VITE_PRIVACY_URL || nextEnv.NEXT_PUBLIC_PRIVACY_URL),
   termsUrl:publicPage(viteEnv?.VITE_TERMS_URL || nextEnv.NEXT_PUBLIC_TERMS_URL),

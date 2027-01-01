@@ -1,4 +1,5 @@
 interface ImportMetaEnv {
+  readonly VITE_CYRO_ENABLED?: string;
   readonly VITE_SUPPORT_URL?: string;
   readonly VITE_PRIVACY_URL?: string;
   readonly VITE_TERMS_URL?: string;

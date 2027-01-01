@@ -214,3 +214,9 @@ Both `cyro-assistant` and `delete-account` use the same exact-origin setting: `C
 ## CYRO authenticated rate limits
 
 Migration `202611280013_cyro_rate_limits.sql` enforces a database-backed per-user limit of 20 requests per rolling fixed minute window and 200 requests per fixed hour window. The Edge Function calls the RPC after JWT verification and fails closed if the rate-limit service is unavailable. Browser roles cannot read or modify the counter table directly. Apply migration 013 before deploying the updated Edge Function. These limits are per account; gateway-level abuse monitoring and operational alerting remain required.
+
+## CYRO availability and shutdown
+
+Conversation is off by default. First verify the authenticated function in a separate staging project. Set CYBERBREACH_ALLOWED_ORIGIN to an exact HTTPS origin without trailing slash, CYRO_ENABLED=true on the Edge Function and the existing model settings. The model URL cannot contain credentials, a query or a fragment. Supply authentication through the server-side API key. Responses over 128 KiB are rejected even when streamed.
+
+After service checks pass, build the standalone client with VITE_CYRO_ENABLED=true or the embedded client with NEXT_PUBLIC_CYRO_ENABLED=true. The launcher also requires Supabase configuration. For shutdown disable CYRO_ENABLED at the function first, verify a 503 for a same-origin POST, then rebuild with the public flag removed. A client switch alone cannot disable direct API calls. Existing releases need the updated function deployed before they honor the backend switch. No automatic retry occurs. Confirm the disabled client can complete a lesson without calling the model.

@@ -1,3 +1,4 @@
+import { runtimeConfig } from "../../lib/runtimeConfig";
 import { useEffect, useRef, useState } from "react";
 import { Bot, ChevronDown, Maximize2, MessageCircle, Minimize2, Send, ShieldCheck } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -18,6 +19,12 @@ type PreferredLanguage = "auto" | "en" | "bn";
 
 
 export default function CyroAssistant() {
+  const {user,loading,configured}=useAuth();
+  if(loading || !runtimeConfig.cyroEnabled || !configured)return null;
+  return <Conversation key={user?.id??"guest"}/>;
+}
+
+function Conversation() {
   const location = useLocation();
   const { user, loading: authLoading, configured } = useAuth();
   const [open, setOpen] = useState(false);
@@ -41,7 +48,8 @@ export default function CyroAssistant() {
   ]);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const previousUserIdRef = useRef<string | null>(null);
+  const pending=useRef<AbortController|null>(null);
+  useEffect(()=>()=>{pending.current?.abort();},[]);
   const pageGuide = getCyroPageGuide(location.pathname, location.search, preferredPath);
 
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, busy, open]);
@@ -52,16 +60,6 @@ export default function CyroAssistant() {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
-  useEffect(() => {
-    if (previousUserIdRef.current !== user?.id) {
-      if (previousUserIdRef.current !== null) {
-        setMessages([{ role: "assistant", content: "Hey, I'm CYRO. I'm here to help you make sense of what's in front of you, one step at a time. Pick a suggestion or ask me anything." }]);
-        setInput(""); setError(""); setDiagnosticActive(false); setDiagnosticAnswers({});
-      }
-      previousUserIdRef.current = user?.id ?? null;
-    }
-  }, [user?.id]);
-
   useEffect(() => {
     let active = true;
     async function loadPreferredPath() {
@@ -89,7 +87,7 @@ export default function CyroAssistant() {
       if (!user || !supabase) { setTeachingLevel("beginner"); setPreferredLanguage("auto"); setPreferencesReady(true); return; }
       setPreferencesReady(false);
       const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) { setPreferencesReady(true); return; }
+      if (!active || auth.user?.id !== user.id) { if(active)setPreferencesReady(true); return; }
       const { data } = await supabase.from("cyro_learning_preferences").select("teaching_level, preferred_language").eq("user_id", auth.user.id).maybeSingle();
       if (active && data) {
         if (["beginner", "intermediate", "advanced"].includes(data.teaching_level)) setTeachingLevel(data.teaching_level as TeachingLevel);
@@ -97,7 +95,7 @@ export default function CyroAssistant() {
       }
       if (active) setPreferencesReady(true);
     }
-    void loadPreferences();
+    void loadPreferences().catch(()=>{if(active)setPreferencesReady(true)});
     return () => { active = false; };
   }, [authLoading, user?.id]);
 
@@ -108,12 +106,12 @@ export default function CyroAssistant() {
     setPreferencesSaving(true);
     try {
       const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) throw new Error("Sign in to save your learning preferences.");
+      if (auth.user?.id !== user.id) throw new Error("Your session changed.");
       const { error: saveError } = await supabase.from("cyro_learning_preferences").upsert({ user_id: auth.user.id, teaching_level: level, preferred_language: language, updated_at: new Date().toISOString() });
       if (saveError) throw saveError;
       setError("");
-    } catch (saveError) {
-      setError(saveError instanceof Error ? saveError.message : "Your preferences could not be saved.");
+    } catch {
+      setError("Your preferences could not be saved.");
     } finally { setPreferencesSaving(false); }
   }
 
@@ -140,10 +138,13 @@ export default function CyroAssistant() {
 
   async function sendMessage(text = input, mode: TeachingMode = activeMode, requestedHintLevel = hintLevel) {
     const prompt = text.trim();
-    if (!prompt || busy) return;
+    if (!prompt || busy || pending.current) return;
     if (authLoading) { setError("Checking your CyberBreach session. Please try again in a moment."); return; }
     if (!user) { setError("Sign in to start a personal conversation with CYRO. Your learning context and preferences are connected to your account."); return; }
     if (!configured || !supabase) { setError("CYRO's conversation service is not configured yet. Please try again later."); return; }
+    const controller=new AbortController();
+    pending.current=controller;
+    const timeout=window.setTimeout(()=>controller.abort(),70000);
     const next: ChatMessage[] = [...messages, { role: "user" as const, content: prompt }].slice(-13);
     setMessages(next);
     setInput("");
@@ -156,14 +157,21 @@ export default function CyroAssistant() {
       const stageIndex = Number(new URLSearchParams(location.search).get("stage") ?? 0);
       const practicalLabContext = location.pathname === "/labs/missions" ? getPracticalLabContext(missionId, stageIndex) : location.pathname === "/labs/professional-missions" ? getProfessionalMissionContext(new URLSearchParams(location.search).get("case"), stageIndex) : undefined;
       const { data, error: invokeError } = await supabase.functions.invoke("cyro-assistant", {
+        signal: controller.signal,
         body: { messages: next.slice(-12), page: location.pathname, mode, hintLevel: requestedHintLevel, lessonContext, practicalLabContext, challengeContext: pageGuide.challengeContext },
       });
-      if (invokeError) throw invokeError;
+      if (invokeError || controller.signal.aborted) throw new Error("Conversation unavailable");
       if (typeof data?.reply !== "string" || !data.reply.trim()) throw new Error("CYRO did not return an answer. Please try again.");
       setMessages((current: ChatMessage[]): ChatMessage[] => [...current, { role: "assistant" as const, content: data.reply as string }].slice(-14));
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "CYRO is temporarily unavailable.");
-    } finally { setBusy(false); }
+    } catch {
+      setMessages(messages);
+      setInput(current=>current || prompt);
+      setError("CYRO is unavailable. Continue the lesson or retry your question later.");
+    } finally {
+      window.clearTimeout(timeout);
+      pending.current=null;
+      setBusy(false);
+    }
   }
 
   return (
@@ -207,7 +215,7 @@ export default function CyroAssistant() {
           <textarea ref={inputRef} id="cyro-prompt" rows={2} maxLength={1500} placeholder="Ask anything, even the basics…" value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void sendMessage(); } }} />
           <button type="submit" disabled={busy || !input.trim()} aria-label="Send message"><Send size={17}/></button>
         </form>}
-        <footer className="cyro-footer">CYRO can make mistakes. Never run commands or test systems unless you understand the risks and have permission.</footer>
+        <footer className="cyro-footer">Questions and lesson context go to the tutor service. Leave out secrets and personal information. CYRO can make mistakes. Never run commands or test systems unless you understand the risks and have permission.</footer>
       </section>}
       <button type="button" className={"cyro-launcher" + (open ? " is-open" : "")} onClick={() => setOpen((value) => !value)} aria-expanded={open} aria-controls={open ? "cyro-panel" : undefined} aria-label={open ? "Minimize CYRO assistant" : "Open CYRO assistant"}>
         {open ? <ChevronDown size={20}/> : !logoFailed ? <img className="cyro-launcher-logo" src="/cyro-logo.png" alt="" onError={() => setLogoFailed(true)} /> : <MessageCircle size={21}/>}<span>{open ? "MINIMIZE" : "ASK CYRO"}</span>
