@@ -358,7 +358,7 @@ create or replace function public.get_competition_event_leaderboard(
   p_limit integer default 25
 )
 returns table (
-  position integer,
+  "position" integer,
   participant_type text,
   participant_name text,
   points bigint,
@@ -448,7 +448,7 @@ language plpgsql
 stable
 security definer
 set search_path = public
-as $
+as $$
 begin
   if auth.uid() is null or not exists (
     select 1 from public.profiles
@@ -471,7 +471,7 @@ begin
   order by event.created_at desc
   limit least(greatest(coalesce(p_limit, 50), 1), 100);
 end;
-$;
+$$;
 
 revoke all on function public.create_competition_event(text, text, text, text, timestamptz, timestamptz, integer, text[]) from public, anon;
 revoke all on function public.publish_competition_event(uuid) from public, anon;
