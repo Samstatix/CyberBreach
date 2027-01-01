@@ -5,6 +5,7 @@ on:
       - 'services/cyberrange/**'
       - 'supabase/migrations/*weekly_faction_cup.sql'
       - 'supabase/tests/weekly_cup_ci.sql'
+      - 'supabase/**/*practice_review*.sql'
       - '.github/workflows/cyberrange-validation.yml'
   push:
     branches: ['feat/cyberrange-lifecycle-foundation', 'main']
@@ -12,6 +13,7 @@ on:
       - 'services/cyberrange/**'
       - 'supabase/migrations/*weekly_faction_cup.sql'
       - 'supabase/tests/weekly_cup_ci.sql'
+      - 'supabase/**/*practice_review*.sql'
       - '.github/workflows/cyberrange-validation.yml'
 permissions:
   contents: read
@@ -56,3 +58,5 @@ jobs:
 
       - name: Verify weekly competition in a disposable schema
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/weekly_cup_ci.sql
+      - name: Verify instructor review access and grading
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/practice_review_ci.sql

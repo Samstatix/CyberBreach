@@ -1,3 +1,5 @@
+import {useAuth} from "../auth/AuthProvider";
+import ReviewDesk from "./ReviewDesk";
 import {useState} from "react";
 import {Link} from "react-router-dom";
 import {makeCase,workTracks} from "./workCases";
@@ -7,13 +9,14 @@ function save(name:string,content:string){
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export default function Workbench(){
+ const {user}=useAuth();
  const [track,setTrack]=useState(0),[level,setLevel]=useState(0),[variant,setVariant]=useState(0);
  const [ids,setIds]=useState<string[]>([]),[checked,check]=useState(false),[notes,write]=useState(["","",""]);
  const t=workTracks[track], task=makeCase(track,level,variant);
  const missed=task.expected.filter(id=>!ids.includes(id));
  const extra=ids.filter(id=>!task.expected.includes(id));
  const passed=checked&&!missed.length&&!extra.length;
- const questions=["What happened? Cite record IDs and explain your reasoning.","What remains uncertain? Give an alternative explanation.",t.review];
+ const questions=["What happened? Cite record IDs and explain your reasoning.","What remains uncertain? Give an alternative explanation.",t.review+" Include an owner, tradeoff and a repeatable retest."];
  const csv=["Record,"+t.fields.join(","),...task.rows.map(r=>[r.id,...r.v].join(","))].join("\n");
  const report=["CyberBreach | Unverified practice handover",t.name,task.title+" / Set "+(variant+1),task.prompt,csv,"Selected records "+ids.join(", "),...questions.map((q,i)=>q+"\n"+notes[i]),"Reviewer checklist — evidence accuracy, uncertainty, proportional action and a reproducible retest.",t.source].join("\n\n");
  function change(next:number,stage:number,set:number){
@@ -22,7 +25,7 @@ export default function Workbench(){
  }
  return <details className="category-learning-card">
  <summary style={{cursor:"pointer"}}><strong>Job practice · Evidence analysis and handover</strong></summary>
- <p>Analyze fictional records, then defend your decision in writing. Download your work before leaving. Notes stay in this tab and earn no XP.</p>
+ <p>Analyze fictional records, then defend your decision in writing. Download your work before leaving. Unsubmitted notes stay in this tab and earn no XP.</p>
  <label>Role <select style={{maxWidth:"100%"}} value={track} onChange={e=>change(Number(e.target.value),0,0)}>{workTracks.map((x,i)=><option key={x.name} value={i}>{x.name}</option>)}</select></label>
  <p><Link to={"/academy/courses/"+t.course}>Review prerequisites</Link> · <a href={t.source} target="_blank" rel="noopener noreferrer">Reference material</a></p>
  <h3>Stage {level+1} of 3 · {task.title} · Set {variant+1}</h3>
@@ -36,5 +39,6 @@ export default function Workbench(){
  <button className="secondary-button" disabled={!passed||notes.some(n=>!n.trim())} onClick={()=>save("handover.txt",report)}>Export handover for review</button></fieldset>}
  {passed&&level<2&&<button className="primary-button" onClick={()=>change(track,level+1,variant)}>Next stage</button>}
  <button className="secondary-button" onClick={()=>change(track,level,(variant+1)%10)}>Try another set</button>
+ {user?<ReviewDesk key={user.id} track={track} report={level===2&&passed&&notes.every(n=>n.trim())?report:null}/>:<p>Sign in for instructor review.</p>}
  </details>
 }
