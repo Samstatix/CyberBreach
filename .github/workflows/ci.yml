@@ -182,6 +182,14 @@ jobs:
 
       - name: Validate public configuration rules
         run: node --test scripts/release-config.test.mjs
+      - name: Verify a direct Vite production build fails without approval
+        run: |
+          cd apps/web
+          if VERCEL_ENV=production VITE_SUPABASE_URL='' ../../node_modules/.bin/vite build > "$RUNNER_TEMP/release-check.log" 2>&1; then
+            echo 'Unconfigured production build unexpectedly passed'
+            exit 1
+          fi
+          grep -q 'Supabase must be an HTTPS origin' "$RUNNER_TEMP/release-check.log"
       - name: Build the production frontend
         run: npm run build
       - name: Exercise built Academy in mobile and desktop Chrome
