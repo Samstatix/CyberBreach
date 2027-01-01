@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Circle, CircleHelp, ExternalLink, Lightbulb } from "lucide-react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
 import { findLesson } from "./academyContent";
@@ -16,13 +16,21 @@ export default function AcademyLessonPage() {
   const [completionBusy, setCompletionBusy] = useState(false);
   const [completionError, setCompletionError] = useState("");
 
-  useEffect(() => { setSelectedOption(""); setChecked(false); setCompletionError(""); }, [lessonId]);
+  useEffect(() => { setSelectedOption(""); setChecked(false); setCompletionError(""); }, [lessonId,user?.id]);
   useEffect(() => {
     let active = true;
     void loadCompletedLessonIds(user?.id).then((ids) => { if (active) setCompletedIds(ids); });
     return () => { active = false; };
   }, [user?.id]);
 
+  const options = useMemo(() => {
+    const items = [...(found?.lesson.options ?? [])];
+    for(let i=items.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [items[i],items[j]]=[items[j],items[i]];
+    }
+    return items;
+  },[lessonId, user?.id]);
   if (!found) return <Navigate to="/academy" replace />;
   const { course, lesson, index } = found;
   const isCorrect = checked && selectedOption === lesson.correctOption;
@@ -61,10 +69,10 @@ export default function AcademyLessonPage() {
       <article className="knowledge-check">
         <div className="knowledge-check-heading"><CircleHelp size={20}/><div><span className="eyebrow">CHECK YOUR UNDERSTANDING</span><h2>Knowledge check</h2></div></div>
         <p className="knowledge-question">{lesson.question}</p>
-        <div className="knowledge-options">{lesson.options.map((option) => <button type="button" className={`knowledge-option ${selectedOption === option.id ? "selected" : ""} ${checked && option.id === lesson.correctOption ? "correct" : ""} ${checked && selectedOption === option.id && !isCorrect ? "incorrect" : ""}`} key={option.id} onClick={() => { setSelectedOption(option.id); setChecked(false); }} aria-pressed={selectedOption === option.id}><span>{selectedOption === option.id ? <CheckCircle2 size={16}/> : <Circle size={16}/>}</span>{option.label}</button>)}</div>
+        <div className="knowledge-options">{options.map((option) => <button type="button" className={`knowledge-option ${selectedOption === option.id ? "selected" : ""} ${checked && option.id === lesson.correctOption ? "correct" : ""} ${checked && selectedOption === option.id && !isCorrect ? "incorrect" : ""}`} key={option.id} onClick={() => { setSelectedOption(option.id); setChecked(false); }} aria-pressed={selectedOption === option.id}><span>{selectedOption === option.id ? <CheckCircle2 size={16}/> : <Circle size={16}/>}</span>{option.label}</button>)}</div>
         {!checked && <button className="primary-button lesson-check-button" disabled={!selectedOption} onClick={() => setChecked(true)}>CHECK ANSWER <ArrowRight size={15}/></button>}
         {checked && <div className={`quiz-feedback ${isCorrect ? "correct" : "incorrect"}`} role="status"><strong>{isCorrect ? "That's right." : "Not quite. Try again."}</strong><p>{lesson.feedback}</p>{!isCorrect && <button type="button" className="text-button" onClick={() => { setSelectedOption(""); setChecked(false); }}>TRY AGAIN</button>}</div>}
-        {isCorrect && <><p className="lesson-xp-note">Completing this lesson earns 25 XP and updates your operator profile.</p><button className="primary-button lesson-check-button" onClick={() => void completeLesson()} disabled={completionBusy}>{completionBusy ? "SAVING…" : alreadyComplete ? "CONTINUE" : "MARK COMPLETE · +25 XP"} <ArrowRight size={15}/></button></>}
+        {isCorrect && <><p className="lesson-xp-note">25 XP records lesson completion. Practical mastery requires independent work.</p><button className="primary-button lesson-check-button" onClick={() => void completeLesson()} disabled={completionBusy}>{completionBusy ? "SAVING…" : alreadyComplete ? "CONTINUE" : "MARK COMPLETE · +25 XP"} <ArrowRight size={15}/></button></>}
         {completionError && <p className="account-status error" role="alert">{completionError}</p>}
         {alreadyComplete && <p className="already-complete"><CheckCircle2 size={14}/> You have completed this lesson before.</p>}
       </article>

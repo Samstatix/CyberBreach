@@ -65,14 +65,15 @@ export function buildAdaptiveStudyPlan(
     });
   }
 
-  if (incomplete.length === 0 && !progress.completedInteractiveMissionIds.includes(plan.practiceRoom.id)) {
+  const nextRoom = plan.practiceSequence.find(room=>!progress.completedInteractiveMissionIds.includes(room.id));
+  if (incomplete.length === 0 && nextRoom) {
     nextSteps.push({
-      id: plan.practiceRoom.id,
-      title: plan.practiceRoom.title,
+      id: nextRoom.id,
+      title: nextRoom.title,
       kind: "practice",
-      href: "/labs/missions?mission=" + encodeURIComponent(plan.practiceRoom.id),
+      href: "/labs/missions?mission=" + encodeURIComponent(nextRoom.id),
     });
-  } else if (incomplete.length === 0 && progress.completedInteractiveMissionIds.includes(plan.practiceRoom.id)) {
+  } else if (incomplete.length === 0 && !nextRoom) {
     for (const category of plan.challengeCategories) {
       nextSteps.push({
         id: category.slug,

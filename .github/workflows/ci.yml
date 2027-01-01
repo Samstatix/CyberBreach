@@ -81,6 +81,7 @@ on:
       - phase-55-enterprise-incident-response-soc
   pull_request:
     branches:
+      - feat/cyberrange-lifecycle-foundation
       - phase-107-challenge-and-room-expansion
       - phase-101-battle-arena-and-student-tools
       - phase-100-unified-security-operations-platform
@@ -164,6 +165,8 @@ jobs:
 
       - name: Validate Supabase Edge Functions
         run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts supabase/functions/edr-adapter/index.ts supabase/functions/edr-adapter/normalizers.ts
+      - name: Test CYRO availability and streamed response limits
+        run: deno test --no-lock supabase/functions/cyro-assistant/availability_test.ts
       - name: Test SIEM vendor normalizers
         run: deno test --no-check supabase/functions/siem-adapter/normalizers_test.ts
       - name: Test EDR vendor normalizers
@@ -179,8 +182,31 @@ jobs:
       - name: Audit dependencies for high-severity vulnerabilities
         run: npm audit --audit-level=high
 
+      - name: Validate public configuration rules
+        run: node --test scripts/release-config.test.mjs
+      - name: Verify a direct Vite production build fails without approval
+        run: |
+          cd apps/web
+          export VERCEL_ENV=production VERCEL_GIT_COMMIT_SHA="$GITHUB_SHA"
+          export VITE_SUPABASE_URL=https://training.example.org
+          export VITE_SUPABASE_ANON_KEY="sb_publishable_$(printf 'a%.0s' {1..25})"
+          export VITE_SUPPORT_URL=https://example.org/help
+          export VITE_PRIVACY_URL=https://example.org/privacy
+          export VITE_TERMS_URL=https://example.org/terms
+          unset CYBERBREACH_RELEASE_RECORD
+          if ../../node_modules/.bin/vite build > "$RUNNER_TEMP/release-check.log" 2>&1; then
+            echo 'Unapproved production build unexpectedly passed'
+            exit 1
+          fi
+          grep -q 'Missing or invalid protected release record' "$RUNNER_TEMP/release-check.log"
       - name: Build the production frontend
         run: npm run build
+      - name: Exercise built Academy in mobile and desktop Chrome
+        run: python3 scripts/browser-smoke.py
+      - name: Check shared-device session isolation with synthetic identities
+        run: |
+          node scripts/identity/build.mjs
+          python3 scripts/browser-smoke.py --identity
 
   original-evidence-progress-contract:
     name: Original evidence progress PostgreSQL and RLS contract

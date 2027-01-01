@@ -29,7 +29,7 @@ export default function LearningPathFinderPage(){
  const selectedGoal=learningGoals.find(item=>item.id===goal)!;
  const completedCourseLessons=plan.courses.reduce((sum,course)=>sum+course.lessons.filter(lesson=>progress.completedLessonIds.includes(lesson.id)).length,0);
  const courseSequenceComplete=completedCourseLessons===plan.totalLessons;
- const practiceComplete=progress.completedInteractiveMissionIds.includes(plan.practiceRoom.id);
+ const practiceComplete=plan.practiceSequence.every(room=>progress.completedInteractiveMissionIds.includes(room.id));
  const challengeUnlocked=!progressLoading&&courseSequenceComplete&&practiceComplete;
  const canContinue=step===1?Boolean(experience):step===2?Boolean(goal):step===3?Boolean(weeklyTime):true;
  return <section className="section-page path-finder-page">
@@ -54,11 +54,11 @@ export default function LearningPathFinderPage(){
     <div className="pathway-bridge-heading"><span className="eyebrow">STEP 02 / APPLY WHAT YOU LEARNED</span><span className={practiceComplete?"pathway-state complete":"pathway-state"}>{practiceComplete?"COMPLETED":"PRACTICE"}</span></div>
     <article className="pathway-bridge-card">
      <div className="pathway-bridge-icon"><FlaskConical size={19}/></div>
-     <div className="pathway-bridge-copy"><small>{plan.practiceRoom.discipline} · GUIDED INVESTIGATION</small><h3>{plan.practiceRoom.title}</h3><p>{plan.practiceRoom.objective}</p><span>{practiceComplete?"This room has been completed in this browser.":"Use the synthetic evidence and checkpoints to apply your Academy knowledge."}</span></div>
-     <Link to={`/labs/missions?mission=${plan.practiceRoom.id}`}>{practiceComplete?"REVISIT ROOM":"START PRACTICE"} <ArrowRight size={14}/></Link>
+     <div className="pathway-bridge-copy"><h3>Practice in order</h3><p>Progress stays in this browser. Each room uses fictional evidence.</p>
+      <ol>{plan.practiceSequence.map(room=><li key={room.id}><Link to={"/labs/missions?mission="+room.id}>{room.title} · {room.level}</Link><p>{room.objective}</p>{progress.completedInteractiveMissionIds.includes(room.id)&&<strong>Completed here</strong>}</li>)}</ol></div>
     </article>
     <div className="pathway-bridge-heading"><span className="eyebrow">STEP 03 / TEST YOUR SKILLS</span><span className={challengeUnlocked?"pathway-state complete":"pathway-state"}>{challengeUnlocked?"UNLOCKED":"LOCKED IN THIS PLAN"}</span></div>
-    <p className="pathway-bridge-intro">Your recommended CTF categories are shown below. Complete the recommended Academy lessons and practice room to unlock these shortcuts in this learning plan. The CTF Arena itself remains available from the main navigation.</p>
+    <p className="pathway-bridge-intro">Your recommended CTF categories are shown below. Complete the recommended Academy lessons and all practice rooms to unlock these shortcuts in this learning plan. The CTF Arena itself remains available from the main navigation.</p>
     <div className="pathway-challenge-grid">{plan.challengeCategories.map(category=>{
      const solvedCount=Math.min(category.publishedChallengeCount,getChallengesForCategory(category.slug).filter(challenge=>progress.solvedChallengeSlugs.includes(challenge.slug)).length);
      return <article className={`pathway-challenge-card ${challengeUnlocked?"ready":"locked"}`} key={category.slug}>
@@ -66,7 +66,7 @@ export default function LearningPathFinderPage(){
       <small>{category.publishedChallengeCount} PUBLISHED CHALLENGES</small>
       <h3>{category.title}</h3>
       <p>{solvedCount} solved · {category.publishedChallengeCount-solvedCount} remaining</p>
-      {challengeUnlocked?<Link to={`/ctf/${category.slug}`}>EXPLORE CATEGORY <ArrowRight size={14}/></Link>:<span>Complete the Academy sequence and practice room to unlock this recommended step.</span>}
+      {challengeUnlocked?<Link to={`/ctf/${category.slug}`}>EXPLORE CATEGORY <ArrowRight size={14}/></Link>:<span>Complete the Academy sequence and all practice rooms to unlock this recommended step.</span>}
      </article>;
     })}</div>
     <p className="pathway-progress-note">Practice-room completion is saved in this browser only and does not award XP. Academy lesson and CTF challenge progress follow their existing account-verification rules.</p>

@@ -75,7 +75,7 @@ describe("CYRO adaptive study plan", () => {
     const plan = buildAdaptiveStudyPlan("defense", "new", "4", {
       ...getGuestProgress(),
       completedLessonIds,
-      completedInteractiveMissionIds: [base.practiceRoom.id],
+      completedInteractiveMissionIds: base.practiceSequence.map(room=>room.id),
     });
 
     expect(plan.nextSteps[0].kind).toBe("challenge");

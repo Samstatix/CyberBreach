@@ -1,3 +1,4 @@
+import {available,readModelResponse} from "./availability.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.119.2";
 
 const allowedOrigin = Deno.env.get("CYBERBREACH_ALLOWED_ORIGIN") ?? "";
@@ -102,6 +103,8 @@ Deno.serve(async (request: Request) => {
   if (origin && (!allowedOrigin || origin !== allowedOrigin)) return new Response("Origin not allowed", { status: 403 });
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!available(Deno.env.get("CYRO_ENABLED"),allowedOrigin))
+    return json({error:"CYRO is currently unavailable."},503);
   const authorization = request.headers.get("Authorization");
   if (!authorization?.startsWith("Bearer ")) return json({ error: "Sign in to use CYRO." }, 401);
 
@@ -159,7 +162,7 @@ Deno.serve(async (request: Request) => {
   if (!endpoint) return json({ error: "CYRO's AI endpoint is not configured yet. Please try again later." }, 503);
   let endpointUrl: URL;
   try { endpointUrl = new URL(endpoint); } catch { return json({ error: "CYRO's AI endpoint configuration is invalid." }, 503); }
-  if (endpointUrl.protocol !== "https:" || !/^[a-zA-Z0-9._:/-]{1,120}$/.test(model)) {
+  if (endpointUrl.protocol !== "https:" || endpointUrl.username || endpointUrl.password || endpointUrl.search || endpointUrl.hash || !/^[a-zA-Z0-9._:/-]{1,120}$/.test(model)) {
     return json({ error: "CYRO's AI endpoint must use HTTPS and a valid model identifier." }, 503);
   }
   const configuredTimeout = Number(Deno.env.get("CYRO_TIMEOUT_MS") ?? "45000");
@@ -170,7 +173,18 @@ Deno.serve(async (request: Request) => {
   const contentLength = Number(request.headers.get("Content-Length") ?? "0");
   if (contentLength > 32_768) return json({ error: "Request is too large." }, 413);
   let body: { messages?: ChatMessage[]; page?: string; mode?: TeachingMode; hintLevel?: number; lessonContext?: unknown; practicalLabContext?: unknown; challengeContext?: unknown };
-  try { body = await request.json(); } catch { return json({ error: "Invalid request body." }, 400); }
+  try { const reader=request.body?.getReader();
+    if(!reader) return json({error:"Missing body."},400);
+    const bytes=new Uint8Array(32768);
+    let size=0;
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      if(size+value.byteLength>bytes.length){await reader.cancel().catch(()=>{});return json({error:"Request is too large."},413);}
+      bytes.set(value,size);size+=value.byteLength;
+    }
+    body=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes.subarray(0,size)));
+    if(!body||typeof body!=="object"||Array.isArray(body))return json({error:"Invalid request body."},400); } catch { return json({ error: "Invalid request body." }, 400); }
   if (JSON.stringify(body).length > 32_768) return json({ error: "Request is too large." }, 413);
   if (!Array.isArray(body.messages) || body.messages.length < 1 || body.messages.length > 12) {
     return json({ error: "Send between 1 and 12 chat messages." }, 400);
@@ -209,11 +223,14 @@ Deno.serve(async (request: Request) => {
         ],
         options: { temperature: 0.4, num_predict: maxTokens },
       }),
-      signal: controller.signal,
+      redirect: "error", signal: controller.signal,
     });
-    if (!response.ok) return json({ error: "CYRO's AI service is temporarily unavailable." }, 502);
+    if (!response.ok) {
+      void response.body?.cancel().catch(()=>{});
+      return json({ error: "CYRO's AI service is temporarily unavailable." }, 502);
+    }
     let result: unknown;
-    try { result = await response.json(); } catch { return json({ error: "CYRO received an invalid response from its AI service." }, 502); }
+    try { result = await readModelResponse(response); } catch { return json({ error: "CYRO received an invalid response from its AI service." }, 502); }
     const reply = (result as { message?: { content?: unknown } } | null)?.message?.content;
     if (typeof reply !== "string" || !reply.trim()) return json({ error: "CYRO could not form a response. Please try again." }, 502);
     return json({ reply: reply.trim().slice(0, 6000) });
