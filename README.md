@@ -1,458 +1,63 @@
 # CyberBreach
 
-**An independent cybersecurity technology platform and company initiative.**
+CyberBreach is a browser-based cybersecurity learning platform. Learners work through Academy lessons, simulated labs, CTF challenges and investigations. Teams can use company workspaces and faction competitions. Instructors can assess practice reports.
 
-CyberBreach helps people move from cybersecurity fundamentals to practical, hands-on skills through guided learning paths, interactive browser labs, original Capture the Flag (CTF) challenges, incident-response scenarios, team activities, and scheduled competitions.
+**Start here:** [Set up Supabase and Vercel from scratch](docs/FRESH_SETUP.md) · [Check release readiness](docs/RELEASE_READINESS.md) · [Configure Edge Functions](supabase/functions/README.md)
 
-CyberBreach is developed independently in this personal repository. It is designed to stand as its own product and company initiative; any future third-party integration is optional and does not define ownership, product direction or the source of truth.
+The main branch includes the application and deployment checks. Passing CI does not certify a hosted environment. Public learning works without a backend. Accounts, synchronized progress, support and verified submissions require Supabase. CYRO is off by default.
 
-> **For learners:** CyberBreach is designed to be used in a modern web browser. Learners do not need to install Node.js, npm, Python, Docker, a terminal, or any development tools. Open the deployed website, create an account or sign in, and start learning. Development tools described below are only for contributors, maintainers, and deployment builds.
+## Run locally
 
-## What learners can do
+Use Node.js 24 and npm 10 or later. Run commands from the repository root. Learners using a hosted site need only a browser.
 
-- **Cyber Academy** — follow beginner-friendly and advanced courses with explanations, worked examples, glossaries, knowledge checks, and progress tracking. The CTF Foundations path adds twelve original lessons covering two starter topics in each CTF discipline.
-- **CTF Arena** — solve original challenges across Web Exploitation, Cryptography, Reverse Engineering, Binary Exploitation, Forensics and Network Forensics, and OSINT & Misc. Each discipline links to an unscored beginner warm-up before the scored challenge catalogue.
-- **Cyber Labs** — practise in safe, interactive browser simulations, a simulated Linux evidence terminal, guided technical exercises, and connected incident campaigns such as Operation: Silent Ledger, which links identity, endpoint and cloud evidence to detection, response planning and analyst reporting. Experiences are clearly labelled as simulations unless a separately reviewed real environment is explicitly provided.
-- **Incident Response Operations** — investigate fictional security incidents, interpret evidence, and choose proportionate defensive actions.
-- **Progression** — earn personal XP, advance through levels and operator ranks, unlock achievements, and develop skills across eleven skill trees.
-- **Community and Teams** — create or join a team, collaborate in private team spaces, and opt into team rankings.
-- **Competitions** — register for scheduled individual or team CTF events and compete using verified challenge solves.
-- **CYRO learning assistant** — ask beginner-friendly questions from any platform page, request simpler explanations, examples and quick knowledge checks. CYRO is served through an authenticated Supabase Edge Function connected to a privately hosted Ollama-compatible model endpoint.\n- **AI Security Research** — explore security topics involving AI systems, LLMs, and agents through curated learning and research references.
-
-CyberBreach is intended for a broad audience, from people with no prior cybersecurity experience to experienced learners. Learning content and challenges are designed to be free, without paid challenge advantages or premium-only learning tiers.
-
-## Browser-only learner experience
-
-The deployed product is a web application:
-
-1. Visit the CyberBreach website in Chrome, Firefox, Edge, Safari, or another modern browser.
-2. Register or sign in.
-3. Learn, practise, solve challenges, track progress, join teams, and participate in competitions through the website.
-
-There is no learner-side installation process. React and TypeScript are used to build the website; Vite and Node.js are build/development tools and are not required on a learner's device.
-
-Some exercises are intentionally simulated in the browser. Real operating-system access, arbitrary command execution, and hosted penetration-testing environments are not exposed by the frontend. Any future real hosted-lab capability must run in separately reviewed, isolated, disposable infrastructure with strict network and resource controls.
-
-## Product and technical architecture
-
-- **Frontend:** React 18, TypeScript, Vite, React Router, and namespaced CSS.
-- **Application entry point:** `apps/web/index.html`, which loads `apps/web/src/main.tsx`.
-- **Reusable integration module:** `apps/web/src/integration/CyberBreachModule.tsx`.
-- **Backend services:** Supabase Auth, PostgreSQL, Row Level Security (RLS), and trusted database functions.
-- **Deployment target:** static web hosting such as Vercel, with Supabase providing authentication and data services.
-- **Repository structure:** the active application lives in `apps/web`; SQL migrations, seed data, security checks, private-content tooling, and project documentation live at the repository root.
-
-The repository root is not a second frontend. The active HTML document is `apps/web/index.html`. The former standalone HTML/CSS/JavaScript prototype has been removed to avoid two competing application entry points.
-
-## Run and build the application (contributors only)
-
-These steps are for developers working on CyberBreach. They are not required for ordinary learners.
-
-Requirements:
-- Node.js 22.12 or newer
-- npm 10 or newer
-
-From the repository root:
-
-```bash
+```sh
+git clone https://github.com/Samstatix/CyberBreach.git
+cd CyberBreach
 npm ci
-cp .env.example .env
 npm run dev
 ```
 
-The Vite development server prints a local URL. Open that URL in a browser.
+Open the URL printed by Vite. Try `/academy` for the four-week Batch B7 investigation and evidence workbench. Use fictional information only. Saved drafts and exported reports can contain private notes.
 
-Set the following public frontend variables in `.env` to enable Supabase-backed accounts and data:
+For account testing, create an untracked `apps/web/.env.local` with the staging project's public values and restart Vite.
 
 ```dotenv
-VITE_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-VITE_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_ANON_KEY=YOUR_PUBLISHABLE_KEY
+VITE_CYRO_ENABLED=false
 ```
 
-The app can render in browse/demo mode without Supabase configuration, but authentication, synchronized progress, server-verified submissions, competitions, and CYRO require a correctly configured Supabase project. CYRO additionally requires the deployed `cyro-assistant` Edge Function and server-side `CYRO_OLLAMA_URL` / `CYRO_OLLAMA_MODEL` secrets; see `supabase/functions/README.md`.
+Never put an administrator key, database password, private answers or model credentials in browser variables. Keep production and staging separate.
 
-Quality checks:
+## Validate a change
 
-```bash
-npm run security:scan
+```sh
 npm run typecheck
 npm test
+npm run security:scan
 npm run build
 ```
 
-The production build is generated in `apps/web/dist`. The build also emits `apps/web/dist/cyberbreach.integration.css` for optional embedding in an external host application.
+The Vite build outputs `apps/web/dist`. GitHub Actions also runs browser checks and disposable PostgreSQL tests. The production build requires a protected approval record matching the release commit and target database. Use a preview for staging.
 
-## Release readiness\n\nBefore production release, complete the evidence-based checklist in [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md). A passing CI run does not certify external Supabase, Vercel or Ollama configuration.\n\n## Deploy as a browser website on Vercel
+## Where to work
 
-The repository includes a `vercel.json` configuration for deploying the active Vite application from the repository root.
+| Location | Purpose |
+| --- | --- |
+| [Web application](apps/web) | React, TypeScript, Vite and optional embedding adapter |
+| [Migrations](supabase/migrations) | Ordered database changes |
+| [Public seed](supabase/seed.sql) | Catalog metadata without private answers |
+| [Database verification](supabase/verification) | Review scripts before running against a specific environment |
+| [Support operations](docs/SUPPORT_OPERATIONS.md) | Staff privileges, tickets and retention |
+| [Review roster](docs/REVIEW_ROSTER.md) | Cohort membership and instructor assignment |
+| [CyberRange](services/cyberrange/RELEASE_READINESS.md) | Experimental control plane, separate from the hosted app |
 
-1. Import `Samstatix/CyberBreach` into Vercel.
-2. Keep the project root at the repository root (do not set it to the legacy prototype or a separate app).
-3. Use the repository's Vercel configuration. It runs the workspace build and publishes `apps/web/dist`.
-4. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as Vercel environment variables for the required deployment environments.
-5. Deploy the site and configure the deployed URL in Supabase Auth's allowed redirect URLs, including the account recovery route.
-6. Apply the database migrations and deploy the required Edge Function as described below before enabling authenticated production use.
+## Scoring and safety
 
-The Vercel build uses Node.js as a build environment. Visitors only receive and use the built website in their browser. **Never add the Supabase service-role key or other server secrets to Vercel variables prefixed with `VITE_`.**
+Practice handovers are assessed separately from XP. Personal progression and competitive scoring use different rules. Provision fresh private content before enabling scored challenges. Treat previously published answers as compromised. Never run disposable CI fixtures or experimental range SQL against a hosted Supabase project. Only practice in authorized environments.
 
-## Supabase setup
+## Project history and license
 
-1. Create a Supabase project.
-2. Apply every SQL migration in `supabase/migrations` in filename order, including migration `202611270010_security_competition_hardening.sql`.
-3. Run `supabase/seed.sql` after migrations to create the public categories and challenge metadata. The public seed intentionally contains no challenge flags or walkthroughs.
-4. Configure Supabase Auth email confirmation, password recovery redirect URLs, and password policy.
-5. Deploy the `delete-account` Edge Function from `supabase/functions/delete-account`.
-6. Keep `SUPABASE_SERVICE_ROLE_KEY` exclusively in trusted administrator tooling or Supabase Edge Function secrets. It must never be exposed to browser code or public frontend environment variables.
-7. Load fresh private answer content using the administrator-only process below.
+CyberBreach is independently developed. [Earlier phase notes and contributor documentation](https://github.com/Samstatix/CyberBreach/blob/5207b5120ca661d6e98d0c3373bffb2759e96372/README.md) are archived in Git. Use the current setup guide for deployment.
 
-### Private challenge and lab content
-
-Previously committed answer material must be treated as compromised. The Phase 12 security migration disables old CTF flags and removes old walkthroughs. Fresh private content must be provisioned before CTF scoring and solution unlocks can operate as intended.
-
-- Start from `supabase/private-content.example.json` and create your own `supabase/private-content.json`.
-- The real private file is ignored by Git. Never commit it or share its contents.
-- Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in a trusted administrator shell (not in a `VITE_` variable).
-- Run `npm run private:load` from the repository root.
-- The loader validates catalog IDs and content, requires replacement challenge flags, hashes CTF flags, and provisions bcrypt-protected Operations and lab answers through service-role-only database functions.
-- Do not reuse any old flag, answer, hash, or walkthrough from public Git history.
-
-The public-source security guard can be run with:
-
-```bash
-npm run security:scan
-```
-
-This guard is a useful CI control, not a substitute for reviewing database permissions, scanning Git history, rotating exposed credentials, and testing the deployed application.
-
-## Security and competition integrity
-
-CyberBreach uses a browser frontend backed by trusted server-side checks. The intended security boundaries are:
-
-- Challenge flags, private walkthroughs, Operations answers, and lab answers are not delivered in public frontend catalogs.
-- Challenge submissions are verified by trusted database functions; first-solve scoring is atomic and duplicate points are prevented.
-- Operations and lab answers are stored as bcrypt hashes in private tables, with authenticated submissions, per-user attempt limits, and transaction-level concurrency protection.
-- Team membership and competition roster snapshots are synchronized using database locks.
-- Competition scoring is based on verified challenge solves within the event window and deduplicates team credit for the same challenge.
-- Roles and privileged content loading are controlled outside the browser.
-- RLS and explicit grants restrict access to private tables and trusted functions.
-
-See [the security review](docs/security-review.md), [administrator setup](docs/admin-setup.md), and [the release checklist](docs/release-checklist.md). Run the SQL structural checks in `supabase/verification` against the configured Supabase database as part of deployment verification.
-
-## Progression rules
-
-- Completing an approved Academy lesson awards 25 personal XP.
-- A first-time verified CTF solve awards the challenge's published points as XP.
-- A correctly completed incident-response mission awards its configured personal XP once per mission.
-- A verified browser-lab task awards its configured personal XP once per task.
-- Personal learning XP contributes to progression, ranks, and achievements.
-- Competitive leaderboards count verified CTF points only; Academy, Operations, and browser-lab XP do not change competitive rankings.
-- Guest progress may be stored locally; signed-in progress is synchronized through Supabase.
-
-## Repository layout
-
-```text
-.
-├── .github/workflows/       # CI checks
-├── apps/web/
-│   ├── index.html           # Active Vite HTML entry point
-│   └── src/
-│       ├── app/             # Application composition and routing
-│       ├── components/      # Shared interface components
-│       ├── features/        # Academy, CTF, labs, teams, etc.
-│       ├── integration/     # Optional host-application mount adapter
-│       └── main.tsx         # React bootstrap
-├── docs/                    # Security, operations, release, handoff guides
-├── scripts/                 # Security scan and private-content loader
-├── supabase/
-│   ├── functions/           # Edge Functions
-│   ├── migrations/          # Ordered database migrations
-│   ├── verification/        # Post-migration SQL checks
-│   ├── private-content.example.json
-│   └── seed.sql             # Public catalog metadata only
-├── package.json             # Workspace and contributor scripts
-└── vercel.json              # Browser app deployment configuration
-```
-
-## Optional host-application embedding
-
-CyberBreach is designed to operate as a standalone product. A small optional embedding adapter is retained for future integrations with external host applications, but no external site is required to build, deploy or operate the product. See the [embedding guide](apps/web/src/integration/README.md) only when a separate integration is explicitly approved.
-
-## Safety boundaries
-
-- Challenges and incident scenarios use fictional, self-authored training evidence or explicitly authorized environments.
-- Browser simulations do not contact real targets or execute arbitrary commands on a visitor's device.
-- No public shell, Docker socket, or privileged container runner is exposed by the web application.
-- External lab providers operate their own isolated environments and access policies.
-- Any future hosted lab service requires a separate security review, isolation model, network policy, resource limits, monitoring, and teardown process.
-
-See [the external research policy](docs/external-research-policy.md).
-
-## Project status
-
-The `main` branch is the consolidated development baseline. Phase 12 adds security and platform-hardening work on top of milestones 1–11. A successful CI run validates the automated checks in that workflow; it does not, by itself, certify a live Supabase deployment or production readiness. Complete the deployment checklist and verify the configured backend before opening the platform to learners.
-
-## License
-
-No repository-wide open-source license is currently declared. Unless and until a license is added, the source is provided for project development and review and should not be assumed to be freely reusable or redistributable.
-
-
-## Guided lab exercises (Phase 25)
-
-Each of the six browser-simulated lab disciplines includes one short, unscored learning exercise with progressive hints and an explanation after a correct response. Exercises use synthetic scenarios and local browser logic only. They do not execute commands, access real systems, award CTF points or persist assessment results. They are teaching aids, not validated assessments.
-
-
-## CYRO learning activity profile (Phase 26)
-
-Signed-in learners can sync completion of the six guided browser-lab exercises. The database records only an allow-listed activity type and module ID, with one completion per learner and module. Reads are restricted by RLS to the owning account; writes go through an authenticated RPC that derives the user from `auth.uid()`. This history is separate from XP, CTF scores and diagnostic self-check answers. Apply migration `202611280012_cyro_learning_activity.sql` before enabling this sync. If the RPC is unavailable or the learner is signed out, the exercise remains usable locally and is not falsely reported as synced.
-
-
-## Phase 39 — Cloud and container security
-
-The practice workbench includes fictional cloud IAM, object-storage exposure, network ingress and container-baseline exercises. All checks run locally against synthetic fixtures; no cloud accounts, networks, registries or host systems are contacted. See the comprehensive curriculum roadmap for the learning objectives and safety requirements.
-
-
-## Phase 40 — Wireless, mobile and IoT security
-
-The practice workbench includes synthetic Wi-Fi router, mobile app manifest, Bluetooth LE pairing and IoT firmware baseline reviews. All exercises run locally and do not scan radio networks, connect to devices, parse APKs or extract firmware. See the comprehensive curriculum roadmap for objectives and safety boundaries.
-
-
-## Phase 41 — Advanced Linux and Windows security
-
-The practice workbench includes fictional Linux privilege, service and SSH configuration reviews, synthetic Linux/Windows event triage, and a Windows endpoint hardening checklist. Exercises use local deterministic logic and synthetic evidence only; they do not access a real operating system, shell, registry, event log or remote host.
-
-
-## Phases 42–47 — Professional cybersecurity pathways
-
-The workbench now includes six structured scenario tracks: reverse-engineering and patch reasoning; malware triage from synthetic indicators; SOC alert correlation; authorised bug-bounty scope and validation; purple-team detection validation; and an integrated capstone readiness rubric. The scenarios use fictional evidence only and do not execute binaries, handle malware or scan external systems.
-
-
-## Phase 48 — Professional Learning Engine
-
-The Academy now includes six additional professional courses and eighteen original lessons across reverse engineering, malware analysis, SOC/SIEM operations, responsible bug bounty, purple-team operations and the final capstone. Lessons include objectives, explanations, worked examples, glossary terms, knowledge checks and further reading. A Supabase migration registers lesson IDs for trusted completion through the existing RPC. Apply the migration before expecting signed-in progress and XP to sync for these new lessons.
-
-
-## Phase 49 — Interactive Practical Labs
-
-Cyber Labs includes a browser-based Interactive Mission Room with twelve evidence-driven investigations. Six foundation rooms cover Linux permissions, networking, web API authorization, SOC event correlation, forensic timelines and Python log triage. Six advanced rooms add cloud IAM, Active Directory, DevSecOps supply chain, connected devices, safe malware triage and incident response; each advanced room has three sequential checkpoints with fictional evidence, progressive hints, verified explanations and professional takeaways. The selected room can be shared in the route query string, allowing CYRO to receive bounded mission context without answer keys or hints. These rooms are practice-only and do not award XP or competitive CTF points. Six additional expert CTF prompts are held as unpublished drafts until private answers and walkthroughs are provisioned. See [Phase 107 documentation](docs/phase-107-challenge-and-room-expansion.md) for the room inventory and private-answer release gate.
-
-
-## Phase 50 — Professional Mission Engine
-
-Cyber Labs now includes a professional mission engine with three multi-stage, browser-only investigations: a fictional identity incident, an authorised mock API access-control review, and a cloud configuration exposure review. Each case moves through evidence review, staged decisions, decision-specific feedback, and a structured final handover report. The selected case and stage are supplied to CYRO as bounded fictional context without answer keys. All scenarios are synthetic and do not contact real infrastructure, identities, APIs or cloud accounts. Mission progress is session-only and does not award XP or claim certification.
-
-
-## Phase 51 — Purple Team Operations
-
-Cyber Labs includes a browser-only Purple Team range with three fictional scenarios: an identity intrusion chain, application access-control drift, and cloud workload permission drift. Learners select predefined red-team behaviour simulations that inject synthetic telemetry, inspect the corresponding blue-team detections, choose a proportionate response, and generate a purple-team improvement report mapped to MITRE ATT&CK technique references. The simulation performs no real attack, command execution, network request, authentication, API call, or cloud operation.
-
-
-## Phase 52 — Threat Hunting & Detection Engineering
-
-Cyber Labs adds a synthetic threat-hunting workbench with a fixed event dataset, three guided SIEM-style hunts, a deliberately constrained query language, a single-selection Sigma-style rule parser, a harmless YARA-inspired string-matching exercise, and a transparent ATT&CK detection-coverage review. Learners can generate an evidence-based hunt report. These are teaching subsets only: no production SIEM, full Sigma/YARA engine, endpoint scan, file execution, or network activity is provided.
-
-
-## Phase 53 — Malware Analysis & Reverse Engineering
-
-Cyber Labs adds a synthetic malware-analysis workbench with three fictional PE32/PE32+/ELF sample profiles. Learners inspect curated section metadata and entropy, review imported APIs and strings, extract reserved documentation-only IOC values, examine simulated process/file/network/registry/memory traces, compare transparent heuristic signals, and generate an analyst report. No binary is uploaded, opened, parsed or executed; the displayed hash values are illustrative fixture labels, not computed hashes. The module is an educational analysis simulation, not a malware sandbox or attribution engine.
-
-
-## Phase 54 — Digital Forensics & Incident Investigation
-
-Cyber Labs adds a fictional workstation incident investigation. Learners correlate a unified event timeline, review filesystem and Windows Registry artefacts, reconstruct a process tree, inspect synthetic DNS/proxy and memory-region summaries, complete a four-question forensic reasoning check, and maintain an evidence register with collector, source, time, status and SHA-256 format validation. A case report combines the timeline, register and analyst notes. The case is entirely synthetic: no disk or memory image is loaded, no file carving or recovery is performed, and evidence hashes are not computed or verified. The module teaches evidence integrity and investigative reasoning without representing itself as a forensic acquisition tool.
-
-
-## Phase 55 — Enterprise Incident Response & SOC
-
-Cyber Labs adds an offline enterprise SOC tabletop workbench with four fictional incidents: ransomware affecting a finance file server, executive mailbox phishing and suspected token misuse, unusual cloud storage access, and endpoint persistence. Learners prioritise an incident queue, review evidence timelines and business impact, select phase-specific response actions, receive transparent decision feedback, advance through a constrained incident lifecycle, assess training severity using an explainable rubric, and generate a structured incident report. A six-stage response playbook covers preparation, identification, containment, eradication, recovery and lessons learned. No live accounts, endpoints, cloud resources, mailboxes, SIEM or EDR services are accessed; actions only affect local training state.
-
-
-## Phase 56 — Advanced Threat Intelligence & Threat Hunting
-
-Cyber Labs adds an offline threat intelligence workbench with six synthetic indicators, six source profiles and two fictional campaigns. Learners validate indicator formats and source references, calculate an explainable source-quality confidence score, search and triage indicators through a constrained lifecycle, correlate indicators with campaigns, map observed or hypothesised behaviours to selected MITRE ATT&CK techniques, evaluate source reliability, build a hypothesis-driven hunt plan and generate an intelligence report. All indicators are documentation-only: domains use .invalid, IPv4 values use documentation ranges, and hashes are illustrative fixture labels rather than computed digests. No live enrichment, DNS resolution, URL visits, sandbox detonation, network scanning or threat actor attribution is performed.
-
-
-## Phase 57 — Identity Security & Zero Trust
-
-Cyber Labs adds an offline identity-security workbench with five synthetic access requests, a deterministic conditional-access policy evaluator, step-up and deny outcomes, a quarterly entitlement review for five fictional identities, two identity-to-resource attack-path maps, and a governance handover report. The policy considers identity proof, approved role, MFA, device management and compliance, resource sensitivity, risk telemetry and network context; network location alone never establishes trust. Learners record retain/remove/escalate decisions locally. No identity provider, directory, cloud tenant or production access policy is queried or modified. All identities and evidence use reserved fictional domains and training-only fixtures.
-
-
-## Phase 58 — Cloud Security Architecture & Zero Trust Infrastructure
-
-Cyber Labs adds an offline cloud-security architecture workbench with ten synthetic AWS, Azure, GCP and Kubernetes assets. It includes deterministic posture checks for wildcard IAM permissions, public object storage, broad ingress, Kubernetes cluster-admin bindings, service-account token automount, privileged containers, root execution, mutable image tags, overdue secrets and missing ownership. A constrained IAM policy simulator demonstrates explicit-Deny precedence and default-deny behaviour; network and Kubernetes request simulators demonstrate exposure and RBAC scope; container hardening findings and a prioritised remediation report support analyst practice. This is a transparent teaching subset, not a complete cloud provider policy engine. No cloud APIs, accounts, clusters, registries, secrets or production networks are accessed.
-
-
-## Phase 59 — Security Automation, Detection Engineering & SOAR
-
-Adds an offline SOC automation workbench with a synthetic cross-source event stream (endpoint, identity, cloud and network), deterministic detection rules mapped to MITRE ATT&CK technique IDs, entity-based event correlation, four response playbooks, explicit approval gates for disruptive steps, execution history and SOC handover reports. All enrichment, evidence collection, containment, credential revocation, indicator blocking and notifications are simulations only. No SIEM, EDR, identity provider, cloud tenant, firewall or messaging service is connected. The rule engine and event data are intentionally transparent training fixtures, not production detection coverage.
-
-
-## CyberBreach as a cybersecurity company
-
-CyberBreach is being developed as an independent cybersecurity technology company initiative, not only as a learner application. The long-term operating model has eight connected divisions: Cyber Academy, Cyber Defense, Cloud Security, Offensive Security, Security Intelligence, Security Products, Research & Innovation, and Enterprise Solutions. These are strategic product and service lines, not claims that a registered legal entity, staffed departments, certifications or customer contracts already exist.
-
-### Company control plane
-
-The Company Workspace area introduces the first enterprise foundation:
-- Private multi-tenant company workspaces.
-- Owner, admin, security lead, analyst, auditor and member roles, including an audited ownership-transfer flow.
-- Email-bound, single-use invitation codes with seven-day expiry; only a SHA-256 digest is stored.
-- Workspace administration audit events.
-- Authenticated RPC access with RLS enabled and direct browser table privileges revoked.
-
-Existing public learning, CTF scoring and community teams remain separate. Company workspaces do not grant access to another tenant's learner data, private challenge material or security operations. Enterprise commercial plans, invoicing, client case management and managed service integrations are future work and are not represented as live capabilities.
-
-## Phase 76 — Cloud Audit Trail Investigation
-
-Cyber Labs adds a fictional cloud audit investigation with eight synthetic identity, storage, logging and credential events. Learners filter records, reconstruct a timeline, correlate privileged actions, distinguish observed facts from hypotheses, answer five knowledge checks and generate an evidence-led analyst handover. The exercise is browser-only and does not access a real cloud account.
-
-## Phase 77 — DevSecOps & Software Supply Chain Security
-
-Cyber Labs adds a fictional software delivery pipeline review covering secret scanning, workflow action integrity, build provenance, immutable container references, SBOM generation, dependency review and repository governance. Learners inspect inert evidence snippets, filter seven findings, review positive controls, complete five knowledge checks and generate release-readiness conditions. No repository, registry or pipeline is accessed or executed.
-
-## Phase 79 — Tenant-Scoped Company Risk Register
-
-The Company Control Plane adds a persistent risk register per private workspace. Authenticated RPCs enforce workspace membership and role permissions, direct browser table access remains revoked, auditors receive read-only access, and risk creation/treatment updates append to the workspace audit log. The new database migration must be applied to the connected Supabase project before this feature is available in production.
-
-## Phase 80 — Tenant-Scoped Company Evidence Register
-
-The Company Control Plane adds a persistent evidence register for policies, procedures, configurations, logs, assessments and test results. Evidence can be linked to a risk in the same workspace, assigned an owner and review date, and tracked as pending, reviewed or expired. Read and write permissions are enforced through authenticated tenant-scoped RPCs, with auditor read-only access and audit events. Evidence references are metadata only; file uploads are not included. Apply migration 202612020002 after the Phase 79 risk-register migration.
-
-## Phase 81 — Tenant-Scoped Incident Management
-
-The Company Control Plane adds persistent incident cases with P1–P4 severity, lifecycle status, analyst timelines and links to evidence records in the same workspace. Authenticated role-checked RPCs enforce tenant membership, auditors have read-only access, and case actions are written to the workspace audit log. This is manual case management, not live SIEM/EDR ingestion. Apply migration 202612020003 after the Phase 79 and 80 migrations.
-
-
-## Phase 82 — Tenant-Scoped Enterprise Asset Inventory
-
-The Company Control Plane adds a manually maintained asset inventory covering endpoints, servers, network, cloud, applications, databases, identities, mobile, IoT and third-party services. Records include environment, criticality, data classification, owner and lifecycle status. Assets can link to risks, evidence and incident cases in the same workspace. The feature uses tenant-scoped RLS, authenticated role-checked RPCs, composite same-workspace foreign keys and audit events. It does not perform scanning or automatic discovery. Apply migration `202612030001_company_asset_inventory.sql` after the Phase 81 incident-management migration.
-
-
-## Phase 83 — Vulnerability & Remediation Management
-
-The Company Control Plane now supports tenant-scoped vulnerability findings linked to registered assets, including CVE identifiers, CVSS scores, severity, technical notes, ownership and target dates. Remediation tasks can be assigned, tracked and verified with a required verification note. Finding and remediation changes produce activity and workspace audit events. Auditor read-only access and role-checked authenticated RPCs protect the records. This is a manually curated findings workflow; it does not scan or probe assets. Apply migration `202612030002_company_vulnerability_remediation.sql` after Phase 82.
-
-
-## Phase 84 — SOC Alert Management
-
-The Company Control Plane now includes a tenant-scoped SOC alert queue. Analysts can record alerts with source, category, severity, detection rule, description and optional asset association; assign them, track triage status and retain event history. Confirmed alerts can be escalated into the existing incident-management workflow. Auditors are read-only. This phase does not collect endpoint telemetry or inspect network traffic. Apply migration `202612030003_company_soc_alert_management.sql` after Phase 83.
-
-
-## Phase 85 — Secure Event Ingestion
-
-Company workspaces can register trusted SIEM, EDR, cloud and other event sources. The `secure-event-ingest` Supabase Edge Function accepts timestamped HMAC-SHA256 signed JSON events, applies strict request and payload limits, rejects stale requests, and stores tenant-scoped, deduplicated events. API keys are shown once and stored as SHA-256 digests. Source administration is limited to owner, admin and security lead roles. Apply migration `202612040001_company_secure_event_ingestion.sql` and deploy the Edge Function before configuring upstream senders. See [Phase 85 documentation](docs/phase-85-secure-event-ingestion.md).
-
-
-## Phase 86 — SIEM Integration Framework
-
-The Company Control Plane now supports push-based SIEM adapters for Splunk HEC, Microsoft Sentinel alert records, Elastic Security ECS documents and Wazuh alerts. Vendor payloads are normalized and forwarded into the Phase 85 tenant-scoped event store. Integration profiles are workspace-scoped and use existing Phase 85 HMAC credentials. Custom field paths can override canonical fields. This phase does not poll vendor APIs or automatically create SOC alerts. Apply migration `202612040002_company_siem_integration_framework.sql`, deploy `siem-adapter`, and see [Phase 86 documentation](docs/phase-86-siem-integration-framework.md).
-
-
-## Phase 87 — EDR Integration Framework
-
-The Company Control Plane now supports normalized push adapters for Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne and Wazuh endpoint alerts. The framework uses dedicated tenant-scoped EDR profiles and existing Phase 85 signed event sources. Apply migration `202612040003_company_edr_integration_framework.sql`, deploy `edr-adapter`, and see [Phase 87 documentation](docs/phase-87-edr-integration-framework.md). This does not install endpoint agents or perform remote response actions.
-
-
-## Phase 87 — EDR Integration Framework
-
-The Company Control Plane supports normalized push adapters for Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne and Wazuh endpoint alerts. Dedicated tenant-scoped EDR profiles reuse Phase 85 signed event sources. Apply migration `202612040003_company_edr_integration_framework.sql`, deploy `edr-adapter`, and see [Phase 87 documentation](docs/phase-87-edr-integration-framework.md). This does not install endpoint agents or perform remote response actions.
-
-
-## Phase 88 — Detection Rules Engine
-
-New normalized events are evaluated against tenant-defined, allow-listed detection rules. Matching rules automatically create SOC alerts with event context and audit history. Rules support severity, event type, asset, title and description conditions. Apply migration `202612040004_company_detection_rules_engine.sql` and see [Phase 88 documentation](docs/phase-88-detection-rules-engine.md).
-
-
-## Phase 89 — Event Correlation Engine
-
-CyberBreach can correlate repeated events sharing an asset tag, event types, severities and bounded UTC time window. Configurable thresholds and distinct-source requirements generate one SOC alert per rule/asset/window. Apply migration `202612040005_company_event_correlation_engine.sql` and see [Phase 89 documentation](docs/phase-89-event-correlation-engine.md).
-
-
-## Phase 90 — Threat Intelligence Platform
-
-Company workspaces can curate IP, domain, URL, email and file-hash indicators. Newly ingested events are enriched using exact matches from supported, explicitly named IOC fields. High-risk, high-confidence matches create SOC alerts. Apply migration `202612040006_company_threat_intelligence.sql` and see [Phase 90 documentation](docs/phase-90-threat-intelligence-platform.md).
-
-
-## Phase 91 — SOAR Playbook Framework
-
-Company workspaces can create bounded response playbooks using an allow-list of internal SOC actions and request runs against matching alerts. Runs are snapshotted and queued for independent approval; no actions execute automatically in this phase. Apply migration `202612040007_company_soar_playbook_framework.sql` and see [Phase 91 documentation](docs/phase-91-soar-playbook-framework.md).
-
-
-## Phase 92 — SOAR Approval and Controlled Execution
-
-Response playbook requests now require independent governance approval. The approver alone can execute a revalidated snapshot of allow-listed internal SOC actions in one database transaction. All decisions and step results are auditable. No arbitrary scripts, shell commands or external endpoint actions are executed. Apply migration `202612040008_company_soar_approval_execution.sql` and see [Phase 92 documentation](docs/phase-92-soar-approval-execution.md).
-
-
-## Phase 93 — Vulnerability Intelligence
-
-The vulnerability register now supports workspace-curated CVE intelligence, EPSS scores, KEV flags and automatic risk-priority recalculation. The platform preserves the original CVSS score and calculates a separate explainable triage score. Apply migration `202612040009_company_vulnerability_intelligence.sql` and see [Phase 93 documentation](docs/phase-93-vulnerability-intelligence.md).
-
-
-## Phase 94 — Attack Surface Management
-
-Company workspaces can maintain a curated inventory of external domains, IPs, URLs, cloud resources, services and certificates, link them to assets, track risk and review remediation. Critical public-facing exposures raise P1 SOC review alerts. This phase does not scan or probe systems. Apply migration `202612040010_company_attack_surface_management.sql` and see [Phase 94 documentation](docs/phase-94-attack-surface-management.md).
-
-
-## Phase 95 — SOC Analytics
-
-Company workspaces now have server-side SOC metrics for open and critical alerts, recent event volume, alert trends, source distribution, top assets and mean time to resolution. Apply migration `202612040011_company_soc_analytics.sql` and see [Phase 95 documentation](docs/phase-95-soc-analytics.md).
-
-
-## Phase 96 — Threat Hunting Workbench
-
-Analysts can search normalized security events by text, severity, exact event type, asset tag and bounded time range, with server-side workspace isolation and pagination. Apply migration `202612040012_company_threat_hunting_workbench.sql` and see [Phase 96 documentation](docs/phase-96-threat-hunting-workbench.md).
-
-
-## Phase 97 — Compliance Control Mapping
-
-Company workspaces can map controls to ISO 27001, NIST CSF, CIS Controls, SOC 2 and PCI DSS, assign owners, attach evidence references and retain assessment history. This is a control register, not a compliance certification. Apply migration `202612040013_company_compliance_control_mapping.sql` and see [Phase 97 documentation](docs/phase-97-compliance-control-mapping.md).
-
-
-## Phase 98 — Security Exception Governance
-
-Company workspaces can request temporary policy exceptions with a justification, compensating controls, risk level and expiry of up to 180 days. A different governance user must approve or reject each request; approved exceptions can be revoked and expired requests are audited. This is a governance workflow, not an automatic policy bypass or compliance attestation. Apply migration `202612040014_company_security_exception_governance.sql` and see [Phase 98 documentation](docs/phase-98-security-exception-governance.md).
-
-
-## Phase 99 — Enterprise Security Command Center
-
-Company workspaces now have a consolidated security posture dashboard combining active assets, vulnerability backlog, overdue remediations, SOC alerts, normalized telemetry, detection coverage, threat indicators, compliance control coverage and security exceptions. A transparent directional index summarizes recorded data; it is not a certification or independent assessment. Apply migration `202612040015_company_security_posture_command_center.sql` and see [Phase 99 documentation](docs/phase-99-enterprise-security-command-center.md).
-
-
-## Phase 100 — Unified CyberBreach Security Operations Platform
-
-The Company Control Plane now includes a unified read-only operations center bringing together incidents, SOC alerts, pending response approvals, policy exceptions, SIEM/EDR adapters, event-source freshness and normalized event intake. Response execution remains separately approval-controlled. Apply migration `202612040016_company_unified_security_operations.sql` and see [Phase 100 documentation](docs/phase-100-unified-security-operations-platform.md).
-
-
-## Phase 101 — Battle Arena and student tooling
-
-CyberBreach now has a battle-arena implementation plan built on its existing Supabase accounts, PostgreSQL profile database, progression ledger, opt-in individual/team leaderboards, community teams and competition events. The battle engine supports invited timed 1v1 duels and 2–4 member team wars, first-side challenge claims, server-verified flags, fixed roster snapshots, independent battle rankings and Supabase Realtime updates. Apply `202612040017_student_battle_arena.sql` followed by `202612040018_battle_rewards_and_small_teams.sql` and see [Phase 101 documentation](docs/phase-101-battle-arena-and-student-tools.md).
-
-
-## Phase 102 — Faction Paths, CYRO and seasonal rank
-
-CyberBreach has three seasonal identities: Sentinel (Blue), Phantom (Red) and Rogue (Independent). CYRO is the neutral central guide; AEGIS, VEX and NULL are the Guardians for Sentinel, Phantom and Rogue. Personal learning-path preference is stored separately from optional seasonal competition membership. Every learner retains access to every learning subject. Four-week seasons include a 72-hour opening membership-change window, an append-only faction contribution ledger, up to 1.25x underdog credit, and a personal seasonal faction leaderboard. Underdog credit affects faction contribution and seasonal faction rank only; permanent raw Academy XP is unchanged. Rogue learners retain full platform access but do not contribute to the Blue-vs-Red war. See [Phase 102 documentation](docs/phase-102-faction-paths-and-cyro.md).
-
-## Phase 103 — CYRO, The Breach and Guardian onboarding
-
-The public landing page introduces the story and offers a no-account CYRO briefing before sign-up. New learners receive four short, skippable transmissions, discover the three Guardian philosophies and explicitly enter their personalised workspace. CYRO remains neutral and available platform-wide; the selected Guardian provides path-specific guidance and a first objective. Faction choice changes narrative identity and guidance, never curriculum access. See [Phase 103 documentation](docs/phase-103-cyro-guardian-story.md).
-
-## Phase 108 — Connected learning pathways
-
-The Academy Learning Path Finder now connects a goal-specific course sequence to a recommended guided practice room and related published CTF categories. Learners can see how many recommended lessons they have completed, apply the concepts in a browser-based investigation and unlock the recommended CTF shortcuts after completing the learning sequence and practice room. The main CTF Arena remains independently accessible.
-
-Guided practice-room completion is saved in the current browser only. It is a learning milestone, not a server-verified assessment; it does not award XP or competitive points and does not sync across devices. Academy lesson completion and CTF solves continue to use their existing verification and account-progress rules. The operator profile includes practice-room progress, and the skill tree includes all twelve rooms while excluding unpublished CTF drafts. See [Phase 108 documentation](docs/phase-108-learning-pathways.md).
-
-## Phase 109 — Floating CYRO companion
-
-CYRO is now mounted persistently inside the platform shell instead of being hidden from signed-out visitors. A floating launcher remains available across the public landing page, Academy, CTF Arena, Cyber Labs, dashboard and other routes. It opens an in-page conversation panel with minimize and expand controls; the current conversation remains in memory while the panel is minimized and while the learner navigates within the app shell. Escape also minimizes the panel.
-
-Visitors can open CYRO and read the welcome message without signing in. Starting a personal AI conversation and saving teaching preferences still require an authenticated CyberBreach account, matching the existing Supabase Edge Function authentication and per-user rate limits. Signed-out visitors receive a clear sign-in link rather than a broken composer. Conversation messages are not written to local storage, and switching accounts clears the in-memory conversation. See [Phase 109 documentation](docs/phase-109-cyro-floating-companion.md).
-
-## Phase 110 — CYRO contextual mentor
-
-CYRO's floating panel now adapts its optional quick actions to the current Academy lesson, course, published CTF challenge or category, guided practice stage, professional mission, lab, Operations, Progression, Research, Community or dashboard. Published CTF context is limited to validated public metadata; flags, challenge answers, artifacts and hint text are not sent through the new context object. The companion voice is more natural and consistent, with better continuity inside the current conversation and improved repeated-confusion detection. Suggestions remain user-triggered; there are no unsolicited messages or activity monitoring. See [Phase 110 documentation](docs/phase-110-cyro-contextual-mentor.md).
-
-
-
-## Phase 111 — Guardian-aware CYRO
-
-CYRO now uses the learner's saved personal path to offer an optional AEGIS, VEX or NULL learning lens while remaining the neutral central guide. The assistant distinguishes the personal onboarding path from optional seasonal competition membership and adds dedicated guidance for Factions, Faction HQ and the Battle Arena. The server derives the path from the authenticated onboarding RPC rather than trusting a browser-supplied faction. No database migration is added. The updated `cyro-assistant` Edge Function must be deployed separately for server-side path grounding to take effect. See [Phase 111 documentation](docs/phase-111-guardian-aware-cyro.md).
+No repository-wide open-source license is declared. Public visibility does not grant redistribution rights.
