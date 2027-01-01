@@ -180,8 +180,12 @@ jobs:
       - name: Audit dependencies for high-severity vulnerabilities
         run: npm audit --audit-level=high
 
+      - name: Validate public configuration rules
+        run: node --test scripts/release-config.test.mjs
       - name: Build the production frontend
         run: npm run build
+      - name: Exercise built Academy in mobile and desktop Chrome
+        run: python3 scripts/browser-smoke.py
 
   original-evidence-progress-contract:
     name: Original evidence progress PostgreSQL and RLS contract
