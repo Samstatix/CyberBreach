@@ -6,6 +6,7 @@ on:
       - 'supabase/migrations/*weekly_faction_cup.sql'
       - 'supabase/tests/weekly_cup_ci.sql'
       - 'supabase/**/*practice_review*.sql'
+      - 'supabase/tests/practice_review_restore.sh'
       - '.github/workflows/cyberrange-validation.yml'
   push:
     branches: ['feat/cyberrange-lifecycle-foundation', 'main']
@@ -14,6 +15,7 @@ on:
       - 'supabase/migrations/*weekly_faction_cup.sql'
       - 'supabase/tests/weekly_cup_ci.sql'
       - 'supabase/**/*practice_review*.sql'
+      - 'supabase/tests/practice_review_restore.sh'
       - '.github/workflows/cyberrange-validation.yml'
 permissions:
   contents: read
@@ -60,3 +62,7 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/weekly_cup_ci.sql
       - name: Verify instructor review access and grading
         run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/practice_review_ci.sql
+      - name: Restore synthetic Academy backup and verify post-restore permissions
+        env:
+          PG_SERVICE: ${{ job.services.postgres.id }}
+        run: bash supabase/tests/practice_review_restore.sh
