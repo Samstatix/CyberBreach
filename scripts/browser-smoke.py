@@ -99,6 +99,23 @@ try:
         wait_for("document.querySelector('output').textContent==='guest'")
         assert run("return !document.querySelector('input:checked') && !document.body.textContent.includes('Load review queue')")
         print("Passed delayed session, same user, account switch, late review and sign-out checks")
+        command(session+"/url",{"url":f"http://127.0.0.1:{server.server_port}/account?account"})
+        wait_for("window.authReady")
+        run("window.switchIdentity('alice')")
+        wait_for("document.querySelector('.account-profile-form textarea')?.value==='private-profile'")
+        run("""document.querySelector('details').open=true;
+            [...document.querySelectorAll('button')].find(b=>b.textContent.includes('Load support inbox')).click()""")
+        wait_for("document.querySelector('textarea[name=message]')")
+        run("""const el=document.querySelector('textarea[name=message]');
+            el.value='Private request about an inaccessible lesson';
+            el.form.requestSubmit();""")
+        wait_for("document.body.textContent.includes('Private request about')")
+        run("window.switchIdentity('bob')")
+        wait_for("document.querySelector('output').textContent==='bob'")
+        assert run("""return document.querySelector('.account-profile-form textarea').value==='' &&
+            !document.body.textContent.includes('Private request about') &&
+            !document.querySelector('textarea[name=message]')""")
+        print("Passed private support submission and profile isolation")
     for width in (() if identity else (1440,390)):
         command(session+"/goog/cdp/execute",{"cmd":"Emulation.setDeviceMetricsOverride",
             "params":{"width":width,"height":850,"deviceScaleFactor":1,"mobile":width<500}})

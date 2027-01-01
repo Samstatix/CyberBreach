@@ -16,3 +16,13 @@ test('reject broken or privileged production settings without disclosing values'
     {VITE_SERVICE_ROLE_KEY:'private'},{VITE_CYBERBREACH_LAB_PORTAL_URL:'http://example.org'}
   ]) assert.throws(()=>validate({...good,...change}),err=>!err.message.includes('sb_secret_example'));
 });
+
+test('commercial builds require public help and policy links',()=>{
+  const release={...good,COMMERCIAL_RELEASE:'true',VITE_SUPPORT_URL:'https://example.org/help',
+    VITE_PRIVACY_URL:'https://example.org/privacy',VITE_TERMS_URL:'https://example.org/terms'};
+  validate(release);
+  for(const key of ['VITE_SUPPORT_URL','VITE_PRIVACY_URL','VITE_TERMS_URL']){
+    for(const bad of ['', 'http://example.org', 'https://username@example.org', 'https://example.org/?token=bad'])
+      assert.throws(()=>validate({...release,[key]:bad}));
+  }
+});

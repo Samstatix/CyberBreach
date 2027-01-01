@@ -13,7 +13,17 @@ export const supabase = {
       return {data:{subscription:{unsubscribe(){listener=null}}}};
     }
   },
-  rpc:()=>new Promise(resolve=>{
+  from:()=>({select:()=>({eq:(_,id)=>({maybeSingle:async()=>({
+    data:id==="alice"?{username:"alice",display_name:"Alice",bio:"private-profile"}:null
+  })})})}),
+  rpc:(name,args)=>new Promise(resolve=>{
+    if(name==="support_desk"){
+      const mine=args.action_name==="open"?[{
+        id:"fixture-id",opened_at:"2026-12-12",description:args.message_body,category:args.kind
+      }]:[];
+      resolve({data:{mine,staff:false,online:true,queue:[]}});
+      return;
+    }
     window.finishReview=()=>resolve({data:{assigned:true,items:[{
       id:"synthetic",track:0,report:"private-review",mine:true,submitted:"2026-12-12",scores:null
     }]}});

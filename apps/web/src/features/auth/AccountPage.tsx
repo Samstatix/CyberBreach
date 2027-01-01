@@ -1,3 +1,4 @@
+import { runtimeConfig } from "../../lib/runtimeConfig";
 import SupportDesk from "./SupportDesk";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
@@ -11,6 +12,11 @@ type AccountMode = "sign-in" | "sign-up" | "forgot-password";
 type StatusMessage = { kind: "success" | "error" | "info"; text: string };
 
 export default function AccountPage() {
+  const {user}=useAuth();
+  return <AccountSession key={user?.id??"guest"}/>;
+}
+
+function AccountSession() {
   const {
     user, loading, configured, passwordRecovery, signIn, signUp, signOut,
     requestPasswordReset, updatePassword, deleteAccount,
@@ -158,6 +164,12 @@ export default function AccountPage() {
       <div className="eyebrow">CYBERBREACH / YOUR ACCOUNT</div>
       <h1>Your learning identity.</h1>
       <p className="section-description">Manage your account, profile visibility and learning identity. CyberBreach is free, and public learning content remains available without signing in.</p>
+
+      <nav aria-label="Account help and policies" style={{display:"flex",flexWrap:"wrap",gap:"1rem"}}>
+        {runtimeConfig.supportUrl && <a href={runtimeConfig.supportUrl} rel="noreferrer" target="_blank">Get help without signing in</a>}
+        {runtimeConfig.privacyUrl && <a href={runtimeConfig.privacyUrl} rel="noreferrer" target="_blank">Privacy notice</a>}
+        {runtimeConfig.termsUrl && <a href={runtimeConfig.termsUrl} rel="noreferrer" target="_blank">Terms of use</a>}
+      </nav>
 
       {passwordRecovery ? (
         <div className="account-card">

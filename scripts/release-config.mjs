@@ -29,6 +29,13 @@ export function validate(env) {
     assert(!/SERVICE_ROLE|PRIVATE_KEY|SECRET|PASSWORD/i.test(name) && !/^sb_secret_/.test(value.trim()),
       'Remove privileged settings from browser variables');
   }
+  for (const key of ['VITE_SUPPORT_URL','VITE_PRIVACY_URL','VITE_TERMS_URL']) {
+    const page = env[key]?.trim();
+    if (!page && env.COMMERCIAL_RELEASE !== 'true') continue;
+    let url;
+    try { url = new URL(page); } catch { throw Error(key+' requires an HTTPS page'); }
+    assert(url.protocol==='https:' && !url.username && !url.password && !url.search, key+' requires an HTTPS page without credentials or query strings');
+  }
   const portal = env.VITE_CYBERBREACH_LAB_PORTAL_URL?.trim();
   if (portal) {
     let url;
@@ -38,7 +45,7 @@ export function validate(env) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (process.env.VERCEL_ENV === 'production' || process.argv.includes('--required')) {
+  if (process.env.COMMERCIAL_RELEASE === 'true' || process.env.VERCEL_ENV === 'production' || process.argv.includes('--required')) {
     validate(process.env);
     console.log('Public release settings passed format checks.');
   }
