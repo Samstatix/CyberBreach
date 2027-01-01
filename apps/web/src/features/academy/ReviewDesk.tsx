@@ -37,10 +37,10 @@ export default function ReviewDesk({track,report}:{track:number;report:string|nu
   <p role="status">{status}</p>
   {queue&&!queue.assigned&&<p>No instructor assigned to you. You can still export your work.</p>}
   {queue?.assigned&&<button className="primary-button" disabled={busy||!report||queue.items.some(e=>e.mine&&e.track===track&&!e.scores)}
-   onClick={()=>report&&run("submit",{topic:track,body:report})}>Submit completed stage 3 · one pending per track</button>}
+   onClick={()=>report&&run("submit",{topic:track,body:report})}>Submit {track===8?"investigation":"completed stage 3"} · one pending per track</button>}
   {queue&&<p>{queue.items.length} shown · oldest pending first, then recent results (up to 50)</p>}
   {queue?.items.map(e=><details key={e.id}>
-   <summary>{workTracks[e.track].name} · {new Date(e.submitted).toLocaleString()} · {!e.mine?"Grade report":!e.scores?"Pending":e.scores.every(s=>s>=2)?"Practice standard met":"Revise and resubmit"}</summary>
+   <summary>{e.track===8?"Batch B7 · Investigation":workTracks[e.track].name} · {new Date(e.submitted).toLocaleString()} · {!e.mine?"Grade report":!e.scores?"Pending":e.scores.every(s=>s>=2)?"Practice standard met":"Revise and resubmit"}</summary>
    <pre style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{e.report}</pre>
    {e.scores&&<><ul>{e.scores.map((s,i)=><li key={i}>{s}/3 · {criteria[i]}</li>)}</ul><p style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{e.feedback}</p></>}
    {!e.mine&&<form onSubmit={event=>{

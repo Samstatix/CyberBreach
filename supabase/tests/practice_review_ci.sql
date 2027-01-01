@@ -3,6 +3,7 @@ begin;
 create or replace function auth.uid() returns uuid language sql as $$
  select nullif(current_setting('test.uid',true),'')::uuid $$;
 \ir ../migrations/202701010001_practice_review.sql
+\ir ../migrations/202701010002_practice_review_campaign.sql
 insert into auth.users(id) values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'),('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb'),('cccccccc-cccc-cccc-cccc-cccccccccccc');
 insert into public.handover_assignments values ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa','bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb');
 set local role authenticated;
@@ -19,6 +20,11 @@ begin
  perform set_config('test.uid',student,true);
  k:=(public.practice_review('submit',null,1,repeat('a',110))#>>'{items,0,id}')::uuid;
  assert k is not null;
+ perform public.practice_review('submit',null,8,repeat('case',2000));
+ begin
+  perform public.practice_review('submit',null,9,repeat('case',2000));
+  assert false;
+ exception when check_violation then null; end;
  begin
   perform public.practice_review('submit',null,1,repeat('a',110));
   assert false;
@@ -34,7 +40,7 @@ begin
   assert false;
  exception when raise_exception then assert sqlerrm='Unavailable'; end;
  perform set_config('test.uid',teacher,true);
- assert public.practice_review('list')#>>'{items,0,id}'=k::text;
+ assert public.practice_review('list')->'items' @> jsonb_build_array(jsonb_build_object('id',k));
  begin
   perform public.practice_review('grade',k,null,note,array[4,3,3,3]);
   assert false;
@@ -45,7 +51,7 @@ begin
   assert false;
  exception when raise_exception then assert sqlerrm='Unavailable'; end;
  perform set_config('test.uid',student,true);
- assert public.practice_review('list')#>>'{items,0,feedback}'=note;
+ assert public.practice_review('list')->'items' @> jsonb_build_array(jsonb_build_object('id',k,'feedback',note));
  perform public.practice_review('submit',null,1,repeat('b',110));
 end $$;
 rollback;

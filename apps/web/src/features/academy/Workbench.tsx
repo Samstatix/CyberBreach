@@ -1,3 +1,4 @@
+import Campaign from "./Campaign";
 import {useAuth} from "../auth/AuthProvider";
 import ReviewDesk from "./ReviewDesk";
 import {useState} from "react";
@@ -23,7 +24,7 @@ export default function Workbench(){
   if(notes.some(n=>n.trim())&&!window.confirm("Changing cases clears your notes. Continue?"))return;
   setTrack(next);setLevel(stage);setVariant(set);setIds([]);check(false);write(["","",""]);
  }
- return <details className="category-learning-card">
+ return <><Campaign key={user?.id??"guest"} signedIn={!!user} save={save}/><details className="category-learning-card">
  <summary style={{cursor:"pointer"}}><strong>Job practice · Evidence analysis and handover</strong></summary>
  <p>Analyze fictional records, then defend your decision in writing. Download your work before leaving. Unsubmitted notes stay in this tab and earn no XP.</p>
  <label>Role <select style={{maxWidth:"100%"}} value={track} onChange={e=>change(Number(e.target.value),0,0)}>{workTracks.map((x,i)=><option key={x.name} value={i}>{x.name}</option>)}</select></label>
@@ -40,5 +41,5 @@ export default function Workbench(){
  {passed&&level<2&&<button className="primary-button" onClick={()=>change(track,level+1,variant)}>Next stage</button>}
  <button className="secondary-button" onClick={()=>change(track,level,(variant+1)%10)}>Try another set</button>
  {user?<ReviewDesk key={user.id} track={track} report={level===2&&passed&&notes.every(n=>n.trim())?report:null}/>:<p>Sign in for instructor review.</p>}
- </details>
+ </details></>
 }
