@@ -36,6 +36,40 @@ def command(path, data=None, method=None):
     except urllib.error.HTTPError as e:
         raise RuntimeError(e.read().decode()[:800]) from e
 
+def press(key):
+    command(session+"/actions",{"actions":[{"type":"key","id":"keyboard","actions":[
+        {"type":"keyDown","value":key},{"type":"keyUp","value":key}]}]})
+
+def check_navigation(width):
+    tab, enter, escape = "\ue004", "\ue007", "\ue00c"
+    press(tab)
+    wait_for("document.activeElement.matches('.cb-skip')")
+    if width < 761:
+        press(tab)
+        wait_for("document.activeElement.matches('.mobile-menu')")
+        press(enter)
+        wait_for("document.activeElement.matches('.cb-dismiss') && document.querySelector('.mobile-menu').getAttribute('aria-expanded')==='true'")
+        press(tab)
+        wait_for("document.activeElement.matches('#cb-drawer a')")
+        press(escape)
+        wait_for("document.activeElement.matches('.mobile-menu') && !document.querySelector('#cb-drawer').open")
+        press(enter)
+        wait_for("document.activeElement.matches('.cb-dismiss')")
+    for _ in range(4):
+        press(tab)
+    wait_for("document.activeElement.getAttribute('href')==='/labs'")
+    press(enter)
+    wait_for("location.pathname==='/labs' && document.activeElement.id==='cb-content' && !document.querySelector('#cb-drawer').open")
+    command(session+"/back",{})
+    wait_for("location.pathname==='/academy' && document.body.innerText.includes('Batch B7')")
+    command(session+"/refresh",{})
+    wait_for("document.body.innerText.includes('Batch B7')")
+    press(tab)
+    wait_for("document.activeElement.matches('.cb-skip')")
+    press(enter)
+    wait_for("document.activeElement.id==='cb-content'")
+    print("Passed keyboard navigation, history and skip link at",width)
+
 def wait_for(script):
     for _ in range(80):
         if command(session+"/execute/sync", {"script":"return "+script,"args":[]}):
@@ -128,6 +162,7 @@ try:
             "params":{"width":width,"height":850,"deviceScaleFactor":1,"mobile":width<500}})
         command(session+"/url",{"url":f"http://127.0.0.1:{server.server_port}/academy"})
         wait_for("document.body.innerText.includes('Batch B7')")
+        check_navigation(width)
         wait_for("""(()=>{
           const panel = [...document.querySelectorAll('details')].find(d=>d.querySelector('summary')?.textContent.includes('Batch B7'));
           if (!panel) return false;
