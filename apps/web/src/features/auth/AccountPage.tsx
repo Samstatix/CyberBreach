@@ -1,3 +1,6 @@
+import ReviewRoster from "./ReviewRoster";
+import { runtimeConfig } from "../../lib/runtimeConfig";
+import SupportDesk from "./SupportDesk";
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { ArrowLeft, CheckCircle2, KeyRound, LogIn, LogOut, ShieldCheck, Trash2, UserRound, Users } from "lucide-react";
@@ -10,6 +13,11 @@ type AccountMode = "sign-in" | "sign-up" | "forgot-password";
 type StatusMessage = { kind: "success" | "error" | "info"; text: string };
 
 export default function AccountPage() {
+  const {user}=useAuth();
+  return <AccountSession key={user?.id??"guest"}/>;
+}
+
+function AccountSession() {
   const {
     user, loading, configured, passwordRecovery, signIn, signUp, signOut,
     requestPasswordReset, updatePassword, deleteAccount,
@@ -158,6 +166,12 @@ export default function AccountPage() {
       <h1>Your learning identity.</h1>
       <p className="section-description">Manage your account, profile visibility and learning identity. CyberBreach is free, and public learning content remains available without signing in.</p>
 
+      <nav aria-label="Account help and policies" style={{display:"flex",flexWrap:"wrap",gap:"1rem"}}>
+        {runtimeConfig.supportUrl && <a href={runtimeConfig.supportUrl} rel="noreferrer" target="_blank">Get help without signing in</a>}
+        {runtimeConfig.privacyUrl && <a href={runtimeConfig.privacyUrl} rel="noreferrer" target="_blank">Privacy notice</a>}
+        {runtimeConfig.termsUrl && <a href={runtimeConfig.termsUrl} rel="noreferrer" target="_blank">Terms of use</a>}
+      </nav>
+
       {passwordRecovery ? (
         <div className="account-card">
           <div className="account-card-icon"><KeyRound size={23}/></div>
@@ -178,6 +192,8 @@ export default function AccountPage() {
           <div className="account-security-note"><ShieldCheck size={16}/><span>Your identity is managed by Supabase Auth. Challenge scores are recorded by trusted database functions, not by this browser.</span></div>
           <Link className="secondary-button account-progress-link" to="/progression">VIEW MY LEARNING PROGRESS <CheckCircle2 size={15}/></Link>
 
+          <SupportDesk key={user.id}/>
+          <ReviewRoster/>
           <form className="account-form account-profile-form" onSubmit={saveProfile}>
             <span className="eyebrow">PUBLIC PROFILE</span>
             <label>Username<input value={username} onChange={(event) => setUsername(normalizeUsername(event.target.value))} minLength={3} maxLength={24} pattern="[a-z0-9_]{3,24}" required autoComplete="username"/></label>

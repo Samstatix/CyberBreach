@@ -45,9 +45,17 @@ export type RecommendedLearningPlan = {
  totalMinutes:number;
  estimatedWeeks:number;
  practiceRoom: RecommendedPracticeRoom;
+ practiceSequence: typeof practicalMissions;
  challengeCategories: RecommendedChallengeCategory[];
 };
 
+const steps: Record<LearningGoal,PracticalMissionId[]> = {
+ defense:["network","soc","forensics","incident-response"],
+ investigation:["osint","network","forensics","incident-response"],
+ web:["network","web","identity"],
+ offensive:["linux","web","identity"],
+ engineering:["python","soc","supply-chain"]
+};
 function resolveCourses(ids:string[]):AcademyCourse[]{
  return ids.map(id=>findCourse(id)).filter((course):course is AcademyCourse=>Boolean(course));
 }
@@ -70,7 +78,7 @@ const challengeCategoryTitles: Record<ChallengeCategory, string> = {
 };
 
 export function buildLearningPlan(goal:LearningGoal,experience:LearningExperience,weeklyTime:WeeklyTime):RecommendedLearningPlan{
- const ids=experience==="new"?[...foundationIds,...goalCourseIds[goal]]:goalCourseIds[goal];
+ const ids=experience==="new"?[...foundationIds,"ctf-foundations",...goalCourseIds[goal]]:goalCourseIds[goal];
  const courses=resolveCourses(ids);
  const optionalFoundations=experience==="new"?[]:resolveCourses(foundationIds.filter(id=>!ids.includes(id)));
  const totalLessons=courses.reduce((sum,course)=>sum+course.lessons.length,0);
@@ -98,7 +106,8 @@ export function buildLearningPlan(goal:LearningGoal,experience:LearningExperienc
   title: challengeCategoryTitles[slug],
   publishedChallengeCount: getChallengesForCategory(slug).length,
  }));
- return {title,summary,courses,optionalFoundations,totalLessons,totalMinutes,estimatedWeeks,practiceRoom,challengeCategories};
+ const practiceSequence=steps[goal].map(id=>{const room=practicalMissions.find(m=>m.id===id);if(!room)throw new Error("Unknown practice room "+id);return room});
+ return {practiceSequence,title,summary,courses,optionalFoundations,totalLessons,totalMinutes,estimatedWeeks,practiceRoom,challengeCategories};
 }
 
 export function getLearningCourseCount():number{return academyCourses.length;}

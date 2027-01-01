@@ -30,16 +30,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Public learning remains available even when Supabase is not configured.
     if (!supabase) { setLoading(false); return; }
     let active = true;
+    // A newer auth event takes precedence over a delayed startup snapshot.
+    let observedEvent = false;
 
     void supabase.auth.getSession()
       .then(({ data }) => {
-        if (!active) return;
+        if (!active || observedEvent) return;
         setSession(data.session);
         setLoading(false);
       })
-      .catch(() => { if (active) setLoading(false); });
+      .catch(() => { if (active && !observedEvent) setLoading(false); });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (!active) return;
+      observedEvent = true;
       setSession(nextSession);
       if (event === "PASSWORD_RECOVERY") setPasswordRecovery(true);
       if (event === "SIGNED_OUT") setPasswordRecovery(false);

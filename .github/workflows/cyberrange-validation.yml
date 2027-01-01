@@ -3,11 +3,23 @@ on:
   pull_request:
     paths:
       - 'services/cyberrange/**'
+      - 'supabase/migrations/*weekly_faction_cup.sql'
+      - 'supabase/tests/weekly_cup_ci.sql'
+      - 'supabase/**/*support_desk*.sql'
+      - 'supabase/tests/support_desk_race.sh'
+      - 'supabase/**/*practice_review*.sql'
+      - 'supabase/tests/practice_review_restore.sh'
       - '.github/workflows/cyberrange-validation.yml'
   push:
     branches: ['feat/cyberrange-lifecycle-foundation', 'main']
     paths:
       - 'services/cyberrange/**'
+      - 'supabase/migrations/*weekly_faction_cup.sql'
+      - 'supabase/tests/weekly_cup_ci.sql'
+      - 'supabase/**/*support_desk*.sql'
+      - 'supabase/tests/support_desk_race.sh'
+      - 'supabase/**/*practice_review*.sql'
+      - 'supabase/tests/practice_review_restore.sh'
       - '.github/workflows/cyberrange-validation.yml'
 permissions:
   contents: read
@@ -49,3 +61,20 @@ jobs:
         run: psql -X -v ON_ERROR_STOP=1 -f services/cyberrange/verification/integration.sql
       - name: Concurrent quota race
         run: bash services/cyberrange/verification/concurrent-quota.sh
+
+      - name: Verify weekly competition in a disposable schema
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/weekly_cup_ci.sql
+      - name: Verify instructor review access and grading
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/practice_review_ci.sql
+      - name: Restore synthetic Academy backup and verify post-restore permissions
+        env:
+          PG_SERVICE: ${{ job.services.postgres.id }}
+        run: bash supabase/tests/practice_review_restore.sh
+      - name: Verify private support permissions, limits and lifecycle
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/support_desk_ci.sql
+      - name: Check support intake and resolution races
+        env:
+          PG_SERVICE: ${{ job.services.postgres.id }}
+        run: bash supabase/tests/support_desk_race.sh
+      - name: Verify cohort assignment isolation and revocation
+        run: psql -X -v ON_ERROR_STOP=1 -f supabase/tests/practice_review_roster_ci.sql

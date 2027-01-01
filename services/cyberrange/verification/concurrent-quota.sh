@@ -3,6 +3,7 @@ set -euo pipefail
 # Disposable CI database only; run following bootstrap and migrations.
 owner=00000000-0000-0000-0000-000000000003
 psql -X -v ON_ERROR_STOP=1 <<SQL
+update cyberrange_private.capacity set max_sessions=2;
 insert into auth.users values ('$owner');
 insert into cyberrange_private.templates(id,version,digest,approved,ttl_seconds,is_current)
 values('quota-race','1','sha256:'||repeat('a',64),true,60,true);

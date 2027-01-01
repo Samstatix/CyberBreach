@@ -62,6 +62,26 @@ All required checks must pass on the exact release commit. Review dependency aud
 
 ## 6. Release decision
 
+### Production build controls
+
+Vercel production and builds marked COMMERCIAL_RELEASE=true require the three public pages described in [support operations](SUPPORT_OPERATIONS.md), public Supabase configuration and a protected release record. Local development and ordinary previews do not require approval. Do not promote a preview artifact directly. Rebuild the reviewed revision in the protected production environment. For other hosts set COMMERCIAL_RELEASE=true and provide RELEASE_COMMIT from the checked-out revision. The standalone check is `node scripts/release-config.mjs --required`.
+
+Store CYBERBREACH_RELEASE_RECORD as a private build environment variable. Never expose it with VITE_ or NEXT_PUBLIC_ prefixes. Only release operators should be able to edit it. Grant no access to untrusted preview code. Restrict who can change production build commands. Set the record only after the evidence owner has inspected the results and approved the exact commit and target. No live production records are included here.
+
+| Field | Required value |
+| --- | --- |
+| commit | Full lowercase commit SHA matching VERCEL_GIT_COMMIT_SHA or RELEASE_COMMIT |
+| supabaseOrigin | Exact Supabase HTTPS origin without trailing slash |
+| reviewer | Accountable reviewer identifier |
+| decision | approved |
+| approvedAt and expiresAt | UTC timestamps defining the approved deployment window |
+| checks | Object keyed by every control below. Each value has status equal to passed and url pointing to an HTTPS report path without query parameters or embedded credentials |
+
+Controls are `migrations`, `tenantIsolation`, `privateScoring`, `cyroOrigin`, `modelAvailability`, `rateLimits`, `stagingSmoke`, `recovery`, `accessibility`, `curriculum`, `support` and `securityReview`. Reference the reviewed evidence in an access-controlled system. Redact personal data and secrets. Missing results block release. Do not substitute unit tests for staging evidence or independent assessments.
+
+The build verifies structure, scope and dates. It cannot authenticate the reviewer, inspect reports, establish link availability or verify the hosting project's access policies. Require separate review of hosting permissions and the deployment log. An expired record prevents future builds and does not turn off a running deployment. Keep the last verified deployment available for rollback and check database compatibility first.
+
+
 Release is blocked if any of the following remain unknown: production Supabase migration state, RLS verification, private challenge-content handling, CYRO origin configuration, reachable Ollama endpoint, rate limiting, or end-to-end smoke-test results.
 
 A successful GitHub Actions run validates the checks in that workflow only. It does not prove the external Supabase project, Vercel deployment, Ollama host, email provider or host-site integration is configured and working.

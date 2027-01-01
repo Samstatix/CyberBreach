@@ -20,8 +20,7 @@ Do not apply these experimental scripts to production or expose the API to users
    a monotonic fencing epoch and durable provider-side deletion tombstones.
 2. Connect real authentication, rate limits and an HTTP gateway; use separately scoped
    database roles for API, worker and administrator. Do not run them as a database owner.
-3. Establish global quotas, admission control and spend limits; one live session per user
-   does not bound aggregate infrastructure consumption.
+3. Verify the global session cap in staging and set infrastructure spend limits. Migration 010 initializes capacity to zero. Only operators should set max_sessions after provider review. Setting it back to zero pauses new admissions while existing sessions drain.
 4. Implement the authenticated browser gateway with expiry and cancellation enforcement,
    short-lived credentials, no direct public workload connectivity and immediate revocation.
 5. Run independent staging tests: cross-user reachability, restricted egress, stale-worker
