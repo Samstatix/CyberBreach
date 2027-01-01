@@ -199,6 +199,9 @@ jobs:
             exit 1
           fi
           grep -q 'Missing or invalid protected release record' "$RUNNER_TEMP/release-check.log"
+      - name: Verify workspace-relative release command
+        working-directory: apps/web
+        run: VERCEL_ENV=preview node scripts/release-config.mjs
       - name: Build the production frontend
         run: npm run build
       - name: Exercise built Academy in mobile and desktop Chrome
