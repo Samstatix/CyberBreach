@@ -598,7 +598,7 @@ create or replace function public.get_competition_event_leaderboard(
   p_limit integer default 25
 )
 returns table (
-  position integer,
+  "position" integer,
   participant_type text,
   participant_name text,
   points bigint,

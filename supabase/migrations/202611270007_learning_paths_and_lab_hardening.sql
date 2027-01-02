@@ -19,7 +19,7 @@ on conflict (lesson_id) do update set
 -- Academy, Operations and browser-lab XP contribute to personal progression only.
 create or replace function public.get_public_leaderboard(p_limit integer default 25)
 returns table (
-  position integer,
+  "position" integer,
   username text,
   display_name text,
   points bigint,

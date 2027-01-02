@@ -118,7 +118,7 @@ end; $$;
 
 
 create or replace function public.get_company_workspace_members(p_workspace_id uuid)
-returns jsonb language plpgsql stable security definer set search_path=public as $
+returns jsonb language plpgsql stable security definer set search_path=public as $$
 declare v_user uuid:=auth.uid(); v_role text; v_result jsonb;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000'; end if;
@@ -127,10 +127,10 @@ begin
  select coalesce(jsonb_agg(jsonb_build_object('user_id',m.user_id,'username',p.username,'display_name',p.display_name,'role',m.role,'joined_at',m.joined_at) order by case when m.role='owner' then 0 when m.role='admin' then 1 else 2 end,m.joined_at),'[]'::jsonb)
  into v_result from public.company_workspace_members m join public.profiles p on p.id=m.user_id where m.workspace_id=p_workspace_id;
  return v_result;
-end; $;
+end; $$;
 
 create or replace function public.transfer_company_workspace_ownership(p_workspace_id uuid,p_new_owner_id uuid)
-returns boolean language plpgsql security definer set search_path=public as $
+returns boolean language plpgsql security definer set search_path=public as $$
 declare v_user uuid:=auth.uid(); v_role text; v_new_role text;
 begin
  if v_user is null then raise exception 'Authentication required' using errcode='28000'; end if;
@@ -145,7 +145,7 @@ begin
  insert into public.company_workspace_audit_log(workspace_id,actor_id,action,target_type,target_id,metadata)
  values(p_workspace_id,v_user,'workspace.ownership_transferred','member',p_new_owner_id::text,jsonb_build_object('previous_owner',v_user,'new_owner',p_new_owner_id));
  return true;
-end; $;
+end; $$;
 
 create or replace function public.get_company_workspace_audit(p_workspace_id uuid,p_limit integer default 50)
 returns jsonb language plpgsql stable security definer set search_path=public as $$

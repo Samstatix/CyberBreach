@@ -14,9 +14,9 @@ begin
  select round(avg(extract(epoch from (resolved_at-created_at))/60)::numeric,1) into v_mttc from public.company_workspace_alerts where workspace_id=p_workspace_id and resolved_at is not null;
  select coalesce(jsonb_agg(jsonb_build_object('severity',s.severity,'count',s.count) order by s.rank),'[]'::jsonb) into v_alerts
  from (select severity,count(*)::integer count,case severity when 'p1' then 1 when 'p2' then 2 when 'p3' then 3 else 4 end rank from public.company_workspace_alerts where workspace_id=p_workspace_id and status not in ('resolved','false-positive') group by severity) s;
- select coalesce(jsonb_agg(jsonb_build_object('day',d.day::date,'count',coalesce(x.count,0)) order by d.day),'[]'::jsonb) into v_events
+ select coalesce(jsonb_agg(jsonb_build_object('day',d.day::date,'count',coalesce(x.event_count,0)) order by d.day),'[]'::jsonb) into v_events
  from generate_series(current_date-13,current_date,interval '1 day') d(day)
- left join (select date_trunc('day',received_at)::date day,count(*)::integer count from public.company_workspace_security_events where workspace_id=p_workspace_id and received_at>=now()-interval '14 days' group by 1) x on x.day=d.day::date;
+ left join (select date_trunc('day',received_at)::date as event_date,count(*)::integer as event_count from public.company_workspace_security_events where workspace_id=p_workspace_id and received_at>=now()-interval '14 days' group by 1) x on x.event_date=d.day::date;
  select coalesce(jsonb_agg(jsonb_build_object('source',source,'count',count) order by count desc),'[]'::jsonb) into v_sources
  from (select s.source_type source,count(e.id)::integer count from public.company_workspace_event_sources s left join public.company_workspace_security_events e on e.workspace_id=s.workspace_id and e.source_id=s.id where s.workspace_id=p_workspace_id group by s.source_type) q;
  select coalesce(jsonb_agg(jsonb_build_object('asset_tag',asset_tag,'count',count) order by count desc),'[]'::jsonb) into v_assets

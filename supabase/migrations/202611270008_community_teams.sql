@@ -298,7 +298,7 @@ $$;
 -- Public ranking is opt-in and counts verified CTF points only, never Academy or practice XP.
 create or replace function public.get_public_team_leaderboard(p_limit integer default 25)
 returns table (
-  position integer,
+  "position" integer,
   team_slug text,
   team_name text,
   member_count bigint,

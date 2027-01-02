@@ -329,7 +329,7 @@ language sql stable security definer set search_path=public as $$
  from combined order by wins desc,points desc,draws desc,battles desc limit least(greatest(coalesce(p_limit,25),1),100);
 $$;
 
-do $ begin
+do $$ begin
  if exists(select 1 from pg_publication where pubname='supabase_realtime') then
   if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='student_battles') then
    alter publication supabase_realtime add table public.student_battles;
@@ -338,7 +338,7 @@ do $ begin
    alter publication supabase_realtime add table public.student_battle_solves;
   end if;
  end if;
-end $;
+end $$;
 
 revoke all on function public.create_student_battle(text,text,text,text[],integer) from public,anon;
 revoke all on function public.accept_student_battle(uuid) from public,anon;
