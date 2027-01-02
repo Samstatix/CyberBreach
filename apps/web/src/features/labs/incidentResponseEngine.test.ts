@@ -1,0 +1,11 @@
+import {describe,expect,it} from "vitest";
+import {assessSeverity,buildIncidentReport,calculateIncidentScore,getIncident,getRecommendedActions,incidentCases,prioritiseIncidents,updateIncidentStatus} from "./incidentResponseEngine";
+describe("enterprise incident response engine",()=>{
+it("provides four distinct synthetic SOC cases",()=>{expect(incidentCases).toHaveLength(4);expect(new Set(incidentCases.map(x=>x.id)).size).toBe(4);});
+it("prioritises by severity then report time",()=>{const sorted=prioritiseIncidents(incidentCases);expect(sorted[0].severity).toBe("critical");expect(sorted[1].severity).toBe("high");});
+it("returns incident-specific phase actions",()=>{expect(getRecommendedActions(getIncident("SOC-001")!,"containment").length).toBeGreaterThan(0);expect(getRecommendedActions(getIncident("SOC-003")!,"recovery")).toHaveLength(0);});
+it("scores decisions and identifies unsafe choices",()=>{const actions=getIncident("SOC-001")!.actions;const score=calculateIncidentScore([actions.find(x=>x.id==="wipe")!,actions.find(x=>x.id==="preserve")!]);expect(score.score).toBe(-2);expect(score.unsafe).toBe(1);});
+it("assesses severity with bounded categorical output",()=>{expect(assessSeverity({scope:200,criticalAsset:true,dataExposure:true,serviceDisruption:true,privilegedAccess:true}).severity).toBe("critical");expect(assessSeverity({scope:0,criticalAsset:false,dataExposure:false,serviceDisruption:false,privilegedAccess:false}).severity).toBe("low");});
+it("enforces ordered incident lifecycle transitions",()=>{expect(updateIncidentStatus("new","triaging").ok).toBe(true);expect(updateIncidentStatus("new","recovering").ok).toBe(false);expect(updateIncidentStatus("closed","triaging").ok).toBe(false);});
+it("generates a report that states the exercise limitations",()=>{const c=getIncident("SOC-002")!;const report=buildIncidentReport(c,[],"Validate sign-in geography");expect(report).toContain("Validate sign-in geography");expect(report).toContain("All case data is synthetic");expect(report).toContain("EXECUTIVE SUMMARY");});
+});

@@ -1,0 +1,303 @@
+name: CyberBreach CI
+
+# Run the same checks for development pushes and pull requests into main.
+on:
+  push:
+    branches:
+      - main
+      - expansion-phase-3-content-platform
+      - expansion-phase-4-practice-engine
+      - phase-101-battle-arena-and-student-tools
+      - phase-100-unified-security-operations-platform
+      - phase-86-siem-integration-framework
+      - phase-85-secure-event-ingestion
+      - phase-84-soc-alert-management
+      - phase-83-vulnerability-remediation
+      - phase-82-company-asset-inventory
+      - phase-81-company-incident-management
+      - phase-80-company-evidence-register
+      - phase-79-company-risk-register
+      - phase-78-grc-risk-management-main
+      - phase-77-devsecops-supply-chain-security
+      - phase-76-cloud-audit-trail-investigation
+      - milestone-1/react-foundation
+      - milestone-2/game-progression
+      - milestone-2/progression-system
+      - milestone-3/operations-missions
+      - milestone-4/lab-progression
+      - milestone-5/linux-lab-path
+      - milestone-6/platform-hardening
+      - milestone-7-gameplay-integrity
+      - milestone-8-community-teams
+      - milestone-9-account-management
+      - milestone-10-multi-discipline-labs
+      - milestone-11-competitions
+      - phase-12/security-and-platform-hardening
+      - phase-13/automated-security-regression
+      - phase-14/automated-security-regression
+      - phase-15/cyro-learning-assistant
+      - phase-16/cyro-accessibility-and-guardrails
+      - phase-17/cyro-adaptive-teaching
+      - phase-18/cyro-contextual-hints
+      - phase-19/cyro-learning-preferences
+      - phase-20/cyro-lesson-grounding
+      - phase-21/cyro-learning-intelligence
+      - phase-22/cyro-diagnostic-assessment
+      - phase-23/cyro-remediation-paths
+      - phase-24/cyro-adaptive-teaching
+      - phase-25/guided-lab-exercises
+      - phase-26/learning-activity-profile
+      - phase-27/specialist-cyber-curriculum
+      - phase-28/cyro-edge-hardening
+      - phase-29/ollama-runtime-reliability
+      - phase-30/release-readiness
+      - phase-33-ctf-expansion
+      - phase-34-practical-linux-network-labs
+      - phase-35-web-security-training-environment
+      - phase-36-infrastructure-security-labs
+      - phase-37-identity-active-directory-security
+      - phase-38-web-api-penetration-testing
+      - phase-39-cloud-container-security
+      - phase-40-wireless-mobile-iot
+      - phase-41-advanced-linux-windows
+      - phase-42-47-professional-cyber-pathways
+      - phase-48-professional-learning-engine
+      - phase-49-interactive-practical-labs
+      - phase-50-professional-mission-engine
+      - phase-51-purple-team-operations
+      - phase-52-threat-hunting-detection-engineering
+      - phase-53-malware-analysis-reverse-engineering
+      - phase-54-digital-forensics-incident-investigation
+      - phase-55-enterprise-incident-response-soc
+      - phase-56-advanced-threat-intelligence
+      - phase-57-identity-zero-trust
+      - phase-58-cloud-security-zero-trust-infrastructure
+      - phase-59-security-automation-detection-soar
+      - phase-60-company-platform-enterprise-foundation
+      - phase-61-guided-learning-experience
+      - competitive-platform-foundation
+      - phase-55-enterprise-incident-response-soc
+      - phase-56-advanced-threat-intelligence
+      - phase-55-enterprise-incident-response-soc
+  pull_request:
+    branches:
+      - feat/cyberrange-lifecycle-foundation
+      - phase-107-challenge-and-room-expansion
+      - phase-101-battle-arena-and-student-tools
+      - phase-100-unified-security-operations-platform
+      - phase-99-enterprise-security-command-center
+      - phase-98-security-exception-governance
+      - phase-97-compliance-control-mapping
+      - phase-96-threat-hunting-workbench
+      - phase-95-soc-analytics
+      - phase-94-attack-surface-management
+      - phase-93-vulnerability-intelligence
+      - phase-92-soar-approval-execution
+      - phase-91-soar-playbook-framework
+      - phase-90-threat-intelligence-platform
+      - phase-89-event-correlation-engine
+      - phase-88-detection-rules-engine
+      - phase-87-edr-integration-framework
+      - phase-86-siem-integration-framework
+      - phase-85-secure-event-ingestion
+      - phase-62-networking-foundations-lab
+      - phase-77-devsecops-supply-chain-security
+      - phase-76-cloud-audit-trail-investigation
+      - phase-63-linux-foundations-clean-rebase
+      - phase-63-linux-foundations-rebased
+      - phase-61-guided-learning-experience
+      - phase-60-company-platform-enterprise-foundation
+      - phase-59-security-automation-detection-soar
+      - phase-57-identity-zero-trust
+      - phase-58-cloud-security-zero-trust-infrastructure
+      - main
+      - expansion-10k-ctf-1k-labs-phase-2
+      - expansion-phase-3-content-platform
+      - phase-48-professional-learning-engine
+      - phase-49-interactive-practical-labs
+      - phase-50-professional-mission-engine
+      - phase-51-purple-team-operations
+      - phase-52-threat-hunting-detection-engineering
+      - phase-53-malware-analysis-reverse-engineering
+      - phase-54-digital-forensics-incident-investigation
+      - phase-55-enterprise-incident-response-soc
+      - phase-56-advanced-threat-intelligence
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cyberbreach-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web-quality:
+    name: Web typecheck, tests and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Scan public source for private answer material
+        run: npm run security:scan
+
+      - name: Test private-content security scanner
+        run: npm run security:test
+
+      - name: Test 10K CTF and 1K lab corpus validator
+        run: npm run content:validate:test
+
+      - name: Install locked workspace dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Validate Supabase Edge Functions
+        run: deno check --no-lock supabase/functions/cyro-assistant/index.ts supabase/functions/delete-account/index.ts supabase/functions/secure-event-ingest/index.ts supabase/functions/siem-adapter/index.ts supabase/functions/siem-adapter/normalizers.ts supabase/functions/edr-adapter/index.ts supabase/functions/edr-adapter/normalizers.ts
+      - name: Test CYRO availability and streamed response limits
+        run: deno test --no-lock supabase/functions/cyro-assistant/availability_test.ts
+      - name: Test SIEM vendor normalizers
+        run: deno test --no-check supabase/functions/siem-adapter/normalizers_test.ts
+      - name: Test EDR vendor normalizers
+        run: deno test --no-check supabase/functions/edr-adapter/normalizers_test.ts
+
+
+      - name: Type-check the React application
+        run: npm run typecheck
+
+      - name: Run curriculum and application tests
+        run: npm test
+
+      - name: Audit dependencies for high-severity vulnerabilities
+        run: npm audit --audit-level=high
+
+      - name: Validate public configuration rules
+        run: node --test scripts/release-config.test.mjs
+      - name: Verify a direct Vite production build fails without approval
+        run: |
+          cd apps/web
+          export VERCEL_ENV=production VERCEL_GIT_COMMIT_SHA="$GITHUB_SHA"
+          export VITE_SUPABASE_URL=https://training.example.org
+          export VITE_SUPABASE_ANON_KEY="sb_publishable_$(printf 'a%.0s' {1..25})"
+          export VITE_SUPPORT_URL=https://example.org/help
+          export VITE_PRIVACY_URL=https://example.org/privacy
+          export VITE_TERMS_URL=https://example.org/terms
+          unset CYBERBREACH_RELEASE_RECORD
+          if ../../node_modules/.bin/vite build > "$RUNNER_TEMP/release-check.log" 2>&1; then
+            echo 'Unapproved production build unexpectedly passed'
+            exit 1
+          fi
+          grep -q 'Missing or invalid protected release record' "$RUNNER_TEMP/release-check.log"
+      - name: Verify workspace-relative release command
+        working-directory: apps/web
+        run: VERCEL_ENV=preview node scripts/release-config.mjs
+      - name: Build the production frontend
+        run: npm run build
+      - name: Exercise built Academy in mobile and desktop Chrome
+        run: python3 scripts/browser-smoke.py
+      - name: Check shared-device session isolation with synthetic identities
+        run: |
+          node scripts/identity/build.mjs
+          python3 scripts/browser-smoke.py --identity
+
+  original-evidence-progress-contract:
+    name: Original evidence progress PostgreSQL and RLS contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cyberbreach_progress_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cyberbreach_progress_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+      - name: Bootstrap disposable Supabase auth contract
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/original_evidence_progress_bootstrap.sql
+      - name: Apply learner progress migration
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612170001_original_evidence_lab_progress.sql
+      - name: Verify RLS and grants
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/verification/018_original_evidence_lab_progress.sql
+      - name: Test own-row persistence and cross-user isolation
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_progress_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/original_evidence_progress_runtime.sql
+
+  ctf-batch-postgres-contract:
+    name: Beginner CTF PostgreSQL migration and release contract
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cyberbreach_ctf_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d cyberbreach_ctf_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Bootstrap minimal challenge schema
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/ctf_batch_postgres_bootstrap.sql
+
+      - name: Apply beginner CTF metadata migration
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612150001_phase108_beginner_ctf_batch.sql
+
+      - name: Simulate private-answer promotion for idempotency
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "update public.challenges set status = 'published' where slug = 'web-cookie-boundary';"
+
+      - name: Re-apply migration and verify it preserves published rows
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cyberbreach_ctf_test
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/202612150001_phase108_beginner_ctf_batch.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/ctf_batch_release_verification.sql

@@ -1,0 +1,12 @@
+import {describe,expect,it} from "vitest";
+import {attackTechniques,buildIntelligenceReport,calculateConfidence,campaigns,correlateIndicators,getCampaign,getIndicator,mapCampaignTechniques,searchIndicators,threatIndicators,updateIntelStatus,validateIndicator} from "./threatIntelligenceEngine";
+describe("threat intelligence workbench",()=>{
+it("contains fictional campaigns and documentation-only indicators",()=>{expect(campaigns.length).toBeGreaterThanOrEqual(2);expect(threatIndicators.some(x=>x.value.endsWith(".invalid"))).toBe(true);expect(threatIndicators).toHaveLength(6);});
+it("validates source references and indicator formats",()=>{expect(validateIndicator(getIndicator("IOC-003")!).valid).toBe(true);expect(validateIndicator({...getIndicator("IOC-003")!,value:"bad"}).valid).toBe(false);expect(validateIndicator({...getIndicator("IOC-001")!,sourceIds:["missing"]}).valid).toBe(false);});
+it("calculates bounded confidence from source quality and diversity",()=>{const c=calculateConfidence(getIndicator("IOC-001")!);expect(c.score).toBeGreaterThanOrEqual(0);expect(c.score).toBeLessThanOrEqual(100);expect(c.sourceCount).toBe(2);expect(c.band).toBe("high");});
+it("correlates indicators without assigning attribution",()=>{expect(correlateIndicators(threatIndicators).find(x=>x.indicator.id==="IOC-001")?.campaigns).toContain("CAMP-01");expect(correlateIndicators(threatIndicators).find(x=>x.indicator.id==="IOC-006")?.campaigns).toContain("CAMP-02");});
+it("filters indicators by query type and lifecycle status",()=>{expect(searchIndicators(threatIndicators,"phishing","all","all").length).toBeGreaterThan(0);expect(searchIndicators(threatIndicators,"","domain","all")).toHaveLength(2);expect(searchIndicators(threatIndicators,"","all","closed")).toHaveLength(0);});
+it("maps only recognised ATT&CK techniques",()=>{expect(mapCampaignTechniques(getCampaign("CAMP-01")!).length).toBe(4);expect(attackTechniques.some(x=>x.id==="T1059.001")).toBe(true);});
+it("enforces intelligence lifecycle transitions",()=>{expect(updateIntelStatus("new","triaged").ok).toBe(true);expect(updateIntelStatus("new","actioned").ok).toBe(false);expect(updateIntelStatus("closed","triaged").ok).toBe(false);});
+it("produces a report with confidence and explicit limitations",()=>{const r=buildIntelligenceReport(getCampaign("CAMP-01")!,threatIndicators,"Validate the reported email headers");expect(r).toContain("Validate the reported email headers");expect(r).toContain("Correlation is not attribution");expect(r).toContain("No live DNS");});
+});

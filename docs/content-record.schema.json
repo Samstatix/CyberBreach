@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CyberBreach content record",
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "discipline",
+    "difficulty",
+    "provenance",
+    "rights",
+    "quality"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,119}$"
+    },
+    "kind": {
+      "enum": [
+        "ctf_task",
+        "challenge",
+        "guided_lab",
+        "dataset_lab",
+        "lesson",
+        "reference"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 180
+    },
+    "discipline": {
+      "enum": [
+        "web",
+        "api",
+        "crypto",
+        "reverse",
+        "pwn",
+        "forensics",
+        "osint",
+        "network",
+        "cloud",
+        "mobile",
+        "iot",
+        "blue_team",
+        "grc",
+        "ai_security",
+        "linux",
+        "windows",
+        "devsecops",
+        "misc"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "beginner",
+        "easy",
+        "medium",
+        "hard",
+        "expert"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "estimated_minutes": {
+      "type": "integer",
+      "minimum": 3,
+      "maximum": 1440
+    },
+    "learning_objectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "artifact": {
+      "type": [
+        "object",
+        "string",
+        "null"
+      ]
+    },
+    "runtime": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "source_url",
+        "source_type",
+        "retrieved_at"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_type": {
+          "enum": [
+            "original",
+            "licensed_import",
+            "link_reference",
+            "derived_from_public_dataset"
+          ]
+        },
+        "source_commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "upstream_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "license",
+        "reuse_basis",
+        "attribution",
+        "redistribution_allowed"
+      ],
+      "properties": {
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reuse_basis": {
+          "enum": [
+            "permissive_license",
+            "explicit_permission",
+            "public_domain",
+            "link_only",
+            "original_work"
+          ]
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "redistribution_allowed": {
+          "type": "boolean"
+        },
+        "evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "status",
+        "artifact_verified",
+        "solution_verified",
+        "safety_reviewed",
+        "duplicate_group"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "discovered",
+            "rights_pending",
+            "ingested",
+            "needs_review",
+            "approved",
+            "retired"
+          ]
+        },
+        "artifact_verified": {
+          "type": "boolean"
+        },
+        "solution_verified": {
+          "type": "boolean"
+        },
+        "safety_reviewed": {
+          "type": "boolean"
+        },
+        "duplicate_group": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

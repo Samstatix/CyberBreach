@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {transition, needsCleanup} from './lifecycle.mjs';
+const s = state => ({state, expiresAt:100});
+const verified = {isolationVerified:true,networkPolicyVerified:true,resourceLimitsVerified:true};
+test('cannot skip provisioning or validation',()=>assert.throws(()=>transition(s('requested'),'active',10,verified)));
+test('activation requires all evidence',()=>{assert.throws(()=>transition(s('validating'),'active',10));assert.equal(transition(s('validating'),'active',10,verified).state,'active')});
+test('expired session cannot activate',()=>assert.throws(()=>transition(s('validating'),'active',100,verified)));
+test('expired sessions can enter cleanup',()=>assert.equal(transition(s('active'),'cleanup_pending',101).state,'cleanup_pending'));
+test('termination requires verified cleanup',()=>{assert.throws(()=>transition(s('cleanup_pending'),'terminated',101));assert.equal(transition(s('cleanup_pending'),'terminated',101,{cleanupVerified:true}).state,'terminated')});
+test('cleanup detection',()=>{assert.equal(needsCleanup(s('active'),100),true);assert.equal(needsCleanup(s('terminated'),100),false);assert.equal(needsCleanup(s('cleanup_pending'),10),true)});

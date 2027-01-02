@@ -1,0 +1,154 @@
+/* Browser-based Linux simulator. All output is synthetic and allow-listed. */
+.lab-launch-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--accent); font: 9px var(--font-mono); letter-spacing: .8px; }
+.lab-launch-link:hover { color: var(--accent-bright); }
+.terminal-safety-banner { display: flex; align-items: flex-start; gap: 10px; margin: 22px 0 15px; padding: 12px 14px; border: 1px solid rgba(57,201,138,.2); border-radius: 7px; background: rgba(57,201,138,.045); color: var(--success); }
+.terminal-safety-banner svg { flex: 0 0 auto; }
+.terminal-safety-banner p { margin: 0; color: var(--text-1); font-size: 10px; line-height: 1.7; }
+.terminal-safety-banner strong { color: var(--success); }
+.terminal-panel { overflow: hidden; border: 1px solid #253b4a; border-radius: 10px; background: #060b10; box-shadow: 0 20px 45px rgba(0,0,0,.22); }
+.terminal-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-bottom: 1px solid #1b2b38; background: #101923; }
+.terminal-panel-header > div, .terminal-panel-header strong, .terminal-panel-header button { display: flex; align-items: center; gap: 8px; }
+.terminal-panel-header strong { color: #c5d4df; font: 10px var(--font-mono); }
+.terminal-panel-header button { padding: 6px 8px; border: 1px solid #2b3d4b; border-radius: 4px; background: transparent; color: #91a2b4; font: 9px var(--font-mono); cursor: pointer; }
+.terminal-lights { display: flex; gap: 5px; }
+.terminal-lights i { width: 7px; height: 7px; border-radius: 50%; background: #ef6b75; }
+.terminal-lights i:nth-child(2) { background: #e9b45c; }
+.terminal-lights i:nth-child(3) { background: #39c98a; }
+.terminal-output { height: min(440px, 55vh); min-height: 280px; overflow: auto; padding: 17px; color: #c1d0dc; font: 11px/1.8 var(--font-mono); }
+.terminal-line { display: flex; align-items: flex-start; gap: 5px; min-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-line.command { margin-top: 5px; color: #6bcdf3; }
+.terminal-line.command svg { flex: 0 0 auto; margin-top: 3px; }
+.terminal-line.output { color: #c1d0dc; }
+.terminal-line.error { color: #f18a91; }
+.terminal-current-path { margin-top: 7px; color: #62d39b; }
+.terminal-input-row { display: flex; align-items: center; gap: 10px; padding: 12px 15px; border-top: 1px solid #1b2b38; background: #0b131c; }
+.terminal-input-row label { color: #62d39b; font: 10px var(--font-mono); white-space: nowrap; }
+.terminal-input-row input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: #e8f0f7; font: 11px var(--font-mono); }
+.terminal-input-row input::placeholder { color: #536779; }
+.terminal-input-row button { padding: 7px 10px; border: 1px solid #247da3; border-radius: 4px; background: rgba(54,185,237,.1); color: #6bcdf3; font: 9px var(--font-mono); cursor: pointer; }
+.terminal-input-row button:disabled { opacity: .35; cursor: not-allowed; }
+.terminal-suggestions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+.terminal-suggestions strong { margin-right: 5px; color: var(--text-1); font-size: 10px; }
+.terminal-suggestions button { padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; background: var(--bg-1); color: var(--accent); font: 9px var(--font-mono); cursor: pointer; }
+.terminal-suggestions button:hover { border-color: var(--accent-dim); }
+.terminal-task-card { margin-top: 18px; padding: 17px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-1); }
+.terminal-task-card > div { display: flex; align-items: center; gap: 9px; color: var(--accent); }
+.terminal-task-card strong { color: var(--text-0); font-size: 12px; }
+.terminal-task-card p { color: var(--text-1); font-size: 11px; line-height: 1.8; }
+.terminal-task-card small { color: var(--text-2); font: 9px var(--font-mono); }
+.terminal-task-card code { color: var(--accent-bright); }
+@media (max-width: 620px) {
+  .terminal-input-row { flex-wrap: wrap; }
+  .terminal-input-row label { width: 100%; }
+  .terminal-output { height: 380px; }
+  .practice-feature-card { align-items: flex-start; }
+  .practice-feature-card > svg { display: none; }
+}
+
+.terminal-task-list{display:grid;gap:11px;margin-top:20px}
+.terminal-task-list-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--accent)}
+.terminal-task-list-heading>div{display:flex;align-items:center;gap:9px}
+.terminal-task-list-heading strong{color:var(--text-0);font-size:13px}
+.terminal-task-list-heading>span{color:var(--text-2);font:8px var(--font-mono);letter-spacing:.8px}
+.terminal-task-card{margin-top:0}
+.terminal-task-card>div:first-child{justify-content:space-between}
+.terminal-task-reward{color:var(--success);font:9px var(--font-mono)}
+
+.guided-exercise{margin-top:18px;padding:18px;border:1px solid rgba(100,208,250,.25);border-radius:10px;background:linear-gradient(145deg,#101e2c,#0b1520)}
+.guided-exercise-heading{display:flex;justify-content:space-between;gap:12px;color:var(--accent);font:9px var(--font-mono);letter-spacing:.8px}
+.guided-exercise h2{margin:9px 0 5px;font-size:17px}.guided-exercise>p{margin:0 0 14px;color:var(--text-2);font-size:11px;line-height:1.65}
+.guided-exercise-question{display:block;margin-bottom:8px;color:var(--text-0);font-size:11px;font-weight:700}
+.guided-exercise-answer-row{display:flex;gap:8px}.guided-exercise-answer-row input{flex:1;min-width:0;padding:10px;border:1px solid var(--border);border-radius:6px;background:#080e16;color:var(--text-0);font:11px var(--font-ui)}
+.guided-exercise-answer-row button,.guided-exercise-hints button,.guided-exercise-feedback button{padding:9px 12px;border:1px solid var(--accent-dim);border-radius:6px;background:#125c7c;color:white;font:9px var(--font-mono);cursor:pointer}
+.guided-exercise button:disabled{opacity:.4;cursor:not-allowed}
+.guided-exercise-feedback{margin-top:10px;padding:10px;border-radius:6px;background:rgba(241,138,145,.08);color:var(--text-1);font-size:10px;line-height:1.6}
+.guided-exercise-feedback.correct{background:rgba(74,190,137,.08);color:var(--success)}
+.guided-exercise-feedback p{margin:5px 0 10px}.guided-exercise-hints{margin-top:9px}.guided-exercise-hints p{color:var(--text-2);font-size:10px;line-height:1.6}
+.guided-exercise button:focus-visible,.guided-exercise input:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+
+/* Phase 35: interactive, fixed-data web security training tools. */
+.web-security-tool-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0}
+.web-security-tool-tabs button{padding:9px 11px;border:1px solid var(--border);border-radius:5px;background:var(--bg-1);color:var(--text-2);font:9px var(--font-mono);cursor:pointer}
+.web-security-tool-tabs button.selected{border-color:var(--accent-dim);background:rgba(54,185,237,.1);color:var(--accent-bright)}
+.web-status-ok,.web-status-error{display:block;margin:10px 0;color:var(--success);font:11px var(--font-mono)}
+.web-status-error{color:#e7a05d}
+.web-security-code{overflow:auto;margin:12px 0;padding:14px;border:1px solid var(--border);border-radius:6px;background:#080e16;color:#a9d7ed;font:11px/1.7 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.web-security-toggle{display:grid!important;grid-template-columns:18px 1fr;align-items:center;gap:7px!important}
+.web-security-toggle input{grid-row:span 2;width:15px;height:15px}
+.web-security-toggle small{grid-column:2;color:var(--text-2);font-size:10px;font-weight:400}
+.web-xss-preview{min-height:90px;margin:12px 0;padding:14px;border:1px dashed var(--accent-dim);border-radius:6px;background:#080e16;color:#d7e4ee;font:12px/1.7 var(--font-ui);white-space:pre-wrap;overflow-wrap:anywhere}
+.workbench-control-card textarea{width:100%;resize:vertical;padding:10px;border:1px solid var(--border);border-radius:6px;background:#080e16;color:var(--text-0);font:11px/1.6 var(--font-mono)}
+.web-security-tool-tabs button:focus-visible,.workbench-control-card input:focus-visible,.workbench-control-card textarea:focus-visible,.workbench-control-card select:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+
+/* Phase 36: practical infrastructure security workbench. */
+.infra-service-list,.infra-permission-list{display:grid;gap:10px;margin-top:12px}
+.infra-service-list>div{display:grid;grid-template-columns:78px 1fr;gap:4px 10px;align-items:center;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1)}
+.infra-service-list>div>strong{color:var(--accent-bright);font:11px var(--font-mono)}
+.infra-service-list>div>span{color:var(--text-0);font-size:11px}
+.infra-service-list>div>small{grid-column:2;color:var(--text-2);font:9px var(--font-mono)}
+.infra-permission-list article{padding:13px;border:1px solid var(--border);border-radius:7px;background:var(--bg-1)}
+.infra-permission-list article>div{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.infra-permission-list article code{color:var(--accent-bright);font:10px var(--font-mono);overflow-wrap:anywhere}
+.infra-permission-list article>div>strong{color:var(--text-0);font:11px var(--font-mono)}
+.infra-permission-list article>small{display:block;margin-top:7px;color:var(--text-2);font:9px var(--font-mono)}
+.infra-permission-list article>p{margin:8px 0 0;color:var(--text-1);font-size:10px;line-height:1.65}
+.infra-report-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.infra-report-metrics>div{display:grid;gap:6px;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1)}
+.infra-report-metrics strong{color:var(--accent-bright);font:22px var(--font-mono)}
+.infra-report-metrics small{color:var(--text-2);font:8px/1.5 var(--font-mono)}
+.workbench-control-card ol{padding-left:20px;color:var(--text-1);font-size:11px;line-height:1.8}
+@media(max-width:560px){.infra-report-metrics{grid-template-columns:1fr}.infra-service-list>div{grid-template-columns:68px 1fr}}
+
+.infra-risk-tag{display:inline-flex;justify-self:start;padding:3px 6px;border:1px solid var(--border);border-radius:4px;color:var(--text-2);font:8px var(--font-mono);letter-spacing:.4px}
+.infra-risk-tag.warning,.infra-risk-tag.high{border-color:rgba(231,160,93,.35);color:#e7a05d}
+.infra-risk-tag.success,.infra-risk-tag.low{border-color:rgba(57,201,138,.3);color:var(--success)}
+.infra-risk-tag.medium{border-color:rgba(231,160,93,.25);color:#d9b36e}
+
+/* Phase 37: fictional directory and identity security training. */
+.identity-tree{margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:7px;background:var(--bg-1)}
+.identity-tree-root{display:inline-flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--accent-dim);border-radius:5px;color:var(--accent-bright);font:11px var(--font-mono)}
+.identity-tree-root small,.identity-tree-branch small{color:var(--text-2);font:9px var(--font-mono)}
+.identity-tree-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 0 15px;padding-left:15px;border-left:1px solid var(--border)}
+.identity-tree-branch>div{display:grid;gap:5px;padding:10px;border:1px solid var(--border);border-radius:5px}
+.identity-tree-branch strong{font-size:10px;color:var(--text-0)}
+.identity-finding{margin-top:12px;padding:12px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1)}
+.identity-finding>strong{font-size:11px;color:#e7a05d}
+.identity-finding p{font-size:10px;line-height:1.6;color:var(--text-1)}
+.identity-finding small{font:9px var(--font-mono);color:var(--text-2)}
+.identity-kerberos-flow{display:grid;gap:9px;margin:14px 0}
+.identity-kerberos-flow>div{padding:12px;border-left:2px solid var(--accent-dim);background:var(--bg-1)}
+.identity-kerberos-flow strong{font:10px var(--font-mono);color:var(--accent-bright)}
+.identity-kerberos-flow p{margin:6px 0 0;color:var(--text-1);font-size:10px;line-height:1.6}
+@media(max-width:560px){.identity-tree-branch{grid-template-columns:1fr}}
+
+/* Phase 38: web and API security assessment workbench. */
+.webapi-method-flow{display:grid;gap:9px;margin:14px 0}
+.webapi-method-flow>div{padding:12px;border:1px solid var(--border);border-left:2px solid var(--accent-dim);border-radius:5px;background:var(--bg-1)}
+.webapi-method-flow strong{font:10px var(--font-mono);color:var(--accent-bright)}
+.webapi-method-flow p{margin:6px 0 0;color:var(--text-1);font-size:10px;line-height:1.65}
+.webapi-finding-note{padding:11px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1);font-size:10px;line-height:1.65;color:var(--text-1)}
+
+/* Multi-checkpoint investigation rooms */
+.mission-stage-panel{margin:16px 0;padding:15px;border:1px solid var(--border);border-radius:8px;background:linear-gradient(145deg,rgba(20,39,55,.82),rgba(8,17,27,.92))}
+.mission-stage-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.mission-stage-heading>span:last-child{color:var(--text-2);font:8px var(--font-mono);letter-spacing:1px}
+.mission-stage-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.mission-stage-track.stages-1{grid-template-columns:1fr}
+.mission-stage-track.stages-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mission-stage-track button{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--bg-1);color:var(--text-2);text-align:left;cursor:pointer;transition:border-color .18s,background .18s}
+.mission-stage-track button:disabled{opacity:.48;cursor:not-allowed}
+.mission-stage-track button.active{border-color:var(--accent);background:rgba(54,185,237,.11);color:var(--text-0)}
+.mission-stage-track button.complete{border-color:rgba(74,190,137,.45);color:var(--success)}
+.mission-stage-track button>span{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid currentColor;border-radius:50%;font:9px var(--font-mono)}
+.mission-stage-track button small{min-width:0;font-size:9px;line-height:1.4}
+.mission-stage-title{margin:9px 0 12px;color:var(--text-0);font-size:15px}
+.mission-stage-actions{align-items:center;flex-wrap:wrap}
+.mission-stage-actions .web-status-ok{display:inline-flex;align-items:center;gap:6px;font:9px var(--font-mono)}
+.mission-stage-track button:focus-visible,.mission-stage-actions button:focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
+@media(max-width:620px){
+ .mission-stage-track,.mission-stage-track.stages-1,.mission-stage-track.stages-2,.mission-stage-track.stages-3{grid-template-columns:1fr}
+ .mission-stage-track button{min-height:42px}
+ .mission-stage-heading{align-items:flex-start}
+ .mission-stage-actions{display:flex}
+ .mission-stage-actions button{flex:1}
+}
